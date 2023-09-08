@@ -1,0 +1,114 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout_mrm.cshtml";
+}
+
+
+<div class="col-xs-12">
+    <div id="maindiv">
+        <div class="bg_header">
+            <h3 class="heading_text">Pouch Report</h3>
+        </div>
+
+        <form id="report_form" class="bg_body  form-signin">
+
+            <div class="col-sm-12 col-md-10 col-md-offset-1">
+                <fieldset style="margin:0px 15% 5% 15%">
+
+                    <legend class="edit_legend" style="font-size: small;width:auto">Print</legend>
+
+
+                    <div class="col-xs-12" style="margin-bottom:10px">
+                        <label class="col-xs-3" style="padding-top: 5px;">CN Number: </label>
+                        <div class="col-xs-9">
+                            <input type="text" id="cn" name="cn" style="border-radius: 3px; text-transform: uppercase" class="form-control  input-sm" placeholder="" required />
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12" style="margin-bottom:10px">
+                        <label class="col-xs-3">Booking Date: </label>
+                        <div class="col-xs-9">
+                            <span class="input-group date" style="padding-right: 0px; " id="datepicker1" data-provide="datepicker" data-date-format="yyyy-mm-dd">
+                                <input type="text" class="form-control input-sm" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="booking_date" name="start" required>
+                                <span class="input-group-addon input-sm"><i class="glyphicon glyphicon-th"></i></span>
+                            </span>              
+                        </div>
+                    </div>
+
+
+                    <div id="btns" class="col-xs-12" style="margin-bottom:20px;">
+                        <label class="col-xs-3"></label>
+                        <div class="col-xs-9">
+                            <button style="width:100px" id="btnPrint" type="button" class="btn btn-primary">Print</button>
+                            <button style="width: 100px;" id="cancel_btn" type="button" class="btn">Cancel</button>
+                        </div>
+                    </div>
+
+                    <div style="clear:both"></div>
+
+                </fieldset>
+            </div>
+            <div style="clear:both"></div>
+
+        </form>
+    </div>
+
+    <div id="editDiv">
+
+    </div>
+
+</div>
+
+
+<script>
+
+    $(document).ready(function () {
+
+        $('#datepicker1').datepicker({
+            //format: 'dd/mm/yyyy',
+            //todayHighlight: 'TRUE',
+            dateFormat: "yyyy-mm-dd",
+            autoclose: true,
+            //startDate: "dateToday"
+            endDate: "dateToday",
+        });
+
+        //for date range
+        $('#datepicker').datepicker({
+            //format: 'dd/mm/yyyy',
+            //todayHighlight: 'TRUE',
+            dateFormat: "yyyy-mm-dd",
+            autoclose: true,
+            //startDate: "dateToday"
+            endDate: "dateToday",
+        });
+
+
+
+        $('#btnPrint').click(function () {
+            debugger;
+
+            var bk_date = $("#booking_date").val();
+            var cn = $("#cn").val();
+
+            if (cn == "") {
+                alert("Please enter CN Number..!");
+                $("#cn").focus();
+                return;
+            }
+
+            var url = "@Url.Action("PrintPouchReport", "BankBookingWithout")" + "?cn=" + cn + "&bookdate=" + bk_date + " ";
+                    window.open(url, '_blank');
+
+        });
+
+
+        $("#cancel_btn").click(function () {
+            debugger;
+            //$('#reason').val("");
+        });
+
+
+
+    });
+
+</script>

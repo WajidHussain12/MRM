@@ -1,0 +1,687 @@
+﻿
+<input id="s_userid" type="text" hidden value="@Session["userId"].ToString()" />
+<input id="s_cityid" type="text" hidden value="@Session["ctid"].ToString()" />
+<input id="s_roleid" type="text" hidden value="@Session["roleid"].ToString()" />
+<input id="s_userEmpNo" type="text" hidden value="@Session["userEmpNo"].ToString()" />
+
+<link href="~/Content/select2/select2.min.css" rel="stylesheet" />
+<script src="~/Content/select2/select2.min.js"></script>
+
+<style>
+    label {
+        margin-bottom: 1px;
+        color: #504f4f;
+        padding-top: 8px;
+        text-align: right;
+    }
+
+        label.error {
+            color: #f96262;
+            font-size: small;
+            border: none;
+            padding-top: 3px;
+            padding-bottom: 3px;
+        }
+
+    .no_margin_padding {
+        margin-left: 0px;
+        margin-right: 0px;
+        padding-left: 0px;
+        padding-right: 0px;
+    }
+    .select2-container--default .select2-selection--single {
+        height:40px;
+    }
+    .select2-container .select2-selection--single .select2-selection__rendered {
+        padding-top: 5px;
+    }
+
+</style>
+
+<div class="col-xs-12">
+
+    @if (TempData["Msg"] != null)
+    {
+        <div class="alert alert-dismissible alert-warning">
+            <button type="button" class="close" data-dismiss="alert">x</button>
+            <p style="color:#242323;padding:5px">@TempData["Msg"].ToString()</p>
+        </div>
+    }
+
+    <div id="maindiv">
+        <div class="bg_header">
+            <h2 class="heading_text">ToPay Collection Request</h2>
+        </div>
+
+        <form id="topay_from" class="bg_body" style="width:100%;">
+
+            <div class="col-sm-12 col-md-10 col-md-offset-1">
+                <fieldset style="margin: 2% 10% 5% 10%;">
+
+                    <legend class="edit_legend" style="font-size: small;width:auto">Topay Request</legend>
+
+                    <div class="col-xs-12" style="margin-bottom: 5px">
+                        <label class="col-xs-3">Login City</label>
+                        <div class="col-xs-9">
+                            @if (Session["roleid"].ToString() == "9") //leopards admin
+                            {
+                                <select id="login_city" name="login_city" class="form-control" required></select>
+                            }
+                            else
+                            {
+                                <select id="login_city" name="login_city" class="form-control" disabled></select>
+                            }
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12" style="margin-bottom: 5px">
+                        <label class="col-xs-3">Pickup City</label>
+                        <div class="col-xs-9">
+                            @*@Html.DropDownList("pickup_city", (IEnumerable<SelectListItem>)ViewBag.Cities, new { @class = "form-control", @id = "pickup_city" })*@
+                            <select id="pickup_city" name="pickup_city" class="form-control" required></select>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12" style="margin-bottom: 5px">
+                        <label class="col-xs-3">Email</label>
+                        <div class="col-xs-9">
+                            <input type="text" id="email" name="email" class="form-control" placeholder="Email address" />
+                            <span></span>
+                        </div>
+                    </div>
+   
+                    <div class="col-xs-12" style="margin-bottom: 5px">
+                        <label class="col-xs-3">Client Name</label>
+                        <div class="col-xs-9">
+                            @*@Html.DropDownList("client", (IEnumerable<SelectListItem>)ViewBag.Clients, new { @class = "form-control", @id = "client" })*@
+                            @if (Session["roleid"].ToString() == "14") //leopards topay clients
+                            {
+                                <select id="client" name="client" class="form-control" disabled></select>
+                            }
+                            else //leopards topay users
+                            {
+                                <select id="client" name="client" class="form-control"></select>
+                            }
+                            <span></span>
+                        </div>
+                    </div>
+
+
+                    <div class="col-xs-12" style="margin-bottom: 5px">
+                        <label class="col-xs-3">Service Type</label>
+                        <div class="col-xs-9">
+                            @*@Html.DropDownList("service", (IEnumerable<SelectListItem>)ViewBag.Shipment, new { @class = "form-control", @id = "service" })*@
+                            <select id="service" name="service" class="form-control"></select>
+                            <span></span>
+                        </div>
+                    </div>
+
+
+                    <div class="col-xs-12" style="margin-bottom: 5px">
+                        <label class="col-xs-3">Pickup Address</label>
+                        <div class="col-xs-9">
+                            <textarea style="text-transform:uppercase" id="pickup_addrs" name="pickup_addrs" rows="3" class="form-control" placeholder="Pickup Address" required></textarea>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12" style="margin-bottom: 5px">
+                        <label class="col-xs-3">Delivery Address</label>
+                        <div class="col-xs-9">
+                            <textarea style="text-transform:uppercase" id="delivery_addrs" name="delivery_addrs" rows="3" class="form-control" placeholder="Delivery Address" required></textarea>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12" style="margin-bottom:5px">
+                        <label class="col-xs-3">Remarks</label>
+                        <div class="col-xs-9">
+                            <textarea style="text-transform:uppercase" id="remarks" name="remarks" rows="2" class="form-control" placeholder="Remarks"></textarea>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12" style="margin-bottom:10px">
+                        <label class="col-xs-3"></label>
+                        <div class="col-xs-9">
+                            <button id="save_btn" style="width:100px;" type="button" class="btn btn-primary"> Save </button>
+                            <button id="cancel_btn" style="width: 100px;" type="button" class="btn"> Cancel</button>
+                        </div>
+                    </div>
+
+                    <div style="clear:both"></div>
+
+                </fieldset>
+            </div>
+            <div style="clear:both"></div>
+
+        </form>
+    </div>
+
+    <div id="editDiv">
+
+    </div>
+  
+</div>
+
+<script>
+    $(document).ready(function () {
+
+        $("#processing").modal();
+        var stationid = $("#s_cityid").val();
+        //setTimeout(function () {
+        //    $("#processing").modal("hide");
+        //}, 1000); //1sec
+
+        setTimeout(function () {
+            $("#processing").modal();
+            getCities();
+            //getPickupCities();
+        }, 500); //0.5sec
+
+
+        $("#topay_from").validate({
+            rules: {
+                login_city: {
+                    required: true,
+                },
+                pickup_city: {
+                    required: true,
+                },
+                email: {
+                    required: true,
+                },
+                service: {
+                    required: true,
+                },
+                client: {
+                    required: true,
+                },
+                pickup_addrs: {
+                    required: true,
+                },
+                delivery_addrs: {
+                    required: true,
+                }
+            },
+
+            highlight: function (element, error) {
+
+                $(element).addClass("errorClass");
+                $(element).removeClass("validClass");
+                $(element.form).find("label[for=" + element.id + "]")
+                               .addClass(error);
+            },
+            unhighlight: function (element, errorClass) {
+
+                $(element).removeClass("errorClass");
+                $(element).addClass("validClass");
+                $(element.form).find("label[for=" + element.id + "-error]")
+                               .removeClass(errorClass);
+            }
+
+        });
+
+
+     function getCities() {
+            debugger
+            //var id = $("#s_cityid").val();
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("Cities", "ToPay")",
+                dataType: 'json',
+                success: function (data) {
+                    debugger
+                    //$('#expcenter').html('');
+                    var loginCity = $('#login_city').empty();
+                    var pickupCity = $('#pickup_city').empty();
+
+                    //pickupCity.append($("<option>")
+                    //     .attr("value", "")
+                    //    .text("- Select City -"));
+
+                    $.each(data, function (i, value) {
+
+                        loginCity.append($("<option>")
+                                       .attr("value", value.CityId)
+                                       .text(value.City_Name));
+
+                        //Exclude extra Khanpur
+                        if (value.CityId != '00217' && value.CityId != '00457' && value.CityId != '02602') {
+                            pickupCity.append($("<option>")
+                                       .attr("value", value.CityId)
+                                       .text(value.City_Name));
+                        }
+                    });
+
+                    debugger;
+                    //$("#login_city select").val(stationid);
+                    $('#login_city  option[value="' + stationid + '"]').prop("selected", true);
+                    var loginct = $("#login_city").val();
+                    $("#login_city").trigger("change");
+
+                    var pickup_ctid = $("#pickup_city").val();
+                    getCityEmail(pickup_ctid);
+
+                },
+                error: function (err) {
+                    debugger
+                    $("#processing").modal("hide");
+                    info_modal("Cities not found");
+                }
+            });
+        }
+
+
+
+
+
+        @*function getPickupCities() {
+            debugger
+            //var id = $("#s_cityid").val();
+            //var _url = "@Url.Action("PickupCities", "ToPay")";
+            var _url = "@Url.Action("Cities", "ToPay")";
+
+            $.ajax({
+                type: 'GET',
+                url:_url,
+                dataType: 'json',
+                success: function (data) {
+                    debugger
+                    //$('#expcenter').html('');
+                    var pickupCity = $('#pickup_city').empty();
+
+                    $.each(data, function (i, value) {
+
+                        //Exclude extra Khanpur
+                        if (value.CityId != '00217' && value.CityId != '00457' && value.CityId != '02602' && value.CityId != '01140' && value.CityId != '01151') {
+                            pickupCity.append($("<option>")
+                                       .attr("value", value.CityId)
+                                       .text(value.City_Name));
+                        }
+                    });
+
+                    debugger;
+                    var pickup_ctid = $("#pickup_city").val();
+                    getCityEmail(pickup_ctid);
+
+                },
+                error: function (err) {
+                    debugger
+                    $("#processing").modal("hide");
+                    info_modal("Cities not found");
+                }
+            });
+        }*@
+
+
+
+
+
+
+    function getCityEmail(cityId) {
+        debugger
+        //var id = $("#s_cityid").val();
+
+        $("#processing").modal();
+
+        $.ajax({
+            type: 'GET',
+            url: "@Url.Action("CityEmail", "ToPay")",
+            data: {
+                cityid: cityId,
+            },
+            dataType: 'json',
+            success: function (data) {
+                debugger
+
+                $('#email').prop('disabled', false);
+
+                if (data != "NoEmail" && data.City_Email != "") {
+                    var cityEmail = $('#email');
+                    $('#email').val("");
+                    if (data != "") {
+                        $('#email').val(data.City_Email);
+                        $('#email').prop('disabled', true);
+                    }
+                }
+                else {
+                    $('#email').val("");
+                    $('#email').prop('disabled', false);
+                }
+
+                var loginct = $("#login_city").val();
+                //getClients(loginct);
+
+                $("#processing").modal("hide");
+            },
+            error: function (err) {
+                debugger
+                $("#processing").modal("hide");
+                //info_modal("Email not found");
+            }
+        });
+    }
+
+
+    function fillClients() {
+        debugger
+        var d_ct = $("#login_city option:selected").val();
+        $("#processing").modal();
+        $.ajax({
+            type: 'GET',
+            url: "@Url.Action("FillClientsByStationId", "Topay")",
+            data: {
+                StationId: d_ct
+            },
+            dataType: 'json',
+            success: function (data) {
+
+                debugger;
+                //$("#processing").modal("hide");
+
+            },
+            error: function (err) {
+                debugger
+                $("#processing").modal("hide");
+                info_modal("Clients not found");
+            }
+        });
+    }
+
+    $("#login_city").change(function () {
+        debugger
+        var loginct = $("#login_city").val();
+        var roleid = $("#s_roleid").val();
+        $("#processing").modal();
+
+        if (roleid != 14) { //is not topay client
+            ////getClients(loginct);
+            fillClients();
+        }
+
+    });
+
+
+    $("#pickup_city").change(function () {
+        debugger
+        var cityId = $("#pickup_city").val();
+        getCityEmail(cityId);
+
+    });
+
+
+
+
+    $("#client").select2({
+        placeholder: "Select Clients",
+        minimumInputLength: 3,
+        ajax: {
+            url: '@Url.Action("GetRemoteClients", "ToPay")',
+            width: 'resolve',
+            data: function (params) {
+                return {
+                    sch: params.term// search term
+                };
+            },
+            processResults: function (data) {
+                debugger
+                return {
+                    results: data.items
+                };
+            },
+            width: 'resolve'
+        }
+    });
+
+
+    //Client Enter keys
+    $('select2-search-field > input.select2-input').on('keyup', function (e) {
+        if (e.which == 13) {
+            $("#client").trigger("change");
+        }
+    });
+
+
+    $("#client").change(function () {
+        debugger
+
+        $("#processing").modal();
+
+        var loginct = $("#login_city").val();
+        var cityId = $("#pickup_city").val();
+        var clnt_id = $("#client option:selected").val();
+
+        //var Obj = {
+        //    Client_Id: clnt_id,
+        //    City_Id: cityId,
+        //};
+
+        var _url = "http://leopardscourier.pk:8082/api/ClientService?Client_Id=" + clnt_id + "&City_Id=" + loginct + "";
+
+        if (cityId != "" && clnt_id != "") {
+            $.ajax({
+                type: 'GET',
+                contentType: "application/json;charset=utf-8",
+                url: _url,
+                //data:JSON.stringify(Obj),
+                dataType: 'json',
+                success: function (data) {
+                    debugger;
+
+                    $("#processing").modal("hide");
+
+                    if (data != null && data != "") {
+
+                        var mySelect = $('#service');
+                        $("#service").empty();
+
+                        $.each(data, function (i, value) {
+                            mySelect.append($("<option>")
+                                           .attr("value", value.shipment_code_id)
+                                           .text(value.shipment_type));
+                        });
+
+                    }
+
+                },
+                error: function (objerr) {
+                    $("#processing").modal("hide");
+                    var err = objerr.responseText;
+                    error_modal(err + "..!");
+                }
+            });
+        }
+
+    });
+
+
+    @*function getClients(loginct) {
+                    debugger
+                    var roleid = $("#s_roleid").val();
+                    var clnt_id = $("#s_userEmpNo").val();
+
+                    $.ajax({
+                        type: 'GET',
+                        url: "@Url.Action("Clients", "ToPay")",
+                        data: {
+                        login_ctid: loginct
+                        },
+                    dataType: 'json',
+                    success: function (data) {
+                        debugger
+                        //$('#expcenter').html('');
+                        var mySelect = $('#client').empty();
+
+                        mySelect.append($("<option>")
+                             .attr("value", "")
+                            .text("- Select Client -"));
+
+                        $.each(data, function (i, value) {
+                            mySelect.append($("<option>")
+                                           .attr("value", value.Clnt_Id)
+                                           .text(value.Clnt_Name));
+                        });
+
+                        if (roleid == 14) {
+                            debugger;
+                            var clnid = ("000000" + clnt_id).slice(-6);
+                            $("#client").val(clnid);
+                            $('#client').prop('disabled', true);
+                        }
+                        else {
+                            $('#client').prop('disabled', false);
+                        }
+
+                        $("#processing").modal("hide");
+                    },
+                    error: function (err) {
+                        debugger
+                        $("#processing").modal("hide");
+                        info_modal("Clients not found");
+                    }
+                });
+    }*@
+
+
+
+    $("#save_btn").click(function () {
+        //if (fieldValidation() == false) {
+        //    return;
+        //}
+        debugger
+        if ($("#topay_from").valid()) {
+            debugger;
+            $("#processing").modal();
+
+            var loginct = $("#login_city").val();
+            var pickupCity = $('#pickup_city').val();
+            var email = $('#email').val();
+            var srvcType = $('#service').val();
+            var client = $('#client').val();
+            var pickupAdd = $('#pickup_addrs').val();
+            var dlvryAddr = $('#delivery_addrs').val();
+            var remark = $("#remarks").val();
+            var userid = $("#s_userid").val();
+
+            $.ajax({
+                type: 'POST',
+                url: 'http://leopardscourier.pk:8080/api/ToPayRequest',
+                data: {
+                    req_fromcity: loginct,
+                    req_tocity: pickupCity,
+                    req_client: client,
+                    pickup_address: pickupAdd,
+                    Delivery_Address: dlvryAddr,
+                    shipment_type_id: srvcType,
+                    req_status: 1,
+                    pickup_email: email,
+                    remarks: remark,
+                    user_id: userid
+                },
+                dataType: 'json',
+                success: function (data) {
+                    debugger;
+                    if (data.Success == true) {
+                        sendEmail();
+                    }
+                    else {
+                        $("#processing").modal("hide");
+                        info_modal(data.Response);
+                    }
+
+                },
+                error: function (objerr) {
+                    $("#processing").modal("hide");
+                    var err = objerr.responseText;
+                    error_modal(err + "..!");
+                }
+            });
+
+        }
+
+    });
+
+
+
+
+    function sendEmail() {
+        debugger
+        var from_ct = $('#login_city').val();
+        var to_ct = $('#pickup_city').val();
+        var to_ct_email = $('#email').val();
+        var srvc = $('#service option:selected').text().trim();
+        var clnt = $('#client option:selected').text().trim();
+        var frm_add = $('#pickup_addrs').val();
+        var to_add = $('#delivery_addrs').val();
+
+        $.ajax({
+            type: 'POST',
+            url: "@Url.Action("SendEmail", "ToPay")",
+            dataType: 'json',
+            data: {
+                from_ctid: from_ct,
+                to_ctid: to_ct,
+                to_city_email: to_ct_email,
+                client: clnt,
+                service: srvc,
+                from_addrs: frm_add,
+                to_addrs: to_add,
+                type: "new"
+            },
+            success: function (data) {
+                debugger
+                $("#processing").modal("hide");
+                //info_modal("Failed sending email..");
+                $('#pickup_city').val("");
+                $('#pickup_addrs').val("");
+                $('#delivery_addrs').val("");
+                $("#remarks").val("");
+                if ($("#s_roleid").val() != 14) {
+                    $('#client').val("");
+                }
+                if (data == "success") {
+                    success_modal("Topay request saved..! \n <br /> Email Sent successfully");
+                }
+                else {
+                    info_modal("Topay request saved..! \n <br /> " + data);
+                }
+            },
+            error: function (err) {
+                debugger
+                $("#processing").modal("hide");
+                info_modal("Topay request saved..! \n <br /> Email sending failed..!");
+                var err = err.responseText;
+                @*setTimeout(function () {
+                        window.location.href = "@Url.Action("Index","ToPay")";
+                    }, 500);*@
+            }
+        });
+    }
+
+
+    $("#cancel_btn").click(function () {
+        $('#pickup_city').val("");
+        $('#email').val('');
+        $('#pickup_addrs').val('');
+        $('#delivery_addrs').val('');
+        if ($("#s_roleid").val() != 14) {
+            $('#client').val("");
+        }
+        //$(".bg_body div span").html("");
+        //$('#email').removeClass("errorClass");
+        //$('#email').removeClass("validClass");
+        //$('#pickup_addrs').removeClass("errorClass");
+        //$('#pickup_addrs').removeClass("validClass");
+        //$('#delivery_addrs').removeClass("errorClass");
+        //$('#delivery_addrs').removeClass("validClass");
+    });
+
+
+
+
+    });
+
+</script>

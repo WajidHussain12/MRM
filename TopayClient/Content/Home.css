@@ -1,0 +1,22 @@
+﻿body{
+    width:100%;
+    margin:40px 0px 0px 0px;
+}
+
+.heading_text{
+    width:30%;
+    padding:3px 5px;
+    margin:auto;
+    /*background-color:#e9e2e2;*/
+    text-align:center
+}
+
+.wrapper_form{
+    width:30%;
+    min-height:400px;
+    margin:auto;    
+    background-color:#eeecec;
+    padding:3% 5%;
+    /*border:1px solid #e8e6e6;*/
+}
+

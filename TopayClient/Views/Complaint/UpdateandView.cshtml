@@ -1,0 +1,604 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout_mrm.cshtml";
+    ViewBag.Title = "Ticket Log";
+}
+<link href="~/Content/select2/select2.min.css" rel="stylesheet" />
+@*<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css">*@
+<link href="~/Content/DataTable_1.10.16/dataTables.bootstrap4.min.css" rel="stylesheet" />
+<link href="~/Content/DataTable_1.10.16/datatables.min.css" rel="stylesheet" />
+<link href="~/Content/DataTable_1.10.16/dataTables.tableTools.min.css" rel="stylesheet" />
+<div class="bg_header">
+    <h3 class="heading_text">Ticket Log</h3>
+</div>
+
+
+<div class="panel font-size-11">
+    <div class="panel-body">
+        <h3 class="title-hero"></h3>
+        <div class="example-box-wrapper">
+            <div class="panel font-size-11">
+                <div class="panel-body">
+                    <h3 class="title-hero"></h3>
+                    <div class="example-box-wrapper">
+                        <fieldset class="fieldset-box-inner">
+                            <br /><br />
+
+
+                            <div class="row">
+
+                                <div class="col-md-3">
+                                    <div class="input-group date" id="datepicker" data-provide="datepicker" data-date-format="yyyy-mm-dd">
+                                        <span class="input-group-addon">From</span>
+                                        <input type="text" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date_from" name="start" placeholder="From" />
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="input-group date" id="datepicker" data-provide="datepicker" data-date-format="yyyy-mm-dd">
+
+                                        <span class="input-group-addon">To</span>
+                                        <input type="text" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date_to" name="end" />
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="input-group" id="select">
+                                        <span class="input-group-addon">Status</span>
+                                        <select id="status" class="form-control" name="status">
+                                            <option value="0">All</option>
+                                            <option value="1">Pending</option>
+                                            <option value="2">Completed</option>
+                                            <option value="3">Closed</option>
+                                            <option value="4">Opened</option>
+                                            <option value="5">Cancelled</option>
+                                            <option value="6">Missed</option>
+
+
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row" id="SubmitDiv" style="padding-top:7px;">
+                                    <div class='col-md-3' id='SubmitBtn'>
+                                        <button id="btnExport" type="submit">View</button>
+
+                                    </div>
+                                </div>
+
+
+
+
+                                @*<div class="row pt-4">
+                                                 <div class="col-lg-1">
+                                            <div id='fromDatelbl' style="text-align:right">
+                                                <label for="from">From</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <div class='input-group date' id='fromDate'>
+                                                <input type="text" id="from" name="from" autocomplete="off">
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-1">
+                                            <div  id='toDatelbl'style="text-align:right">
+                                                <label for="to">To</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-2">
+                                            <div class='input-group date' id='toDate'>
+                                                <input type="text" id="to" name="to" autocomplete="off">
+                                            </div>
+                                        </div>
+                                    </div>*@
+                                <hr />
+                                <input type="hidden" value="" id="hiddenId" />
+                                <center>
+                                    <div class="row" id="DivGrid0">
+                                        <table style="width:90%" id="mytable" class="table table-hover" cellspacing="0">
+                                            <thead>
+                                                <tr>
+                                                    <th>TicketId</th>
+                                                    <th>CN</th>
+
+                                                    <th>Creation Date</th>
+                                                    <th>Last Updated On</th>
+
+                                                    <th>Status</th>
+                                                    <th>Issue Type</th>
+                                                    <th>Remarks</th>
+                                                    <th class="notexport">Update Comments</th>
+                                                    @*<th class="notexport">View</th>*@
+                                                </tr>
+                                            </thead>
+                                        </table>
+                                    </div>
+                                </center>
+                        </fieldset>
+                        <!--modal-->
+                        <div id="myModal" class="modal fade" role="dialog">
+                            <div class="modal-dialog">
+
+                                <!-- Modal content-->
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h4 class="modal-title">Edit Remarks</h4>
+                                    </div>
+                                    <div class="modal-body">
+                                        <input type="text" id="comments" />
+                                        <span id="roleerror"></span>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-success btn-sm" onclick="SaveRemarks()">Save</button>
+                                        <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                    <br /><br />
+                    @*Modal start*@
+                    <div class="modal fade-scale" id="processing" data-keyboard="false" data-backdrop="static">
+                        <div style="width:125px" class="modal-dialog processing">
+                            @* 450px *@
+                            <div class="modal-content">
+                                <div class="modal-body">
+                                    <p class="text-warning" style="text-align:center">
+                                        @*<small>
+                                                <div class="progress progress-striped active">
+                                                    <div class="progress-bar progress-bar-warning progress-bar-animated" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="width: 100%"></div>
+                                                </div>
+                                            </small>*@
+                                        @*<img src="~/Content/Images/lcs3.gif" width="90" height="45" />*@
+                                        <img src="~/Content/Images/navigator_60.gif" width="50" height="50" />
+                                    </p>
+                                    <p style="color: #222121; font-size: small; font-weight: bold; text-align: center; ">Please wait...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+
+    #btnExport {
+        background-color: darkgreen;
+        border: 1px solid background-color;
+        width: 57px;
+        border: 2px solid darkgreen;
+        color: white;
+        height: 39px;
+        position: absolute;
+        top: -4p;
+        top: -7px;
+        border-radius: 3px !important;
+    }
+
+    fieldset {
+        color: black;
+    }
+
+    .select2-container .select2-selection--single {
+        height: 37px;
+    }
+
+
+
+
+    .btn-success, .btn-primary, thead, .nav-tabs {
+        background-color: #333 !important;
+        color: #ffffff;
+    }
+
+
+
+    .dt-buttons {
+        float: right !important;
+        background-color: none !important;
+        color: #ffffff;
+    }
+
+    #Grid1 .btnEdit {
+        text-decoration: underline;
+    }
+
+    .container1 {
+        position: relative;
+        padding-left: 24px;
+        margin-bottom: 12px;
+        cursor: pointer;
+        font-size: 22px;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+    }
+
+        /* Hide the browser's default checkbox */
+        .container1 input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+    /* Create a custom checkbox */
+    .checkmark {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 25px;
+        width: 25px;
+        background-color: #eee;
+    }
+
+    /* On mouse-over, add a grey background color */
+    .container1:hover input ~ .checkmark {
+        background-color: #ccc;
+    }
+
+    /* When the checkbox is checked, add a blue background */
+    .container1 input:checked ~ .checkmark {
+        background-color: #2196F3;
+    }
+
+    /* Create the checkmark/indicator (hidden when not checked) */
+    .checkmark:after {
+        content: "";
+        position: absolute;
+        display: none;
+    }
+
+    /* Show the checkmark when checked */
+    .container1 input:checked ~ .checkmark:after {
+        display: block;
+    }
+
+    /* Style the checkmark/indicator */
+    .container1 .checkmark:after {
+        left: 9px;
+        top: 5px;
+        width: 5px;
+        height: 10px;
+        border: solid white;
+        border-width: 0 3px 3px 0;
+        -webkit-transform: rotate(45deg);
+        -ms-transform: rotate(45deg);
+        transform: rotate(45deg);
+    }
+
+    input.form-control.form-control-sm {
+        position: relative !important;
+        left: -55px !important;
+    }
+
+    div.dataTables_wrapper div.dataTables_filter input {
+        margin-left: 4.5em !important;
+        display: inline-block !important;
+        width: auto !important;
+    }
+
+    div#mytable_length {
+        position: relative !important;
+        left: -9em !important;
+    }
+
+    div.dataTables_wrapper div.dataTables_paginate {
+        margin: 0 !important;
+        white-space: nowrap !important;
+        text-align: right !important;
+        position: relative !important;
+        right: 4em !important;
+        /* top: 10px; */
+    }
+</style>
+
+<script src="~/Content/SweetAlert_v_2/sweetalert.min.js"></script>
+<script src="~/Content/select2/select2.min.js"></script>
+@*<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>*@
+@*<script type="text/javascript" src="https://cdn.datatables.net/r/dt/dt-1.10.9/datatables.min.js"></script>*@
+<script src="~/Content/DataTable_1.10.16/datatables.min.js"></script>
+<script src="~/Content/DataTable_1.10.16/dataTables.bootstrap4.min.js"></script>
+<script src="~/Content/DataTable_1.10.16/dataTables.tableTools.min.js"></script>
+<script src="~/Content/Moment_v_2.2.1/moment.js"></script>
+<script src="~/Scripts/ApiHandler.js"></script>
+<script>
+
+        $('#processing').modal();
+    var grid = null;
+    var userid = JSON.parse('@Html.Raw(Json.Encode(ViewBag.UserId))');
+        $(document).ready(function () {
+            debugger;
+
+            var now = Date.now();
+            var date = moment(now).format("YYYY-MM-DD");
+            //$('#processing').modal();
+            $.ajax({
+                    url: uriLCSAPI + "Ticket/GetTicket?UserID=" + userid + "&TicketId=0&TicketStatus=1&from=null&to=null",
+                    type: "GET",
+                    headers: { 'ApiKey': 'Nr088oU9FRpaB1mshH0LWw==' },
+                    async: false,
+                    contentType: "application/json; charset=utf-8",
+                'contentType': 'application/json'
+
+            }).done(function (data) {
+                debugger;
+
+                debugger;
+                    $('#mytable').dataTable({
+                        "aaData": data,
+                        ordering: false,
+                        paging: true,
+                        searching: true,
+                        fnClearTable: true,
+                        info: false,
+                        destroy: true,
+                        "columns": [
+                            @*{
+                                "data": "TicketId",
+                                render: function (data, type, row, meta) {
+                                    if (type === 'display') {
+
+                                        data = '<a data-TicketId=' + data + ' href="@Url.Action("Index", "Complaint")?ticketId=' + data + '" class="btncn">' + data + '</a>';
+                                    }
+
+                                    return data;
+                                }
+                            },*@
+                            {
+                                "data": "TicketId",
+                                "render": function (data, type, item, meta) {
+                                    return '<a data-TicketId="' + item.TicketId + '" href="@Url.Action("Index", "Complaint")?ticketId=' + item.TicketId + '&CN=' + item.CN + '&Origin=' + item.Origin + '&Destination=' + item.Destination + '&BookingDate=' + item.BookingDate + '&Weight=' + item.Weight + '&Pieces=' + item.Pieces + '&Shipper=' + item.Shipper + '&ShipperContact=' + item.ShipperContact + '&ShipperAddress=' + item.ShipperAddress + '&Consignee=' + item.Consignee + '&ConsigneeContact=' + item.ConsigneeContact + '&ConsigneeAddress=' + item.ConsigneeAddress + '&Content=' + item.Content + '&Priority=' + item.Priority + '&IssueType=' + item.IssueType + '&ComplaintName=' + item.ComplaintName + '&ComplaintContact=' + item.ComplaintContact + '&ServiceType=' + item.ServiceType + '&RequestType=' + item.RequestType + '&Comments=' + item.LastRemarks+'&AccountId='+item.AccountId+'&AccountName='+item.AccountName+'"class="btncn">'+item.TicketId+'</a>';
+                                }
+                            },
+                            { "data": "CN" },
+
+
+                            {
+                                data: "CreatedOn",
+                                render: function (d) {
+                                    return moment(d).format("YYYY-MM-DD");
+                                }
+                            },
+
+                            {
+                                data: "LastUpdatedOn",
+                                render: function (d) {
+                                    return moment(d).format("YYYY-MM-DD");
+                                }
+                            },
+
+
+                            {
+                                "render": function (data, type, item, meta) {
+                                    debugger;
+                                    switch (item.LastStatus) {
+                                        case 1: return 'Pending'; break;
+                                        case 2: return 'Completed'; break;
+                                        case 3: return 'Closed'; break;
+                                        case 4: return 'Opened'; break;
+                                        case 5: return 'Cancelled'; break;
+                                        case 6: return 'Missed'; break;
+
+                                        default: return 'Pending';
+                                    }
+                                }
+                            },
+                            {
+                                data:"IssueType"
+
+                            },
+
+                            { "data": "LastRemarks" },
+                            //{
+                            //    data: null,
+                            //    className: "text-center",
+                            //    defaultContent: '<div><a href="" title="Update" class="btn btn-outline-dark editor_assign" data-number=""><i class="fa fa-edit"></i></a>&nbsp;<a href="" title="View" class="btn btn-outline-dark editor_edit"><i class="far fa-eye" style=""></i></a></div>',
+                            //    width: "100px"
+                            //},
+                            {
+                                "render": function (data, type, item, meta) {
+                                    return '<button type="button" class="btn btn-outline-dark editor_assign" id="EditTicket" data-toggle="modal" data-target="#myModal" onclick="SaveRole(' + item.TicketId + ')"><i class="fa fa-edit"></i></button>';
+                                }
+                            },
+
+                            //{
+                            //    "render": function (data, type, item, meta) {
+                            //        return '<button type="button" class="btn btn-warning btn-sm" id="ViewTicket"  onclick="ViewRole(' + item.TicketId + ')">View Ticket</button>';
+                            //    }
+                            //},
+
+
+
+                        ]
+
+                    });
+
+                });
+            debugger;
+
+            $('#processing').modal("hide");
+
+        });
+        $("#btnExport").click(function (Request) {
+                var userid = JSON.parse('@Html.Raw(Json.Encode(ViewBag.UserId))');
+                var from1 = $('#date_from').val();
+                var to1 = $('#date_to').val();
+                var from = moment(from1).format("YYYY-MM-DD");
+                var to = moment(to1).format("YYYY-MM-DD");
+                var status = $('#status').val();
+                if (status == '') {
+                    status = 1;
+                }
+                debugger;
+                @*var userid = JSON.parse('@Html.Raw(Json.Encode(ViewBag.UserId))');*@
+                $.ajax({
+                    url: uriLCSAPI + "Ticket/GetTicket?UserID=" + userid + "&TicketId=0&TicketStatus="+status+"&from=" + from + "&to=" +to,
+                    type: "GET",
+                    headers: { 'ApiKey': 'Nr088oU9FRpaB1mshH0LWw==' },
+                    async: false,
+                    contentType: "application/json; charset=utf-8",
+                    'contentType': 'application/json'
+                }).done(function (data) {
+                    debugger;
+                    $('#mytable').dataTable({
+                        "aaData": data,
+                        ordering: false,
+                        paging: true,
+                        searching: true,
+                        fnClearTable: true,
+                        info: false,
+                        destroy: true,
+                        "columns": [
+                            @*{
+                                "data": "TicketId",
+                                render: function (data, type, row, meta) {
+                                    if (type === 'display') {
+
+                                        data = '<a data-TicketId=' + data + ' href="@Url.Action("Index", "Complaint")?ticketId=' + data + '" class="btncn">' + data + '</a>';
+                                    }
+
+                                    return data;
+                                }
+                            },*@
+                            {
+                                "data": "TicketId",
+                                "render": function (data, type, item, meta) {
+                                    return '<a data-TicketId="' + item.TicketId + '" href="@Url.Action("Index", "Complaint")?ticketId=' + item.TicketId + '&CN=' + item.CN + '&Origin=' + item.Origin + '&Destination=' + item.Destination + '&BookingDate=' + item.BookingDate + '&Weight=' + item.Weight + '&Pieces=' + item.Pieces + '&Shipper=' + item.Shipper + '&ShipperContact=' + item.ShipperContact + '&ShipperAddress=' + item.ShipperAddress + '&Consignee=' + item.Consignee + '&ConsigneeContact=' + item.ConsigneeContact + '&ConsigneeAddress=' + item.ConsigneeAddress + '&Content=' + item.Content + '&Priority=' + item.Priority + '&IssueType=' + item.IssueType + '&ComplaintName=' + item.ComplaintName + '&ComplaintContact=' + item.ComplaintContact + '&ServiceType=' + item.ServiceType + '&RequestType=' + item.RequestType + '&Comments=' + item.LastRemarks+'&AccountId='+item.AccountId+'&AccountName='+item.AccountName+'"class="btncn">'+item.TicketId+'</a>';
+                                }
+                            },
+                            { "data": "CN" },
+
+
+                            {
+                                data: "CreatedOn",
+                                render: function (d) {
+                                    return moment(d).format("YYYY-MM-DD");
+                                }
+                            },
+
+                            {
+                                data: "LastUpdatedOn",
+                                render: function (d) {
+                                    return moment(d).format("YYYY-MM-DD");
+                                }
+                            },
+
+
+                            {
+                                "render": function (data, type, item, meta) {
+                                    debugger;
+                                    switch (item.LastStatus) {
+                                        case 1: return 'Pending'; break;
+                                        case 2: return 'Completed'; break;
+                                        case 3: return 'Closed'; break;
+                                        case 4: return 'Opened'; break;
+                                        case 5: return 'Cancelled'; break;
+                                        case 6: return 'Missed'; break;
+
+                                        default: return 'Pending';
+                                    }
+                                }
+                            },
+                            {
+                                data:"IssueType"
+
+                            },
+
+                            { "data": "LastRemarks" },
+                            //{
+                            //    data: null,
+                            //    className: "text-center",
+                            //    defaultContent: '<div><a href="" title="Update" class="btn btn-outline-dark editor_assign" data-number=""><i class="fa fa-edit"></i></a>&nbsp;<a href="" title="View" class="btn btn-outline-dark editor_edit"><i class="far fa-eye" style=""></i></a></div>',
+                            //    width: "100px"
+                            //},
+                            {
+                                "render": function (data, type, item, meta) {
+                                    return '<button type="button" class="btn btn-outline-dark editor_assign" id="EditTicket" data-toggle="modal" data-target="#myModal" onclick="SaveRole(' + item.TicketId + ')"><i class="fa fa-edit"></i></button>';
+                                }
+                            },
+
+                            //{
+                            //    "render": function (data, type, item, meta) {
+                            //        return '<button type="button" class="btn btn-warning btn-sm" id="ViewTicket"  onclick="ViewRole(' + item.TicketId + ')">View Ticket</button>';
+                            //    }
+                            //},
+
+
+
+                        ]
+
+                    });
+
+                });
+            });
+
+            var refreshgrid = () => {
+                grid.ajax.reload(null, false);
+            };
+
+
+            var remarks = "";
+            var ticketId = "";
+            function SaveRole(ticket) {
+                debugger;
+                ticketId = ticket;
+
+            }
+        $('#status').select2();
+        function ClearFields() {
+            document.getElementById('ReportForm').reset();
+            $('#date_from').val('');
+            $('#date_from').trigger('change');
+            $('#date_to').val('');
+            $('#date_to').trigger('change');
+            $('#status').val('');
+            $('#status').trigger('change');
+
+            window.location = window.location.href;
+        }
+            function SaveRemarks() {
+                debugger;
+                var Remarks = $('#comments').val();
+
+
+                $.ajax({
+
+                    url: uriLCSAPI + "Ticket/APIKey",
+                    type: "GET",
+                    headers: { 'ApiKey': 'Nr088oU9FRpaB1mshH0LWw==' },
+                    async: false,
+                    contentType: "application/json; charset=utf-8",
+                    dataType: 'json',
+                    success: function (sessionKey) {
+                        debugger;
+                        var key = sessionKey.SessionAPIID;
+                        var params = "Comments=" + Remarks + "&TicketId=" + ticketId + "&sessionKey=" + key + "";
+                        debugger;
+
+                        $.ajax({
+                            url: "http://103.121.121.36/LCS_API/api/Ticket/UpdateTicket?" + params,
+                            type: "GET",
+                            headers: { 'ApiKey': 'Nr088oU9FRpaB1mshH0LWw==' },
+                            async: false,
+                            contentType: "application/json; charset=utf-8",
+                            dataType: 'json',
+                            success: function (rs) {
+                                debugger;
+
+                                $('#myModal').modal('hide');
+
+
+                            }
+                        });
+
+                    }
+
+                });
+            }
+</script>
+
+
+

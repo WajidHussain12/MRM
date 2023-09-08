@@ -1,0 +1,208 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@*<input id="s_userid" type="text" hidden value="@Session["userId"].ToString()" />
+    <input id="s_cityid" type="text" hidden value="@Session["ctid"].ToString()" />*@
+
+<style>
+    label.error {
+        /*margin-left: 17%;*/
+        color: #f96262;
+        font-size: small;
+        border: none;
+        padding-top: 3px;
+        padding-bottom: 3px;
+    }
+
+    label {
+        margin-bottom: 1px;
+        color: #504f4f;
+        padding-top: 8px;
+        text-align: right;
+    }
+
+    .alert {
+        width: 350px;
+        min-height: 55px;
+        /*padding: .75rem 1.25rem;*/
+        margin-bottom: 1rem;
+        border: 1px solid transparent;
+        border-radius: .25rem;
+        color: #ffffff;
+        box-shadow: 0 8px 17px 0 rgba(0,0,0,.2), 0 6px 20px 0 rgba(0,0,0,.19);
+        opacity: 0.9;
+        border-radius: 0px;
+    }
+
+    .alert-danger {
+        background-color: #bd362f !important;
+        border-color: #bd362f !important;
+    }
+
+    .alert-success {
+        background-color: #43b571 !important;
+        border-color: #43b571 !important;
+    }
+
+    .alert-info {
+        background-color: #33b5e5 !important;
+        border-color: #33b5e5 !important;
+    }
+</style>
+
+
+<div class="col-xs-12">
+    <div id="maindiv">
+        <div class="bg_header">
+            <h3 class="heading_text">Download Topay Report</h3>
+        </div>
+
+        <form id="report_form" class="bg_body  form-signin">
+
+            <div class="col-sm-12 col-md-10 col-md-offset-1">
+                <fieldset style="margin:0px 15% 5% 15%">
+
+                    <legend class="edit_legend" style="font-size: small;width:auto">Topay</legend>
+
+                    <div class="col-xs-12" style="margin-bottom:10px">
+                        <label class="col-xs-3">Report Type: </label>
+                        <div class="col-xs-9">
+                            <select id="report_type" class="form-control">
+                                <option value="">-Select-</option>
+                                <option value="1">Topay Requests</option>
+                                <option value="2">Pending Topay Requests</option>
+                            </select>
+                            @*<input type="text" id="reason" name="reason" style="border-radius: 3px; text-transform: uppercase" class="form-control  input-sm" placeholder="" required />*@
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12" style="margin-bottom:10px">
+                        <label class="col-xs-3">Date: </label>
+                        <div class="col-xs-9">
+                            <div class="input-daterange input-group" id="datepicker" data-provide="datepicker" data-date-format="yyyy-mm-dd">
+                                <input type="text" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date_from" name="start" />
+                                <span class="input-group-addon" style="border:none">to</span>
+                                <input type="text" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date_to" name="end" />
+                            </div>
+                            @*<input type="text" id="reason" name="reason" style="border-radius: 3px; text-transform: uppercase" class="form-control input-sm" placeholder="" required />*@
+                        </div>
+                    </div>                   
+
+                    <div class="col-xs-12" style="margin-bottom:10px">
+                        <label class="col-xs-3">Export Type: </label>
+                        <div class="col-xs-9">
+                            <select id="export_type" class="form-control">
+                                <option value="">-Select-</option>
+                                <option value="excel">Excel</option>
+                                <option value="pdf">PDF</option>
+                            </select>
+                            @*<input type="text" id="reason" name="reason" style="border-radius: 3px; text-transform: uppercase" class="form-control  input-sm" placeholder="" required />*@
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12" style="margin-bottom:20px">
+                        <label class="col-xs-3"></label>
+                        <div class="col-xs-9">
+                            <button style="width:100px" id="save_btn" type="button" class="btn btn-primary">Download</button>
+                            <button style="width: 100px;" id="cancel_btn" type="button" class="btn">Cancel</button>
+                        </div>
+                    </div>
+
+                    <div style="clear:both"></div>
+
+                </fieldset>
+            </div>
+            <div style="clear:both"></div>
+
+        </form>
+    </div>
+
+    <div id="editDiv">
+
+    </div>
+
+</div>
+
+
+<script>
+
+    $(document).ready(function () {
+
+        $("#report_form").validate({
+            rules: {
+                report_type: {
+                    required: true
+                },
+                export_type: {
+                    required: true
+                }
+            },
+
+            highlight: function (element, error) {
+
+                $(element).addClass("errorClass");
+                $(element).removeClass("validClass");
+                $(element.form).find("label[for=" + element.id + "]")
+                               .addClass(error);
+            },
+            unhighlight: function (element, errorClass) {
+
+                $(element).removeClass("errorClass");
+                $(element).addClass("validClass");
+                $(element.form).find("label[for=" + element.id + "-error]")
+                               .removeClass(errorClass);
+            }
+
+        });
+
+
+        $("#save_btn").click(function () {
+
+            if ($("#report_form").valid()) {
+                var rptType = $("#report_type").val();
+                var exptType = $("#export_type").val();
+                var dt_from = $("#date_from").val();
+                var dt_to = $("#date_to").val();
+
+                $.ajax({
+                    type: 'POST',
+                    url: "@Url.Action("AddReason","International")",
+                    data: {
+                        reportType: rptType,
+                        exportType: exptType,
+                        date_from: dt_from,
+                        date_to:   dt_to
+                    },
+                    success: function (data) {
+                        debugger
+                        if (data == "success") {
+                            $("#reason").val("");
+                            success_modal("Successfully added..!");
+                        }
+                        else {
+                            error_modal(data + "..!");
+                        }
+                    },
+                    error: function (objerr) {
+                        debugger;
+                        var err = objerr.responseText;
+                        error_modal(err + " ..!");
+                    }
+                });
+            }
+
+
+        });
+
+
+        $("#cancel_btn").click(function () {
+            debugger;
+            $('#reason').val("");
+        });
+
+
+
+    });
+
+</script>
+

@@ -1,0 +1,289 @@
+﻿@model DAL.ToPay
+
+@{
+    ViewBag.Title = @ViewBag.Title;
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+}
+
+<head>
+
+    <title>@ViewBag.Title</title>
+    <link href="~/Content/Fieldset.css" rel="stylesheet" />
+    <!-- Font Awesome -->
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap-datepicker.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap-datepicker3.min.css" rel="stylesheet" />
+    <link href="~/Content/css/bootstrap-timepicker.min.css" rel="stylesheet" />
+    <link href="~/Content/jquery.tree-multiselect.css" rel="stylesheet" />
+    <link href="~/Content/DataTable_1.10.16/datatables.min.css" rel="stylesheet" />
+    <link href="~/Content/CustomStyle.css" rel="stylesheet" />
+
+    <script src="~/Scripts/jquery-1.12.4.min.js"></script>
+    <script src="~/Scripts/jquery-ui.min.js"></script>
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <script src="~/Content/js/jquery.table2excel.js"></script>
+    @*<script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>*@
+    <script src="~/Scripts/jquery.twbsPagination.js"></script>
+    <script src="~/Scripts/bootstrap.js"></script>
+    <script src="~/Scripts/bootstrap-datepicker.min.js"></script>
+    <script src="~/Content/js/bootstrap-timepicker.min.js"></script>
+    <script src="~/Content/DataTable_1.10.16/datatables.min.js"></script>
+    <script src="~/Scripts/jquery.tree-multiselect.min.js"></script>
+    <script src="~/Content/js/jquery.tabletojson.js"></script>
+
+    <script src="~/Scripts/printThis.js"></script>
+</head>
+
+
+@*<input id="s_userid" type="text" hidden value="@Session["userId"].ToString()" />
+    <input id="s_cityid" type="text"  hidden value="@Session["cityId"].ToString()" />
+    <input id="s_expid" type="text"  hidden value="@Session["expressid"].ToString()" />*@
+
+<div class="col-xs-12">
+    @*<button id="back_btn" style="width:78px; height:30px;line-height:1px;margin-bottom:2px; float:right" type="button" class="btn btn-primary"> Back</button>*@
+    <button id="print_btn" style="width:78px; height:30px;line-height:1px;margin-bottom:2px; float:right" type="button" class="btn btn-warning"> Print</button>
+</div>
+
+<div class="col-xs-12">
+    
+    <div>
+
+        <div class="ed_header">
+            <h3 class="heading_text">CN # @Model.CN_Number</h3>
+        </div>
+        <div id="edit_form" class="ed_body">
+
+            <div id="print">
+
+                <style>
+                                .bk_detail {
+                                    /*color: #fff;
+                    background-color: #828080;*/
+                                    color: #000;
+                                    background-color: #e8e8e8;
+                                    padding: 2px 5px;
+                                    border-radius: 2px;
+                                    /*display: block;*/
+                                    overflow: auto;
+                                    /*width: 180px;*/
+                                    min-height: 25px;
+                                }
+
+                                label {
+                                    margin-left: 0;
+                                    margin-right: 4px;
+                                    padding-left: 0px;
+                                    /*width: 42%;*/
+                                    float: left;
+                                }
+                </style>
+
+
+                <intput id="cn" type="hidden" value="@Model.CN_Number"/>
+
+                <fieldset style="padding:15px">
+                    <legend class="edit_legend">Topay Request Detail</legend>
+                  
+                    <form class="">
+
+                        <div class="row">
+                            <div class="col-md-4" style="margin-bottom:15px;">
+                                <label>From City: </label><p class="bk_detail"> @Model.From_City</p>
+                            </div>
+
+                            <div class="col-md-4" style="margin-bottom:15px;">
+                                <label>From Email: </label><p class="bk_detail"> @Model.From_Email</p>
+                            </div>
+
+                            <div class="col-md-4" style="margin-bottom:15px;">
+                                <label>Pickup City: </label><p class="bk_detail"> @Model.Pickup_City</p>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4" style="margin-bottom:15px;">
+                                <label>Pickup Email: </label><p class="bk_detail"> @Model.To_Email</p>
+                            </div>
+
+                            <div class="col-md-4" style="margin-bottom:15px;">
+                                <label>Client Id: </label><p class="bk_detail"> @Model.Client_Id</p>
+                            </div>
+
+                            <div class="col-md-4" style="margin-bottom:15px;">
+                                <label>Client Name:</label><p class="bk_detail"> @Model.Client_Name</p>
+                            </div>
+                        </div>
+
+
+                        <div class="row">
+
+                            <div class="col-md-4" style="margin-bottom:15px;">
+                                <label>Shipment: </label><p class="bk_detail"> @Model.Request_Shipment</p>
+                            </div>
+
+                            <div class="col-md-4" style="margin-bottom:15px;">
+                                <label>Pickup Address: </label><p class="bk_detail"> @Model.PickUp_Address</p>
+                            </div>
+
+                            <div class="col-md-4" style="margin-bottom:15px;">
+                                <label>Delivery Address:</label><p class="bk_detail"> @Model.Delivery_Address</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="row">
+
+                            <div class="col-md-4" style="margin-bottom:15px;">
+                                <label>Create Date: </label><p class="bk_detail"> @Model.Request_Date</p>
+                            </div>
+
+                            <div class="col-md-4" style="margin-bottom:15px;">
+                                <label>Create Time:</label><p class="bk_detail"> @Model.Request_Time</p>
+                            </div>
+
+                            <div class="col-md-4" style="margin-bottom:15px;">
+                                <label>Request Remarks: </label><p class="bk_detail"> @Model.Request_Remarks</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="row">
+
+                            <div class="col-md-4" style="margin-bottom:15px;">
+                                <label>Created By: </label><p class="bk_detail"> @Model.Request_Username</p>
+                            </div>
+
+                        </div>
+
+
+                    </form>
+                </fieldset>
+
+
+
+
+                <!-- Second fieldset -->
+                <fieldset style="padding:15px">
+                    <legend class="edit_legend"> Topay Posting Detail</legend>
+                    <form class="">
+
+                        <div class="row">
+                            <div class="col-md-4" style="margin-bottom:15px;">
+                                <label>Destination: </label><p class="bk_detail"> @Model.Destination</p>
+                            </div>
+
+                            <div class="col-md-4" style="margin-bottom:15px;">
+                                <label>Shipment Posted: </label><p class="bk_detail"> @Model.Post_Shipment</p>
+                            </div>
+
+                            <div class="col-md-4" style="margin-bottom:15px;">
+                                <label>Billing Type: </label><p class="bk_detail"> @Model.Billing_Type</p>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4" style="margin-bottom:15px;">
+                                <label>Pcs: </label><p class="bk_detail"> @Model.No_Of_Pieces</p>
+                            </div>
+
+                            <div class="col-md-4" style="margin-bottom:15px;">
+                                <label>Weight: </label><p class="bk_detail"> @Model.Weight</p>
+                            </div>
+
+                            <div class="col-md-4" style="margin-bottom:15px;">
+                                <label>Extra: </label><p class="bk_detail"> @Model.Extra_Charges</p>
+                            </div>
+                        </div>
+
+
+                        <div class="row">
+                            <div class="col-md-4" style="margin-bottom:15px;">
+                                <label>Date Posted: </label><p class="bk_detail"> @Model.Post_Date</p>
+                            </div>
+
+                            <div class="col-md-4" style="margin-bottom:15px;">
+                                <label>Time Posted: </label><p class="bk_detail"> @Model.Post_Time</p>
+                            </div>
+
+                            <div class="col-md-4" style="margin-bottom:15px;">
+                                <label>Posted By: </label><p class="bk_detail"> @Model.Post_Username</p>
+                            </div>
+                        </div>
+
+                    </form>
+                </fieldset>
+            </div>
+
+
+        </div>
+        @*<div style="margin-top:15px;">
+                <button id="back_btn" style="width:100px; float:right" type="button" class="btn btn-primary"> Back</button>
+            </div>*@
+
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        //getExpressCenterList();
+
+        $("#back_btn").click(function () {
+
+            $("#editDiv").hide();
+            $("#search-btn").show();
+            $("#mul-btn").show();
+            $("#maindiv").show();
+            $("#Export").show();
+        });
+
+
+        $("#print_btn").click(function () {
+
+            debugger
+           var cn =  $("#cn").val();
+
+            $('#print').printThis({
+
+                importCSS: false,
+                loadCSS: "/Content/bootstrap.css",
+                //loadCSS: "/Content/CustomStyle.css",
+                header: "<h1>CN # "+cn+"</h1>"
+
+            });
+            ////window.print();
+            ////return false;
+            //printDiv();
+
+        });
+
+        function printDiv() {
+            var divContents = document.getElementById("print").innerHTML;
+            //var a = window.open();
+            //a.document.write('<html>');
+            //a.document.write('<body > <h1>Div contents are <br>');
+            //a.document.write(divContents);
+            //a.document.write('</body></html>');
+            //a.document.close();
+            //a.print();
+
+            var mywindow = window.open('', 'print', 'height=900,width=900');
+            mywindow.document.write('<html><head><title></title>');
+            mywindow.document.write('<link rel="stylesheet" href="http://www.test.com/style.css" type="text/css" />');
+            mywindow.document.write('<style type="text/css">.test { color:red; } </style></head><body>');
+            mywindow.document.write(divContents);
+            mywindow.document.write('</body></html>');
+            mywindow.document.close();
+            mywindow.print();
+
+            return false;
+        }
+
+
+    });
+
+</script>
+

@@ -1,0 +1,99 @@
+﻿
+@{
+    ViewBag.Title = "SMSLog";
+    Layout = "~/Views/Shared/_Layout_mrm.cshtml";
+}
+    <div class="col-xs-12">
+        <div id="maindiv">
+            <div class="bg_header">
+                <h3 class="heading_text">SMS Log Report</h3>
+            </div>
+
+            <div class="container">
+                <br />
+                <fieldset style="margin:0px 15% 5% 15%">
+
+                    <legend class="edit_legend" style="font-size: small;width:auto">SMS Log</legend>
+                    <label id="printvalidate" style="color:red"></label>
+
+
+                    <script>
+                        $('#Booking').select(function () {
+                            debugger;
+                            $('#lblbooking').css("background-color", "#F5BC4A");
+                            $('#lblbookingdelivery').css("background-color", "#178acc");
+                        });
+                    </script>
+
+                    <br>
+                    <div class="col-xs-12" style="margin-bottom:10px">
+                        <label class="col-xs-3" "> SMS TYPE </label>
+                        <div class="col-xs-9">
+
+                            <input id="BRANCH" class="rdo" name="rdo" style="transform: scale(1.8);" type="radio" checked><label for="rdoCentralId" style="padding-left:10px;  font-weight: bold; font-size: 14px; color: #4e4b3c"> BRANCH </label>
+                            <input id="DISPATCH" class="rdo" name="rdo" style="transform: scale(1.8); margin-left:10px" type="radio"> <label for="rdoAccntNo" style="padding-left: 10px; font-weight: bold; font-size: 14px; color: #4e4b3c; ">DISPATCH</label>
+                            <input id="RETURN" class="rdo" name="rdo" style="transform: scale(1.8); margin-left:10px" type="radio"> <label for="rdoAccntNo" style="padding-left: 10px; font-weight: bold; font-size: 14px; color: #4e4b3c; ">RETURN</label>
+
+                        </div>
+                    </div>
+                    <br />
+                    <div class="col-xs-12" style="margin-bottom:10px">
+                        <label class="col-xs-3" style="padding-top: 7px;">File Uploading Date </label>
+                        <div class="col-xs-4">
+                            <div class="input-daterange input-group" id="datepicker" data-provide="datepicker" data-date-format="yyyy-mm-dd">
+                                <span class="input-group-addon" style="border:none">from</span>
+                                <input type="text" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date_from" name="start">
+                            </div>
+                        </div>
+                        <div class="col-xs-4">
+                            <div class="input-daterange input-group" id="datepicker" data-provide="datepicker" data-date-format="yyyy-mm-dd">
+                                <span class="input-group-addon" style="border:none">to</span>
+                                <input type="text" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date_to" name="end">
+                            </div>
+                        </div>
+                    </div>
+
+                <div class="col-xs-9">
+                    <button style="width:100px" id="btnView" type="button" class="btn btn-default">View</button>
+                    <label id="error" style="color:red"></label>
+                </div>
+                </fieldset>
+
+
+            </div>
+        </div>
+    </div>
+    <script type="text/javascript">
+    $('#btnView').click(function () {
+        debugger;
+        var date_from = $('#date_from').val();
+        var date_to = $('#date_to').val();
+        var branch = $("#BRANCH:checked").val();
+        var returns = $("#RETURN:checked").val();
+        var dispatch = $("#DISPATCH:checked").val();
+        var type = "";
+        if (branch == 'on') {
+            type = "BRANCH";
+        }
+        else if (returns == 'on') {
+            type = "RETURN";
+        }
+        else if (dispatch == 'on') {
+            type = "DISPATCH"
+        }
+        var dt = new Date(date_to);
+        var df = new Date(date_from);
+        var diff = dt.getTime() - df.getTime();
+        var Difference_In_Days = diff / (1000 * 3600 * 24);
+        debugger;
+        if (Difference_In_Days <= 1) {
+            $('#error').text('');
+            var params = "?date_from=" + date_from + "&date_to=" + date_to + "&type=" + type;
+            var url = "@Url.Action("getSMSLogReport", "Reports")" + params + "";
+            window.open(url, '_blank');
+        }
+        else {
+            $('#error').text('Date Difference must be max of 2 days');
+        }
+    });
+    </script>

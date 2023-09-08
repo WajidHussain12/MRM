@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Select2 with Ajax</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.0.0-alpha.6/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.10.2/jquery.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.3/js/select2.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="form-group">
+            <label for="Select Country">Select Country</label>
+            <select multiple="multiple" class="chose-country form-control"></select>
+        </div>
+    </div>
+    <script>
+        $(document).ready(function () {
+            $(".chose-country").select2({
+                minimumInputLength: 3,
+                ajax: {
+                    url: '/Test/AccessRemoteData',
+                    width: 'resolve',
+                    data: function (params) {
+                        return {
+                            q: params.term// search term
+                        };
+                    },
+                    processResults: function (data) {
+                        return {
+                            results: data.items
+                        };
+                    },
+                    minimumInputLength: 2,
+                    width: 'resolve'
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
+
+

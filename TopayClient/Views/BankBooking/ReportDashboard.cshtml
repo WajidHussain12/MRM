@@ -1,0 +1,994 @@
+﻿
+@{
+    ViewBag.Title = "ReportDashboardUser";
+    Layout = "~/Views/Shared/_Layout_mrm.cshtml";
+}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+@*<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.0/chart.min.js"></script>*@
+<div class="rd-container">
+    <div class="row rd-page-header">
+        <div class="col-lg-12 rd-page-heading">
+            Booking Dashboard
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="card-counter">
+                        <i class="fa fa-pencil-square" aria-hidden="true"></i>
+                        <span class="count-numbers" id="c_day">0</span>
+                        <span class="count-name">Today</span>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card-counter">
+                        <i class="fa fa-plus-square" aria-hidden="true"></i>
+                        <span class="count-numbers" id="c_week">0</span>
+                        <span class="count-name">This Week</span>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card-counter">
+                        <i class="fa fa-plus-square-o" aria-hidden="true"></i>
+                        <span class="count-numbers" id="c_tenDaysweek">0</span>
+                        <span class="count-name">Last 10 Days</span>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card-counter">
+                        <i class="fa fa-bars" aria-hidden="true"></i>
+                        <span class="count-numbers" id="b_month">0</span>
+                        <span class="count-name">This Month</span>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-3">
+                    <label class="label-rd">Central ID</label>
+                    <input type="text" id="central_id" class="form-control form-control-rd" />
+                </div>
+
+                <div class="col-lg-3">
+                    <label class="label-rd">Invoice City</label>
+                    <select class="form-control form-control-rd" id="ddlcities">
+                        @*<option>select city</option>
+                            <option>Karachi</option>
+                            <option>Islamabad</option>
+                            <option>Hayderabad</option>
+                            <option>Larkana</option>*@
+                    </select>
+                </div>
+
+                <div class="col-lg-3">
+                    <label class="label-rd">Account #</label>
+                    <select class="form-control form-control-rd" id="ddlAccounts">
+                        @*<option>select A/C</option>
+                            <option>123456</option>
+                            <option>321987</option>
+                            <option>002214</option>
+                            <option>325870</option>*@
+                    </select>
+                </div>
+
+                <div class="col-lg-3">
+                    <label class="label-rd">Branch #</label>
+                    <select class="form-control form-control-rd" id="ddlbankbranch" disabled>
+                        @*<option>select A/C</option>
+                            <option>123456</option>
+                            <option>321987</option>
+                            <option>002214</option>
+                            <option>325870</option>*@
+                    </select>
+                </div>
+            </div>
+            <div class="row">
+                <div class="input-daterange" id="datepicker" data-provide="datepicker" data-date-format="yyyy-mm-dd">
+                    <div class="col-lg-3">
+                        <label class="label-rd">Date From</label>
+                        @*<input type="date" id="fromDate" class="form-control form-control-rd" />*@
+                        <input type="text" class="form-control form-control-rd" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date_from" name="start" />
+                    </div>
+
+                    <div class="col-lg-3">
+                        <label class="label-rd">Date To</label>
+                        <input type="text" class="form-control form-control-rd" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date_to" name="end" />
+
+
+                        <input type="hidden" class="form-control form-control-rd" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date_to_currentDate" />
+                        @*<input type="date" id="ToDate" class="form-control form-control-rd" />*@
+                    </div>
+                </div>
+
+                <div class="col-lg-3">
+                    <button class="btn btn-grad" id="btnSearchData">Sreach</button>
+                </div>
+
+                <div class="col-lg-3">
+                    <button class="btn btn-grad" id="btnExportData">Export Data</button>
+                </div>
+
+            </div>
+            @*<div class="col-xs-12">
+                    <label class="col-xs-3" style="padding-top: 7px;">Booking Date: </label>
+                    <div class="col-xs-9">
+                        <div class="input-daterange input-group" id="datepicker" data-provide="datepicker" data-date-format="yyyy-mm-dd">
+                            <input type="text" class="form-control form-control-rd" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date_from" name="start" />
+                            <span class="input-group-addon" style="border:none">to</span>
+                            <input type="text" class="form-control form-control-rd" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date_to" name="end" />
+                        </div>
+                    </div>
+                </div>*@
+            <div class="row">
+                <div class="col-lg-12 mt-4">
+                    <div class="card">
+                        <div class="card-header">Grid</div>
+                        <div class="card-body">
+                            <br />
+                            @*<div style="width:90%; margin:0 auto;">*@
+                            <table id="BookingGridDetailSummary" class="table table-striped table-bordered dt-responsive nowrap" width="100%" cellspacing="0">
+                                <thead>
+                                    <tr>
+                                        <th>Booking Date</th>
+                                        <th>Account</th>
+                                        <th>Branch Code</th>
+                                        <th>Branch Name</th>
+                                        <th>Shipment Booked</th>
+                                        <th>Shipment Deliverd</th>
+                                        <th>Shipment In-Process</th>
+                                    </tr>
+                                </thead>
+                                <tfoot>
+                                    <tr>
+                                        <th>Total</th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th id="booking_total"></th>
+                                        <th id="deliverd_total"></th>
+                                        <th id="pending_total"></th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                            @*</div>*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">Chart</div>
+                <div class="card-body">
+
+                    <canvas id="myChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">Chart</div>
+                <div class="card-body">
+
+                    <canvas id="myCircleChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+  $(document).ready(function () {
+
+      var AccountInformationList=[];
+      var client_id = "";
+      var cln_lst = [];
+      var city_lst = [];
+
+      $('#central_id').keypress(function (e) {
+
+         if (e.which == 13) {
+
+                if ($(this).val() != "") {
+                    getClientsByCentralId($(this).val())
+                }
+
+            }
+
+        });
+
+
+       function getClientsByCentralId(cid) {
+
+            $("#processing").modal();
+           $("#ddlcities").html('').select2();
+
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("getClientsByCentralId", "BankBooking")",
+                data: {
+                    Central_Id: cid
+                },
+                dataType: 'json',
+                success: function (data) {
+                    debugger
+                    AccountInformationList = data;
+                    if (data.length > 0) {
+
+                        const uniqueObjectsSet = new Set();
+
+                        const getCustomKey = (obj) => `${obj.City_Id}-${obj.City_Name}`;
+
+                        data.forEach((obj) => {
+                            const customKey = getCustomKey(obj);
+                            uniqueObjectsSet.add(customKey);
+                        });
+
+                        const uniqueObjects = Array.from(uniqueObjectsSet);
+
+                        const distinctIdAndName = uniqueObjects.map((customKey) => {
+                            const [City_Id, City_Name] = customKey.split("-");
+                            return { City_Id: parseInt(City_Id), City_Name };
+                        });
+
+
+                        var citiesData = $.map(distinctIdAndName, function (obj) {
+                            obj.id = obj.City_Id;
+                            obj.text = obj.City_Name;
+                            return obj;
+                        });
+
+                        $("#ddlcities").html('').select2();
+                        $('#ddlcities').select2({ placeholder: { id: '0', text: '-- Please Select --' }, data: citiesData, allowClear: true }).val("0").trigger("change");
+
+
+                        if (cid != null || cid != "")
+                        {
+                            barchart(cid);
+                        }
+
+
+                    }
+                    else {
+                        $("#processing").modal("hide");
+                        $("#central_id").focus();
+                        info_modal("Central Id not exist..!");
+                        return false;
+                    }
+
+                    $('#date_from').focus();
+
+                    /*$("#processing").modal("hide");*/
+                },
+                error: function () {
+                    $("#central_name").val("");
+                    $("#processing").modal("hide");
+                    info_modal("No central client found..!");
+                }
+            });
+      }
+
+
+
+      $("#ddlAccounts").change(function () {
+          debugger
+          var ddlAccounts = $("#ddlAccounts").val();
+          if (ddlAccounts != null || ddlAccounts == "") {
+              const foundObject = AccountInformationList.filter((obj) => obj.Clnt_Id === ddlAccounts);
+
+              var selectedColumn = foundObject.map(function (item) {
+                  return item.BankBranch;
+              });
+              if (ddlAccounts == "All")
+              {
+                  $('#ddlbankbranch').val("All").trigger('change');
+              }
+              else
+              {
+                  $('#ddlbankbranch').val(selectedColumn).trigger('change');
+              }
+          }
+          else
+          {
+              $('#ddlbankbranch').select2({ placeholder: { id: '0', text: '-- Please Select --' }, allowClear: true }).val("0").trigger("change");
+          }
+      });
+
+
+      //$("#ddlbankbranch").change(function () {
+      //    debugger
+      //    var ddlbankbranch = $("#ddlbankbranch").val();
+      //    if (ddlbankbranch != null || ddlAccounts == "") {
+      //        const foundObject = AccountInformationList.filter((obj) => obj.BankBranch === ddlbankbranch);
+
+      //        var selectedColumn = foundObject.map(function (item) {
+      //            return item.Clnt_Id;
+      //        });
+      //        $('#ddlAccounts').val(selectedColumn).trigger("change");
+      //    }
+
+      //});
+
+
+      $("#ddlcities").change(function ()
+      {
+          debugger
+          var parentid = $("#ddlcities").val();
+        /*  $("#processing").modal();*/
+          if (AccountInformationList != null)
+          {
+              const foundObject = AccountInformationList.filter((obj) => obj.City_Id === parseInt(parentid));
+
+              debugger
+
+              var acountsData = $.map(foundObject, function (obj) {
+                  obj.id = obj.Clnt_Id;
+                  obj.text = obj.Clnt_Id + "-" + obj.BankBranch
+                  return obj;
+              });
+              cln_lst = acountsData;
+
+              var allOption = { id: 'All', text: 'All' };
+              acountsData.unshift(allOption);
+              $("#ddlAccounts").html('').select2();
+              $('#ddlAccounts').select2({ placeholder: { id: '0', text: '-- Please Select --' }, data: acountsData, allowClear: true }).val("0").trigger("change");
+
+
+              var bankData = $.map(foundObject, function (obj) {
+                  obj.id = obj.BankBranch;
+                  obj.text = obj.BankBranch
+                  return obj;
+              });
+
+              var allOption = { id: 'All', text: 'All' };
+              bankData.unshift(allOption);
+              $("#ddlbankbranch").html('').select2();
+              $('#ddlbankbranch').select2({ placeholder: { id: '0', text: '-- Please Select --' }, data: bankData, allowClear: true }).val("0").trigger("change");
+
+          }
+          else
+          {
+              $("#processing").modal("hide");
+              info_modal("No Account found..!");
+          }
+
+         /* $("#processing").modal("hide");*/
+
+      })
+
+      function Clear() {
+          $("#b_month").text("0");
+          $("#c_week").text("0");
+          $("#c_day").text("0");
+          $("#c_tenDaysweek").text("0");
+
+      }
+
+
+
+      $('#datepicker').datepicker({
+          dateFormat: "yyyy-mm-dd",
+          autoclose: true,
+          endDate: "dateToday",
+      });
+
+
+      $("#btnSearchData").click(function () {
+
+
+
+          var ddfromDate = new Date($("#date_to_currentDate").val());
+
+          var fromDate = new Date($("#date_from").val());
+          var toDate = new Date($("#date_to").val());
+
+          // Calculate the minimum date for "To Date" (90 days after "From Date")
+          var minToDate = new Date(ddfromDate);
+          minToDate.setDate(minToDate.getDate() + 90);
+
+          // Set the minimum date for "To Date" picker
+          $("#date_from").datepicker("option", "minDate", minToDate);
+
+          // Calculate the difference in days between "From Date" and "To Date"
+          var differenceInDays = Math.round((ddfromDate - fromDate) / (1000 * 60 * 60 * 24));
+
+          // Update the "Date Difference" input
+          if ($("#toDate").val() === '' || (fromDate.getFullYear() === toDate.getFullYear() && fromDate.getMonth() === toDate.getMonth())) {
+              $("#toDate").datepicker("option", "minDate", fromDate);
+          } else {
+
+              info_modal("Date Range Must be Same Month..!");
+              $("#processing").modal("hide");
+              return false;
+          }
+
+          if (differenceInDays <= 90) {
+
+           var ddlcities = $("#ddlcities").val();
+          if (ddlcities != "" && ddlcities != null)
+          {
+              debugger
+              var ddlAccounts = $("#ddlAccounts").val();
+              if (ddlAccounts == "" || ddlAccounts == null) {
+
+                  error_modal("Accounts ID is is mandatory");
+                  $("#processing").modal("hide");
+                  return false;
+              }
+
+                var fromDate = $("#date_from").val();
+              if (fromDate == "" || fromDate == null) {
+                  error_modal("From Date is is mandatory");
+                  $("#processing").modal("hide");
+                  return false;
+              }
+                var ToDate = $("#date_to").val();
+              if (ToDate == "" || ToDate == null) {
+                  error_modal("To Date is is mandatory");
+                  $("#processing").modal("hide");
+                  return false;
+              }
+
+              debugger
+              var ddlAccountAll = $("#ddlAccounts").val();
+              if (ddlAccountAll == "All")
+              {
+                  debugger
+                  var mappedAndFilteredArray = cln_lst
+                  .map(function (item) {
+                      return item.Clnt_Id;
+                  })
+                  .filter(function (Clnt_Id) {
+                      return Clnt_Id !== null;
+                  });
+
+                  //for (var i = 0; i < cln_lst.length; i++) {
+
+                  //    var clnt = "'" + cln_lst[i].Clnt_Id + "'";
+
+                  //    cln_lst.push(clnt);
+                  //    //city_lst.push(data[i].City_Id);
+                  //}
+
+                  var filteredArray = $.grep(mappedAndFilteredArray, function (value) {
+                      return value !== undefined;
+                  });
+                  commaclinet = filteredArray.join(',');
+
+                  url = "@Url.Action("GetReportDashboardAllAccountWise", "BankBooking")" + "?fromDate=" + fromDate + "&ToDate=" + ToDate + "&AccountId=" + commaclinet + "&CityId=" + ddlcities;
+              }
+              else
+              {
+                  url = "@Url.Action("GetReportDashboardAccountWise", "BankBooking")" + "?fromDate=" + fromDate + "&ToDate=" + ToDate + "&AccountId=" + ddlAccounts + "&CityId=" + ddlcities;
+              }
+              //string AccountId, string CityId
+
+          }
+          else {
+
+              var central_id = $("#central_id").val();
+              if (central_id == "" || central_id == null) {
+
+                  error_modal("Central ID is is mandatory");
+                  $("#processing").modal("hide");
+                  return false;
+              }
+
+                var fromDate = $("#date_from").val();
+              if (fromDate == "" || fromDate == null) {
+
+                  error_modal("From Date is is mandatory");
+                  $("#processing").modal("hide");
+                  return false;;
+              }
+                var ToDate = $("#date_to").val();
+              if (ToDate == "" || ToDate == null) {
+                  error_modal("From Date is is mandatory");
+                  $("#processing").modal("hide");
+                  return false;
+              }
+              url = "@Url.Action("GetReportDashboardTable", "BankBooking")" + "?CentralId=" + central_id + "&fromDate=" + fromDate + "&ToDate=" + ToDate;
+          }
+          $("#processing").modal();
+          $.ajax({
+              type: 'POST',
+              contentType: 'application/json; charset=utf-8',
+              //'Url.Action("GetReportDashboardTable", "BankBooking")' + '?CentralId=' + CentralId + "&fromDate=" + fromDate + "&ToDate=" + ToDate
+              url: url,
+              success: function (data) {
+                  debugger
+                  if (data == "")
+                  {
+                      error_modal("No Data found");
+                      $("#processing").modal("hide");
+                      return false;
+                  }
+                  Clear();
+                  $("#processing").modal("hide");
+                  $("#b_month").text(data.monthCount);
+                  $("#c_week").text(data.weekCount);
+                  $("#c_day").text(data.todayCount);
+                  $("#c_tenDaysweek").text(data.tenDaysCount);
+
+                  if (data == "Central Id not found")
+                  {
+                      error_modal("Central Id not found");
+                      $("#processing").modal("hide");
+                      return false;
+
+                  }
+
+                  //$("#b_month").text("0");
+                  //$("#c_week").text("0");
+                  //$("#c_day").text("0");
+                  //$("#c_tenDaysweek").text("0");
+
+
+
+                  $("#booking_total").text(data.TotalBookingCount);
+                  $("#deliverd_total").text(data.TotalDeliverd);
+                  $("#pending_total").text(data.TotalPending);
+
+
+                  $('#BookingGridDetailSummary').dataTable().fnClearTable();
+                  $('#BookingGridDetailSummary').dataTable().fnDestroy();
+                  if (data.response == 0 )
+                  {
+                      error_modal("Data Not Found");
+                      $("#processing").modal("hide");
+
+                      if (myChart != null) {
+                          myChart.destroy();
+                          myChart = null;
+                      }
+
+                      if (myCircleChart != null) {
+                          myCircleChart.destroy();
+                          myCircleChart = null;
+                      }
+                      return false;
+                  }
+
+
+                  if (myChart != null) {
+                      myChart.destroy();
+                      myChart = null;
+                  }
+
+                  if (myCircleChart != null) {
+                      myCircleChart.destroy();
+                      myCircleChart = null;
+                  }
+
+                  if (data.provinceCounts != undefined)
+                  {
+                      var provinceLabels = data.provinceCounts.map(x => x.Province);
+                      var salesValues = data.provinceCounts.map(x => x.Count);
+
+
+                      const ctx = document.getElementById('myChart').getContext('2d');
+
+                      if (myChart != null) {
+                          myChart.destroy();
+                          myChart = null;
+                      }
+
+                      if (myCircleChart != null) {
+                          myCircleChart.destroy();
+                          myCircleChart = null;
+                      }
+
+                      myChart = new Chart(ctx, {
+                          type: 'bar',
+                          data: {
+                              labels: provinceLabels,
+                              datasets: [{
+                                  label: 'Sales',
+                                  data: salesValues,
+                                  backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                                  borderColor: 'rgba(75, 192, 192, 1)',
+                                  borderWidth: 1
+                              }]
+                          },
+                          options: {
+                              scales: {
+                                  y: {
+                                      beginAtZero: true
+                                  }
+                              }
+                          }
+                      });
+
+                      const ctxs = document.getElementById('myCircleChart').getContext('2d');
+
+                      myCircleChart = new Chart(ctxs, {
+                          type: 'doughnut',
+                          data: {
+                              labels: provinceLabels,
+                              datasets: [{
+                                  data: salesValues,
+                                  backgroundColor: ['gray', 'yellow', 'blue', 'orange', 'green'],
+                                  borderColor: ['gray','yellow', 'blue', 'orange', 'green'],
+                                  borderWidth: 1
+                              }]
+                          },
+                          options: {
+                              responsive: true
+                          }
+                      });
+                  }
+
+
+                  //data.response.length
+                  if (data.response.length > 0) {
+                      $("#processing").modal("hide");
+                      $('#BookingGridDetailSummary').DataTable({
+                          data: data.response,
+                          ordering: false,
+                          paging: true,
+                          searching: true,
+                          fnClearTable: true,
+                          info: false,
+                          destroy: true,
+                          "columns": [
+                              {
+                                  "data": "BookingDate"
+                              },
+
+                              {
+                                  "data": "Account"
+                              },
+
+                              {
+                                  "data": "BranchCode"
+                              },
+
+                              {
+                                  "data": "ClientName"
+                              },
+
+                              {
+                                  "data": "TotalShipmentBooked"
+                              },
+                              {
+                                 "data": "Deliverd"
+                              },
+
+                              {
+                                  "data": "TotalShipmentPending"
+                              },
+                          ],
+
+                          columnDefs: [
+                              {
+                                  // Use render function for the Date column to remove the time part
+                                  targets: [0], // Index of the Date column (0-based)
+                                  render: function (data, type, row) {
+                                      if (type === 'display' || type === 'filter') {
+                                          var dateObj = new Date(data);
+                                          var year = dateObj.getFullYear().toString().slice(2); // Get the last two digits of the year
+                                          var month = (dateObj.getMonth() + 1).toString().padStart(2, '0'); // Add leading zero if needed
+                                          var day = dateObj.getDate().toString().padStart(2, '0'); // Add leading zero if needed
+                                          return year + '-' + month + '-' + day;
+                                      }
+                                      return data;
+                                  }
+
+                              }
+                          ],
+
+                          footerCallback: function (row, data, start, end, display) {
+                              //debugger
+                              //var api = this.api();
+                              //$(api.column(1).footer()).html('Total: ' + "1000");
+                          }
+
+
+                      });
+                  }
+                  else {
+                      $("#processing").modal("hide");
+                      var table = $('#BookingGridDetailSummary').DataTable();
+                      table.clear().draw();
+                      info_modal("No Data Found");
+
+
+                  }
+
+              },
+              error: function (objerr) {
+                  $("#processing").modal("hide");
+                  var err = objerr.responseText;
+                  error_modal(err + "..!");
+              }
+          });
+
+             }
+        else {
+              error_modal("Only Previous 90 Days Data allowed");
+              return false;
+          }
+      });
+
+
+
+
+
+      //function drawChart(data) {
+      //    // Destroy the existing chart if it exists
+      //    if (myChart) {
+      //        myChart.destroy();
+      //    }
+
+      //    // Create the new chart if data is available
+      //    if (data && data.labels.length > 0 && data.datasets.length > 0) {
+      //        myChart = new Chart(ctx, {
+      //            type: 'bar', // Change to the desired chart type (e.g., line, pie, etc.)
+      //            data: data,
+      //            options: {
+      //                // Additional configuration options for the chart
+      //            }
+      //        });
+      //    }
+      //}
+
+
+      //function fetchData(provinceLabels, salesValues) {
+
+      //    setTimeout(function () {
+      //        var data = {
+      //            labels: ['Label 1', 'Label 2', 'Label 3'],
+      //            datasets: [{
+      //                label: provinceLabels,
+      //                data: salesValues,
+      //                backgroundColor: ['red', 'blue', 'green'],
+      //                borderColor: ['red', 'blue', 'green'],
+      //                borderWidth: 1
+      //            }]
+      //        };
+
+      //        drawChart(data);
+      //    }, 1000); // Simulated delay of 1 second
+      //}
+
+      $("#btnExportData").click(function () {
+
+
+              var ddfromDate = new Date($("#date_to_currentDate").val());
+
+              var fromDate = new Date($("#date_from").val());
+              var toDate = new Date($("#date_to").val());
+
+              // Calculate the minimum date for "To Date" (90 days after "From Date")
+              var minToDate = new Date(ddfromDate);
+              minToDate.setDate(minToDate.getDate() + 90);
+
+              // Set the minimum date for "To Date" picker
+              $("#date_from").datepicker("option", "minDate", minToDate);
+
+              // Calculate the difference in days between "From Date" and "To Date"
+              var differenceInDays = Math.round((ddfromDate - fromDate) / (1000 * 60 * 60 * 24));
+
+              // Update the "Date Difference" input
+              if ($("#toDate").val() === '' || (fromDate.getFullYear() === toDate.getFullYear() && fromDate.getMonth() === toDate.getMonth())) {
+                  $("#toDate").datepicker("option", "minDate", fromDate);
+              } else {
+
+                  info_modal("Date Range Must be Same Month..!");
+                  $("#processing").modal("hide");
+                  return false;
+              }
+
+          if (differenceInDays <= 90) {
+
+              var ddlcities = $("#ddlcities").val();
+              if (ddlcities != "" && ddlcities != null) {
+                  var ddlAccounts = $("#ddlAccounts").val();
+                  if (ddlAccounts == "" || ddlAccounts == null) {
+
+                      error_modal("Accounts ID is is mandatory");
+                      $("#processing").modal("hide");
+                      return false;
+                  }
+
+                  var fromDate = $("#date_from").val();
+                  if (fromDate == "" || fromDate == null) {
+
+                      error_modal("From Date is is mandatory");
+                      $("#processing").modal("hide");
+                      return false;
+                  }
+                  var ToDate = $("#date_to").val();
+                  if (ToDate == "" || ToDate == null) {
+
+                      error_modal("To Date is is mandatory");
+                      $("#processing").modal("hide");
+                      return false;
+                  }
+
+                   debugger
+              var ddlAccountAll = $("#ddlAccounts").val();
+                  if (ddlAccountAll == "All") {
+                      debugger
+                      var mappedAndFilteredArray = cln_lst
+                          .map(function (item) {
+                              return item.Clnt_Id;
+                          })
+                          .filter(function (Clnt_Id) {
+                              return Clnt_Id !== null;
+                          });
+                      var filteredArray = $.grep(mappedAndFilteredArray, function (value) {
+                          return value !== undefined;
+                      });
+                      commaclinet = filteredArray.join(',');
+
+                      url = "@Url.Action("GetReportDashboardAccountAll", "BankBooking")" + "?fromDate=" + fromDate + "&ToDate=" + ToDate + "&AccountId=" + commaclinet + "&CityId=" + ddlcities;
+                      window.open(url, '_blank');
+                  }
+                  else
+                  {
+                      //string AccountId, string CityId
+                      var url = "@Url.Action("GetReportDashboardAccount", "BankBooking")" + "?fromDate=" + fromDate + "&ToDate=" + ToDate + "&AccountId=" + ddlAccounts + "&CityId=" + ddlcities;
+                      window.open(url, '_blank');
+                  }
+              }
+
+              var central_id = $("#central_id").val();
+              if (central_id == "" || central_id == null) {
+                  error_modal("Central ID is is mandatory");
+                  $("#processing").modal("hide");
+                  return false;
+              }
+
+              var fromDate = $("#date_from").val();
+              if (fromDate == "" || fromDate == null) {
+
+                  error_modal("From Date is is mandatory");
+                  $("#processing").modal("hide");
+                  return false;
+              }
+              var ToDate = $("#date_to").val();
+              if (ToDate == "" || ToDate == null) {
+
+                  error_modal("To Date is is mandatory");
+                  $("#processing").modal("hide");
+                  return false;
+              }
+
+
+              var url = "@Url.Action("getReportDashboard", "BankBooking")" + "?CentralId=" + central_id + "&fromDate=" + fromDate + "&ToDate=" + ToDate;
+              window.open(url, '_blank');
+          }
+
+          else
+          {
+              error_modal("Must be Less then 90 Days");
+              return false;
+          }
+      });
+
+
+  });
+
+
+   /* var ctx = document.getElementById('myChart').getContext('2d');*/
+    let myChart = null; // Declare myChart outside the drawChart function
+
+   /* var ctxs = document.getElementById('myCircleChart').getContext('2d');*/
+    let myCircleChart = null;
+
+    function barchart(CentralId) {
+
+
+        $("#processing").modal();
+        $.ajax({
+            url: '@Url.Action("GetChartData", "BankBooking")',
+            type: 'GET',
+            data: {
+                CentralId: CentralId
+            },
+            dataType: 'json',
+            success: function (data) {
+                debugger
+                $("#processing").modal("hide");
+                $("#b_month").text(data.monthCount);
+                $("#c_week").text(data.weekCount);
+                $("#c_day").text(data.todayCount);
+                $("#c_tenDaysweek").text(data.tenDaysCount);
+
+                var provinceLabels = data.provinceCounts.map(x => x.Province);
+                var salesValues = data.provinceCounts.map(x => x.Count);
+
+                const ctx = document.getElementById('myChart').getContext('2d');
+
+                if (myChart != null)
+                {
+                    myChart.destroy();
+                    myChart = null;
+                }
+
+                if (myCircleChart != null) {
+                    myCircleChart.destroy();
+                    myCircleChart = null;
+                }
+                //var myChartsCen;
+                //if (provinceLabels.length == 0)
+                //{
+                //        if (myCharts) {
+                //            myCharts.destroy();
+                //            myCharts = null;
+                //        }
+                //        ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+
+
+                //    if (myChartsCen) {
+                //        myChartsCen.destroy();
+                //        myChartsCen = null;
+                //    }
+                //    ctxs.clearRect(0, 0, ctxs.canvas.width, ctxs.canvas.height);
+                //    error_modal("Data Not Found");
+                //    return false;
+
+                //}
+
+
+                /*var ctx = document.getElementById('myChart').getContext('2d');*/
+
+                                //var ctxs = document.getElementById('myCircleChart').getContext('2d');
+
+
+                myChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: provinceLabels,
+                        datasets: [{
+                            label: 'Sales',
+                            data: salesValues,
+                            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                            borderColor: 'rgba(75, 192, 192, 1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+
+                const ctxs = document.getElementById('myCircleChart').getContext('2d');
+
+                  myCircleChart = new Chart(ctxs, {
+                    type: 'doughnut',
+                    data: {
+                        labels: provinceLabels,
+                        datasets: [{
+                            data: salesValues,
+                            backgroundColor: ['gray', 'yellow' ,'blue', 'orange','green'],
+                            borderColor: ['gray', 'yellow', 'blue', 'orange', 'green'],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true
+                    }
+                });
+
+
+            },
+            error: function (error) {
+                console.error('Error retrieving chart data:', error);
+            }
+        });
+    }
+        // Fetch data from the controller action
+
+</script>

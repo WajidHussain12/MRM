@@ -1,0 +1,719 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<input id="s_userid" type="text" hidden value="@Session["userId"].ToString()" />
+@*<input id="s_username" type="text" hidden value="@Session["userName"].ToString()" />
+    <input id="s_cityid" type="text" hidden value="@Session["ctid"].ToString()" />
+    <input id="s_roleid" type="text" hidden value="@Session["roleid"].ToString()" />*@
+
+<style>
+    label.error {
+        /*margin-left: 17%;*/
+        color: #f97979;
+    }
+
+    label {
+        margin-bottom: 1px;
+        color: #4e4b3c;
+    }
+
+    #exp_tbl tr:nth-child(even), #scn_tbl tr:nth-child(even), #pend_tbl tr:nth-child(even) {
+        background-color: rgb(217, 217, 217);
+    }
+
+    #exp_tbl tr:nth-child(odd), #scn_tbl tr:nth-child(odd), #pend_tbl tr:nth-child(odd) {
+        background-color: rgb(245, 245, 245);
+    }
+
+    #exp_tbl tr:first-child, #scn_tbl tr:first-child, #pend_tbl tr:first-child {
+        background-color: #636262;
+        color: #fff;
+        border: 1px solid #636262;
+    }
+</style>
+
+
+
+<div id="maindiv">
+    <div class="col-xs-12 col-sm-12 col-md-3">
+        <div class="tbl_title">
+            <h3 class="heading_text mawb_heading">MAWB</h3>
+        </div>
+        <div class="table-responsive">
+            <table id="exp_tbl" style="color:black; text-align:center" class="table table-hover table-striped">
+                <tr id="tr_label">
+                    <th style="text-align: center; min-width:150px;">CN Number</th>
+                    <th style="text-align: center; min-width:80px">Pieces</th>
+                </tr>
+                <tr>
+                    <td colspan="2" class='no_record_found'>No Record..!</td>
+                </tr>
+            </table>
+        </div>
+
+        <ul id="pagination-demo" class="pagination-sm pag"></ul>
+
+        <div id="loading" class="loading" style="width:10%; margin-left:auto; margin-right:auto;display:none">
+            <img src="~/Content/Images/load.gif" alt="Loading..." class="load_gif" />
+        </div>
+    </div>
+
+
+    <div class="col-xs-12 col-sm-12 col-md-6" style="margin-bottom:10px">
+        <div class="bg_header">
+            <h2 class="heading_text">Arrival at Main Office</h2>
+        </div>
+        <div class="bg_body" style="width:100%;">
+            <form id="mawb_form" class=" col-sm-12 col-md-10 col-md-offset-1">
+                <fieldset style="margin: 0px 0px 5% 0px;">
+
+                    <legend class="edit_legend" style="font-size: small;width:auto">Arrival</legend>
+
+                    <div class="col-xs-12">
+                        @*<div class="col-xs-12" style="margin-bottom:10px">
+                                <label class="col-xs-12">Client</label>
+                                <div class="col-xs-12">
+                                    <select id="client" name="client" class="form-control">
+                                        <option value="">- Select Client -</option>
+                                        <option value="11">Client 1</option>
+                                        <option value="22">Client 2</option>
+                                    </select>
+                                    <span></span>
+                                </div>
+                            </div>*@
+
+                        <div class="col-xs-12" style="margin-bottom:10px">
+                            <label class="col-xs-12">Mother AWB</label>
+                            <div class="col-xs-12">
+                                <input type="text" id="mawb" name="mawb" class="form-control" placeholder="000-0000-0000" />
+                                <span></span>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-12" style="margin-bottom:10px">
+                            <label class="col-xs-12">Remarks</label>
+                            <div class="col-xs-12">
+                                <textarea style="text-transform:uppercase" class="form-control" id="remark" name="remark"></textarea>
+                                <span></span>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-12" style="margin-bottom:10px">
+                            <label class="col-xs-12">Pieces</label>
+                            <div class="col-xs-12">
+                                <input type="number" id="pcs" name="pcs" class="form-control" min="0" placeholder="0" />
+                                <span></span>
+                            </div>
+                        </div>
+
+
+                        <div class="col-xs-12" style="margin-bottom:10px">
+                            <label class="col-xs-12">CN Number</label>
+                            <div class="col-xs-12">
+                                <input type="text" id="cn" name="cn" maxlength="11" class="form-control" placeholder="LE000000000" style="text-transform:uppercase" />
+                                <span></span>
+                            </div>
+                        </div>
+
+
+                        @*<div class="col-xs-12" style="margin-bottom:20px">
+                            <label class="col-xs-12"></label>
+                            <div class="col-xs-12">
+                                <button id="save_btn" style="width:100px;" type="button" class="btn btn-primary"> Save</button>
+                                <button id="cancel_btn" style="width: 100px;" type="button" class="btn"> Cancel</button>
+                            </div>
+                        </div>*@
+
+                    </div>
+
+                    @*<div class="col-xs-3">
+                            <div id="" style="margin-top: 20px; border: 1px solid #989696; height: 100px">
+                            </div>
+                        </div>*@
+
+                    <div style="clear:both"></div>
+
+                </fieldset>
+            </form>
+            <div style="clear:both"></div>
+        </div>
+    </div>
+
+
+    <div class="col-xs-12 col-sm-12 col-md-3">
+        <div style="margin-bottom:10px">
+            <div class="tbl_title">
+                <h3 class="heading_text">Scanned CN</h3>
+            </div>
+            <div class="table-responsive">
+                <table id="scn_tbl" style="color:black; text-align:center" class="table table-hover table-striped">
+                    <tr id="tr_label">
+                        <th style="text-align: center;">CN Number</th>
+                        <th style="text-align: center;">Pcs</th>
+                        <th style="text-align: center;"></th>
+                    </tr>
+                </table>
+            </div>
+
+            <ul id="pagination-demo" class="pagination-sm pag"></ul>
+        </div>
+
+        @*<div id="loading" class="loading" style="width:10%; margin-left:auto; margin-right:auto;display:none">
+                <img src="~/Content/Images/load.gif" alt="Loading..." class="load_gif" />
+            </div>*@
+
+        <div>
+            <div class="tbl_title">
+                <h3 class="heading_text">Pending CN</h3>
+            </div>
+            <div class="table-responsive">
+                <table id="pend_tbl" style="color:black; text-align:center" class="table table-hover table-striped">
+                    <tr id="tr_label">
+                        <th style="text-align: center;">CN Number</th>
+                        <th style="text-align: center;">Pcs</th>
+                        <th style="text-align: center;"></th>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Confirmation Modal Start-->
+    <div class="modal fade" id="cnfm_modal">
+        <div class="modal-dialog" style="width:400px">
+            <div class="modal-content" style="border-radius:0px">
+                <div class="modal-header" style="background-color: #f9932c; padding: 8px; ">
+                    <button type="button" style="margin:4px" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h4 class="modal-title" style="text-align: center; font-size: large; color: #fff; font-weight: bold;">Delete Request</h4>
+                </div>
+                <div class="modal-body" style="padding:30px">
+                    <p style="color: #636262; font-size: initial;">Are you sure you want to delete this..?</p>
+                </div>
+                <div class="modal-footer" style="padding:11px 17px;border-top:none">
+                    <button type="button" class="btn" data-dismiss="modal" style="width:65px; color:#242323">No</button>
+                    <button id="ok_btn" type="button" class="btn" style="color: #ffffff; background-color: #f9932c; border: 1px solid #5b5743; width: 65px; ">Yes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="editDiv">
+
+</div>
+
+
+
+<script>
+
+    $(document).ready(function () {
+        //$("#processing").modal();
+        //getClients();
+
+        var count;
+        var totalRows;
+        var rowlength;
+        var mawb_tbl = $('#exp_tbl');
+        var scan_tbl = $('#scn_tbl');
+        var pending_tbl = $('#pend_tbl');
+        var mawbList = [];
+        var scanList =[];
+        var pendList= [];
+        // loadCN();
+
+        $("#mawb_form").validate({
+            rules: {
+                mawb: {
+                    required: true,
+                },
+                cn: {
+                    required: true,
+                    maxlength: 11,
+                    remote: "@Url.Action("CNValidation", "International")"
+                },
+                pcs: {
+                    required: true
+                },
+
+            },
+
+            messages: {
+                cn: {
+                    remote: "CN already exists"
+                },
+            },
+
+            highlight: function (element, error) {
+
+                $(element).addClass("errorClass");
+                $(element).removeClass("validClass");
+                $(element.form).find("label[for=" + element.id + "]")
+                               .addClass(error);
+            },
+            unhighlight: function (element, errorClass) {
+
+                $(element).removeClass("errorClass");
+                $(element).addClass("validClass");
+                $(element.form).find("label[for=" + element.id + "-error]")
+                               .removeClass(errorClass);
+            }
+
+        });
+
+
+        function loadMAWB(m_awb) {
+            debugger
+            if (m_awb != "") {
+                $('.loading').show();
+                var count = 1;
+                var usrid = $("#s_userid").val();
+                $.ajax({
+                    type: 'Get',
+                    url: "@Url.Action("GetScannedCNByMawb", "International")",
+                    data: {
+                        mawb: m_awb,
+                        type: "airport"
+                    },
+                    success: function (data) {
+                        debugger
+                        if (data.length > 0) {
+
+                            //check is some cns already scanned..
+                            $.ajax({
+                                type: 'GET',
+                                url: "@Url.Action("GetScannedCNByMawb", "International")",
+                                data: {
+                                    mawb: m_awb,
+                                    type:"office"
+                                },
+                                success: function (result) {
+                                    debugger;
+
+                                    if (result.length > 0) {
+
+                                        //removing already scanned elements from array
+                                        for (var i = data.length - 1; i >= 0; i--) {
+                                            for (var j = 0; j < result.length; j++) {
+                                                if (data[i].cn_number && (data[i].cn_number === result[j].cn_number)) {
+                                                    data.splice(i, 1);
+                                                }
+                                            }
+                                        }
+
+                                        //seperate already scanned elements  - not pending
+                                        debugger
+                                        $("#scn_tbl tr:not(:first)").remove();
+                                        var notPending = $.grep(result, function (element, index) {
+                                            return element.reason == "" || element.reason == null;
+                                        });
+
+                                        //display already scanned elements - not pending
+                                        debugger
+                                        scanList = notPending;
+                                        $("#scn_tbl tr:not(:first)").remove();
+                                        $.each(notPending, function (i, value) {
+                                            debugger
+                                            var tr = $("<tr id='" + value.cn_number + "'  class='detail_bk_tr' cnvalue='" + value.cn_number + "'></tr>");
+                                            tr.append($("<td  style  ='text-align:center;'>" + value.cn_number + "</td><td  style  ='text-align:center'>" + value.pieces + "</td><td  style  ='text-align:center'><a  style='text-decoration:none;display:none;margin-left:2px; cursor:pointer;' id='edit' data-toggle='tooltip' data-placement='top' title='Edit' class='glyphicon glyphicon-pencil edit_" + value.cn_number + "' mawb='" + value.mawb + "'  cn='" + value.cn_number + "' pcs='" + value.pieces + "'><a/> <a  style='text-decoration:none;display:none;margin-left:2px; cursor:pointer;' id='del' data-toggle='tooltip' data-placement='top' title='Delete' class='glyphicon glyphicon-trash del_" + value.cn_number + "' mawb='" + value.mawb + "'  cn='" + value.cn_number + "' pcs='" + value.pieces + "'  ><a/></td>"));
+                                            scan_tbl.append(tr);
+
+                                            //$("a.edit_" + value.cn_number).show();
+                                            //$("a.del_" + value.cn_number).show();
+                                        });
+
+                                    }
+
+                                    //seperate pending data at main office karachi
+                                    var tr;
+                                    $("#pend_tbl tr:not(:first)").remove();
+                                    //count = (page * pageSize) - (pageSize - 1);
+                                    debugger
+                                    var pendingCNData = $.grep(result, function (element, index) {
+                                        return element.reason != "" && element.reason != null;
+                                    });
+
+                                    //diplay pending at main office karachi
+                                    pendList = pendingCNData;
+                                    $.each(pendingCNData, function (i, value) {
+                                        debugger
+                                        var tr = $("<tr id='" + value.cn_number + "'  class='detail_bk_tr' cnvalue='" + value.cn_number + "'></tr>");
+                                        tr.append($("<td  style  ='text-align:center;'>" + value.cn_number + "</td><td  style  ='text-align:center'>" + value.pieces + "</td><td></td>"));
+                                        pending_tbl.append(tr);
+                                        $('.loading').hide();
+                                        $('#Export').show();
+                                        //count++;
+                                    });
+
+                                    //diplay arrived at main office karachi
+                                    mawbList = data;
+                                    var tr;
+                                    $("#exp_tbl tr:not(:first)").remove();
+                                    //count = (page * pageSize) - (pageSize - 1);
+                                    $.each(data, function (i, value) {
+                                        debugger
+                                        var tr = $("<tr id='" + value.cn_number + "'  class='detail_bk_tr' cnvalue='" + value.cn_number + "'></tr>");
+                                        tr.append($("<td  style  ='text-align:center;'>" + value.cn_number + "</td><td  style  ='text-align:center'>" + value.pieces + "</td>"));
+                                        mawb_tbl.append(tr);
+                                        $('.loading').hide();
+                                        $('#Export').show();
+                                        count++;
+                                    });
+                                    debugger
+                                    $(".mawb_heading").html("");
+                                    $(".mawb_heading").html("MAWB ( " + m_awb + " )");
+                                    $('.loading').hide();
+
+                                },
+                                error: function (err) {
+                                    debugger;
+                                    $("#processing").modal("hide");
+                                    $('.loading').hide();
+                                    error_modal(err.responseText);
+                                }
+                            });
+                            // end
+
+                        }
+                        else {
+                            $('#processing').modal("hide");
+                            $(".mawb_heading").html("");
+                            $(".mawb_heading").html("MAWB");
+                            $("#exp_tbl tr:not(:first)").remove();
+                            if ($('.pag').data("twbs-pagination")) {
+                                $('.pag').twbsPagination('destroy');
+                            }
+                            $('.loading').hide();
+                            var tr = $("<tr></tr>");
+                            tr.append($("<td colspan = 2  class='no_record_found'>No Record.. !</td>"));
+                            mawb_tbl.append(tr);
+
+                            $('.loading').hide();
+                            $('#Export').hide();
+
+                            info_modal("Record not found..!");
+                        }
+
+                    },
+                    error: function (objerr) {
+                        $('#processing').modal("hide");
+                        $(".mawb_heading").html("");
+                        $(".mawb_heading").html("MAWB");
+                        //if (objerr.status != 0) {
+                        //    $("#error-dialog p").text(objerr.status + " " + objerr.statusText);
+                        //    $("#error-dialog").dialog({ title: " Error" });
+                        //    LogError(objerr.status, objerr.statusText, objerr.responseText, "Double Chance on Home page when Double Chance Tab is clicked.", urlLocation + "/Events/EventDoubleChance");
+                        //}
+                        error_modal("An error occured..!\n" + objerr.status + " " + objerr.statusText + "\n" + urlLocation + "");
+                    }
+                });
+            }
+            else {
+                $("#exp_tbl tr:not(:first)").remove();
+                $(".mawb_heading").html("");
+                $(".mawb_heading").html("MAWB");
+                var tr = $("<tr></tr>");
+                tr.append($("<td colspan = 2  class='no_record_found'>No Record.. !</td>"));
+                $("#exp_tbl").append(tr);
+                $('.loading').hide();
+            }
+
+        }
+
+
+        $("#mawb").change(function () {
+            var m_awb = $(this).val().trim();
+            loadMAWB(m_awb);
+        });
+
+
+    //save CN record
+        $("#cn").change(function (e) {
+            debugger;
+            var code = (e.keyCode ? e.keyCode : e.which);
+            debugger
+            if ($("#mawb_form").valid()) {
+                debugger;
+                var m_awb = $("#mawb").val();
+                var cn_num = $("#cn").val().toUpperCase();
+                var pcs = $("#pcs").val();
+                var rmk = $("#remark").val();
+                var usrid = $("#s_userid").val();
+
+                var msg;
+                for (var i = 0; i < scanList.length; i++) {
+                    if (scanList[i].cn_number == cn_num) {
+                        msg = "scanned";
+                        break;
+                    }
+                }
+
+                for (var i = 0; i < pendList.length; i++) {
+                    if (pendList[i].cn_number == cn_num) {
+                        msg = "pending";
+                        break;
+                    }
+                }
+                for (var i = 0; i < mawbList.length; i++) {
+                    if (mawbList[i].cn_number == cn_num) {
+                        msg = "true";
+                        break;
+                    }
+                }
+
+                ////test
+                //if (cn_num == "LE001312267") {
+                //    found = true
+                //}
+                debugger
+                if (msg == "scanned") {
+                    info_modal("CN: " + cn_num + " already scanned..!");
+                    $("#cn").val("");
+                }
+                else if (msg == "pending") {
+                    info_modal("CN: " + cn_num + " is pending..!");
+                    $("#cn").val("");
+                }
+                else if (msg == "true") { //if cn exist in curren MAWB
+                    $.ajax({
+                        type: 'POST',
+                        url: "@Url.Action("AddOfficeArrival", "International")",
+                        data: {
+                        mawb: m_awb,
+                        cn_number: cn_num,
+                        pieces: pcs,
+                        remarks: rmk,
+                        reason:"",
+                        created_by: usrid
+                        },
+                    success: function (data) {
+                        debugger
+                        if (data == "true") {
+                            debugger
+                            $("tr#" + cn_num).hide();
+
+                            debugger
+                            var tr = $("<tr id='" + cn_num + "'  class='detail_bk_tr' cnvalue='" + cn_num + "'></tr>");
+                            tr.append($("<td  style  ='text-align:center;'>" + cn_num + "</td><td  style  ='text-align:center'>" + pcs + "</td><td  style  ='text-align:center'><a  style='text-decoration:none;display:none;margin-left:2px; cursor:pointer;' id='edit' data-toggle='tooltip' data-placement='top' title='Edit' class='glyphicon glyphicon-pencil edit_" + cn_num + "' mawb='" + m_awb + "'  cn='" + cn_num + "' pcs='" + pcs + "' ><a/> <a  style='text-decoration:none;display:none;margin-left:2px; cursor:pointer;' id='del' data-toggle='tooltip' data-placement='top' title='Delete' class='glyphicon glyphicon-trash del_" + cn_num + "' mawb='" + m_awb + "'  cn='" + cn_num + "' pcs='" + pcs + "'  ><a/></td>"));
+                            scan_tbl.append(tr);
+
+                            //$("a.edit_" + cn_num).show();
+                            //$("a.del_" + cn_num).show();
+
+                            $("#client").val("");
+                            $("#cn").val("");
+                            $("#pcs").val("");
+                            $("#remark").val("");
+                            // success_modal("Successfully added..!");
+                        }
+                        else {
+                            error_modal("CN: " + cn_num + " \n Error: " + data);
+                            $("#cn").val("");
+                        }
+                    },
+                    error: function (objerr) {
+                        debugger;
+                        var err = objerr.responseText;
+                        error_modal("CN: " + cn_num + "\n Error: " + err + " ..!");
+                        $("#cn").val("");
+                    }
+                });
+            }
+            else {
+                    info_modal(cn_num + " not found..!");
+                    $("#cn").val("");
+            }
+              
+        }
+                
+
+
+        
+        });
+
+
+
+
+        @*$("#save_btn").click(function () {
+            debugger
+            if ($("#mawb_form").valid()) {
+                debugger;
+
+                var m_awb = $("#mawb").val();
+                var cn_num = $("#cn").val().toUpperCase();
+                var pcs = $("#pcs").val();
+                var rmk = $("#remark").val();
+
+                var usrid = $("#s_userid").val();
+
+                var found = false;
+                for (var i = 0; i < mawbList.length; i++) {
+                    if (mawbList[i].HAWBNo == cn_num) {
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (true) {
+                    $.ajax({
+                        type: 'POST',
+                        url: "@Url.Action("AddOfficeArrival", "International")",
+                        data: {
+                        mawb: m_awb,
+                        cn_number: cn_num,
+                        pieces: pcs,
+                        remarks: rmk,
+                        reason:"",
+                        created_by: usrid
+                        },
+                    success: function (data) {
+                        debugger
+                        if (data == "true") {
+                            debugger
+                            $("tr#" + cn_num).hide();
+
+                            debugger
+                            var tr = $("<tr id='" + cn_num + "'  class='detail_bk_tr' cnvalue='" + cn_num + "'></tr>");
+                            tr.append($("<td  style  ='text-align:center;'>" + cn_num + "</td><td  style  ='text-align:center'>" + pcs + "</td><td  style  ='text-align:center'><a  style='text-decoration:none;display:none;margin-left:2px; cursor:pointer;' id='edit' data-toggle='tooltip' data-placement='top' title='Edit' class='glyphicon glyphicon-pencil edit_" + cn_num + "' mawb='" + m_awb + "'  cn='" + cn_num + "' pcs='" + pcs + "' ><a/> <a  style='text-decoration:none;display:none;margin-left:2px; cursor:pointer;' id='del' data-toggle='tooltip' data-placement='top' title='Delete' class='glyphicon glyphicon-trash del_" + cn_num + "' mawb='" + m_awb + "'  cn='" + cn_num + "' pcs='" + pcs + "'  ><a/></td>"));
+                            scan_tbl.append(tr);
+
+                            //$("a.edit_" + cn_num).show();
+                            //$("a.del_" + cn_num).show();
+
+                            $("#client").val("");
+                            $("#cn").val("");
+                            $("#pcs").val("");
+                            $("#remark").val("");
+                            // success_modal("Successfully added..!");
+                        }
+                        else {
+                            error_modal(data + " ..!");
+                        }
+                    },
+                    error: function (objerr) {
+                        debugger;
+                        var err = objerr.responseText;
+                        error_modal(err + " ..!");
+                    }
+                });
+                }
+                else {
+                    info_modal("CN not found..!");
+                }
+
+
+            }
+            else {
+                //$("#save_btn").prop("disabled", true);
+            }
+
+        });*@
+
+
+
+        /**** Edit scanned cn ****/
+        $('#scn_tbl').on('click', "#edit", function () {
+            debugger;
+            var mawb = $(this).attr('mawb');
+            var cnum = $(this).attr('cn');
+            var pcs = $(this).attr('pcs');
+
+            $("#mawb").val("");
+            $("#mawb").val(mawb);
+            $("#cn").val("");
+            $("#cn").val(cnum);
+            $("#pcs").val("");
+            $("#pcs").val(pcs);
+
+        });
+
+
+
+        /**** Delete scanned ****/
+        $('#scn_tbl').on('click', "#del", function () {
+            debugger;
+            var mawb = $(this).attr('mawb');
+            var cnum = $(this).attr('cn');
+            var pcs = $(this).attr('pcs');
+
+            deleteScannedCN(cnum);
+        });
+
+
+        function deleteScannedCN(cnum) {
+            debugger;
+            $('#cnfm_modal').modal({ backdrop: 'static', keyboard: false }).one('click', '#ok_btn', function (e) {
+                debugger;
+                $("#cnfm_modal").modal('hide');
+                $("#processing").modal("show");
+                var location = "/International/DeleteScannedCN";
+                //show loading
+                $("#Export").hide();
+                $.ajax({
+                    type: 'Get',
+                    url: "@Url.Action("DeleteScannedCN", "International")",
+                    data: {
+                        cn: cnum
+                    },
+                    success: function (result) {
+                        debugger
+                        if (result == "UnAuthorized") {
+                            $("#processing").modal("hide");
+                            //$('.loading').hide();
+
+                            //$("#Export").hide();
+                            //$("#search-btn").hide();
+                            //$("#mul-btn").hide();
+                            $('#maindiv').hide();
+                            $('#editDiv').html('');
+                            $('#editDiv').html("<div style='text-align:center;'> " +
+                                                             "<h4 style='background-color: #cacaca;color: #3d3d3d;margin:10px 10px 0px 10px;padding:5px;font-weight:600'>Access Denied</h4> " +
+                                                             "<h4 style ='height:350px;background-color: rgba(255, 255, 255, 0.69);margin:0px 10px 0px 10px;padding:40px;'>You are not authorized to access this page..!</h3> </div>");
+                            $('#editDiv').show();
+                        }
+                        else if (result == true) {
+                            $("#processing").modal("hide");
+                            success_modal("Successfully deleted..!");
+                        }
+                        else {
+                            $("#processing").modal("hide");
+                            error_modal("Deletion failed..");
+                        }
+                        $('#scn_tbl tr#' + cnum).hide();
+                    },
+                    error: function (objerr) {
+                        debugger
+                        $("#cnfm_modal").modal('hide');
+                        $("#processing").modal("hide");
+                        var err = objerr.responseText;
+                        error_modal("An error occured..!\n\n Url: " + location + "\n Status: " + status + "\n Message: " + msg);
+                    }
+                });
+            });
+        }
+
+
+
+
+        $("#cancel_btn").click(function () {
+            debugger
+            $('#cn').val('');
+            $('#pcs').val('');
+            $('#remark').val('');
+            $(".form-control").removeClass("errorClass");
+            $(".form-control").removeClass("validClass");
+            $("#mawb_form label.error").remove();
+            //$(".form-control").addClass("validClass");
+            //$("#reg_form div span").html("");
+        });
+
+
+
+
+
+
+    });
+
+</script>

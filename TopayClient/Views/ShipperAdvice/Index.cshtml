@@ -1,0 +1,600 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout_mrm.cshtml";
+    ViewBag.Title = "Shipper Advice";
+}
+
+<style>
+    @@media (min-width: 1200px) {
+        .container {
+            width: auto !important;
+        }
+
+        @@media (min-width: 992px) {
+            .container {
+                width: auto !important;
+            }
+        }
+
+        @@media (min-width: 768px) {
+            .container {
+                width: auto !important;
+            }
+        }
+
+        div.dataTables_wrapper div.dataTables_filter input {
+            margin-left: 0.5em;
+            display: inline-block;
+            width: auto;
+            margin-right: 80px;
+        }
+
+        .btn {
+            padding: 3px 12px;
+        }
+
+        .col-md-2.label-default {
+            padding-top: 2px;
+            height: 25px;
+        }
+
+        div.dataTables_wrapper div.dataTables_paginate {
+            margin: 0;
+            white-space: nowrap;
+            margin-right: 80px;
+            text-align: right;
+        }
+
+        button.btn.btn-warning.btn-sm {
+            color: black;
+            font-weight: bolder;
+        }
+
+        td {
+            white-space: nowrap;
+        }
+
+        .modal-header {
+            background-color: #F5BC4A;
+            border-bottom: 2px solid black;
+        }
+
+            .modal-header > h3 {
+                font-weight: bolder;
+            }
+
+        .bg_header > h3 {
+            color: black !important;
+            font-weight: bolder;
+        }
+
+        .fieldset-box-inner > .container > .row > .label {
+            height: 31px !important;
+            font-size: 15px;
+            padding: 8px 0 0 0 !important;
+        }
+
+        .table .thead-dark th, .modal-footer {
+            color: #fff;
+            background-color: #212529 !important;
+            border-color: #32383e !important;
+        }
+
+        .btn {
+            padding: 5px 12px !important;
+        }
+
+        #View {
+            cursor: pointer;
+        }
+</style>
+
+
+
+<div class="bg_header">
+    <h3>Shipper Advice</h3>
+</div>
+
+
+
+<div class="panel font-size-11">
+    <div class="panel-body">
+        <fieldset class="fieldset-box-inner">
+            <br />
+            <div class="container">
+
+                <div class="row">
+
+                    <label class="col-md-4 col-12 label label-default"> Account Number</label>
+
+                    <div class="col-md-1 col-12">
+                        <input type="text" id="AccountNo" class="form-control  input-sm" autocomplete="off" placeholder="Account no" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" maxlength="6" style="height: 31px;" />
+                    </div>
+
+                    <div class="col-md-4 col-12">
+                        <input type="text" id="AccountName" class="form-control  input-sm" style="height: 31px;" disabled />
+                    </div>
+
+                    <div class="col-md-3 col-12">
+                        <button class="btn btn-success" id="View">View</button>
+                    </div>
+
+                </div>
+            </div>
+
+            <br /><br />
+            <div class="container">
+                <div class="row" id="DivGrid0" style="overflow-x:scroll">
+                    <br />
+                    <table id="mytable" class="table table-bordered table-striped" cellspacing="0" style="font-size:11px !important; width:100% !important;">
+                        <thead class="table thead-dark">
+                            <tr>
+                                <th>S.No</th>
+                                <th>CN</th>
+                                <th>Mobile#</th>
+                                <th>Booking Date</th>
+                                <th>Consignee Name</th>
+                                <th>Address</th>
+                                <th>Origin</th>
+                                <th>Destination</th>
+                                <th>Status</th>
+                                <th>Status Date</th>
+                                <th>Reason</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+    </div>
+
+    </fieldset>
+    <!--modal-->
+    <div id="myModal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header" style="border-bottom: 2px solid !important;">
+                    <h3 style="font-weight:bolder; padding: 9px 0 0 0;">
+                        ACTION
+                    </h3>
+
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <select id="action" class="form-control">
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-header">
+                    <h3>
+                        ADDRESS
+                    </h3>
+
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <input type="text" class="form-control input-sm" id="address" placeholder="Enter Address" disabled />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success btn-md" onclick="SaveRemarks()">Submit</button>
+                    <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+<br />
+<br />
+
+<div class="modal fade-scale" id="processing" data-keyboard="false" data-backdrop="static">
+    <div style="width:125px" class="modal-dialog processing">
+        <div class="modal-content">
+            <div class="modal-body">
+                <p class="text-warning" style="text-align:center">
+
+                    <img src="~/Content/Images/navigator_60.gif" width="50" height="50" />
+                </p>
+                <p style="color: #222121; font-size: small; font-weight: bold; text-align: center; ">Please wait...</p>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<script type="text/javascript">
+
+
+
+
+    var selectedId = 0;
+    var CN ="";
+    var Mobile = "";
+    var DestinationId = "";
+    var OriginId = "";
+    var BookingDate = "";
+    var ConsigneeName = "";
+    var Address = "";
+    var Origin = "";
+    var Destination = "";
+    var Status = "";
+    var StatusDate = "";
+    var Reason = "";
+    var usercity = JSON.parse('@Html.Raw(Json.Encode(ViewBag.CityId))');
+    var clientcell = "";
+    var clientaddress = "";
+    var ShipmentTypeId = "";
+    var IsuueTypeId = "";
+    var Pcs = "";
+    var Weight = "";
+
+    $('#action').change(function () {
+        debugger;
+        var check = $('#action').val();
+        if (check == '15') {
+            $('#address').prop('disabled', false);
+        }
+        else {
+            $('#address').prop('disabled', true);
+        }
+    });
+
+    $('#View').click(function () {
+
+        var AccountNo = $('#AccountNo').val();
+        var clients = GetClients(usercity);
+        var AccountName = $('#AccountName').val();
+        debugger;
+        if (clients == true) {
+            $('#processing').modal('toggle');
+            var count = 0;
+            $.ajax({
+                url: '@Url.Action("GetShipperAdviseGridByAccountNumber", "ShipperAdvice")' + '?AccountNo=' + AccountNo + '&AccountName=' + AccountName,
+                    type: 'GET',
+                    dataType: 'json',
+                    success: function (data) {
+
+                        $('#mytable').dataTable({
+                            "aaData": data.Result,
+                            ordering: false,
+                            paging: true,
+                            searching: true,
+                            fnClearTable: true,
+                            info: false,
+                            destroy: true,
+                            "columns": [
+                                {
+                                    "render": function (data, type, item, meta) {
+                                        count = count + 1;
+                                        return count;
+
+                                    }
+                                },
+                                {
+                                    "data": "CN"
+                                },
+                                {
+                                    "data": "Mobile"
+                                },
+                                {
+                                    "data": "BookingDate"
+                                },
+                                {
+                                    "data": "Consignee"
+                                },
+                                {
+                                    "data":"Address"
+                                },
+                                {
+                                    "data": "Origin"
+                                },
+                                {
+                                    "data": "Destination"
+                                },
+                                {
+
+                                    "render": function (data, type, item, meta) {
+                                        debugger;
+                                        switch (item.Status) {
+                                            case 'PN': return 'Pending'; break;
+                                            case 'NR': return 'Refused'; break;
+                                            case 'IT': return 'Intertransfer'; break;
+
+                                            default: return '';
+                                        }
+                                    }
+                                },
+                                {
+                                    "data": "StatusDate"
+                                },
+                                {
+                                    "data": "Reason"
+                                },
+                                {
+                                    "render": function (data, type, item, meta) {
+                                        return "<i class='fa fa-edit btnView' style='font-size:20px;color:#007bff' nameShipmentType='" + item.ShipmentTypeId + "'  nameIssueType='" + item.IsuueTypeId + "' idOrigin='" + item.OriginId + "'  idDestination='" + item.DestinationId + "'  Pcs='" + item.Pcs + "'  Weight='" + item.Weight + "'  id='" + item.BookingId + "'></i>";
+
+                                    }
+                                }
+                            ]
+
+                        });
+                        $('#processing').modal('toggle');
+                    }
+            });
+        }
+        else {
+            var table = $('#mytable').DataTable();
+            table.clear().draw();
+            swal({
+                title: "Error",
+                text: "Account not assigned or provide valid information to proceed!",
+                icon: "error",
+                button: "Close !",
+            });
+        }
+
+        //$('#processing').modal('toggle');
+    });
+
+    function SaveRemarks() {
+        $('#processing').modal('toggle');
+        var action = $('#action').val();
+        var address = $('#address').val();
+        var userid = JSON.parse('@Html.Raw(Json.Encode(ViewBag.UserId))');
+        var usercityid = JSON.parse('@Html.Raw(Json.Encode(ViewBag.CityId))');
+        var username = JSON.parse('@Html.Raw(Json.Encode(ViewBag.Username))');
+        var accountid = $('#AccountNo').val();
+        var accountname = $('#AccountName').val();
+        debugger;
+        if (action == null) {
+
+            swal({
+                title: "Error",
+                text: "Please provide valid information to save form!",
+                icon: "error",
+                button: "Close !",
+            });
+        }
+        else {
+            //var parmtest = "CN=" + CN + "&Origin=" + Origin + "&Destination=" + Destination + "&BookingDate=" + BookingDate + "&Weight=" + Weight + "&Pieces=" + Pcs + "&Shipper=" + accountname + " &ShipperContact=" + clientcell + "&ShipperAddress=" + clientaddress.replace(/[^a-zA-Z0-9]/g, ' ') + "&Consignee=" + ConsigneeName + "&ConsigneeContact=" + Mobile + "&ConsigneeAddress=" + address + "&Content=" + "" + "&Priority=" + "3" + "&ComplaintName=" + username[0].userName + "&ComplaintContact=" + "" + "&IssueType=" + IsuueTypeId + "&Service=" + ShipmentTypeId + "&RequestType=" + action + "&Comments=" + "" + "&CreatedBy=" + userid + "&Username=" + username[0].userName + "&cityid=" + usercityid + "&Via=1&OriginId=" + OriginId + "&DestinationId=" + DestinationId + "&AccountId=" + accountid + "&AccountName=" + accountname + "&AccountCity=" + username[0].default_city + "&AccountCityId=" + usercity;
+            if (address == "") {
+                if (action == '15') {
+                    swal({
+                        title: "Error",
+                        text: "Please provide valid information to save form!",
+                        icon: "error",
+                        button: "Close !",
+                    });
+                }
+                else {
+                    address = Address.replace(/[^a-zA-Z0-9]/g, ' ');
+                    var parmtest = "CN=" + CN + "&Origin=" + Origin + "&Destination=" + Destination + "&BookingDate=" + BookingDate + "&Weight=" + Weight + "&Pieces=" + Pcs + "&Shipper=" + accountname + " &ShipperContact=" + clientcell + "&ShipperAddress=" + clientaddress.replace(/[^a-zA-Z0-9]/g, ' ') + "&Consignee=" + ConsigneeName + "&ConsigneeContact=" + Mobile + "&ConsigneeAddress=" + address + "&Content=" + "" + "&Priority=" + "3" + "&ComplaintName=" + username[0].userName + "&ComplaintContact=" + "" + "&IssueType=" + IsuueTypeId + "&Service=" + ShipmentTypeId + "&RequestType=" + action + "&Comments=" + "" + "&CreatedBy=" + userid + "&Username=" + username[0].userName + "&cityid=" + usercityid + "&Via=1&OriginId=" + OriginId + "&DestinationId=" + DestinationId + "&AccountId=" + accountid + "&AccountName=" + accountname + "&AccountCity=" + username[0].default_city + "&AccountCityId=" + usercity;
+                    saveShipperAdvice(parmtest, selectedId, address, action);
+                }
+
+            }
+            else {
+                if (action == '15') {
+
+                    address = address.replace(/[^a-zA-Z0-9]/g, ' ');
+                    var parmtest = "CN=" + CN + "&Origin=" + Origin + "&Destination=" + Destination + "&BookingDate=" + BookingDate + "&Weight=" + Weight + "&Pieces=" + Pcs + "&Shipper=" + accountname + " &ShipperContact=" + clientcell + "&ShipperAddress=" + clientaddress.replace(/[^a-zA-Z0-9]/g, ' ') + "&Consignee=" + ConsigneeName + "&ConsigneeContact=" + Mobile + "&ConsigneeAddress=" + address + "&Content=" + "" + "&Priority=" + "3" + "&ComplaintName=" + username[0].userName + "&ComplaintContact=" + "" + "&IssueType=" + IsuueTypeId + "&Service=" + ShipmentTypeId + "&RequestType=" + action + "&Comments=" + "" + "&CreatedBy=" + userid + "&Username=" + username[0].userName + "&cityid=" + usercityid + "&Via=1&OriginId=" + OriginId + "&DestinationId=" + DestinationId + "&AccountId=" + accountid + "&AccountName=" + accountname + "&AccountCity=" + username[0].default_city + "&AccountCityId=" + usercity;
+                    saveShipperAdvice(parmtest, selectedId, address, action);
+                }
+                else {
+                    address = Address.replace(/[^a-zA-Z0-9]/g, ' ');
+                    var parmtest = "CN=" + CN + "&Origin=" + Origin + "&Destination=" + Destination + "&BookingDate=" + BookingDate + "&Weight=" + Weight + "&Pieces=" + Pcs + "&Shipper=" + accountname + " &ShipperContact=" + clientcell + "&ShipperAddress=" + clientaddress.replace(/[^a-zA-Z0-9]/g, ' ') + "&Consignee=" + ConsigneeName + "&ConsigneeContact=" + Mobile + "&ConsigneeAddress=" + address + "&Content=" + "" + "&Priority=" + "3" + "&ComplaintName=" + username[0].userName + "&ComplaintContact=" + "" + "&IssueType=" + IsuueTypeId + "&Service=" + ShipmentTypeId + "&RequestType=" + action + "&Comments=" + "" + "&CreatedBy=" + userid + "&Username=" + username[0].userName + "&cityid=" + usercityid + "&Via=1&OriginId=" + OriginId + "&DestinationId=" + DestinationId + "&AccountId=" + accountid + "&AccountName=" + accountname + "&AccountCity=" + username[0].default_city + "&AccountCityId=" + usercity;
+                    saveShipperAdvice(parmtest, selectedId, address, action);
+                }
+            }
+        }
+        $('#processing').modal('toggle');
+    }
+
+    function saveShipperAdvice(params, selectedId, address, action) {
+        $.ajax({
+
+                url: uriLCSAPI + "Ticket/APIKey",
+                type: "GET",
+                headers: { 'ApiKey': 'Nr088oU9FRpaB1mshH0LWw==' },
+                async: false,
+                contentType: "application/json; charset=utf-8",
+                dataType: 'json',
+                success: function (sessionKey) {
+
+
+                    var key = sessionKey.SessionAPIID;
+                    //var parmtest = "CN=" + CN + "&Origin=" + Origin + "&Destination=" + Destination + "&BookingDate=" + BookingDate + "&Weight=" + Weight + "&Pieces=" + Pcs + "&Shipper=" + accountname + " &ShipperContact=" + clientcell + "&ShipperAddress=" + clientaddress.replace(/[^a-zA-Z0-9]/g, ' ') + "&Consignee=" + ConsigneeName + "&ConsigneeContact=" + Mobile + "&ConsigneeAddress=" + address + "&Content=" + "" + "&Priority=" + "3" + "&ComplaintName=" + username[0].userName + "&ComplaintContact=" + "" + "&IssueType=" + IsuueTypeId + "&Service=" + ShipmentTypeId + "&RequestType=" + action + "&Comments=" + "" + "&CreatedBy=" + userid + "&Username=" + username[0].userName + "&cityid=" + usercityid + "&Via=1&sessionKey=" + key + "&OriginId=" + OriginId + "&DestinationId=" + DestinationId + "&AccountId=" + accountid + "&AccountName=" + accountname + "&AccountCity=" + username[0].default_city + "&AccountCityId=" + usercity;
+                    //var parm = "CN=" + CN + "&Via=1" + "&CreatedBy=" + userid + "&cityid=" + usercityid + "&ComplaintName=" + username[0].userName + "&Origin=" + Origin + "&Destination=" + Destination + "&BookingDate=" + BookingDate + "&Consignee=" + ConsigneeName + "&ConsigneeContact=" + Mobile + "&ConsigneeAddress=" + address + "&RequestType=" + action + "&sessionKey=" + key;
+                    var url = uriLCSAPI + "Ticket/InsertTicket?" + params + "&sessionKey=" + key;
+                    debugger;
+                    $.ajax({
+                        url: url,
+                        type: "GET",
+                        headers: { 'ApiKey': 'Nr088oU9FRpaB1mshH0LWw==' },
+                        async: false,
+                        contentType: "application/json; charset=utf-8",
+                        dataType: 'json',
+                        success: function (returnValue) {
+                            debugger;
+                            $('#myModal').modal('toggle');
+                            if (returnValue.Status == "200") {
+
+                                    var ShipperAdviseModel = {
+                                        BookingId: selectedId,
+                                        Address: address,
+                                        Action: action,
+                                        Ticket: returnValue.TicketID
+                                    };
+
+                                    $.ajax({
+                                            url: '@Url.Action("SaveShipperAdvise", "ShipperAdvice")',
+                                            type: 'POST',
+                                            dataType: 'json',
+                                            data:JSON.stringify(ShipperAdviseModel),
+                                            contentType: "application/json; charset=utf-8",
+                                            success: function (data) {
+                                                debugger;
+
+                                                if (data == 1) {
+                                                    swal({
+
+                                                        title: "Saved",
+                                                        text: "Ticket " + returnValue.TicketID + " Sucessfully Created !",
+                                                        icon: "success",
+                                                        button: "OK !",
+                                                    });
+                                                    clear();
+                                                    document.getElementById("View").click();
+                                                }
+                                                else {
+                                                    swal({
+                                                        title: "Error",
+                                                        text: "Please provide valid information to save form!",
+                                                        icon: "error",
+                                                        button: "Close !",
+                                                    });
+                                                    clear();
+                                                    document.getElementById("View").click();
+                                                }
+
+                                            }
+                                        });
+                            }
+                            else {
+                                swal({
+
+                                    title: "Error",
+                                    text: returnValue.Message,
+                                    icon: "error",
+                                    button: "OK !",
+                                });
+                                clear();
+                                document.getElementById("View").click();
+                            }
+                        }
+
+
+                    });
+                }
+            });
+    }
+    $('#mytable').on('click', '.btnView', function (e) {
+        debugger;
+        clear();
+        selectedId = $(this).attr("id");
+        ShipmentTypeId = $(this).attr("nameShipmentType");
+        IsuueTypeId = $(this).attr("nameIssueType");
+        OriginId = $(this).attr("idOrigin");
+        DestinationId = $(this).attr("idDestination");
+        CN = $(this).closest('tr').find('td')[1].innerText;
+        Mobile = $(this).closest('tr').find('td')[2].innerText;
+        BookingDate = $(this).closest('tr').find('td')[3].innerText;
+        ConsigneeName = $(this).closest('tr').find('td')[4].innerText;
+        Address = $(this).closest('tr').find('td')[5].innerText;
+        Origin = $(this).closest('tr').find('td')[6].innerText;
+        Destination = $(this).closest('tr').find('td')[7].innerText;
+        Status = $(this).closest('tr').find('td')[8].innerText;
+        StatusDate = $(this).closest('tr').find('td')[9].innerText;
+        Reason = $(this).closest('tr').find('td')[10].innerText;
+        Weight = $(this).attr("Weight");
+        Pcs = $(this).attr("Pcs");
+        $('#myModal').modal('toggle');
+    });
+
+
+    function clear() {
+        var action = $('#action').val('');
+        var address = $('#address').val('');
+        selectedId = 0;
+        CN = "";
+        Mobile = "";
+        BookingDate = "";
+        ConsigneeName = "";
+        Address = "";
+        Origin = "";
+        Destination = "";
+        Status = "";
+        StatusDate = "";
+        Reason = "";
+        ShipmentTypeId = "";
+        DestinationId = "";
+        OriginId = "";
+        Weight = "";
+        Pcs = "";
+    }
+
+    function getRequestTypeAction() {
+        $.ajax({
+            url: uriERP + "Ticket/GetRequestTypes",
+            type: "GET",
+            async: false,
+            contentType: "application/json; charset=utf-8",
+            dataType: 'json',
+            success: function (returnValue) {
+                debugger;
+                var len = returnValue.length;
+
+                //$("#action").empty();
+                for (var i = 0; i < len; i++) {
+                    var id = returnValue[i]['Id'];
+                    var name = returnValue[i]['Name'];
+                    $("#action").append("<option value='" + id + "'>" + name + "</option>");
+                }
+                $("#action option[value='1']").remove();
+                $("#action option[value='2']").remove();
+                $("#action option[value='3']").remove();
+                $("#action option[value='14']").remove();
+                $("#action option[value='16']").remove();
+            }
+        });
+
+    }
+    $(function () {
+        getRequestTypeAction();
+    });
+
+    function GetClients(usercity) {
+        var find = false;
+         $.ajax({
+            url: '@Url.Action("FillClientsByStationId", "Users")' + '?StationId=' + usercity,
+            type: "GET",
+            async: false,
+            contentType: "application/json; charset=utf-8",
+            dataType: 'json',
+            success: function (returnValue) {
+                debugger;
+                var len = returnValue.length;
+                var accountid = $('#AccountNo').val();
+                var str = "" + accountid
+                var pad = "000000"
+                accountid = pad.substring(0, pad.length - str.length) + str
+                $('#AccountName').val('');
+                for (var i = 0; i < len; i++) {
+                    if (returnValue[i]['Clnt_Id'] == accountid) {
+                        $('#AccountName').val(returnValue[i]['Clnt_Name']);
+                        clientcell = returnValue[i]['Cell1'];
+                        clientaddress = returnValue[i]['Address'];
+                        find = true;
+                    }
+                }
+                debugger;
+             },
+             error: function () {
+                 find = false;
+             }
+         });
+        return find;
+    }
+</script>
+<script src="~/Content/SweetAlert_v_2/sweetalert.min.js"></script>
+<script src="~/Scripts/ApiHandler.js"></script>

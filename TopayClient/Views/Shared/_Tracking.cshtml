@@ -1,0 +1,368 @@
+﻿@model DAL.TrackingVM
+
+@{
+    Layout = null;
+}
+
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+    <!-- Font Awesome -->
+    @*<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.0/css/font-awesome.min.css">*@
+    <link href="/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="/Content/CustomStyle.css" rel="stylesheet" />
+
+    <script src="/Scripts/jquery-1.12.4.min.js"></script>
+    <script src="/Scripts/jquery-ui.min.js"></script>
+    <script src="/Scripts/bootstrap.min.js"></script>
+
+    <style>
+        bod, html {
+            min-width: 1000px;
+            min-height: 786px;
+            background-image: none;
+            /*overflow-x: hidden;*/
+            margin: auto;
+        }
+
+        /*table tr:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.64);
+        }
+
+        table tr:nth-child(odd) {
+            background-color: rgb(217, 217, 217);
+        }
+
+        table tr:first-child {
+            background-color: #aab7bf;
+            color: #000;
+            border: 1px solid #aab7bf;
+        }
+
+        tablel > th, td {
+            vertical-align: middle;
+        }
+
+        .table > thead > tr > th, .table > tbody > tr > th, .table > tfoot > tr > th, .table > thead > tr > td, .table > tbody > tr > td, .table > tfoot > tr > td {
+            padding: 3px 5px !important;
+            border-top: none;
+        }*/
+
+        table {
+            background-color: #fff8eb;
+        }
+
+            table > tbody {
+                font-size: 12px;
+                /*font-weight: bold;*/
+            }
+
+        .table > thead > tr > th, .table > tbody > tr > th, .table > tfoot > tr > th, .table > thead > tr > td, .table > tbody > tr > td, .table > tfoot > tr > td {
+            padding: 2px 10px !important;
+            /*border-top: none;*/
+        }
+
+        .table-bordered > thead > tr > th, .table-bordered > tbody > tr > th, .table-bordered > tfoot > tr > th, .table-bordered > thead > tr > td, .table-bordered > tbody > tr > td, .table-bordered > tfoot > tr > td {
+            border: 1px solid #b1b1b1;
+        }
+
+        .view_detail:hover {
+            cursor: pointer;
+        }
+
+        .table > thead > tr > th, .table > tbody > tr > th, .table > tfoot > tr > th, .table > thead > tr > td, .table > tbody > tr > td, .table > tfoot > tr > td {
+            vertical-align: middle;
+        }
+    </style>
+
+
+    <title>Tracking</title>
+
+</head>
+<body>
+    <div class="col-xs-12">
+
+        <div id="wrap_logo_content" style="background-color: #3d3d3d;">
+            <div>
+                <img src="~/Content/Images/bglogo.png" width="130" height="80" />
+            </div>
+        </div>
+
+        <div id="loading" class="loading" style="width:10%; margin-left:auto; margin-right:auto;">
+            <img src="~/Content/Images/load.gif" alt="Loading..." class="load_gif" />
+        </div>
+
+
+        @foreach (var TrackingList in Model.Tracking_Detail)
+        {
+            if (TrackingList.Count > 0)
+            {
+                foreach (var item in TrackingList)
+                {
+                    <div class="bg_body" style="width: 100%; background-color: #eaeaea; margin: 5px 0px 40px 0px; padding: 0px; background-color: #fff7e8; border: 1px solid #e2e0e0; ">
+
+                        <div style="background-color: #F5BC4A; color: #5b5743; font-size: 16px; font-weight: bold; font-family: sans-serif; text-align: center; padding: 5px 2px 2px 2px; text-shadow: 0px 0px 0.2px #232222; ">
+                            <span> @item.origin  - @item.cnnumber </span>
+                        </div>
+                        <div class="cn_num">
+                            <div style="background-color: #636262; color: #fff; padding: 5px">
+                                <span style="font-weight: bold;">Consignement No :  @item.cnnumber </span>
+                            </div>
+                            <div class="row text-center" style="margin:12px 0px 0px 0px;padding:0px;">
+                                <div class="col-xs-2"><img src="~/Content/Images/@((Convert.ToInt32(item.S_2) == 0)?"vanlcs_DIM.gif":"vanlcs_VISIBLE.gif")" class="img-fluid" alt="Van LCS" /></div>
+                                <div class="col-xs-2"><img src="~/Content/Images/@((Convert.ToInt32(item.S_3) == 0)?"vanlcs_DIM.gif":"vanlcs_VISIBLE.gif")" class="img-fluid" alt="Van LCS" /></div>
+                                <div class="col-xs-2"><img src="~/Content/Images/@((Convert.ToInt32(item.S_4) == 0)?"vanlcs_DIM.gif":"vanlcs_VISIBLE.gif")" class="img-fluid" alt="Van LCS" /></div>
+                                <div class="col-xs-2"><img src="~/Content/Images/@((Convert.ToInt32(item.S_5) == 0)?"vanlcs_DIM.gif":"vanlcs_VISIBLE.gif")" class="img-fluid" alt="Van LCS" /></div>
+                                <div class="col-xs-2"><img src="~/Content/Images/@((Convert.ToInt32(item.S_7) == 0)?"vanlcs_DIM.gif":"vanlcs_VISIBLE.gif")" class="img-fluid" alt="Van LCS" /></div>
+                                @if ((Convert.ToInt32(item.S_8) == 0))
+                                {
+                                    <div class="col-xs-2">
+                                        <img src="~/Content/Images/@((Convert.ToInt32(item.S_6) == 0)?"vanlcs_DIM.gif":"vanlcs_VISIBLE.gif")" class="img-fluid" alt="Van LCS" />
+                                    </div>
+                                }
+                                @if ((Convert.ToInt32(item.S_8) == 1))
+                                {
+                                    <div>
+                                        <img src="~/Content/Images/@((Convert.ToInt32(item.S_8) == 0)?"vanlcs_DIM.gif":"vanlcs_VISIBLE.gif")" class="img-fluid" alt="Van LCS" />
+                                    </div>
+                                }
+                            </div>
+
+                        </div>
+                        <div class="row" style="margin:5px 0px 0px 0px;padding:0px;font-size:12px;font-weight:bold;text-align:center;color:#000">
+                            <div class="col-xs-2">Shipment Picked</div>
+                            <div class="col-xs-2">Dispatched</div>
+                            <div class="col-xs-2">Arrived</div>
+                            <div class="col-xs-2">Assign to Courier</div>
+                            <div class="col-xs-2">Pending</div>
+                            @if (Convert.ToInt32(item.S_8) == 0)
+                            {
+                                <div class="col-xs-2">
+
+                                </div>
+                            }
+                            @if (Convert.ToInt32(item.S_8) == 1)
+                            {
+                                <div class="col-xs-2">Delivered</div>
+                            }
+                        </div>
+
+                        <div class="">
+                            <div style="margin-top:25px;width:95%;margin:auto;margin-top:20px; color:#000">
+                                <table class="table table-bordered" style="text-align:left">
+                                    <tbody>
+                                        <tr>
+                                            <th>Status</th>
+                                            <td>@item.status</td>
+                                        </tr>
+                                        <tr>
+                                            <th style="width:200px;">
+                                                @if (Convert.ToInt32(item.S_7) == 0)
+                                                {
+                                                    <text>Siged by for </text>
+                                                }
+                                                else
+                                                {
+                                                    <text>Reason </text>
+                                                }
+                                            </th>
+
+                                            <td style="text-align:left">
+                                                @item.receivername  &nbsp;&nbsp;
+                                                @if (!string.IsNullOrWhiteSpace(item.reason))
+                                                {
+                                                    <div>
+                                                        @item.reason
+                                                    </div>
+                                                }
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th style="width:200px;">Date</th>
+                                            <td style="text-align:left">@item.EndDate</td>
+                                        </tr>
+                                        @if (!string.IsNullOrWhiteSpace(item.cnic_no))
+                                        {
+                                            <tr>
+                                                <th style="width:200px;">CNIC No </th>
+                                                <td style="text-align:left">@item.cnic_no</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div style="background-color: #636262; color: #fff; padding: 5px">
+                                <span style="font-weight: bold;">Shipment Detail </span>
+                            </div>
+
+                            <div class="row" style="width: 98%; margin:20px auto auto auto">
+                                <div class="col-xs-6">
+                                    <table class="table table-bordered" style="text-align:center">
+                                        <tbody>
+                                            <tr>
+                                                <th style="width:150px;">Origin</th>
+                                                <td style="text-align:left">@item.origin</td>
+                                            </tr>
+                                            <tr>
+                                                <th style="width:150px;">Destination</th>
+                                                <td style="text-align:left">@item.destination</td>
+                                            </tr>
+                                            <tr>
+                                                <th style="width: 150px;">Shipper </th>
+                                                <td style="text-align:left"> -- </td>
+                                            </tr>
+                                            <tr>
+                                                <th style="width: 150px;">Consignee</th>
+                                                <td style="text-align:left"> -- </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="col-xs-6">
+                                    <table class="table table-bordered" style="text-align:center">
+                                        <tbody>
+                                            <tr>
+                                                <th style="width: 150px;">Refrence No.</th>
+                                                <td style="text-align:left">@item.AramexNo</td>
+                                            </tr>
+                                            <tr>
+                                                <th style="width: 150px;">Booking Date</th>
+                                                <td style="text-align:left">@item.StartDate</td>
+                                            </tr>
+                                            <tr>
+                                                <th style="width: 150px;">Pieces</th>
+                                                <td style="text-align:left">@item.pcs</td>
+                                            </tr>
+                                            <tr>
+                                                <th style="width: 150px;">Weight</th>
+                                                <td style="text-align:left">@item.weight (Grams) <span style="display:none">@item.trackingpath</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <div>
+                            <div class="view_detail" style="background-color: #636262; color: #fff; padding: 5px">
+                                <span style="font-weight: bold;">Tracking Detail : (Click here for details)</span>
+                            </div>
+                            <div class="tbl_detail" style="display: none; width: 95%; margin: 20px auto auto auto; padding-bottom: 5px; ">
+
+
+                                <table class="table table-bordered" style="text-align:center">
+                                    <tbody>
+                                        <tr style="background-color: #ecdcbf">
+                                            <th>Date Time</th>
+                                            <th>Status</th>
+                                            <th>Handling Remarks</th>
+                                            <th>Courier / Van</th>
+                                            <th>Bag No.</th>
+                                            <th>Pieces</th>
+                                            <th>Weight</th>
+                                            <th>Client</th>
+                                            <th>Client Addrs/ Mobile/ Phone</th>
+                                        </tr>
+                                        @foreach (var item1 in item.Tracking_Report)
+                                        {
+                                            <tr>
+                                                <td>@item1.ARVL_DATE  @item1.ARVL_TIME</td>
+                                                <td>
+                                                    @if (@item1.status.Equals("Delivered to shipper "))
+                                                    {
+                                                        @item1.status <text> in </text> @item1.origin
+                                                    }
+                                                    else if (@item1.status.Equals("Issued to Courier in "))
+                                                    {
+                                                        @item1.status @item1.origin
+                                                    }
+                                                    else if (@item1.status.Equals("Shipment Picked in "))
+                                                    {
+                                                        @item1.status @item1.origin
+                                                    }
+                                                    else
+                                                    {
+                                                        <text> </text>
+                                                    }
+
+                                                    @if (!string.IsNullOrWhiteSpace(@item1.RECEIVER_NAME))
+                                                    {
+                                                        <div>
+                                                            @item1.RECEIVER_NAME
+                                                        </div>
+                                                    }
+                                                    @if (!string.IsNullOrWhiteSpace(@item1.reason))
+                                                    {
+                                                        <div>
+                                                            @item1.reason
+                                                        </div>
+                                                    }
+                                                </td>
+                                                <td></td>
+                                                <td>@item1.COUR_ID / @item1.cour_name</td>
+                                                <td>@item1.PBag</td>
+                                                <td>@item1.pcs</td>
+                                                <td>@item1.weight</td>
+                                                <td>@item1.client_id <br /> @item1.CLNT_NAME</td>
+                                                <td>@item1.ADDRESS <br /> @item1.Cell1 <br /> @item1.Cell2 <br /> @item1.Cell3</td>
+                                            </tr>
+
+
+                                        }
+                                    </tbody>
+                                </table>
+
+                            </div>
+
+                        </div>
+
+
+
+                    </div>
+                }
+            }
+            else
+            {
+                <div style="text-align: left; margin-top: 15px;">
+                    <h4 style='background-color: #f5bc4a; color: #3d3d3d; margin: 3px 0px 0px 0px; padding: 5px 5px 5px 10px; font-weight: 600; '>Message</h4>
+                    <h4 style="height:100px;background-color:#e9e9e9; color:#ff3535;margin:0px;padding-top:30px;font-weight:bold; text-align:center">No record found..!</h4>
+                </div>
+            }
+        }
+
+    </div>
+
+
+
+
+
+</body>
+
+</html>
+
+
+
+<script>
+    $(document).ready(function () {
+        debugger
+        $('.loading').hide();
+        $(".tbl").hide();
+        //$(".tck_detail").click(function () {
+        //    var cn = $(this).attr("cn");
+        //    //$(this).next(".tbl_div").slideToggle();
+        //    $(".tbl_div_"+cn).slideToggle();
+        //});
+
+        $(".view_detail").click(function () {
+            $(this).next(".tbl_detail").slideToggle("slow");
+        });
+    });
+</script>

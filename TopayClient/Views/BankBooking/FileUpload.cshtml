@@ -1,0 +1,93 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout_mrm.cshtml";
+   
+}
+
+<input id="s_userid" type="text" hidden value="@Session["userId"].ToString()" />
+<input id="s_username" type="text" hidden value="@Session["userName"].ToString()" />
+<input id="s_cityid" type="text" hidden value="@Session["ctid"].ToString()" />
+<input id="s_empno" type="text" hidden value="@Session["userEmpNo"].ToString()" />
+
+   
+
+
+
+<div class="col-xs-12" >
+
+    @if (TempData["Msg"] != null)
+    {
+        <div class="alert alert-dismissible alert-warning">
+            <button type="button" class="close" data-dismiss="alert">x</button>
+            <p style="color:#242323;padding:5px">@TempData["Msg"].ToString()</p>
+        </div>
+    }
+
+
+
+
+
+    <div class="ed_header">
+        <h3 class="heading_text">Bank Booking File Upload</h3>
+    </div>
+
+    <form id="fileform">
+        <div class="row">
+            <div class="col-xs-12" style="margin-top:15px;">
+                <div class="col-xs-11" style="padding:0px;">
+                    <input type="file" id="excelFile" name="excelFile" class="form-control" placeholder="" accept=".xlsx" />
+                </div>
+                <div class="col-xs-1" style="padding: 0px;">
+                    <button id="upload_btn" type="button" style="width:90px;min-width:40px;" class="btn btn-primary btn-block"> Upload File</button>
+                   
+                </div>
+                
+            </div>
+
+        </div>
+    </form>
+</div>
+
+<script>
+    $(document).ready(function () {
+    });
+
+
+    $("#upload_btn").click(function () {
+        debugger;
+        $("#processing").modal();
+        var fileData = new FormData();
+        var fileUpload = $("#excelFile").get(0).files;
+        for (var i = 0; i < fileUpload.length; i++) {
+            fileData.append(fileUpload[i].name, fileUpload[i]);
+        }
+        $.ajax({
+            type: "POST",
+            url:'@Url.Action("ExcelUpload", "BankBooking")',
+            data: fileData,
+            datatype: 'JSON',
+            contentType: false,
+            processData: false,
+            success: function (result) {
+                $("#processing").modal("hide");
+
+                debugger;
+                if (result == "File Uploaded") {
+
+                    success_modal("Successfully added");
+
+                }
+                else {
+                    $("#processing").modal("hide");
+                    error_modal("An error occured..! \n" + result);
+                }
+
+            },
+            error: function (objerr) {
+                $("#processing").modal("hide");
+                var err = objerr.responseText;
+                error_modal(err + "..!");
+            }
+        });
+    });
+
+</script>

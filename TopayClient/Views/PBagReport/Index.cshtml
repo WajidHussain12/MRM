@@ -1,0 +1,28 @@
+﻿@model DAL.PbagModels
+
+@using (Html.BeginForm("Index", "PBagReport", FormMethod.Post, new { target = "_blank" }))
+        {
+<div class="row">
+    <div class="bg_header">
+        <h3 class="heading_text">PBag Report</h3>
+    </div>
+    <br/>
+    <div class="col-md-3" style="margin-bottom:10px;">
+        <div class="form-group">
+            <label class="col-md-4 control-label" for="menifest_no" style="padding-left: 0px; margin-top: 5px; text-align: right">Bag #</label>
+            <div class="col-md-8" style="margin-left:0; padding:0px;">
+                <input id="menifest_no" name="Pbag" class="form-control input-sm bk_detail" maxlength="11" />
+            </div>
+            <span></span>
+        </div>
+    </div>
+</div>
+    <div class="row">
+        <div class="col-md-12" style="text-align:left; float:left">
+            <div class="col-md-12" style="margin-left:188px; padding:0px;">
+                <button id="track1_btn" style="width:75px;height:30px;padding-top:5px;" type="submit" class="btn btn-primary"> View</button>
+            </div>
+        </div>
+    </div>
+}
+   

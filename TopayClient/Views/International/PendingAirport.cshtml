@@ -1,0 +1,158 @@
+﻿@model DAL.International
+
+@{
+    Layout = null;
+}
+
+<input id="s_userid" type="text" hidden value="@Session["userId"].ToString()" />
+
+<div id="maindiv">
+
+    <div>
+        <div class="bg_header">
+            <h2 class="heading_text">Update Shipment Status</h2>
+        </div>
+        <div class="bg_body" style="width:100%;">
+            <form id="mawb_form" class=" col-sm-12 col-md-10 col-md-offset-1">
+                <fieldset style="margin: 2% 10% 5% 10%;">
+
+                    <legend class="edit_legend" style="font-size: small;width:auto">Status</legend>
+
+                    <div class="col-sm-12 col-md-10 col-md-offset-1" style="display:none">
+
+                        <input id="createdby" type="text" hidden value="@Model.created_by" />
+                        <input id="datecreated" type="text" hidden value="@Model.date_created" />
+
+                        <div class="col-xs-12" style="margin-bottom:10px">
+                            <label class="col-xs-12">Mother AWB</label>
+                            <div class="col-xs-12">
+                                <input type="text" id="mawb" name="mawb" class="form-control" value="@Model.mawb" />
+                                <span></span>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-12" style="margin-bottom:10px">
+                            <label class="col-xs-12">CN Number</label>
+                            <div class="col-xs-12">
+                                <input type="text" id="cn" name="cn" maxlength="11" class="form-control" value="@Model.cn_number" style="text-transform:uppercase" />
+                                <span></span>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-12" style="margin-bottom:10px">
+                            <label class="col-xs-12">Pieces</label>
+                            <div class="col-xs-12">
+                                <input type="number" id="pcs" name="pcs" class="form-control" min="0" value="@Model.pieces" />
+                                <span></span>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-12" style="margin-bottom:10px">
+                            <label class="col-xs-12">Remarks</label>
+                            <div class="col-xs-12">
+                                <textarea class="form-control" id="remark" name="remark">@Model.remarks</textarea>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12 receiver" style="margin-bottom: 5px">
+                        <label class="col-md-4 col-lg-3" style="line-height:2.5">Reason</label>
+                        <div class="col-md-8 col-lg-9">
+                            @Html.DropDownList("reason", (IEnumerable<SelectListItem>)ViewBag.Reasons, new { @class = "form-control", @id = "reason" })
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12" style="margin-bottom:10px">
+                        <label class="col-md-4 col-lg-3"></label>
+                        <div class="col-md-8 col-lg-9">
+                            <button id="save_btn" style="width:100px;" type="button" class="btn btn-primary"> Save </button>
+                            <button id="cancel_btn" style="width: 100px;" type="button" class="btn"> Cancel</button>
+                        </div>
+                    </div>
+
+                    <div style="clear:both"></div>
+
+                </fieldset>
+            </form>
+            <div style="clear:both"></div>
+        </div>
+    </div>
+
+</div>
+
+
+<script>
+    $(document).ready(function () {
+
+
+        $("#save_btn").click(function () {
+            debugger
+            debugger;
+
+            var m_awb = $("#mawb").val();
+            var cn_num = $("#cn").val().toUpperCase();
+            var pcs = $("#pcs").val();
+            var rmk = $("#remark").val();
+            var resn = $("#reason option:selected").text().trim();
+            var createdby;
+            var dt_created;
+            var modifyby;
+
+            if (resn != "") {
+                createdby = $("#createdby").val();
+                dt_created = $("#datecreated").val();
+                modifyby = $("#s_userid").val();
+            }
+            else {
+                createdby = $("#s_userid").val();
+                modifyby = "";
+            }
+
+
+            $.ajax({
+                type: 'POST',
+                url: "@Url.Action("UpdateAirportArrival", "International")",
+                data: {
+                mawb: m_awb,
+                cn_number: cn_num,
+                pieces: pcs,
+                remarks: rmk,
+                reason:resn,
+                created_by: createdby,
+                date_created: dt_created,
+                modify_by: modifyby
+            },
+            success: function (data) {
+                debugger
+                if (data == true) {
+                    debugger
+                    success_modal("Successfully added..!");
+                    setTimeout(function () {
+                        $('#processing').modal("hide");
+                        window.location.href = "@Url.Action("AirportScanned", "International")";
+                    }, 500);
+                }
+                else {
+                    error_modal(data + " ..!");
+                }
+            },
+            error: function (objerr) {
+                debugger;
+                var err = objerr.responseText;
+                error_modal(err + " ..!");
+            }
+        });
+
+    });
+
+
+        $("#cancel_btn").click(function () {
+            window.location.href = window.location.href
+        });
+
+
+    });
+
+</script>

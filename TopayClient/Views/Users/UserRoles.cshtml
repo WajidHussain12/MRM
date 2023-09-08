@@ -1,0 +1,275 @@
+﻿@{
+    ViewBag.Title = "Roles";
+}
+
+@*<input id="s_userid" type="text" hidden value="@Session["userId"].ToString()" />
+<input id="s_cityid" type="text" hidden value="@Session["cityId"].ToString()" />*@
+
+<div class="col-xs-12">
+
+    <div id="maindiv">
+        <div id="page-content">
+
+            <div class="row" style="margin-bottom:3px">
+                <div class="col-xs-12 ceate_btn">
+                    <button id="add_new_role" style="width: 125px; line-height: 1px; height: 35px; letter-spacing:normal" type="button" class="btn btn-primary">Add Roles</button>
+                    <button id="add_new_perms" style="width:125px;line-height:1px;height:35px;letter-spacing:normal" type="button" class="btn btn-primary">Add Permission</button>
+                    @*<a href="/Roles/AddPermission" class="btn btn-primary" style="width:100px;color:black;">Pemission</a>*@
+                </div>
+            </div>
+
+            <div class="tbl_title">
+                <h3 class="heading_text">
+                    Roles Detail
+                </h3>
+            </div>
+            <div class="table-responsive">
+                <table id="exp_tbl" style="color:black; text-align:center" class="table table-hover table-striped">
+                    <tr id="tr_label">
+                        <th style="text-align: center; width:150px">Ser No.</th>
+                        <th>Role Description</th>
+                        <th>Application</th>
+                        <th style="text-align: center;">Permissions</th>
+                    </tr>
+                </table>
+            </div>
+
+            <div style="margin-top:15px;">
+                <button id="back_btn" style="width:100px;color:black; display:none; float:right" type="button" class="btn btn-primary">Back</button>
+            </div>
+            <ul id="pagination-demo" class="pagination-sm pag"></ul>
+        </div>
+    </div>
+
+
+    <div id="loading" class="loading" style="width:10%; margin-left:auto; margin-right:auto;">
+        <img src="~/Content/Images/load.gif" alt="Loading..." class="load_gif" />
+    </div>
+
+    <div id="editDiv">
+    </div>
+
+</div>
+
+
+<script>
+    $(document).ready(function () {
+        debugger
+        var rowlength;
+        var totalRows;
+        var ap_id = $("#s_appid").val();
+        $.ajax({
+            type: 'Get',
+            url: "@Url.Action("GetRole", "Roles")",
+            data: {
+                appid: ap_id
+            },
+            success: function (data) {
+                debugger
+                rowlength = data.length;
+                totalRows = data;
+
+                if (rowlength > 0) {               //rows greater than 15 (pagination)
+                    var page = 1;
+                    var pageSize = 100;
+                    var number_of_pages = Math.ceil(rowlength / pageSize);
+                    if ($('.pag').data("twbs-pagination")) {
+                        $('.pag').twbsPagination('destroy');
+                    }
+                    $('#pagination-demo').twbsPagination({
+                        totalPages: number_of_pages,
+                        visiblePages: 5,
+                        startPage: 1,
+                        onPageClick: function (event, page) {
+                            debugger
+                            var tr;
+                            $("#exp_tbl tr:not(:first)").remove();
+                            count = (page * 100) - (100 - 1);
+                            $.each(totalRows, function (i, value) {
+                                var tr = $("<tr></tr>");
+                                tr.append($("<td>" + count + "</td><td style = 'text-align:left'>" + value.Role_Desc + "</td><td style = 'text-align:left'>" + value.App_Name + "</td><td  style='text-decoration:none;cursor:pointer;'><a id='edit_prm' style='text-decoration:none; cursor:pointer;' class='btn btn-xs btn-warning' prm_value='" + value.Role_Id + "' appid=" + value.App_Id + ">Edit<a/> </td>"));
+                                $("#exp_tbl").append(tr);
+                                count++;
+                                $('.loading').hide();
+                                $("#exp_tbl tr:nth-child(even)").css("background-color", "rgb(217, 217, 217)");   //table strips
+                            });
+
+                            $('.loading').hide();
+                        }
+                    });
+
+                    $("#back_btn").hide();
+                }
+                else {
+                    if ($('.pag').data("twbs-pagination")) {
+                        $('.pag').twbsPagination('destroy');
+                    }
+                    $('.loading').hide();
+                    var tr = $("<tr></tr>");
+                    tr.append($("<td colspan = 10 style='background-color:#343740; color: #fff'>No Record Found.. !</td>"));
+                    tbl_data.append(tr);
+
+                    //$('#msgModal .modal-body').html("<img src='/Content/Images/info.png' class = 'icon_img' /><span class = 'info_img''>No record found...!</span>");
+                    //$('#msgModal').modal();
+                    info_modal("No record found..!");
+
+                    $('.loading').hide();
+                }
+            },
+            error: function (objerr) {
+                var err = objerr.responseText;
+                //alert(err);
+                //$('#msgModal .modal-body').html("<img src='/Content/Images/error.png' class = 'icon_img' /><span class = 'error_img'>An error occured...!</span>");
+                //$('#msgModal').modal();
+                error_modal("An error occured..!");
+            }
+        });
+
+        $("#add_new_role").click(function () {
+            debugger
+            $.ajax({
+                type: 'Get',
+                url: "@Url.Action("AddRole", "Roles")",
+                success: function (result) {
+                    debugger;
+
+                    if (result == "UnAuthorized") {
+                        $("#processing").modal("hide");
+                        $('.loading').hide();
+
+                        $("#Export").hide();
+                        $("#search-btn").hide();
+                        $("#mul-btn").hide();
+                        $('#maindiv').hide();
+                        $('#editDiv').html('');
+                        $('#editDiv').html("<div style='text-align:center;'> " +
+                                                         "<h4 style='background-color: #cacaca;color: #3d3d3d;margin:10px 10px 0px 10px;padding:5px;font-weight:600'>Access Denied</h4> " +
+                                                         "<h4 style ='height:350px;background-color: rgba(255, 255, 255, 0.69);margin:0px 10px 0px 10px;padding:40px;'>You are not authorized to access this page..!</h3> </div>");
+                        $('#editDiv').show();
+                    }
+                    else {
+                        $("#processing").modal("hide");
+                        $('.loading').hide();
+                        $('.ceate_btn').hide();
+                        $('#maindiv').hide();
+                        $('#editDiv').html('');
+                        $('#editDiv').html(result);
+                        $('#editDiv').show();
+                    }
+
+
+                },
+                error: function (objerr) {
+                    debugger;
+                    $("#processing").modal("hide");
+                    $('.loading').hide();
+                    var err = objerr.responseText;
+                    error_modal(err + "..!");
+                }
+            });
+        });
+
+        $("#add_new_perms").click(function () {
+            debugger
+            $.ajax({
+                type: 'Get',
+                url: "@Url.Action("AddPermission", "Roles")",
+                success: function (result) {
+                    debugger;
+
+                    if (result == "UnAuthorized") {
+                        $("#processing").modal("hide");
+                        $('.loading').hide();
+
+                        $("#Export").hide();
+                        $("#search-btn").hide();
+                        $("#mul-btn").hide();
+                        $('#maindiv').hide();
+                        $('#editDiv').html('');
+                        $('#editDiv').html("<div style='text-align:center;'> " +
+                                                         "<h4 style='background-color: #cacaca;color: #3d3d3d;margin:10px 10px 0px 10px;padding:5px;font-weight:600'>Access Denied</h4> " +
+                                                         "<h4 style ='height:350px;background-color: rgba(255, 255, 255, 0.69);margin:0px 10px 0px 10px;padding:40px;'>You are not authorized to access this page..!</h3> </div>");
+                        $('#editDiv').show();
+                    }
+                    else {
+                        $("#processing").modal("hide");
+                        $('.loading').hide();
+                        $('.ceate_btn').hide();
+                        $('#maindiv').hide();
+                        $('#editDiv').html('');
+                        $('#editDiv').html(result);
+                        $('#editDiv').show();
+                    }
+
+                },
+                error: function (objerr) {
+                    debugger;
+                    $("#processing").modal("hide");
+                    $('.loading').hide();
+                    var err = objerr.responseText;
+                    error_modal(err + "..!");
+                }
+            });
+        });
+
+
+        /**** Edit Permissions ****/
+        $('#exp_tbl').on('click', "#edit_prm", function () {
+            debugger;
+            var roleid = $(this).attr('prm_value');
+            //var ap_id = $("#s_appid").val();
+            var ap_id = $(this).attr('appid');
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("EditRole", "Roles")",
+                data: {
+                    id: roleid,
+                    appid: ap_id
+                },
+                success: function (result) {
+                    debugger;
+                    if (result == "UnAuthorized") {
+                        $("#processing").modal("hide");
+                        $('.loading').hide();
+
+                        $("#Export").hide();
+                        $("#search-btn").hide();
+                        $("#mul-btn").hide();
+                        $('#maindiv').hide();
+                        $('#editDiv').html('');
+                        $('#editDiv').html("<div style='text-align:center;'> " +
+                                                         "<h4 style='background-color: #cacaca;color: #3d3d3d;margin:10px 10px 0px 10px;padding:5px;font-weight:600'>Access Denied</h4> " +
+                                                         "<h4 style ='height:350px;background-color: rgba(255, 255, 255, 0.69);margin:0px 10px 0px 10px;padding:40px;'>You are not authorized to access this page..!</h3> </div>");
+                        $('#editDiv').show();
+                    }
+                    else {
+                        $("#processing").modal("hide");
+                        $('.loading').hide();
+                        $('.ceate_btn').hide();
+                        $('#maindiv').hide();
+                        $('#editDiv').html('');
+                        $('#editDiv').html(result);
+                        $('#editDiv').show();
+                    }
+
+
+                },
+                error: function (objerr) {
+                    $("#processing").modal("hide");
+                    $('.loading').hide();
+                    var err = objerr.responseText;
+                    //$('#msgModal .modal-body').html("<img src='/Content/Images/error.png' class = 'icon_img' /><span class = 'error_img'>An error occured...!</span>");
+                    //$('#msgModal').modal();
+                    error_modal("An error occured..!");
+                }
+            });
+        });
+
+
+
+
+    });
+
+
+</script>
+

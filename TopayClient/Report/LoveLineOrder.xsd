@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="LoveLineOrder" targetNamespace="http://tempuri.org/LoveLineOrder.xsd" xmlns:mstns="http://tempuri.org/LoveLineOrder.xsd" xmlns="http://tempuri.org/LoveLineOrder.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="LoveLineOrder" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="LoveLineOrder" msprop:Generator_UserDSName="LoveLineOrder">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="LoveLineOrder" msprop:Generator_TableClassName="LoveLineOrderDataTable" msprop:Generator_TableVarName="tableLoveLineOrder" msprop:Generator_TablePropName="_LoveLineOrder" msprop:Generator_RowDeletingName="LoveLineOrderRowDeleting" msprop:Generator_RowChangingName="LoveLineOrderRowChanging" msprop:Generator_RowEvHandlerName="LoveLineOrderRowChangeEventHandler" msprop:Generator_RowDeletedName="LoveLineOrderRowDeleted" msprop:Generator_UserTableName="LoveLineOrder" msprop:Generator_RowChangedName="LoveLineOrderRowChanged" msprop:Generator_RowEvArgName="LoveLineOrderRowChangeEvent" msprop:Generator_RowClassName="LoveLineOrderRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CN_Number" msprop:Generator_ColumnVarNameInTable="columnCN_Number" msprop:Generator_ColumnPropNameInRow="CN_Number" msprop:Generator_ColumnPropNameInTable="CN_NumberColumn" msprop:Generator_UserColumnName="CN_Number" type="xs:string" minOccurs="0" />
+              <xs:element name="Product_Code" msprop:Generator_ColumnVarNameInTable="columnProduct_Code" msprop:Generator_ColumnPropNameInRow="Product_Code" msprop:Generator_ColumnPropNameInTable="Product_CodeColumn" msprop:Generator_UserColumnName="Product_Code" type="xs:int" minOccurs="0" />
+              <xs:element name="Product_Name" msprop:Generator_ColumnVarNameInTable="columnProduct_Name" msprop:Generator_ColumnPropNameInRow="Product_Name" msprop:Generator_ColumnPropNameInTable="Product_NameColumn" msprop:Generator_UserColumnName="Product_Name" type="xs:string" minOccurs="0" />
+              <xs:element name="Origin" msprop:Generator_ColumnVarNameInTable="columnOrigin" msprop:Generator_ColumnPropNameInRow="Origin" msprop:Generator_ColumnPropNameInTable="OriginColumn" msprop:Generator_UserColumnName="Origin" type="xs:string" minOccurs="0" />
+              <xs:element name="Destination" msprop:Generator_ColumnVarNameInTable="columnDestination" msprop:Generator_ColumnPropNameInRow="Destination" msprop:Generator_ColumnPropNameInTable="DestinationColumn" msprop:Generator_UserColumnName="Destination" type="xs:string" minOccurs="0" />
+              <xs:element name="Booking_Date" msprop:Generator_ColumnVarNameInTable="columnBooking_Date" msprop:Generator_ColumnPropNameInRow="Booking_Date" msprop:Generator_ColumnPropNameInTable="Booking_DateColumn" msprop:Generator_UserColumnName="Booking_Date" type="xs:string" minOccurs="0" />
+              <xs:element name="Delivery_Date" msprop:Generator_ColumnVarNameInTable="columnDelivery_Date" msprop:Generator_ColumnPropNameInRow="Delivery_Date" msprop:Generator_ColumnPropNameInTable="Delivery_DateColumn" msprop:Generator_UserColumnName="Delivery_Date" type="xs:string" minOccurs="0" />
+              <xs:element name="Address_To" msprop:Generator_ColumnVarNameInTable="columnAddress_To" msprop:Generator_ColumnPropNameInRow="Address_To" msprop:Generator_ColumnPropNameInTable="Address_ToColumn" msprop:Generator_UserColumnName="Address_To" type="xs:string" minOccurs="0" />
+              <xs:element name="Address_From" msprop:Generator_ColumnVarNameInTable="columnAddress_From" msprop:Generator_ColumnPropNameInRow="Address_From" msprop:Generator_ColumnPropNameInTable="Address_FromColumn" msprop:Generator_UserColumnName="Address_From" type="xs:string" minOccurs="0" />
+              <xs:element name="Message" msprop:Generator_ColumnVarNameInTable="columnMessage" msprop:Generator_ColumnPropNameInRow="Message" msprop:Generator_ColumnPropNameInTable="MessageColumn" msprop:Generator_UserColumnName="Message" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

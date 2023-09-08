@@ -1,0 +1,189 @@
+﻿
+@{
+    Layout = null;
+}
+
+
+<input id="s_userid" type="text" hidden value="@Session["userId"].ToString()" />
+<input id="s_cityid" type="text" hidden value="@Session["ctid"].ToString()" />
+
+<style>
+    label.error {
+        /*margin-left: 17%;*/
+        color: #f97979;
+    }
+
+    label {
+        margin-bottom: 1px;
+        color: #4e4b3c;
+    }
+</style>
+
+<div class="col-xs-12">
+    <div id="maindiv">
+        <div class="bg_header">
+            <h3 class="heading_text">Url Permissions</h3>
+        </div>
+
+        <form id="role_form" class="bg_body  form-signin">
+
+            @*<div class="form-group">
+                    <label class="labelClass">Url</label>
+                    <div class="row">
+                        <div class="col-xs-9">
+                            <input type="text" id="url" name="url" style="margin-left:17%; border-radius:3px" class="form-control" placeholder="" required />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="labelClass">Main Menu</label>
+                    <div class="row">
+                        <div class="col-xs-9">
+                            <input type="text" id="perm" name="perm" style="margin-left:17%; border-radius:3px" class="form-control" placeholder="" required />
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top:15px; padding:3px">
+                    <button id="save_btn" style="margin-left: 12%; color: #272626; width: 100px" type="button" class="btn btn-primary"> Save</button>
+                    <button id="cancel_btn" style="width: 100px; background-color: #aaa8a8; border: 1px solid #5b5743;" type="button" class="btn"> Cancel</button>
+                </div>*@
+
+            <div class="col-sm-12 col-md-10 col-md-offset-1">
+                <fieldset style="margin:0px 15% 5% 15%">
+
+                    <legend class="edit_legend" style="font-size: small;width:auto">Add New</legend>
+
+                    <div class="col-xs-12" style="margin-bottom:10px">
+                        <label class="col-xs-12">Url </label>
+                        <div class="col-xs-12">
+                            <input type="text" id="url" name="url" style="border-radius:3px" class="form-control" placeholder="" required />
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12" style="margin-bottom:10px">
+                        <label class="col-xs-12">Main Menu </label>
+                        <div class="col-xs-12">
+                            @*<input type="text" id="perm" name="perm" style="border-radius:3px" class="form-control" placeholder="" required />*@
+                            @Html.DropDownList("menu", ViewBag.Menu as SelectList, new { @class = "form-control", @id = "menu" })
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12" style="margin-bottom:20px">
+                        <label class="col-xs-12"></label>
+                        <div class="col-xs-12">
+                            <button style="width:100px" id="save_btn" type="button" class="btn btn-primary">Save</button>
+                            <button style="width: 100px;" id="cancel_btn" type="button" class="btn">Cancel</button>
+                        </div>
+                    </div>
+
+                    <div style="clear:both"></div>
+                </fieldset>
+            </div>
+            <div style="clear:both"></div>
+
+        </form>
+    </div>
+
+    <div id="editDiv">
+
+    </div>
+
+</div>
+
+
+<script>
+
+    $(document).ready(function () {
+
+        $("#role_form").validate({
+            rules: {
+                url: {
+                    required: true
+                },
+                menu: {
+                    required: true
+                }
+            },
+
+            highlight: function (element, error) {
+
+                $(element).addClass("errorClass");
+                $(element).removeClass("validClass");
+                $(element.form).find("label[for=" + element.id + "]")
+                               .addClass(error);
+            },
+            unhighlight: function (element, errorClass) {
+
+                $(element).removeClass("errorClass");
+                $(element).addClass("validClass");
+                $(element.form).find("label[for=" + element.id + "-error]")
+                               .removeClass(errorClass);
+            }
+
+        });
+
+
+        $("#save_btn").click(function () {
+
+            if ($("#role_form").valid()) {
+                debugger;
+                var perm = $("#url").val();
+                var menu = $("#menu option:selected").text().trim();
+
+                $.ajax({
+                    type: 'POST',
+                    url: "@Url.Action("AddPermission", "Roles")",
+                    data: {
+                        url: perm,
+                        mainmenu: menu
+                    },
+                    success: function (data) {
+                        debugger
+                        //$('#maindiv').hide();
+                        //$('#editDiv').html('');
+                        //$('#editDiv').html(data);
+                        //$('#editDiv').show();
+                        if (data == "success") {
+                            $("#url").val("");
+                            //$('#msgModal .modal-body').html("<img src='/Content/Images/success.png' class = 'icon_img' /><span class = 'success_img'> Successfully Added..! </span>");
+                            //$('#msgModal').modal();
+                            success_modal("Successfully added..!");
+                        }
+                        else {
+                            //$('#msgModal .modal-body').html("<img src='/Content/Images/error.png' class = 'icon_img' /><span class = 'error_img'>" + data + "</span>");
+                            //$('#msgModal').modal();
+                            error_modal(data + " ..!");
+                        }
+                    },
+                    error: function (objerr) {
+                        debugger;
+                        var err = objerr.responseText;
+                        //alert(err);
+                        //$('#msgModal .modal-body').html("<img src='/Content/Images/error.png' class = 'icon_img' /><span class = 'error_img'>" + err + "</span>");
+                        //$('#msgModal').modal();
+                        error_modal(err + " ..!");
+                    }
+                });
+            }
+            else {
+                //$("#save_btn").prop("disabled", true);
+            }
+
+
+        });
+
+
+
+        $("#cancel_btn").click(function () {
+            debugger;
+            $('#editDiv').hide();
+            $('#maindiv').show();
+            $('.ceate_btn').show();
+        });
+
+
+    });
+
+</script>

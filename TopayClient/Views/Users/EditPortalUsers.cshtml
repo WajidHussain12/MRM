@@ -1,0 +1,426 @@
+﻿@model IEnumerable<DAL.City>
+@{
+    Layout = null;
+}
+
+<link href="~/Content/jquery.tree-multiselect.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-ui.min.js"></script>
+<script src="~/Scripts/jquery.tree-multiselect.min.js"></script>
+
+<input id="s_userid" type="text" hidden value="@Session["userId"].ToString()" />
+<input id="s_username" type="text" hidden value="@Session["userName"].ToString()" />
+<input id="s_cityid" type="text" hidden value="@Session["cityId"].ToString()" />
+
+
+<style>
+    label {
+        margin-bottom: 1px;
+        color: #504f4f;
+    }
+
+    div.tree-multiselect > div.selected > div.item {
+        background: #efb84a;
+        color: #010100;
+    }
+
+    div.tree-multiselect div.title {
+        /*background: #454548;*/
+        background: #818182;
+        border: 1px solid #d8d8d8;
+    }
+
+    /*div.tree-multiselect {
+        border: 2px solid #ff4848;
+    }*/
+
+    #city_select > label.error {
+        margin-left: 0;
+    }
+</style>
+
+
+<div class="col-xs-12" style="padding:0px">
+    <div class="bg_header">
+        <h3 class="heading_text">Edit - Portal Users</h3>
+    </div>
+
+    <form id="edit_form" class="bg_body  form-signin">
+
+        <div class="col-sm-12 col-md-10 col-md-offset-1">
+            <fieldset style="margin: 0px 10% 5% 10%;">
+
+                <legend class="edit_legend" style="font-size: small;width:auto">Edit</legend>
+
+                <input id="userid" type="hidden" value="@ViewBag.UserId" />
+
+                <div class="col-xs-12" style="margin-bottom:10px">
+                    <label class="col-xs-12">User Type </label>
+                    <div class="col-xs-12">
+                        @Html.DropDownList("role", ViewBag.UserType as SelectList, new { @class = "form-control", @id = "role" })
+                    </div>
+                </div>
+
+                <div class="col-xs-12 city" style="margin-bottom:10px;">
+                    <label class="col-xs-12">Default City</label>
+                    <div class="col-xs-12">
+                        @*<select id="city" name="city" class=" form-control"></select>*@
+                        @Html.DropDownList("city", ViewBag.DefaultCity as SelectList, new { @class = "form-control", @id = "city" })
+                    </div>
+                </div>
+
+                <div class="col-xs-12 multi_city" style="margin-bottom: 10px; display: none">
+                    <label class="col-xs-12">Other City</label>
+                    <div class="col-xs-12">
+                        <select id="city_select" multiple="multiple" name="city" class="form-control">
+                            @foreach (var item in @Model)
+                            {
+                                if (@item.City_Short_Code == "")
+                                {
+                                    <option value=@item.City_Id data-section="@item.Leopards_Zone">@item.City_Name</option>
+                                }
+                                else
+                                {
+                                    <option value=@item.City_Id data-section="@item.Leopards_Zone" selected="selected">@item.City_Name</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-xs-12" style="margin-bottom:10px">
+                    <label class="col-xs-12"></label>
+                    <div class="col-xs-12">
+                        <button id="save_btn" style="width: 100px" type="button" class="btn btn-primary rg_btn"> Save</button>
+                        <button id="cancel_btn" style="width: 100px;" type="button" class="btn"> Cancel</button>
+                    </div>
+                </div>
+
+                <div style="clear:both"></div>
+            </fieldset>
+        </div>
+        <div style="clear:both"></div>
+
+    </form>
+
+
+    @*<div class="row" style="margin-top:5px">
+            <div class="col-xs-12 ceate_btn">
+                <button id="reg_btn" style="width: 100px" type="button" class="btn btn-primary rg_btn"> Register</button>
+                <button id="cancel_btn" style="width: 100px;" type="button" class="btn"> Cancel</button>
+            </div>
+        </div>*@
+
+</div>
+
+
+
+
+
+<script>
+    $(document).ready(function () {
+
+        var roleid = $("#role option:selected").val();
+        if (roleid == 14) {    //topay client only
+            $('.multi_city').hide();
+            //$('#city').val("");
+        }
+        else if (roleid == "") {
+            //$('#city').val("");
+            //$('#city_select').val("");
+            $('.multi_city').hide();
+        }
+        else {
+            //$('#city').val("");
+            $('.multi_city').show();
+        }
+
+        $("#city_select").treeMultiselect({ searchable: true, collapsible: true, startCollapsed: true, freeze: false });
+
+        debugger
+        var rid = $("#role").val();
+        $("#edit_form").validate({
+            rules: {
+                role: {
+                    required: true
+                },
+                city: {             //for single city - topay client - OR - default city for multi city users
+                    required:true
+                },
+                city_select: {                      //for multi cities
+                    required: function () {
+                        if ($("#role").val() != 14) {
+                            return true;
+                        }
+                        return false;
+                    }
+                }
+
+            },
+
+            ignore: ':hidden:not("#city_select")', //for city_select
+
+            highlight: function (element, error) {
+
+                $(element).addClass("errorClass");
+                $(element).removeClass("validClass");
+                $(element.form).find("label[for=" + element.id + "]")
+                               .addClass(error);
+            },
+            unhighlight: function (element, errorClass) {
+
+                $(element).removeClass("errorClass");
+                $(element).addClass("validClass");
+                $(element.form).find("label[for=" + element.id + "-error]")
+                               .removeClass(errorClass);
+            }
+
+        });
+
+
+        $("#role").change(function () {
+            debugger;
+            var roleid = $("#role option:selected").val();
+
+            if (roleid == 14) {    //topay client only
+                $('.multi_city').hide();
+                //$('#city').val("");
+            }
+            else if (roleid == "") {
+                //$('#city').val("");
+                //$('#city_select').val("");
+                $('.multi_city').hide();
+            }
+            else {
+                //$('#city').val("");
+                $('.multi_city').show();
+            }
+        });
+
+
+        $("#save_btn").click(function () {
+            //if (fieldValidation() == false) {
+            //    return;
+            //}
+            
+            if ($("#edit_form").valid()) {
+
+                $('#processing').modal();
+                debugger;
+                var citylst = [];
+                var userid = $("#userid").val(); //edited user id
+                var s_usrid = $("#s_userid").val(); //current user id
+                var roleid = $("#role option:selected").val();
+
+                //$('#city_select :checked').each(function () {
+                //    citylst.push({
+                //        Role_Id: $("#role option:selected").val(),
+                //        City_Id: $(this).val(),
+                //        User_Id: userid
+                //    });
+                //});
+
+                ////var user = {
+                ////    Userrolecity: citylst
+                ////}
+                
+                if (roleid == 14) {
+                    debugger
+                    //for topay client user & loveline users
+                    var ctid = $('#city option:selected').val();
+                    citylst.push({
+                        Role_Id: $("#role option:selected").val(),
+                        City_Id: ctid,
+                        User_Id: userid
+                    });
+                }
+                else {
+                    debugger
+                    //for other topay users
+                    $('#city_select :checked').each(function () {
+                        citylst.push({
+                            Role_Id: $("#role option:selected").val(),
+                            City_Id: $(this).val(),
+                            User_Id: userid
+                        });
+                    });
+                }
+
+                //var user = JSON.stringify({ 'user': citylst });
+
+                var lst = {                  
+                    userid :userid,
+                    Default_CityId: $('#city option:selected').val(),
+                    Userrolecity: citylst
+                }
+
+                var usr = JSON.stringify({ 'user': lst });
+
+                $.ajax({
+                    type: 'POST',
+                    contentType: 'application/json; charset=utf-8',
+                    url: "@Url.Action("UpdatePortalUsers", "Users")",
+                    data: usr,
+                    success: function (data) {
+                        debugger;
+                        $('#processing').modal("hide");
+                        if (data == true) {
+                            success_modal("Update successfully..!")
+
+                            if (s_usrid == userid) {
+                                //start updating sessions only for current user - BaseController
+                                setTimeout(function () {
+                                    debugger
+                                    var usrname = $("#s_username").val();
+                                    var usrid = $("#s_userid").val();
+
+                                    //var usr = {
+                                    //    userid: usrid,
+                                    //    userName: usrname,
+                                    //    expid: 0,
+                                    //    usertype: 3,
+                                    //    Userrolecity: citylst,
+                                    //}
+                                    //var user = JSON.stringify({ 'user': usr });
+                                    $.ajax({
+                                        type: 'POST',
+                                        contentType: 'application/json; charset=utf-8',
+                                        url: "@Url.Action("UpdateCityIdSession", "Base")",
+                                        data: user,
+                                        success: function (result) {
+                                            debugger;
+                                            $('#processing').modal("hide");
+                                            window.location.href = "@Url.Action("LeopardUsers", "Users")";
+                                        },
+                                        error: function (xhr, status, error) {
+                                            var err = JSON.parse(xhr.responseText);
+                                            error_modal(err);
+                                        }
+                                    });
+                                    //end updating sessions - BaseController
+
+                                }, 500);
+                            }
+                            else {
+                                $('#processing').modal("hide");
+                                setTimeout(function () {
+                                    window.location.href = "@Url.Action("LeopardUsers", "Users")";
+                                }, 500);
+                            }
+                        }
+                        else {
+                            $('#processing').modal("hide");
+                            error_modal("User updation failed..!");
+                        }
+
+                    },
+                    error: function (xhr, status, error) {
+                        $('#processing').modal("hide");
+                        var err = JSON.parse(xhr.responseText);
+                        alert(err.Message);
+                    }
+                });
+            }
+        });
+
+
+        $("#cancel_btn").click(function () {
+
+            //$("#editDiv").hide();
+            //$("#search-btn").show();
+            //$("#mul-btn").show();
+            //$("#maindiv").show();
+            window.location.href = window.location.href
+        });
+
+        ////$("#btn-cancel").click(function () {
+        ////    $('#ed_newpass, #ed_newcnpass, #ed_email').val("");
+        ////    $("#msg span").html("");
+        ////    $('#ed_newpass, #ed_newcnpass, #ed_email').removeClass("validClass");
+        ////    $('#ed_newpass, #ed_newcnpass, #ed_email').addClass("errorClass");
+        ////});
+
+
+
+        ////$("#ed_newcnpass").change(function () {
+        ////    var newpass = $("#ed_newpass").val();
+        ////    var confimPass = $("#ed_newcnpass").val();
+        ////    if (newpass != confimPass) {
+        ////        $("#ed_newcnpass").next("span").html("'New Pass' and 'Confirm New Pass' do not match").addClass("color");
+        ////        return false;
+        ////    }
+        ////    else {
+        ////        $("#ed_newcnpass").next("span").html("").removeClass("color");
+        ////    }
+        ////});
+
+        ////function validateEmail(email) {
+        ////    var valid = /^(([^<>()\[\]\\.,;:\s@@"]+(\.[^<>()\[\]\\.,;:\s@@"]+)*)|(".+"))@@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+        ////    return valid.test(email);
+        ////}
+
+        ////$("#ed_email").change(function () {
+        ////    var email = $("#ed_email").val();
+        ////    if (validateEmail(email)) {
+        ////        $("#ed_email").next("span").remove().removeClass("color");
+        ////    } else {
+        ////        $("#ed_email").next("span").html("Enter valid email address").addClass("color");
+        ////        return false;
+        ////    }
+        ////});
+
+
+        ////function fieldValidation() {
+        ////    if ($("#ed_newpass").val() == '') {
+        ////        $("#ed_newpass").next("span").html("This filed is required").addClass("color");
+        ////        $("#ed_newpass").removeClass("validClass");
+        ////        $("#ed_newpass").addClass("errorClass");
+        ////        return false;
+        ////    }
+        ////    else {
+        ////        $("#ed_newpass").next("span").removeClass("color");
+        ////        $("#ed_newpass").next("span").html("");
+        ////        $("#ed_newpass").removeClass("errorClass");
+        ////        $("#ed_newpass").addClass("validClass");
+        ////    }
+
+        ////    if ($("#ed_newcnpass").val() == '') {
+        ////        $("#ed_newcnpass").next("span").html("This filed is required").addClass("color");
+        ////        $("#ed_newcnpass").removeClass("validClass");
+        ////        $("#ed_newcnpass").addClass("errorClass");
+        ////        return false;
+        ////    }
+        ////    else {
+        ////        $("#ed_newcnpass").next("span").removeClass("color");
+        ////        $("#ed_newcnpass").next("span").html("");
+        ////        $("#ed_newcnpass").removeClass("errorClass");
+        ////        $("#ed_newcnpass").addClass("validClass");
+        ////    }
+
+        ////}
+
+
+        ////$("#ed_newpass").change(function () {
+        ////    var expName = $("#exp_name").val();
+
+        ////    if (expName == true) {
+        ////        $('#exp_name').next('span').html('Express name already exist').addClass("color");
+        ////        $('#exp_name').addClass("errorClass");
+        ////        $('#exp_name').removeClass("validClass");
+        ////        $("#expsave_btn").prop("disabled", true);
+        ////        return false;
+        ////    }
+        ////    else {
+        ////        $('#exp_name').next('span').html('').removeClass("color");
+        ////        $('#exp_name').removeClass("errorClass");
+        ////        $('#exp_name').addClass("validClass");
+        ////        $("#expsave_btn").prop("disabled", false);
+        ////    }
+
+        ////});
+
+
+
+
+    });
+
+</script>

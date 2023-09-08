@@ -1,0 +1,281 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Pouch</title>
+
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/css/font-awesome.min.css" rel="stylesheet" />
+    
+    <link href="~/Content/CustomStyle.css" rel="stylesheet" />
+
+    <script src="~/Scripts/jquery-1.12.4.min.js"></script>
+    <script src="~/Scripts/bootstrap.js"></script>
+</head>
+<body>
+    <div class="modal fade" id="modalpuchform" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document" >
+            <div class="modal-content" style="background-color: lightgray; ">
+                <div class="modal-header text-center" style="background-color:orange">
+                    <h4 class=" modal-title w-100 font-weight-bold">Pouch</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+
+                <fieldset style="padding: 10px; margin:10px;">
+                    <legend class="edit_legend"> Pouch Info</legend>
+                    <div class="edt_form">
+
+                        <div class="row" style="text-align:center">
+
+                            <div class="col-sm-12 col-md-4" style="margin-bottom:10px;">
+                                <div class="form-group">
+                                    <label class="col-sm-4 col-md-4 control-label" for="brcode" style="padding-left: 0px; margin-top: 5px; text-align: right">Consignee</label>
+                                    <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                                        <input id="consignee" name="consignee" type="text" maxlength="12" class="form-control input-sm" style="text-transform: uppercase;" />
+                                    </div>
+                                    <span></span>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-4" style="margin-bottom:10px;">
+                                <div class="form-group">
+                                    <label class="col-sm-4 col-md-3 control-label" for="brname" style="padding-left: 0px; margin-top: 5px; text-align: right">Depart</label>
+                                    <div class="col-sm-8 col-md-9" style="margin-left:0; padding:0px;">
+                                        <input id="depart" name="depart" type="text" maxlength="100" class="form-control input-sm" style="text-transform: uppercase;" />
+                                    </div>
+                                    <span></span>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-4" style="margin-bottom:10px;">
+
+                                <div class="form-group">
+                                    <label class="col-sm-4 col-md-2 control-label" for="bradd" style="padding-left: 0px; margin-top: 5px; text-align: right">Ref#</label>
+                                    <div class="col-sm-6 col-md-8" style="margin-left:0; padding:0px;">
+                                        <input id="ref" name="ref" type="text" maxlength="250" class="form-control input-sm " style="text-transform: uppercase;" />
+                                    </div>
+
+
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div id="pouchdiv" style="margin:10px;">
+
+
+                    <div class="table-responsive">
+
+
+                        <table id="pouch_tbl" style="color:black; text-align:center" class="table-hover table-striped">
+                            <thead>
+                                <tr id="tr_label">
+                                    @*<th style="text-align: center; min-width:80px">Ser No.</th>*@
+                                    <th style="text-align: left; min-width: 290px; width: 290px; ">Consignee</th>
+                                    <th style="text-align: left; min-width: 290px; width: 290px; ">Department</th>
+                                    <th style="text-align: left; min-width: 290px; width: 290px; ">Reference #</th>
+                                    @*<th style="text-align: center;min-width:60px">Action</th>*@
+                                </tr>
+                            </thead>
+                            <tbody>
+                               
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+
+                <div class="modal-footer d-flex justify-content-center">
+                    <button class="btn btn-default">Login</button>
+                </div>
+            </div>
+            </div>
+        </div>
+   
+
+    <div class="text-center">
+        <a href="" class="btn btn-default btn-rounded mb-4" data-toggle="modal" data-target="#modalpuchform">
+            Launch
+            Modal Login Form
+        </a>
+    </div>
+   
+
+
+   
+
+</body>
+</html>
+<script>
+
+    $(document).ready(function () {
+        var counter = 1;
+        var rowid = 0;
+        var isedit = false;
+        $('#consignee').focus();
+
+        $("#consignee").keypress(function (e) {
+            if (e.which == 13) {
+                debugger;
+                $('#depart').focus();
+            }
+        });
+        $("#depart").keypress(function (e) {
+            if (e.which == 13) {
+                debugger;
+                $('#ref').focus();
+            }
+        });
+
+        $("#ref").keypress(function (e) {
+            if (e.which == 13) {
+                debugger;
+                save();
+            }
+        });
+
+        function save() {
+
+          
+                var obj = {
+                    
+                   // Cn_Number: $('#cn').val().toUpperCase(),
+                    Consignee: $('#consignee').val().toUpperCase(),
+                    Department: $("#depart").val().toUpperCase(),
+                    Reference: $("#ref").val().toUpperCase(),
+                }
+
+                $.ajax({
+                    type: 'POST',
+                    contentType: 'application/json; charset=utf-8',
+                    url: '@Url.Action("SavePouch", "BankBookingWithout")',
+                    data: JSON.stringify(obj),
+                    success: function (data) {
+                        debugger;
+
+                        if (data == true) {
+                            
+                            filltable(obj);
+                            clearControls();
+                            //clearControls();
+                            //isedit = false;
+                            //$('#cn').val(bar + next_cn);
+
+                            //success_modal("Successfully added");
+                            $("#processing").modal("hide");
+
+                            if ($('#brcode').prop('disabled')) {
+                                $('#consignee').focus();
+                            }
+                            else {
+                                $('#brcode').focus();
+                            }
+
+                        }
+                        else {
+                            $("#processing").modal("hide");
+                            error_modal("An error occured..! \n" + data);
+                        }
+
+                    },
+                    error: function (objerr) {
+                        $("#processing").modal("hide");
+                        var err = objerr.responseText;
+                        error_modal(err + "..!");
+                    }
+                });
+            }
+
+        $('#pouch_tbl').on('click', "#edit_tp", function () {
+
+            debugger;
+            var ref = $(this).attr('eid');
+            rowid = $(this).parent().parent().index();
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("getPouchbyRef", "BankBookingWithout")' + '?Reference=' + ref,
+                datatype: 'JSON',
+                async: false,
+                success: function (result) {
+                    debugger;
+                    if (result != "") {
+
+                        
+                        $('#consignee').val(result.Consignee);
+                        $('#depart').val(result.Department);
+                        $("#ref").val(result.Reference),
+                        
+                        
+                        isedit = true;
+
+
+                        //$('#save_btn').focus();
+                    }
+                    else {
+                        alert('Not found');
+                        $('#consignee').focus();
+
+                    }
+
+                },
+                error: function () {
+                    debugger
+
+                    alert('Not found');
+                }
+            });
+            debugger;
+
+            $(this).closest("tr").remove();
+           
+        });
+
+
+
+        function filltable(value) {
+            var tbl_data = $('#pouch_tbl');
+
+            var tr = $("<tr rid=" + counter + "; style='font-size:small'></tr>");
+            $("#counter").text('Counter : ' + counter);
+            tr.append($("<td  style  ='text-align:left;'><a id='edit_tp' style='cursor:pointer;' data-toggle='tooltip' data-placement='top' title='Edit' eid='" + value.Reference + "' min-width: 290px; width: 290px; >" + value.Consignee + "<a/></td><td style  ='text-align:left;min-width: 290px; width: 290px;'>" + value.Department + "</td>" +
+            "</td><td style='text-align:left;min-width: 290px; width: 290px;'>" + value.Reference + "</td>"));
+            tbl_data.prepend(tr);
+            counter++;
+
+
+            if (counter <= 7) {
+                $('#bank_tbl').removeClass("tblStatus");
+                $('#bank_tbl').addClass("tblStatusfull");
+            }
+            else {
+                $('#bank_tbl').removeClass("tblStatusfull");
+                $('#bank_tbl').addClass("tblStatus");
+            }
+
+        }
+
+
+        function clearControls() {
+
+            $('#consignee').val('');
+            $('#depart').val('');
+            $('#ref').val('');
+            $('#consignee').focus();
+        }
+
+    });
+</script>

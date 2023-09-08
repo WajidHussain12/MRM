@@ -1,0 +1,530 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<input id="s_userid" type="text" hidden value="@Session["userId"].ToString()" />
+<input id="s_username" type="text" hidden value="@Session["userName"].ToString()" />
+<input id="s_cityid" type="text" hidden value="@Session["ctid"].ToString()" />
+<input id="s_roleid" type="text" hidden value="@Session["roleid"].ToString()" />
+
+<style>
+    .highlight {
+        background: red;
+    }
+
+    #exp_tbl tr:nth-child(even) {
+        background-color: rgb(217, 217, 217);
+    }
+
+    #exp_tbl tr:nth-child(odd) {
+        background-color: rgb(245, 245, 245);
+    }
+
+    #exp_tbl tr:first-child {
+        background-color: #636262;
+        color: #fff;
+        border: 1px solid #636262;
+    }
+
+    #exp_tbl > th, td {
+        vertical-align: middle;
+    }
+</style>
+
+
+<div class="col-xs-12">
+
+
+    @if (TempData["Msg"] != null)
+    {
+        <div class="alert alert-dismissible alert-warning">
+            <button type="button" class="close" data-dismiss="alert">x</button>
+            <p style="color:#242323;padding:5px">@TempData["Msg"].ToString()</p>
+        </div>
+    }
+
+
+    <div id="search-btn" style="margin:auto auto 3px auto; width:100%;">
+        <div class="row" style="margin-bottom:3px;">
+
+            @*<div class="col-xs-12" style="margin-bottom:1px">
+                    <label style="width:85px; line-height:2; margin-right:3px; float:left" for="filterby">Filter By:</label>
+                    <select style="width: 145px; font-weight: bold; box-shadow: none; float: left; " class="form-control input-sm" id="filterby">
+                        <option style="padding:5px 10px" value="">- Select -</option>
+                        <option style="padding: 5px 10px" value="Station">From City</option>
+                        <option style="padding: 5px 10px" value="Destination">To City</option>
+                    </select>
+
+                    <img class="dropdown_loader" src="~/Content/Images/load.gif" alt="Loading..." style="display:none; width:25px; height:25px;margin-top:3px;margin-left:3px" />
+
+                    <div style="float:left; display:none" class="srch_ct">
+                        <select style="width: 175px; font-weight: bold; box-shadow: none; margin-left: 1px; float: left;" class="form-control input-sm ct" id="filterbyct"></select>
+                    </div>
+                </div>*@
+
+            <div class="col-xs-7">
+                <label style="width:85px; line-height:2; margin-right:3px; float:left" for="srch_input">Search:</label>
+                <div style="float: left;" class="srch_all">
+                    <input id="srch_input" style="width: 145px; box-shadow: none; float: left; " type="text" class="form-control input-sm sch_input" placeholder="" />
+                </div>
+            </div>
+
+            <div class="col-xs-5">
+                <div style="float:right">
+                    <button id="back_btn" style="display: block; height: 30px;margin-left:2px; line-height: 0.1em; width: 78px; float: right;display:none" type="button" class="btn btn-primary">Back</button>
+                    @*<button id="Export" style="float: right; width: 78px; display: block; height: 30px; line-height: 0.1em;display:none" class="btn export_btn" name="Export">Export</button>*@
+                </div>
+            </div>
+
+        </div>
+        <div style="clear:both"></div>
+    </div>
+
+
+    <div id="maindiv">
+        <div id="page-content">
+            <div class="tbl_title">
+                <h3 class="heading_text">Scanned at Main Office</h3>
+            </div>
+            <div class="table-responsive">
+                <table id="exp_tbl" style="color:black; text-align:center" class="table table-hover table-striped">
+                    <tr id="tr_label">
+                        <th style="text-align: center;">Ser No.</th>
+                        <th style="text-align: center;">Mother AWB</th>
+                        <th style="text-align: center;">CN Number</th>
+                        <th style="text-align: center;">Pieces</th>
+                        <th style="text-align: left; max-width: 120px; word-spacing: normal;">Remarks</th>
+                        <th style="text-align: left;">Reason</th>
+                        <th style="text-align: center;">Activity</th>
+                        <th style="text-align: center; max-width: 70px; word-spacing: normal;">Action</th>
+                    </tr>
+                </table>
+            </div>
+
+            @*<div id="loading" class="loading" style="width:10%; margin-left:auto; margin-right:auto;">
+                    <img src="~/Content/Images/load.gif" alt="Loading..." class="load_gif" />
+                </div>*@
+
+            @*<div style="margin-top:15px;">
+                <button id="back_btn" style="width:100px;color:black; display:none; float:right" type="button" class="btn btn-primary">Back</button>
+                <button id="Export" style="float: right; display: none; width: 120px; margin-right:3px" class="btn btn-success" name="Export">Export to Excel</button>
+                </div>*@
+            <ul id="pagination-demo" class="pagination-sm pag"></ul>
+        </div>
+    </div>
+
+    <div id="loading" class="loading" style="width:10%; margin-left:auto; margin-right:auto;">
+        <img src="~/Content/Images/load.gif" alt="Loading..." class="load_gif" />
+    </div>
+
+    <div id="editDiv">
+    </div>
+
+    <!-- Confirmation Modal Start-->
+    <div class="modal fade" id="cnfm_modal">
+        <div class="modal-dialog" style="width:400px">
+            <div class="modal-content" style="border-radius:0px">
+                <div class="modal-header" style="background-color: #F5BC4A; padding: 8px; ">
+                    <button type="button" style="margin:4px" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h4 class="modal-title cnf_heading" style="text-align: center; font-size: large; color: #5b5743; font-weight: bold;"></h4>
+                </div>
+                <div class="modal-body" style="padding:30px">
+                    <p class="cnf_body" style="color: #636262; font-size: initial;">
+
+                    </p>
+                </div>
+                <div class="modal-footer" style="padding:11px 17px;border-top:none">
+                    <button type="button" class="btn" data-dismiss="modal" style="width:65px; color:#242323">No</button>
+                    <button id="ok_btn" type="button" class="btn" style="color: #5b5743; background-color: #F5BC4A; border: 1px solid #5b5743; width: 65px; ">Yes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function () {
+
+        setTimeout(function () {
+            $('div.alert').fadeOut('fast');
+        }, 4000);
+
+        var page = 1;
+        var pageSize = 50;
+        var visible = 5;
+        var start = 1;
+        var end;
+
+        $('body').tooltip({
+            selector: '[data-toggle=tooltip]'
+        });
+
+        var roleid = $("#s_roleid").val();
+
+        $('.loading').show();
+        debugger;
+        var count;
+        var totalRows;
+        var rowlength;
+        var tbl_data = $('#exp_tbl');
+
+        var ft;
+        var sh;
+        var srch;
+        var srchBy;
+        var filtr;
+        var filterby;
+
+        var page = 1;
+        var pageSize = 50;
+        var visible = 5;
+        var start = 1;
+        var end;
+
+        debugger
+        FilterSearchResults();
+        srch = $("#srch_input").val().trim();
+
+        loadData(filtr, filterby, srch);
+
+        function loadData(filtr, filterby, srch) {
+            debugger
+            $.ajax({
+                type: 'Get',
+                url: '@Url.Action("filterSearchScannedCN", "International")',
+                data: {
+                    filter: filtr,
+                    filter_by: filterby,
+                    search: srch,
+                    type:"office"
+                },
+                success: function (data) {
+                    debugger
+                    rowlength = data.length;
+                    totalRows = data;
+                    if (rowlength > 0) {
+                        //var page = 1;
+                        //var pageSize = 50;
+                        var number_of_pages = Math.ceil(rowlength / pageSize);
+                        if ($('.pag').data("twbs-pagination")) {
+                            $('.pag').twbsPagination('destroy');
+                        }
+                        $('#pagination-demo').twbsPagination({
+                            totalPages: number_of_pages,
+                            visiblePages: visible,
+                            startPage: 1,
+                            onPageClick: function (event, page) {
+                                debugger
+                                showData(totalRows, page);
+                            }
+                        });
+
+                        $("#back_btn").hide();
+                        $('#Export').show();
+                    }
+                    else {
+                        $('#processing').modal("hide");
+                        $("#exp_tbl tr:not(:first)").remove();
+                        if ($('.pag').data("twbs-pagination")) {
+                            $('.pag').twbsPagination('destroy');
+                        }
+                        $('.loading').hide();
+                        var tr = $("<tr></tr>");
+                        tr.append($("<td colspan = 8  class='no_record_found'>No Record Found.. !</td>"));
+                        tbl_data.append(tr);
+
+                        $('.loading').hide();
+                        $("#back_btn").hide();
+                        $('#Export').hide();
+
+                        info_modal("Record not found..!");
+                    }
+                },
+                error: function (objerr) {
+                    $('#processing').modal("hide");
+
+                    //if (objerr.status != 0) {
+                    //    $("#error-dialog p").text(objerr.status + " " + objerr.statusText);
+                    //    $("#error-dialog").dialog({ title: " Error" });
+                    //    LogError(objerr.status, objerr.statusText, objerr.responseText, "Double Chance on Home page when Double Chance Tab is clicked.", urlLocation + "/Events/EventDoubleChance");
+                    //}
+                    error_modal("An error occured..!\n" + objerr.status + " " + objerr.statusText + "\n" + urlLocation + "");
+                }
+            });
+        }
+
+        function showData(totalRows, page) {
+            debugger;
+            var start = (pageSize * page) - pageSize;
+            end = start + pageSize;
+            var tblRows_per_page = totalRows.slice(start, end);
+            count = start + 1;
+            var tr;
+            var tbl_data = $('#exp_tbl');
+            $("#exp_tbl tr:not(:first)").remove();
+                $.each(tblRows_per_page, function (i, value) {
+                    var tr = $("<tr id='" + value.cn_number + "'  class='detail_tr' cn='" + value.cn_number + "'  mawb='" + value.mawb + "'></tr>");
+                    tr.append($("<td>" + count + ". </td><td  style  ='text-align:center'>" + value.mawb + "</td><td style  ='text-align:center;'>" + value.cn_number + "</td><td  style='text-align:center'>" + value.pieces + "</td><td style='text-align:left;max-width:150px;word-spacing: normal;'>" + value.remarks + "</td><td style='text-align:left;max-width:150px;word-spacing: normal;'>" + value.reason + "</td><td style='text-align:center'>" + value.date_created + " </td> " +
+                                           "<td  style='text-decoration:none;cursor:pointer; text-align: center'> <a  style='text-decoration:none;display:none;margin-left:2px; cursor:pointer;' id='status' data-toggle='tooltip' data-placement='top' title='Status' class='glyphicon glyphicon-time status_" + value.cn_number + "' cn='" + value.cn_number + "' mawb='" + value.mawb + "'><a/> <a  style='text-decoration:none;display:none;margin-left:2px; cursor:pointer;' id='deliver' data-toggle='tooltip' data-placement='top' title='Deliver to Main office' class='glyphicon glyphicon-ok deliver_" + value.cn_number + "' cn='" + value.cn_number + "' rmk='" + value.remarks + "' mawb='" + value.mawb + "' pcs='" + value.pieces + "'><a/></td>"));
+
+                    tbl_data.append(tr);
+                    count++;
+                    debugger
+                    $("a.status_" + value.cn_number).show();
+
+                    //var ctid = $("#s_cityid").val();
+
+                    $('.loading').hide();
+                });
+
+                $('.loading').hide();
+                $('#Export').show();
+                $('#processing').modal("hide");
+
+    }
+
+
+
+
+        function FilterSearchResults() {
+            ft = $("#filterby option:selected").val();
+            if (ft == "Station") {
+                filtr = "req_fromcity";
+                filterby = $(".ct option:selected").val();
+            }
+            else if (ft == "Destination") {
+                filtr = "req_tocity";
+                filterby = $(".ct option:selected").val();
+            }
+            else {
+                filtr = ""
+                filterby = "";
+            }
+
+            //// Search
+            //sh = $("#searchby option:selected").val();
+            //if (sh == "CN") {
+            //    srch = "CN_NUMBER";
+            //    srchBy = $("#srch_input").val();
+            //}
+            //else if (sh == "BookDate") {
+            //    srch = "Book_date";
+            //    srchBy = $("#srch_input").val();
+            //}
+            //else if (sh == "BookType") {
+            //    srch = "book_type_code";
+            //    srchBy = $(".bktyp option:selected").val();
+            //}
+            //else {
+            //    srch = "";
+            //    srchBy = "";
+            //}
+        }
+
+
+        /*********   Filter By   **************/
+        $('#filterby').change(function () {
+            $("#filter").prop("disabled", false);
+            debugger;
+            ft = $('#filterby option:selected').val();
+            if (ft == "") {
+                $(".filterbyct  option:selected").val("");
+                $("#srch_input").val("");
+                $(".srch_ct").hide();
+                window.location.href = window.location.href
+            }
+            else if (ft == "Station") {
+                $(".filterbyct  option:selected").val("");
+                $("#srch_input").val("");
+                $(".srch_ct").hide();
+                getCts();
+            }
+            else if (ft == "Destination") {                //for non-admin
+                debugger;
+                $(".filterbyct  option:selected").val("");
+                $("#srch_input").val("");
+                $(".srch_ct").hide();
+                getCts();
+            }
+        });
+
+
+
+
+        /**** Search ****/
+        $(".sch_input").change(function () {
+            //$("#search_ct").click(function () {
+            srch = $("#srch_input").val().trim();
+            FilterSearchResults();
+
+            loadData(filtr, filterby, srch);
+
+        });
+
+
+
+
+        /**** Update Status ****/
+        $('#exp_tbl').on('click', "#status", function () {
+            debugger;
+            var m_awb = $(this).attr("mawb");
+            var cn_num = $(this).attr("cn");
+            var pcs = $(this).attr("pcs");
+            var modifyby = $("#s_userid").val();
+
+            $('#maindiv').hide();
+            $('.loading').show();
+            $.ajax({
+                type: 'Get',
+                url: "@Url.Action("PendingOffice","International")",
+                data: {
+                    mawb:m_awb,
+                    cn: cn_num,
+                    modify_by: modifyby
+                },
+                success: function (result) {
+                    debugger;
+                    if (result == "UnAuthorized") {
+                        $("#processing").modal("hide");
+                        $('.loading').hide();
+
+                        $("#Export").hide();
+                        $("#search-btn").hide();
+                        $("#mul-btn").hide();
+                        $('#maindiv').hide();
+                        $('#editDiv').html('');
+                        $('#editDiv').html("<div style='text-align:center;'> " +
+                                                         "<h4 style='background-color: #cacaca;color: #3d3d3d;margin:10px 10px 0px 10px;padding:5px;font-weight:600'>Access Denied</h4> " +
+                                                         "<h4 style ='height:350px;background-color: rgba(255, 255, 255, 0.69);margin:0px 10px 0px 10px;padding:40px;'>You are not authorized to access this page..!</h3> </div>");
+                        $('#editDiv').show();
+                    }
+                    else {
+                        $("#processing").modal("hide");
+                        $('.loading').hide();
+
+                        $("#Export").hide();
+                        $("#search-btn").hide();
+                        $("#mul-btn").hide();
+                        $('#maindiv').hide();
+                        $('#editDiv').html('');
+                        $('#editDiv').html(result);
+                        $('#editDiv').show();
+                    }
+                },
+                error: function (objerr) {
+                    var err = objerr.responseText;
+                    //$('#msgModal .modal-body').html("<img src='/Content/Images/error.png' class = 'icon_img' /><span class = 'error_img'>An error occured...!</span>");
+                    //$('#msgModal').modal();
+                    $("#processing").modal("hide");
+                    error_modal("An error occured..!");
+                }
+            });
+
+        });
+
+
+
+        @*//Delivered to Main Ofice
+        $('#exp_tbl').on('click', "#deliver", function () {
+            debugger;
+
+            var m_awb = $(this).attr("mawb");
+            var cn_num = $(this).attr("cn");
+            var pcs = $(this).attr("pcs");
+            var rmk = $(this).attr("rmk");
+
+            var title = "Delivered";
+            var body = "Are you sure you want to change this to delivered..?"
+
+            confirmDialog(m_awb, cn_num,pcs,rmk, "deliver", title, body)
+
+            });
+
+        function confirmDialog(m_awb, cn_num, pcs, rmk, url, title, body) {
+            debugger;
+
+            var usrid = $("#s_userid").val();
+
+            $("h4.cnf_heading").html(title);
+            $("p.cnf_body").html(body);
+
+            $('#cnfm_modal').modal({ backdrop: 'static', keyboard: false }).one('click', '#ok_btn', function (e) {
+                debugger;
+                $("#cnfm_modal").modal('hide');
+                $("#processing").modal("show");
+                // var location = "/Topay/DeleteRequest";
+                //show loading
+                $("#Export").hide();
+                var location = "";
+
+                if (url == "deliver") {
+                    location = "@Url.Action("", "")";
+                }
+
+                $.ajax({
+                    type: 'Get',
+                    url: location,
+                    data: {
+                        mawb: m_awb,
+                        cn_number: cn_num,
+                        pieces: pcs,
+                        remarks: rmk,
+                        reason: "",
+                        created_by: usrid
+                    },
+                    success: function (result) {
+                        debugger
+                        if (result == "UnAuthorized") {
+                            $("#processing").modal("hide");
+                            $('.loading').hide();
+
+                            $("#Export").hide();
+                            $("#search-btn").hide();
+                            $("#mul-btn").hide();
+                            $('#maindiv').hide();
+                            $('#editDiv').html('');
+                            $('#editDiv').html("<div style='text-align:center;'> " +
+                                                             "<h4 style='background-color: #cacaca;color: #3d3d3d;margin:10px 10px 0px 10px;padding:5px;font-weight:600'>Access Denied</h4> " +
+                                                             "<h4 style ='height:350px;background-color: rgba(255, 255, 255, 0.69);margin:0px 10px 0px 10px;padding:40px;'>You are not authorized to access this page..!</h3> </div>");
+                            $('#editDiv').show();
+                        }
+                        else {
+                            $("#processing").modal("hide");
+                            $('.loading').hide();
+
+                            setTimeout(function () {
+                                $('#processing').modal("hide");
+                                window.location.href = "@Url.Action("AirportScanned", "International")";
+                            }, 500);
+                        }
+
+                        $('#exp_tbl tr#' + cn).hide();
+                    },
+                    error: function (objerr) {
+                        $("#processing").modal("hide");
+                        $('.loading').hide();
+                        $("#Export").hide();
+                        $("#search-btn").hide();
+                        $("#mul-btn").hide();
+                        $('#maindiv').hide();
+                        $('#editDiv').html('');
+                        $('#editDiv').html("<div style='text-align:center;'> " +
+                                                         "<h4 style='background-color: #cacaca;color: #3d3d3d;margin:10px 10px 0px 10px;padding:5px;font-weight:600'>Error</h4> " +
+                                                         "<h4 style ='height:350px;background-color: rgba(255, 255, 255, 0.69);margin:0px 10px 0px 10px;padding:40px;'>An error occured..!</h3> </div>");
+                        $('#editDiv').show();
+                        error_modal(err.responseText);
+                        var err = objerr.responseText;
+                        error_modal("An error occured..!\n\n Url: " + location + "\n Status: " + status + "\n Message: " + msg);
+                    }
+                });
+            });
+        }*@
+
+
+
+
+    });
+
+
+</script>

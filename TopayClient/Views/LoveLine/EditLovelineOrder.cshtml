@@ -1,0 +1,590 @@
+﻿@model DAL.LoveLine
+@{
+    Layout = null;
+}
+
+<input id="s_userid" type="text" hidden value="@Session["userId"].ToString()" />
+<input id="s_username" type="text" hidden value="@Session["userName"].ToString()" />
+<input id="s_cityid" type="text" hidden value="@Session["ctid"].ToString()" />
+
+
+<style>
+    /*product tree*/
+    /*.item > label {
+        font-size: 12px;
+        font-weight: bold;
+        padding: 0px;
+        text-align: left;
+    }*/
+
+    div.tree-multiselect > div.selected > div.item {
+        background: #efb84a;
+        color: #010100;
+    }
+
+    div.tree-multiselect .auxiliary input.search {
+        color: #555555;
+    }
+
+    div.tree-multiselect div.title {
+        /*background: #454548;*/
+        background: #818182;
+        border: 1px solid #d8d8d8;
+    }
+
+    /*div.tree-multiselect {
+        border: 2px solid #ff4848;
+    }*/
+
+    .bk_detail {
+        /*color: #fff;*/
+        background-color: #f9f9f9;
+        padding: 2px 5px;
+        border-radius: 2px;
+        /*display: block;*/
+        overflow: auto;
+        /*width: 215px;*/
+        min-height: 25px;
+        font-size: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+
+    #product > label.error {
+        margin-left: 0;
+    }
+    /*product tree end*/
+
+
+    /*label {
+        margin-bottom: 1px;
+        color: #504f4f;
+        padding-top: 8px;
+        text-align: right;
+    }*/
+
+        label.error {
+            color: #f96262;
+            font-size: small;
+            border: none;
+            padding-top: 3px;
+            padding-bottom: 3px;
+        }
+
+    .no_margin_padding {
+        margin-left: 0px;
+        margin-right: 0px;
+        padding-left: 0px;
+        padding-right: 0px;
+    }
+</style>
+
+
+
+<div class="col-xs-12">
+
+    @if (TempData["Msg"] != null)
+    {
+        <div class="alert alert-dismissible alert-warning">
+            <button type="button" class="close" data-dismiss="alert">x</button>
+            <p style="color:#242323;padding:5px">@TempData["Msg"].ToString()</p>
+        </div>
+    }
+
+
+    <div class="bg_header">
+        <h2 class="heading_text">Edit LoveLine Order</h2>
+    </div>
+
+   
+
+    <form id="order_from" class="ed_body">
+
+        <!-- Shipper fieldset -->
+        <fieldset style="padding: 0px 15px">
+            <legend class="edit_legend"> Shipper Info</legend>
+            <div class="edt_form">
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-4" style="margin-bottom:15px;">
+                        <label style="margin-left:0; padding-left:0px">Shipper Name: </label>
+                        <input id="shp_name" name="shp_name" type="text" value="@Model.shipper_name" class="form-control input-sm bk_detail" />
+                        <span></span>
+                    </div>
+
+                    <div class="col-sm-12 col-md-4" style="margin-bottom:15px;">
+                        <label style="margin-left:0; padding-left:0px">Shipper Mobile: </label>
+                        <input id="shp_phn" name="shp_phn" type="text" maxlength="11" value="@Model.shipper_contact_no" class="form-control input-sm bk_detail" />
+                        <span></span>
+                    </div>
+
+                    <div class="col-sm-12 col-md-4" style="margin-bottom:15px;">
+                        <label style="margin-left:0; padding-left:0px">Address From: </label>
+                        <textarea id="shp_addrs" name="shp_addrs" class="form-control input-sm bk_detail" rows="3">@Model.shipper_address</textarea>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+
+        <!-- Consignee fieldset -->
+        <fieldset style="padding: 0px 15px">
+            <legend class="edit_legend"> Consingee Info</legend>
+            <div class="edt_form">
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-4" style="margin-bottom:15px;">
+                        <label style="margin-left:0; padding-left:0px">Name To: </label>
+                        <input id="cnsg_name" name="cnsg_name" type="text" value="@Model.consignee_name" class="form-control input-sm bk_detail" />
+                        <span></span>
+                    </div>
+
+                    <div class="col-sm-12 col-md-4" style="margin-bottom:15px;">
+                        <label style="margin-left:0; padding-left:0px">Mobile To: </label>
+                        <input id="cnsg_phn" name="cnsg_phn" type="text" maxlength="11" value="@Model.consignee_contact_no" class="form-control input-sm bk_detail" />
+                        <span></span>
+                    </div>
+
+                    <div class="col-sm-12 col-md-4" style="margin-bottom:15px;">
+                        <label style="margin-left:0; padding-left:0px">Address To: </label>
+                        <textarea id="cnsg_adds" name="cnsg_adds" class="form-control input-sm bk_detail" rows="3">@Model.consignee_address</textarea>
+                        <span></span>
+                    </div>
+                </div>
+
+            </div>
+        </fieldset>
+
+        <!---Shipment Info-->
+        <fieldset style="padding: 0px 15px">
+            <legend class="edit_legend"> Shipment Info</legend>
+
+            <div class="edt_form">
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-4" style="margin-bottom:15px;">
+                        <label style="margin-left:0; padding-left:0px">CN Number: </label>
+                        <input id="cn" name="cn" type="text" class="form-control input-sm bk_detail" value="@Model.cn_number" style="background-color: #818182; color: #fff" disabled />
+                        <span></span>
+                    </div>
+
+                    <div class="col-sm-12 col-md-4" style="margin-bottom:15px;">
+                        <label style="margin-left:0; padding-left:0px">Booking Date: </label>
+                        <input id="bkdate" type="text" class="form-control input-sm bk_detail" value="@Model.booking_date" style="background-color: #818182; color: #fff" disabled readonly />
+                    </div>
+
+                    <div class="col-sm-12 col-md-4" style="margin-bottom:15px;">
+                        <label style="margin-left:0; padding-left:0px">Delivery Date: </label>
+                        @*<div class="input-group date" id="datepicker" data-provide="datepicker" data-date-format="yyyy-mm-dd">
+                                <input type="text" class="form-control input-sm bk_detail" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date" name="start" required>
+                                <span class="input-group-addon input-sm"><i class="glyphicon glyphicon-th"></i></span>
+                            </div>*@
+                        <input type="text" class="form-control input-sm bk_detail" value="@Model.delivery_date" id="date" name="start" required>
+                        <span></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-4" style="margin-bottom:15px;">
+                        <label style="margin-left:0; padding-left:0px">Origin: </label>
+                        @*<select id="station" name="station" class="form-control input-sm bk_detail station" style="background-color: #818182; color: #fff" disabled></select>*@
+                        @Html.DropDownList("station", (IEnumerable<SelectListItem>)ViewBag.Origin, new { @class = "form-control", @id = "station", @disabled = "disabled" })
+                        <span></span>
+                    </div>
+
+                    <div class="col-sm-12 col-md-4" style="margin-bottom:15px;">
+                        <label style="margin-left:0; padding-left:0px">Destination: </label>
+                        @*<select id="destination" name="destination" class="form-control input-sm bk_detail destination"></select>*@
+                        @Html.DropDownList("destination", (IEnumerable<SelectListItem>)ViewBag.Dest, new { @class = "form-control", @id = "destination" })
+                        <span></span>
+                    </div>
+
+                    <div class="col-sm-12 col-md-4" style="margin-bottom:15px;">
+                        <label style="margin-left:0; padding-left:0px">Book Code: </label>
+                        <input id="bk_code" name="bk_code" type="text" class="form-control input-sm bk_detail" value="@Model.booking_code" style="background-color: #818182; color: #fff" disabled readonly />
+                        <span></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    
+                    @*<div class="col-sm-12 col-md-4" style="margin-bottom:15px;">
+                        <label style="margin-left:0; padding-left:0px">Reasons: </label>
+                        @Html.DropDownList("reasons", (IEnumerable<SelectListItem>)ViewBag.Reason, new { @class = "form-control", @id = "reasons" })
+                        <span></span>
+                    </div>*@
+
+                    <input id="status" name="status" type="hidden" class="form-control input-sm bk_detail" value="@Model.status" style="background-color: #818182; color: #fff" disabled readonly />
+
+                    <input id="reason" name="reason" type="hidden" class="form-control input-sm bk_detail" value="@Model.reason" style="background-color: #818182; color: #fff" disabled readonly />
+
+                    <div class="col-sm-12 col-md-4" style="margin-bottom:15px;">
+                        <label style="margin-left:0; padding-left:0px">Special Instruction:  </label>
+                        <textarea id="spc_inst" name="spc_inst" class="form-control input-sm bk_detail" rows="3">@Model.special_instruction</textarea>
+                        <span></span>
+                    </div>
+
+                    <div class="col-sm-12 col-md-4" style="margin-bottom:15px;">
+                        <label style="margin-left:0; padding-left:0px">Message: </label>
+                        <textarea id="msg" name="msg" class="form-control input-sm bk_detail" rows="3">@Model.message</textarea>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+
+
+        <!-- Products -->
+        <fieldset style="padding: 0px 15px">
+            <legend class="edit_legend"> Products</legend>
+            <div class="edt_form">
+
+                <div class="row">
+                    <div class="col-sm-12" style="margin-bottom:15px;">
+                        <label style="margin-left:0; padding-left:0px">Select Products: </label>
+                        <select id="product" name="product" multiple="multiple" class="form-control input-sm bk_detail product">                 
+                            @if (ViewBag.Products != null)
+                            {
+                                foreach (var item in (List<DAL.Product>)ViewBag.Products)
+                                {
+                                    if (@item.cn_number == "")
+                                    {
+                                        <option value=@item.product_code data-section="@item.category" p_name="@item.product_name">@item.product_name (@item.product_code)</option>
+                                    }
+                                    else
+                                    {
+                                        <option value=@item.product_code data-section="@item.category" selected="selected" p_name="@item.product_name">@item.product_name (@item.product_code)</option>
+                                    }
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+        </fieldset>
+
+        <div style="margin-top:15px;">
+            <button id="save_btn" style="width:100px;" type="button" class="btn btn-primary"> Save</button>
+            <button id="cancel_btn" style="width: 100px; color: black; border: 1px solid #5b5743;" type="button" class="btn"> Cancel</button>
+        </div>
+
+    </form>
+
+
+</div>
+
+
+
+<script>
+    $(document).ready(function () {
+
+        $("#product").treeMultiselect({ searchable: true, collapsible: true, startCollapsed: true, freeze: false });
+
+        //$("#processing").modal("hide");
+        //getCities();
+
+        $("#order_from").validate({
+            rules: {
+                shp_name: {
+                    required: true,
+                },
+                shp_addrs: {
+                    required: true,
+                },
+                shp_phn: {
+                    required: true,
+                },
+                cnsg_name: {
+                    required: true,
+                },
+                cnsg_adds: {
+                    required: true
+                },
+                cnsg_phn: {
+                    required: true,
+                },
+                station: {
+                    required: true
+                },
+                destination: {
+                    required: true
+                },
+                msg: {
+                    required: true
+                },
+                product: {
+                    required: true
+                },
+            },
+
+            ignore: ':hidden:not("#product")', //for product
+      
+
+            highlight: function (element, error) {
+
+                $(element).addClass("errorClass");
+                $(element).removeClass("validClass");
+                $(element.form).find("label[for=" + element.id + "]")
+                               .addClass(error);
+            },
+            unhighlight: function (element, errorClass) {
+
+                $(element).removeClass("errorClass");
+                $(element).addClass("validClass");
+                $(element.form).find("label[for=" + element.id + "-error]")
+                               .removeClass(errorClass);
+            }
+
+
+        });
+
+        $('#date').datepicker({
+            startDate: '0d', //previous 3 days
+            //endDate: '+0d', //disale future dates
+            format: "yyyy-mm-dd",
+            calendarWeeks: true,
+            autoclose: true,
+            todayHighlight: true,
+            toggleActive: true
+        });
+
+
+        //Select Product by code
+        $("#p_code").change(function () {
+            debugger
+            var pcode = $(this).val();
+            if (pcode != "") {
+                $('.product').val(pcode);
+            }
+        });
+
+
+
+        $("#save_btn").click(function () {
+            //if (fieldValidation() == false) {
+            //    return;
+            //}
+            debugger
+            var prodList = [];
+
+            $('#product :checked').each(function () {
+                debugger
+                var pcode = $(this).val();
+                prodList.push({
+                    cn_number: $("#cn").val(),
+                    product_code: $(this).val(),
+                    product_name: $(this).attr("p_name").trim(),
+                    category: $(this).attr("data-section").trim(),
+                    delivery_date: $("#date").val(),
+                    user_id: $("#s_userid").val()
+                });
+            });
+
+            if ($("#order_from").valid()) {
+                debugger;
+                $("#processing").modal();
+                var cnum = $('#cn').val().toUpperCase();
+                var pCode = $('#product option:selected').val();
+                var prod = $('#product option:selected').text().trim();
+                var shpName = $('#shp_name').val();
+                var shpAdrs = $('#shp_addrs').val();
+                var shpPhn = $('#shp_phn').val();
+                var cnsgName = $('#cnsg_name').val();
+                var congsAdds = $('#cnsg_adds').val();
+                var consgPhn = $('#cnsg_phn').val();
+                var origin_id = $('#station option:selected').val();
+                var dest_id = $('#destination option:selected').val();
+                var bkCode = $('#bk_code').val();
+                var dte = $("#date").val();
+                var sts = $("#status").val();
+                var reasn = $("#reason").val();
+                var mesg = $("#msg").val();
+                var spcInst = $("#spc_inst").val();
+                var usrid = $("#s_userid").val();
+                var usrName = $("#s_username").val();
+                var prod_list = prodList;
+                
+
+                var prod_order = {
+                    cn_number: cnum,
+                    shipper_name: shpName,
+                    shipper_address: shpAdrs,
+                    shipper_contact_no: shpPhn,
+                    consignee_name: cnsgName,
+                    consignee_address: congsAdds,
+                    consignee_contact_no: consgPhn,
+                    origin_city_id: origin_id,
+                    destination_city_id: dest_id,
+                    booking_code: bkCode,
+                    delivery_date: dte,
+                    reason:reasn,
+                    message: mesg,
+                    special_instruction: spcInst,
+                    products: prod_list,
+                    user_id: usrid,
+                    status: sts
+                }
+
+                var order = JSON.stringify({ 'order': prod_order });
+
+                $.ajax({
+                    type: 'POST',
+                    contentType: 'application/json; charset=utf-8',
+                    url: '@Url.Action("UpdateLovelineOrder", "LoveLine")',
+                    data: order,
+                    success: function (data) {
+                        debugger;
+                        $("#processing").modal("hide");
+                        if (data == true) {
+                            $('#shp_name').val("");
+                            $('#shp_phn').val("");
+                            $('#shp_addrs').val("");
+                            $('#cnsg_name').val("");
+                            $('#cnsg_phn').val("");
+                            $("#cnsg_adds").val("");
+                            $("#station").val("");
+                            $("#destination").val("");
+                            $("#bk_code").val("");
+                            $("#spc_inst").val("");
+                            $("#msg").val("");
+                            //getReport($("#cn").val());
+                            success_modal("Successfully added");
+
+                            setTimeout(function () {
+                                $('#processing').modal("hide");
+                                window.location.href = "@Url.Action("OrderList", "LoveLine")";
+                            }, 500);
+
+                        }
+                        else {
+                            $("#processing").modal("hide");
+                            error_modal("An error occured..! \n" + data);
+                        }
+
+                    },
+                    error: function (objerr) {
+                        $("#processing").modal("hide");
+                        var err = objerr.responseText;
+                        error_modal(err + "..!");
+                    }
+                });
+            }
+
+        });
+
+
+        function getReport(cn) {
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("LovelineOrderReport", "LoveLine")',
+                data: { cn_num: cn },
+                success: function (data) {
+                    debugger;
+                },
+                error: function (err) {
+                    debugger;
+
+                }
+            });
+        }
+
+
+        @*//for Products
+        function getProducts() {
+            var ctid = $("#s_cityid").val();
+            //var ct_Id = $(".ct option:selected").val();
+            //$(".dropdown_loader").show();
+            debugger;
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("getProducts","LoveLine")",
+                dataType: 'json',
+                success: function (data) {
+                    debugger;
+
+                    $('.product').empty();
+                    var prod = $('.product');
+
+                    prod.append($("<option  style='padding: 5px 10px'>")
+                         .attr("value", "")
+                        .text("- Select Product -"));
+
+                    $.each(data, function (i, value) {
+                        prod.append($("<option  style='padding: 5px 10px'>")
+                                       .attr("value", value.product_code)
+                                       .text(value.product_name));
+                    });
+                    debugger
+                   // getCities();
+                },
+                error: function () {
+                    debugger
+                    $(".dropdown_loader").hide();
+                    $("#processing").modal("hide");
+                    info_modal("No city found..!");
+                }
+            });
+        }*@
+
+
+
+        @*//for City
+        function getCities() {
+            var ctid = $("#s_cityid").val();
+            //var ct_Id = $(".ct option:selected").val();
+            //$(".dropdown_loader").show();
+            debugger;
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("getCities","LoveLine")",
+                dataType: 'json',
+                success: function (data) {
+                    debugger;
+
+                    $('.station').empty();
+                    var Station = $('.station');
+
+                    $('.destination').empty();
+                    var Destination = $('.destination');
+
+                    Station.append($("<option  style='padding: 5px 10px'>")
+                         .attr("value", "")
+                        .text("- Select City -"));
+
+                    Destination.append($("<option  style='padding: 5px 10px'>")
+                        .attr("value", "")
+                       .text("- Select City -"));
+
+                    $.each(data, function (i, value) {
+                        Station.append($("<option  style='padding: 5px 10px'>")
+                                       .attr("value", value.CityId)
+                                       .text(value.City_Name));
+
+                        Destination.append($("<option  style='padding: 5px 10px'>")
+                                      .attr("value", value.CityId)
+                                      .text(value.City_Name));
+                    });
+                    debugger
+                    $('.station').val(ctid);
+                    $('.station').prop('disabled', true);
+                    $("#processing").modal("hide");
+                },
+                error: function () {
+                    debugger
+                    $(".dropdown_loader").hide();
+                    $("#processing").modal("hide");
+                    info_modal("No city found..!");
+                }
+            });
+        }*@
+
+
+        $("#cancel_btn").click(function () {
+            window.location.href = window.location.href
+        });
+
+
+
+    });
+</script>

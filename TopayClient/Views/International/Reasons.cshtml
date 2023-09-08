@@ -1,0 +1,488 @@
+﻿
+<input id="s_userid" type="text" hidden value="@Session["userId"].ToString()" />
+<input id="s_username" type="text" hidden value="@Session["userName"].ToString()" />
+<input id="s_cityid" type="text" hidden value="@Session["ctid"].ToString()" />
+<input id="s_roleid" type="text" hidden value="@Session["roleid"].ToString()" />
+
+<style>
+    label.error {
+        /*margin-left: 17%;*/
+        color: #f96262;
+        font-size: small;
+        border: none;
+        padding-top: 3px;
+        padding-bottom: 3px;
+    }
+
+    .highlight {
+        background: red;
+    }
+
+    #exp_tbl tr:nth-child(even) {
+        background-color: rgb(217, 217, 217);
+    }
+
+    #exp_tbl tr:nth-child(odd) {
+        background-color: rgb(245, 245, 245);
+    }
+
+    #exp_tbl tr:first-child {
+        background-color: #636262;
+        color: #fff;
+        border: 1px solid #636262;
+    }
+
+    #exp_tbl > th, td {
+        vertical-align: middle;
+    }
+
+    /*** Alert ***/
+    #alert_msg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+    }
+
+    #inner-message {
+        margin: 0 auto;
+    }
+
+</style>
+
+
+<div class="col-xs-12">
+
+    @*<div id="alert_msg" class="alert_msg" style="display:none">
+        <div style="padding: 5px;">
+            <div id="inner-message">
+                <span style="color:#000" class="close alert_close">&times;</span>
+                <div style="text-align:center">
+                    <span id="alert_icn" class="alert_icon"></span>
+                    <span class="alert_msg_body" style="text-align: center; font-size: 14px; font-weight: bold;"></span>
+                </div>
+            </div>
+        </div>
+    </div>*@
+
+    @*@if (TempData["Msg"] != null)
+    {
+        <div class="alert alert-dismissible alert-warning">
+            <button type="button" class="close" data-dismiss="alert">x</button>
+            <p style="color:#242323;padding:5px">@TempData["Msg"].ToString()</p>
+        </div>
+    }*@
+
+    <div id="addReason" class="col-sm-12 col-md-4" style="margin-bottom:10px">
+        <div class="tbl_title">
+            <h3 class="heading_text">Add International Reasons</h3>
+        </div>
+
+        <form id="reason_form" class="bg_body  form-signin" style="min-height:initial">
+            <div>
+                
+                <input type="hidden" id="rid" name="rid" style="border-radius: 3px; text-transform: uppercase" class="form-control" />
+
+                <div class="col-xs-12" style="margin-bottom:10px">
+                    <label class="col-xs-12">Reason </label>
+                    <div class="col-xs-12">
+                        <input type="text" id="reason" name="reason" style="border-radius: 3px; text-transform: uppercase" class="form-control" placeholder="" required />
+                    </div>
+                </div>
+
+                <div class="col-xs-12" style="margin-bottom:20px">
+                    <label class="col-xs-12"></label>
+                    <div class="col-xs-12">
+                        <button style="width:100px" id="save_btn" type="button" class="btn btn-primary">Save</button>
+                        <button style="width:100px; display:none" id="update_btn" type="button" class="btn btn-primary">Update</button>
+                        <button style="width: 100px;" id="cancel_btn" type="button" class="btn">Cancel</button>
+                    </div>
+                </div>
+
+                <div style="clear:both"></div>
+            </div>
+        </form>
+    </div>
+
+    <div id="reasonList" class="col-sm-12 col-md-8">
+        <div id="maindiv">
+            <div id="page-content">
+                <div class="tbl_title">
+                    @*<h3 class="heading_text">International Reasons</h3>*@
+                    <h3 class="heading_text col-xs-12 col-sm-9" style="float: left; background-color: #f5bc4a; padding: 2px; margin-right: 0px;">
+                        <span>International Reasons</span>
+                    </h3>
+                    <div class=" col-xs-12 col-sm-3" style="padding-right:5px">
+                        <input id="srch_input" class="sch form-control input-sm sch_input" type="text" style="color: #000; float: right; margin: 5px 5px 0px 0px; position: absolute;right:0" placeholder="Search">
+                        <span class="glyphicon glyphicon-search" style="float: right; padding-top: 13px; color: #000; margin-right: 5px;"></span>
+                    </div>
+                    <div style="clear:both"></div>
+                </div>
+                <div class="table-responsive">
+                    <table id="exp_tbl" style="color:black; text-align:center" class="table table-hover table-striped">
+                        <tr id="tr_label">
+                            <th style="text-align: center;">Ser No.</th>
+                            <th style="text-align: left; word-spacing: normal;">Reason</th>
+                            <th style="text-align: center; min-width: 100px;">Action</th>
+                        </tr>
+                    </table>
+                </div>
+
+                @*<div id="loading" class="loading" style="width:10%; margin-left:auto; margin-right:auto;">
+                        <img src="~/Content/Images/load.gif" alt="Loading..." class="load_gif" />
+                    </div>*@
+
+                @*<div style="margin-top:15px;">
+                    <button id="back_btn" style="width:100px;color:black; display:none; float:right" type="button" class="btn btn-primary">Back</button>
+                    <button id="Export" style="float: right; display: none; width: 120px; margin-right:3px" class="btn btn-success" name="Export">Export to Excel</button>
+                    </div>*@
+                <ul id="pagination-demo" class="pagination-sm pag"></ul>
+            </div>
+        </div>
+
+        <div id="loading" class="loading" style="width:10%; margin-left:auto; margin-right:auto;">
+            <img src="~/Content/Images/load.gif" alt="Loading..." class="load_gif" />
+        </div>
+
+        <div id="editDiv">
+        </div>
+    </div>
+
+    <!-- Confirmation Modal Start-->
+    <div class="modal fade" id="cnfm_modal">
+        <div class="modal-dialog" style="width:400px">
+            <div class="modal-content" style="border-radius:0px">
+                <div class="modal-header" style="background-color: #f9932c; padding: 8px; ">
+                    <button type="button" style="margin:4px" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h4 class="modal-title" style="text-align: center; font-size: large; color: #fff; font-weight: bold;">Delete Request</h4>
+                </div>
+                <div class="modal-body" style="padding:30px">
+                    <p style="color: #636262; font-size: initial;">Are you sure you want to delete this..?</p>
+                </div>
+                <div class="modal-footer" style="padding:11px 17px;border-top:none">
+                    <button type="button" class="btn" data-dismiss="modal" style="width:65px; color:#242323">No</button>
+                    <button id="ok_btn" type="button" class="btn" style="color: #ffffff; background-color: #f9932c; border: 1px solid #5b5743; width: 65px; ">Yes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @*<div class="modal fade" id="exportModal">
+            <div class="modal-dialog" style="width:400px">
+                <div class="modal-content" style="border-radius:0px">
+                    <div class="modal-header" style="background-color: #F5BC4A; padding: 6px; ">
+                        <button type="button" style="margin:4px" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                        <h4 class="modal-title" style="text-align: center; font-size: x-large; color: #636262">Export to Excel</h4>
+                    </div>
+                    <div class="modal-body" style="padding:10px 17px">
+                        <p style="color: #ff757a; font-size: 14px; font-weight: 600; ">Please select date range or leave the inputs blank to export all record.</p>
+                        <div class="input-daterange input-group" id="datepicker" data-provide="datepicker" data-date-format="yyyy-mm-dd">
+                            <input type="text" class="form-control input-sm" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date_from" name="start" />
+                            <span class="input-group-addon" style="border:none">to</span>
+                            <input type="text" class="form-control input-sm" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date_to" name="end" />
+                        </div>
+                    </div>
+                    <div class="modal-footer" style="padding:11px 17px">
+                        <button id="export_ok_btn" type="button" class="btn" style="color: #636262; background-color: #F5BC4A; border: 1px solid #5b5743; width: 65px; ">Ok</button>
+                        <button type="button" class="btn" data-dismiss="modal" style="width:65px; color:#242323">No</button>
+                    </div>
+                </div>
+            </div>
+        </div>*@
+
+</div>
+
+
+
+<script>
+
+    $(document).ready(function () {
+
+        $("#update_btn").hide();
+        $("#save_btn").show();
+
+
+        $("#reason_form").validate({
+            rules: {
+                reason: {
+                    required: true
+                }
+            },
+
+            highlight: function (element, error) {
+
+                $(element).addClass("errorClass");
+                $(element).removeClass("validClass");
+                $(element.form).find("label[for=" + element.id + "]")
+                               .addClass(error);
+            },
+            unhighlight: function (element, errorClass) {
+
+                $(element).removeClass("errorClass");
+                $(element).addClass("validClass");
+                $(element.form).find("label[for=" + element.id + "-error]")
+                               .removeClass(errorClass);
+            }
+
+        });
+
+
+        $(".alert_close").click(function (e) {
+            debugger;
+            $(".alert_msg").fadeOut("slow");
+        });
+
+        $("#save_btn").click(function () {
+                       
+            if ($("#reason_form").valid()) {
+                var rsn = $("#reason").val().trim();
+                $.ajax({
+                    type: 'POST',
+                    url: "@Url.Action("AddReason","International")",
+                    data: {
+                        reason: rsn
+                    },
+                    success: function (data) {
+                        debugger
+                        if (data == "success") {
+                            $("#reason").val("");
+                            loadData(srch);
+
+                            alert_msg("alert alert-success", "glyphicon glyphicon-ok-sign", "Successfully saved..!");
+
+                            setTimeout(function () {
+                                $('.alert_msg').fadeOut('slow');
+                            }, 2000);
+                        }
+                        else {
+                            error_modal(data + "..!");
+                        }
+                    },
+                    error: function (objerr) {
+                        debugger;
+                        var err = objerr.responseText;
+                        error_modal(err + " ..!");
+                    }
+                });
+            }
+
+        });
+
+
+        var page = 1;
+        var pageSize = 100;
+        var visible = 5;
+        var start = 1;
+        var end;
+
+        $('body').tooltip({
+            selector: '[data-toggle=tooltip]'
+        });
+
+        var roleid = $("#s_roleid").val();
+
+        $('.loading').show();
+        debugger;
+        var count;
+        var totalRows;
+        var rowlength;
+        var tbl_data = $('#exp_tbl');
+
+        var ft;
+        var sh;
+        var srch;
+        var srchBy;
+        var filtr;
+        var filterby;
+
+        srch = $("sch_input").val();
+        loadData(srch);
+
+        debugger
+        function loadData(srch) {
+            debugger
+            $("#update_btn").hide();
+            $("#save_btn").show();
+
+            $("#exp_tbl tr:not(:first)").remove();
+            $('.loading').show();
+            $.ajax({
+                type: 'Get',
+                url: '@Url.Action("GetReasons", "International")',
+                data: {
+                    search: srch
+                },
+                success: function (data) {
+                    debugger
+                    rowlength = data.length;
+                    totalRows = data;
+                    if (rowlength > 0) {               //rows greater than 15 (pagination)
+                        //var page = 1;
+                        //var pageSize = 50;
+                        var number_of_pages = Math.ceil(rowlength / pageSize);
+                        if ($('.pag').data("twbs-pagination")) {
+                            $('.pag').twbsPagination('destroy');
+                        }
+                        $('#pagination-demo').twbsPagination({
+                            totalPages: number_of_pages,
+                            visiblePages: visible,
+                            startPage: 1,
+                            onPageClick: function (event, page) {
+                                debugger
+                                showData(page, totalRows);
+                            }
+                        });
+
+                        $("#back_btn").hide();
+                    }
+                    else {
+                        $('#processing').modal("hide");
+                        $('.loading').show();
+                        if ($('.pag').data("twbs-pagination")) {
+                            $('.pag').twbsPagination('destroy');
+                        }
+                        $('.loading').hide();
+                        var tr = $("<tr></tr>");
+                        tr.append($("<td colspan = 3  class='no_record_found'>No Record Found.. !</td>"));
+                        tbl_data.append(tr);
+
+                        $('.loading').hide();
+                        $("#back_btn").hide();
+                        $('#Export').hide();
+
+                        //info_modal("Record not found..!");
+                    }
+                },
+                error: function (objerr) {
+                    $('#processing').modal("hide");
+                    $('.loading').show();
+                    //if (objerr.status != 0) {
+                    //    $("#error-dialog p").text(objerr.status + " " + objerr.statusText);
+                    //    $("#error-dialog").dialog({ title: " Error" });
+                    //    LogError(objerr.status, objerr.statusText, objerr.responseText, "Double Chance on Home page when Double Chance Tab is clicked.", urlLocation + "/Events/EventDoubleChance");
+                    //}
+                    error_modal("An error occured..!\n" + objerr.status + " " + objerr.statusText + "\n" + urlLocation + "");
+                }
+            });
+        }
+
+
+        function showData(page, totalRows) {
+            debugger
+            //if (filterby != "" || searchby != "") {
+            //    $("#back_btn").show();
+            //}
+            //else {
+            //    $("#back_btn").hide();
+            //}
+            var start = (pageSize * page) - pageSize;
+            end = start + pageSize;
+            var tblRows_per_page = totalRows.slice(start, end);
+            var tr;
+            $("#exp_tbl tr:not(:first)").remove();
+            count = start + 1;
+            $.each(tblRows_per_page, function (i, value) {
+                var tr = $("<tr id='" + value.reason_id + "'  class='detail_tr' srno='" + value.reason_id + "'></tr>");
+                tr.append($("<td>" + count + ". </td><td  style  ='text-align:left'>" + value.Reason + " <td  style='text-decoration:none;cursor:pointer; text-align: center'> <a  style='text-decoration:none;margin-left:2px; cursor:pointer;' id='edit' data-toggle='tooltip' data-placement='top' title='Edit' class='glyphicon glyphicon-pencil edit_" + value.reason_id + "'  rid='" + value.reason_id + "'  rsn='" + value.Reason + "' ><a/> <a  style='text-decoration:none;display:none;margin-left:2px; cursor:pointer;' id='del' data-toggle='tooltip' data-placement='top' title='Delete' class='glyphicon glyphicon-trash del_" + value.reason_id + "' rid='" + value.reason_id + "'  rsn='" + value.Reason + "' ><a/></td>"));
+
+                tbl_data.append(tr);
+                count++;
+            });
+            $('.loading').hide();
+            $('#processing').modal("hide");
+        }
+
+
+        /**** Search ****/
+        $("#srch_input").change(function () {
+            debugger
+            srch = $(this).val().trim();
+            if (srch != "") {
+                loadData(srch);
+            }
+            else {
+                window.location.href = window.location.href
+            }
+
+        });
+
+
+
+        /**** Edit Topay ****/
+        $('#exp_tbl').on('click', "#edit", function () {
+            debugger;
+            $("#save_btn").hide();
+            $("#update_btn").show();
+
+            var rsn_id = $(this).attr('rid');
+            var reason = $(this).attr('rsn');
+
+            $("#reason").val("");
+            $("#reason").val(reason);
+
+            $("#rid").val("");
+            $("#rid").val(rsn_id);
+
+        });
+
+
+        /**** Updates Topay ****/
+        $("#update_btn").click(function () {
+
+            if ($("#reason_form").valid()) {
+                var rid = $("#rid").val();
+                var rsn = $("#reason").val().trim();
+                $.ajax({
+                    type: 'POST',
+                    url: "@Url.Action("UpdateReason","International")",
+                    data: {
+                    reason_id: rid,
+                    reason: rsn
+                    },
+                success: function (data) {
+                    debugger
+                    if (data == "success") {
+                        $("#reason").val("");
+                        loadData(srch);
+
+                        alert_msg("alert alert-success", "glyphicon glyphicon-ok-sign", "Successfully updated..!");
+
+                        setTimeout(function () {
+                            $('.alert_msg').fadeOut('slow');
+                        }, 2000);
+                    }
+                    else {
+                        error_modal(data + "..!");
+                    }
+                },
+                error: function (objerr) {
+                    debugger;
+                    var err = objerr.responseText;
+                    error_modal(err + " ..!");
+                }
+            });
+        }
+
+        });
+
+
+        $("#back_btn").click(function () {
+            debugger;
+            //window.location.href = window.location.href
+            loadData();
+        });
+
+
+        $("#cancel_btn").click(function () {
+            debugger;
+            $('#rid').val(""); //hidden field
+            $('#reason').val("");
+
+            $("#update_btn").hide();
+            $("#save_btn").show();
+        });
+
+    });
+
+
+</script>

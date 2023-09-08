@@ -1,0 +1,1617 @@
+﻿@model DAL.ComplaintModels
+
+@{
+    Layout = "~/Views/Shared/_Layout_mrm.cshtml";
+    ViewBag.Title = "Open Ticket";
+}
+<link href="~/Content/Dataparsley_v_2.8.1/parsely.css" rel="stylesheet" />
+<link href="~/Content/select2/select2.min.css" rel="stylesheet" />
+
+<style>
+    #o2 {
+        display: none
+    }
+
+    #d2 {
+        display: none
+    }
+
+    #DivGrid0, #DivGrid1, #DivGrid2, #DivGrid3 {
+        box-shadow: 0px 0px 10px black;
+    }
+
+    .row {
+        margin-left: 0px;
+        margin-right: 0px;
+    }
+
+    .input-group .form-control {
+        position: relative;
+        z-index: 2;
+        float: left;
+        width: 139%;
+        margin-bottom: 0;
+    }
+</style>
+<div class="bg_header">
+    <h3 class="heading_text">Open Ticket</h3>
+</div>
+<div class="panel font-size-11">
+    <div class="panel-body">
+        <h3 class="title-hero"></h3>
+        <div class="example-box-wrapper">
+            <datalist id="cityList">
+            </datalist>
+            <div class="panel font-size-11">
+                <div class="panel-body">
+                    <h3 class="title-hero"></h3>
+                    <div class="example-box-wrapper">
+                        <fieldset class="fieldset-box-inner">
+
+                            <div id="DivGrid0">
+
+                                <div align="center">
+                                    <h4 id="lblticketnumber"></h4>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label">Consignment Number</label><br>
+                                            @Html.TextBoxFor(x => x.CN, new { @class = "form-control", @maxlength = "11", @id = "txtCn_Number" })
+                                            @Html.ValidationMessageFor(x => x.CN, "", new { @id = "validateCn_Number", @class = "validate" })
+                                            <label id="cnvalidate" style="color:red"></label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group" id="o1">
+                                            <label class="control-label">Origin</label><br>
+                                            <select id="txtOrigin" class="form-control"></select>
+                                        </div>
+                                        @*<div class="form-group" id="o2">
+                                                <label class="control-label">Origin</label><br>
+                                                @Html.TextBoxFor(x => x.origin, new { @class = "form-control", @id = "OriginName" })
+                                            </div>*@
+                                        <label id="Originvalidate" style="color:red"></label>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group" id="d1">
+                                            <label class="control-label">Destination</label><br>
+                                            <select id="txtDestination" class="form-control"></select>
+                                        </div>
+                                        @*<div class="form-group" id="d2">
+                                                <label class="control-label">Destination</label><br>
+                                                @Html.TextBoxFor(x => x.Destination, new { @class = "form-control", @id = "DestinationName" })
+                                            </div>*@
+                                        <label id="Destinationvalidate" style="color:red"></label>
+                                    </div>
+
+
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label">Booking Date</label><br>
+                                            @*<div class="input-daterange input-group" id="datepicker" data-provide="datepicker" data-date-format="yyyy-mm-dd">*@
+                                            @*<input type="text" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="txtBookingDate" name="start" />*@
+                                            @Html.TextBoxFor(x => x.BookingDate, new { @class = "form-control", @maxlength = "15", @id = "txtBookingDate" })
+                                            @Html.ValidationMessageFor(x => x.BookingDate, "", new { @id = "validateBookingDate", @class = "validate" })
+                                            @*</div>*@
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label">Weight</label><br>
+                                            @Html.TextBoxFor(x => x.Weight, new { @class = "form-control", @maxlength = "12", @id = "txtWeight" })
+                                            @Html.ValidationMessageFor(x => x.Weight, "", new { @id = "validateWeight", @class = "validate" })
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label">Shipper</label><br>
+                                            @Html.TextBoxFor(x => x.Shipper, new { @class = "form-control", @id = "txtShipper" })
+                                            @Html.ValidationMessageFor(x => x.Shipper, "", new { @id = "validateShipper", @class = "validate" })
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label">Shipper Contact</label><br>
+                                            @Html.TextBoxFor(x => x.ShipperContact, new { @class = "form-control", @maxlength = "12", @id = "txtShipperContact" })
+                                            @Html.ValidationMessageFor(x => x.ShipperContact, "", new { @id = "validateShipperContact", @class = "validate" })
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label">Shipper Address</label><br>
+                                            @Html.TextBoxFor(x => x.ShipperAddress, new { @class = "form-control", @id = "txtShipperAddress" })
+                                            @Html.ValidationMessageFor(x => x.ShipperAddress, "", new { @id = "validateShipperAddress", @class = "validate" })
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label">Pieces</label><br>
+                                            @Html.TextBoxFor(x => x.Pieces, new { @class = "form-control", @maxlength = "11", @id = "txtPieces" })
+                                            @Html.ValidationMessageFor(x => x.Pieces, "", new { @id = "validatePieces", @class = "validate" })
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label">Consignee</label><br>
+                                            @Html.TextBoxFor(x => x.Consignee, new { @class = "form-control", @id = "txtConsignee" })
+                                            @Html.ValidationMessageFor(x => x.Consignee, "", new { @id = "validateConsignee", @class = "validate" })
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label">Consignee Contact</label><br>
+                                            @Html.TextBoxFor(x => x.ConsigneeContact, new {  @class = "form-control", @maxlength = "11", @id = "txtConsigneeContact" })
+                                            @Html.ValidationMessageFor(x => x.ConsigneeContact, "", new { @id = "validateConsigneeContact", @class = "validate" })
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label">Consignee Address</label><br>
+                                            @Html.TextBoxFor(x => x.ConsigneeAddress, new { @class = "form-control", @id = "txtConsigneeAddress" })
+                                            @Html.ValidationMessageFor(x => x.ConsigneeAddress, "", new { @id = "validateConsigneeAddress", @class = "validate" })
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="row">
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label">Complainant Name <span style="color:red">*</span></label><br>
+
+                                            @Html.TextBoxFor(x => x.ComplaintName, new { @class = "form-control", @maxlength = "25", @id = "txtComplaintName" })
+                                            @Html.ValidationMessageFor(x => x.ComplaintName, "", new { @id = "validateComplaintName", @class = "validate" })
+                                            <label id="complainvalidate" style="color:red"></label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label">Complainant Contact <span style="color:red">*</span></label><br>
+                                            @Html.TextBoxFor(x => x.ComplaintContact, new { @class = "form-control", @maxlength = "11", @id = "txtComplaintContact" })
+                                            @Html.ValidationMessageFor(x => x.ComplaintContact, "", new { @id = "validateComplaintContact", @class = "validate" })
+                                            <label id="contactvalidate" style="color:red"></label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label">Content</label><br>
+                                            @Html.TextAreaFor(x => x.Content, new { @class = "form-control z-depth-1", @id = "txtContent", @rows = "3", @placeholder = "Write your comments here...", @maxlength = "1000" })
+                                            @Html.ValidationMessageFor(x => x.Content, "", new { @id = "validateContent", @class = "validate" })
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label">Priority</label><br>
+                                            <select id="Priority" class="form-control"></select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label">Service Type</label><br>
+                                            <select id="Service" class="form-control"></select>
+                                            <label id="Servicevalidate" style="color:red"></label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label">Nature Type</label><br>
+                                            <select id="Issue" class="form-control" style="width:100%"></select>
+                                            <label id="Issuevalidate" style="color:red"></label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label">Ticket Type</label><br>
+                                            <select id="Request" class="form-control"></select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Complaint City</label>
+                                            <select id="Complaint" class="form-control"></select>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                                <div class="row">
+
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label">Comments</label><br>
+                                            @Html.TextAreaFor(x => x.Comments, new { @class = "form-control z-depth-1", @id = "txtRemarks", @rows = "3", @placeholder = "Write your comments here...", @maxlength = "1000" })
+                                            @Html.ValidationMessageFor(x => x.Comments, "", new { @id = "validateComments", @class = "validateComments" })
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label class="control-label">UploadFile</label><br>
+                                             <input type="file" id="txtfile" name="txtfile">
+                                        </div>
+                                    </div>
+
+
+
+                                    @*<div class="col-md-3 d-none" id="AccountCodeAndName">
+                                        <div class="form-group">
+                                            <label class="control-label">Account Code and Name</label><br>
+                                            <div class="input-group mb-3">
+                                                <input type="text" id="txtAccountNo" class="form-control" aria-label="Recipient's username" aria-describedby="button-addon2">
+
+                                            </div>
+                                        </div>
+                                    </div>*@
+
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-3  text-right" style="padding-right:15px">
+                                        <br />
+                                        <button id="btnTicketSave" onclick="SaveComplaintTicket();"  type="button" class="btn btn-primary ">Submit</button>
+
+                                        <button id="btnReset" type="button" class="btn btn-warning" onclick="clearfields()">Reset</button>
+                                    </div>
+                                </div>
+                                @*Modal start*@
+                                <div class="modal fade-scale" id="processing" data-keyboard="false" data-backdrop="static">
+                                    <div style="width:125px" class="modal-dialog processing">
+                                        <div class="modal-content">
+                                            <div class="modal-body">
+                                                <p class="text-warning" style="text-align:center">
+                                                    <img src="~/Content/Images/navigator_60.gif" width="50" height="50" />
+                                                </p>
+                                                <p style="color: #222121; font-size: small; font-weight: bold; text-align: center; ">Please wait...</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @*Modal End*@
+
+
+
+                    </div>
+
+
+
+                    </fieldset>
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div id="GridForCns" style="width: 100%;padding: 12px;">
+                </div>
+            </div>
+        </div>
+
+        <div class="example-box-wrapper">
+            <div class="row" id="btndivs">
+
+            </div>
+        </div>
+    </div>
+    <div class="row" id="DivGrid0">
+
+        <table id="tblListExpress" class="table table-hover" width="100%">
+            <thead>
+                <tr>
+                    <th>Date time </th>
+                    <th>User</th>
+                    <th>Remarks</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+</div>
+
+
+@*<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>*@
+<script src="~/Content/SweetAlert_v_2/sweetalert.min.js"></script>
+<script src="~/Content/select2/select2.min.js"></script>
+<script src="~/Content/DataTable_1.10.16/datatables.min.js"></script>
+<script src="~/Content/DataTable_1.10.16/dataTables.bootstrap4.min.js"></script>
+<script src="~/Content/DataTable_1.10.16/dataTables.tableTools.min.js"></script>
+<script src="~/Content/Moment_v_2.2.1/moment.js"></script>
+
+<script>
+    var originid = null;
+    var destinationid = null;
+    $("#txtCn_Number").change(function () {
+       
+        var cn_number = $('#txtCn_Number').val();
+        debugger
+        $('#processing').modal();
+        $.ajax({
+                type: 'get',
+                //url: uriLCSAPI + 'Ticket/getConsignmentInfoByCN?IsCredit=true&cn=' + cn_number,
+                //headers: { 'ApiKey': 'Nr088oU9FRpaB1mshH0LWw==' },
+                 url: uriLCSAPI + 'Ticket/getCNDetails?CN=' + cn_number,
+                    headers: { 'ApiKey': 'Nr088oU9FRpaB1mshH0LWw==' },
+                async: false,
+                contentType: "application/json; charset=utf-8",
+                dataType: 'json',
+                success: function (rs) {
+                debugger
+                $('#processing').modal("hide");
+
+                    if (rs.Status == "Warning") {
+                        document.getElementById('cnvalidate').innerHTML = rs.Message;
+
+
+                    }
+                    else {
+                         originid = rs.Data.OriginId;
+                         destinationid = rs.Data.DestinationId;
+
+                        var o = rs.Data.Origin;
+                        //var originval = o.replace(/^0+/, '');
+                        var d = rs.Data.Destination;
+                        //var desval = d.replace(/^0+/, '');
+
+                        //$("#o1").css("display", "none");
+                        //$("#o2").css("display", "block");
+                        //$("#d1").css("display", "none");
+                        //$("#d2").css("display", "block");
+                        //$("#OriginName").val(o);
+
+                       /* $('#OriginName').prop('disabled', true);*/
+
+                       // $("#DestinationName").val(d);
+
+                        /*$('#DestinationName').prop('disabled', true);*/
+
+
+                        //$("#txtOrigin option[value" + rs.Data.OriginId + "]").attr("selected", true);
+
+
+                        var CurrentOriginId = parseInt(rs.Data.OriginId);
+                        var CurrentDestinationId = parseInt(rs.Data.DestinationId);
+
+
+
+                        if (CurrentOriginId == null && CurrentOriginId == "")
+                        {
+                            $('#txtOrigin').prop('disabled', false);
+                        }
+
+                        else
+                        {
+                            $('#txtOrigin').val(CurrentOriginId).trigger('change');
+                            $('#txtOrigin').prop('disabled', true);
+                        }
+
+                        if (CurrentDestinationId == null && CurrentDestinationId == "")
+                        {
+                            $('#txtOrigin').prop('disabled', false);
+
+                        }
+                        else
+                        {
+                            $('#txtDestination').val(CurrentDestinationId).trigger('change');
+                            $('#txtDestination').prop('disabled', true);
+                        }
+
+                        $('#txtOrigin').val(CurrentOriginId).trigger('change');
+                        $('#txtDestination').val(CurrentDestinationId).trigger('change');
+
+                        $("#txtBookingDate").val(rs.Data.BookingDate);
+                        $('#txtBookingDate').prop('disabled', true);
+                        $("#txtWeight").val(rs.Data.Weight);
+                       /* $('#txtWeight').prop('disabled', true);*/
+                        $("#txtPieces").val(rs.Data.Pieces);
+                        /*$('#txtPieces').prop('disabled', true);*/
+                        $("#txtConsignee").val(rs.Data.Consignee);
+                        /*$('#txtConsignee').prop('disabled', true);*/
+                        $("#txtConsigneeContact").val(rs.Data.ConsigneeContact);
+                        /*$('#txtConsigneeContact').prop('disabled', true);*/
+                        $("#txtConsigneeAddress").val(rs.Data.ConsigneeAddress);
+                        /*$('#txtConsigneeAddress').prop('disabled', true);*/
+                        $("#txtShipper").val(rs.Data.Shipper);
+                        /*$('#txtShipper').prop('disabled', true);*/
+                        $("#txtShipperContact").val(rs.Data.ShipperContact);
+                       /* $('#txtShipperContact').prop('disabled', true);*/
+                        $("#txtShipperAddress").val(rs.Data.ShipperAddress);
+                        /*$('#txtShipperAddress').prop('disabled', true);*/
+                        document.getElementById('cnvalidate').innerHTML = "";
+                        debugger
+
+
+                        var ServiceType = rs.Data.ServiceType;
+                        var ServiceTypeCondition = parseInt(ServiceType);
+                        var ReturnText = "2";
+                        switch (ServiceTypeCondition) {
+                            case 2:
+                            case 42:
+                            case 33:
+                            case 43:
+                            case 39:
+                                ReturnText = "1";
+                                break;
+                            case 7:
+                            case 6:
+                            case 31:
+                            case 30:
+                            case 34:
+                            case 44:
+                            case 45:
+                                ReturnText = "4";
+                                break;
+                            case 8:
+                            case 38:
+                            case 3:
+                                ReturnText = "3";
+                                break;
+                            case 10:
+                            case 20:
+                            case 19:
+                            case 24:
+                            case 32:
+                            case 21:
+                            case 25:
+                            case 22:
+                            case 23:
+                            case 40:
+                            case 41:
+                            case 1:
+                            case 17:
+                            case 18:
+                            case 15:
+                            case 11:
+                            case 16:
+                            case 13:
+                            case 14:
+                                ReturnText = "7";
+                                break;
+                            case 4:
+                                ReturnText = "5";
+                                break;
+                            case 12:
+                                ReturnText = "2";
+                                break;
+                                
+                        }
+
+
+                        console.log(ServiceTypeCondition);
+
+                        //$("#Service").val(ReturnText);
+
+                        $("#Service").val(ReturnText).trigger("change");
+                        $('#Service').prop('disabled', true);
+                    }
+
+
+
+
+
+            },
+            error: function (err) {
+            }
+        });
+
+
+    });
+
+
+    $('#txtConsigneeContact').keypress(function (e) {
+        debugger
+        var charCode = (e.which) ? e.which : event.keyCode
+        if (String.fromCharCode(charCode).match(/[^0-9]/g))
+            return false;
+
+    });
+
+    $('#txtShipperContact').keypress(function (e) {
+        debugger
+        var charCode = (e.which) ? e.which : event.keyCode
+        if (String.fromCharCode(charCode).match(/[^0-9]/g))
+            return false;
+
+    });
+
+
+    
+
+    function fillClients() {
+
+            $("#processing").modal();
+            var d_ct = $("#AccountCity").val();
+            $("#processing").modal();
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("FillClientsByStationId", "Users")",
+                data: {
+                    StationId: d_ct
+                },
+                dataType: 'json',
+                success: function (data) {
+
+                    $("#processing").modal("hide");
+                },
+                error: function (err) {
+                    debugger
+                    $("#processing").modal("hide");
+                    info_modal("Clients not found");
+                }
+    });
+
+}
+    function CN() {
+
+        var cn = $('#txtCn_Number').val();
+        if (!cn.match(/^[a-zA-Z0-9]*$/)) {
+            document.getElementById('cnvalidate').innerHTML = 'Please insert valid CN';
+            return false;
+        }
+        else if (cn=="") {
+            document.getElementById('cnvalidate').innerHTML = 'Please insert CN';
+            return false;
+        }
+        else {
+            document.getElementById('cnvalidate').innerHTML = ' ';
+            return true;
+        }
+    }
+    function complain() {
+        var v = $('#txtComplaintName').val();
+
+        if (!v.match(/^[a-zA-Z\s]+$/)) {
+            document.getElementById('complainvalidate').innerHTML = 'Please insert complaint name';
+            return false;
+        }
+        else {
+            document.getElementById('complainvalidate').innerHTML = ' ';
+            return true;
+        }
+    }
+    function complaincontact() {
+        $("#ComplaintContact").inputmask({ "mask": "(+92) 999-9999999" });
+        var v = $('#txtComplaintContact').val();
+        if (!v.match(/^\d\d\d\d\d\d\d\d\d\d\d/))
+        {
+            document.getElementById('contactvalidate').innerHTML = 'Please insert complaint number';
+            return false;
+        }
+        else {
+            document.getElementById('contactvalidate').innerHTML = ' ';
+            return true;
+        }
+    }
+    function service() {
+        var Service = $('#Service').val();
+        if (Service == "" || Service == "0") {
+            document.getElementById('Servicevalidate').innerHTML = 'Please insert Service Type';
+            return false;
+        }
+        else {
+            return true;
+        }
+
+    }
+    function issue() {
+        var Issue = $('#Issue').val();
+        if (Issue == "" || Issue == "0") {
+            document.getElementById('Issuevalidate').innerHTML = 'Please insert Service Type';
+            return false;
+        }
+        else {
+            return true;
+        }
+
+    }
+    function origins() {
+
+        var Issuedd = $('#txtOrigin').val();
+        var Issue = $('#OriginName').val();
+        if (Issuedd == "") {
+            if (Issue == "") {
+                document.getElementById('Originvalidate').innerHTML = 'Please select Origin';
+                return false;
+            }
+            else {
+                document.getElementById('Originvalidate').innerHTML = '';
+                return true;
+            }
+        }
+        else if (Issuedd == "0") {
+            if (Issue == "0") {
+                document.getElementById('Originvalidate').innerHTML = 'Please select Origin';
+                return false;
+            }
+            else {
+                document.getElementById('Originvalidate').innerHTML = '';
+                return true;
+            }
+        }
+        else {
+            return true;
+        }
+
+    }
+    function destinations() {
+
+        var Issuedd = $('#txtDestination').val();
+        var Issue = $('#DestinationName').val();
+        if (Issuedd == "") {
+            if (Issue == "") {
+                document.getElementById('Destinationvalidate').innerHTML = 'Please select Destination';
+                return false;
+            }
+            else {
+                document.getElementById('Destinationvalidate').innerHTML = '';
+                return true;
+            }
+        }
+        else if (Issuedd == "0") {
+            if (Issue == "0") {
+                document.getElementById('Destinationvalidate').innerHTML = 'Please select Destination';
+                return false;
+            }
+            else {
+                document.getElementById('Destinationvalidate').innerHTML = '';
+                return true;
+            }
+        }
+        else {
+            return true;
+        }
+
+    }
+
+    $(function () {
+        $('#AccountCodeAndName').css("display", "none");
+        var ticketid = @ViewBag.TicketId;
+
+        if (ticketid != "0") {
+            debugger;
+            $('#tblListExpress').css("display", "table");
+            $('#txtAccountNo').prop('disabled', true);
+            var AccountId =JSON.parse('@Html.Raw(Json.Encode(ViewBag.AccountId))');
+            var AccountName = JSON.parse('@Html.Raw(Json.Encode(ViewBag.AccountName))');
+            if (AccountId != null && AccountName != null && AccountId != 0) {
+                $('#AccountCodeAndName').css("display", "");
+                var Account = "" + AccountId + "-" + AccountName + "";
+                $('#txtAccountNo').val(Account);
+            }
+
+            tblListExpress();
+            
+
+            $.ajax({
+                url: "http://172.16.0.13/LEOP/Api/Ticket/GetServiceTypes",
+                type: "GET",
+                async: false,
+                contentType: "application/json; charset=utf-8",
+                dataType: 'json',
+                success: function (returnValue) {
+
+                    //returnValue.unshift({ CategoryId: '0', CategoryName: 'All' })
+                    var len = returnValue.length;
+
+                    $("#Service").empty();
+                    for (var i = 0; i < len; i++) {
+                        var id = returnValue[i]['Id'];
+                        var name = returnValue[i]['Name'];
+
+                        $("#Service").append("<option value='" + id + "'>" + name + "</option>");
+
+                    }
+
+                }
+
+
+            });
+
+            $.ajax({
+                url: " http://172.16.0.13/LEOP/Api/Ticket/GetPriorities",
+                type: "GET",
+                async: false,
+                contentType: "application/json; charset=utf-8",
+                dataType: 'json',
+                success: function (returnValue) {
+                    debugger;
+                    //returnValue.unshift({ CategoryId: '0', CategoryName: 'All' })
+                    var len = returnValue.length;
+
+                    $("#Priority").empty();
+                    for (var i = 0; i < len; i++) {
+                        var id = returnValue[i]['Id'];
+                        var name = returnValue[i]['Name'];
+
+                        $("#Priority").append("<option value='" + id + "'>" + name + "</option>");
+
+                    }
+                }
+
+            });
+            //$.ajax({
+            //    url: " http://172.16.0.13/LEOP/Api/Ticket/GetRequestTypes",
+            //    type: "GET",
+            //    async: false,
+            //    contentType: "application/json; charset=utf-8",
+            //    dataType: 'json',
+            //    success: function (returnValue) {
+
+            //        //returnValue.unshift({ CategoryId: '0', CategoryName: 'All' })
+            //        var len = returnValue.length;
+
+            //        $("#Request").empty();
+            //        for (var i = 0; i < len; i++) {
+            //            var id = returnValue[i]['Id'];
+            //            var name = returnValue[i]['Name'];
+            //            $("#Request option[value='3']").remove();
+            //            $("#Request").append("<option value='" + id + "'>" + name + "</option>");
+
+            //        }
+            //    }
+
+
+            //});
+
+            $.ajax({
+                url: " http://172.16.0.13/LEOP/Api/Ticket/GetCities",
+                type: "GET",
+                async: false,
+                contentType: "application/json; charset=utf-8",
+                dataType: 'json',
+                success: function (returnValue) {
+
+                    //returnValue.unshift({ CategoryId: '0', CategoryName: 'All' })
+                    var len = returnValue.length;
+                    returnValue.unshift({ Id: '0', Name: '' })
+                    $("#Complaint").empty();
+                    for (var i = 0; i < len; i++) {
+                        var id = returnValue[i]['Id'];
+                        var name = returnValue[i]['Name'];
+
+                        $("#Complaint").append("<option value='" + id + "'>" + name + "</option>");
+                        $("#txtOrigin").append("<option value='" + id + "'>" + name + "</option>");
+                        $("#txtDestination").append("<option value='" + id + "'>" + name + "</option>");
+
+                        //$("#AccountCity").append("<option value='" + id + "'>" + name + "</option>");
+                    }
+                }
+
+
+            });
+
+
+
+        var city = JSON.parse('@Html.Raw(Json.Encode(ViewBag.CityId))');
+
+        $('#Complaint').prop('disabled', true);
+        var usercity = city.substring(2, city.length);
+            if (city != null) {
+            $('#Complaint').val(usercity).trigger('change');
+            }
+            else {
+            $('#Complaint').val('').trigger('change');
+            }
+            $('#AccountCodeAndName').prop('disabled', true);
+            $("#o1").css("display", "none");
+            $("#o2").css("display", "block");
+            $("#d1").css("display", "none");
+            $("#d2").css("display", "block");
+            $('#txtPieces').prop('disabled', true);
+            $('#OriginName').prop('disabled', true);
+            $('#DestinationName').prop('disabled', true);
+            $('#txtBookingDate').prop('disabled', true);
+            $('#txtWeight').prop('disabled', true);
+            $('#txtConsignee').prop('disabled', true);
+            $('#txtConsigneeContact').prop('disabled', true);
+            $('#txtConsigneeAddress').prop('disabled', true);
+            $('#txtShipper').prop('disabled', true);
+            $('#txtShipperContact').prop('disabled', true);
+            $('#txtShipperAddress').prop('disabled', true);
+            $('#Service').prop('disabled', true);
+            $('#Issue').prop('disabled', true);
+            $('#Request').prop('disabled', true);
+            $('#Complaint').prop('disabled', true);
+            $('#comments').prop('disabled', true);
+            $('#Priority').prop('disabled', true);
+            $('#txtContent').prop('disabled', true);
+            $('#txtRemarks').prop('disabled', true);
+            $('#txtComplaintName').prop('disabled', true);
+            $('#txtComplaintContact').prop('disabled', true);
+            $('#txtCn_Number').prop('disabled', true);
+            $('#btnTicketSave').prop('disabled', true);
+            $('#btnReset').prop('disabled', true);
+
+
+            var service = JSON.parse('@Html.Raw(Json.Encode(ViewBag.Service))');
+            $("#Service").val(service).trigger("change");
+
+            $.ajax({
+                url: uriERP + "Ticket/GetIssueTypes?serviceType=" + service,
+                type: "GET",
+                async: false,
+                contentType: "application/json; charset=utf-8",
+                dataType: 'json',
+                success: function (returnValue) {
+
+                    //returnValue.unshift({ CategoryId: '0', CategoryName: 'All' })
+                    var len = returnValue.length;
+
+                    $("#Issue").empty();
+                    for (var i = 0; i < len; i++) {
+                        var id = returnValue[i]['Id'];
+                        var name = returnValue[i]['Name'];
+
+                        $("#Issue").append("<option value='" + id + "'>" + name + "</option>");
+
+                    }
+
+                }
+            });
+            var Priority = JSON.parse('@Html.Raw(Json.Encode(ViewBag.Priority))');
+            $("#Priority").val(Priority).trigger("change");
+
+            @*var Request = JSON.parse('@Html.Raw(Json.Encode(ViewBag.Request))');
+            $("#Request").val(Request).trigger("change");*@
+
+            var IssueType = JSON.parse('@Html.Raw(Json.Encode(ViewBag.IssueType))');
+            $("#Issue").val(IssueType).trigger("change");
+
+
+
+            $('#btnTicketSave').prop('disabled', true);
+            $('#btnReset').prop('disabled', true);
+            $("#o1").css("display", "none");
+            $("#o2").css("display", "block");
+            $("#d1").css("display", "none");
+            $("#d2").css("display", "block");
+
+        }
+        else {
+        $("#o2").css("display", "none");
+        $("#o1").css("display", "block");
+        $("#d2").css("display", "none");
+            $("#d1").css("display", "block");
+            $('#tblListExpress').css("display", "none");
+
+            debugger
+
+            var user = JSON.parse('@Html.Raw(Json.Encode(ViewBag.Username))');
+            var usermobile = JSON.parse('@Html.Raw(Json.Encode(ViewBag.mobile))');
+            $("#txtComplaintName").val(user);
+            $("#txtComplaintContact").val(usermobile);
+
+
+        $("#AccountCity").select2();
+        $('#hidebypick').css("display", "none");
+        $.ajax({
+            url: uriERP + "Ticket/GetPriorities",
+            type: "GET",
+            async: false,
+            contentType: "application/json; charset=utf-8",
+            dataType: 'json',
+            success: function (returnValue) {
+
+                //returnValue.unshift({ CategoryId: '0', CategoryName: 'All' })
+                var len = returnValue.length;
+
+                $("#Priority").empty();
+                for (var i = 0; i < len; i++) {
+                    var id = returnValue[i]['Id'];
+                    var name = returnValue[i]['Name'];
+
+                    $("#Priority").append("<option value='" + id + "'>" + name + "</option>");
+
+                }
+
+            }
+
+        });
+        $('#Priority').select2();
+        $.ajax({
+                url: uriERP + "Ticket/GetServiceTypes",
+                type: "GET",
+                async: false,
+                contentType: "application/json; charset=utf-8",
+                dataType: 'json',
+                success: function (returnValue) {
+
+                    //returnValue.unshift({ CategoryId: '0', CategoryName: 'All' })
+                    var len = returnValue.length;
+
+                    $("#Service").empty();
+                    for (var i = 0; i < len; i++) {
+                        var id = returnValue[i]['Id'];
+                        var name = returnValue[i]['Name'];
+                        $("#Service option[value='6']").remove();
+                        $("#Service").append("<option value='" + id + "'>" + name + "</option>");
+
+                    }
+                }
+
+
+        });
+        //select2//
+
+        $('#Service').select2();
+        //$('#AccountCity').select2();
+        $('#Issue').select2();
+        $('#Request').select2();
+        $('#Complaint').select2();
+        $('#Status').select2();
+        //$('#AccountCodeAndName').select2();
+        $('#txtOrigin').select2();
+        $('#txtDestination').select2();
+
+
+
+        //$.ajax({
+        //    url: uriERP + "Ticket/GetRequestTypes",
+        //    type: "GET",
+        //    async: false,
+        //    contentType: "application/json; charset=utf-8",
+        //    dataType: 'json',
+        //    success: function (returnValue) {
+
+        //        //returnValue.unshift({ CategoryId: '0', CategoryName: 'All' })
+        //        var len = returnValue.length;
+
+        //        $("#Request").empty();
+        //        for (var i = 0; i < len; i++) {
+        //            var id = returnValue[i]['Id'];
+        //            var name = returnValue[i]['Name'];
+
+        //            $("#Request option[value='3']").remove();
+        //            $("#Request").append("<option value='" + id + "'>" + name + "</option>");
+
+        //        }
+        //    }
+
+
+        //});
+
+
+            function CheckingRolls() {
+                debugger
+
+                $.ajax({
+                    url: '@Url.Action("GetNatureType", "Complaint")',
+                    type: "GET",
+                    async: false,
+                    dataType: 'json',
+                    contentType: "application/json; charset=utf-8",
+                    success: function (returnValue) {
+                        //returnValue.unshift({ CategoryId: '0', CategoryName: 'All' })
+                        var len = returnValue.length;
+                        debugger
+                        $("#Issue").empty();
+                        for (var i = 0; i < len; i++) {
+                            var id = returnValue[i]['Value'];
+                            var name = returnValue[i]['Text'];
+
+                            $("#Issue").append("<option value='" + id + "'>" + name + "</option>");
+
+                        }
+                        $('#processing').modal("hide");
+                    }
+                });
+            }
+
+             $.ajax({
+            url: uriERP + "Ticket/GetCities",
+            type: "GET",
+            async: false,
+            contentType: "application/json; charset=utf-8",
+            dataType: 'json',
+            success: function (returnValue) {
+
+                //returnValue.unshift({ CategoryId: '0', CategoryName: 'All' })
+                var len = returnValue.length;
+                returnValue.unshift({ Id: '0', Name: '' })
+                $("#Complaint").empty();
+                for (var i = 0; i < len; i++) {
+                    var id = returnValue[i]['Id'];
+                    var name = returnValue[i]['Name'];
+
+                    $("#Complaint").append("<option value='" + id + "'>" + name + "</option>");
+                    $("#txtOrigin").append("<option value='" + id + "'>" + name + "</option>");
+                    $("#txtDestination").append("<option value='" + id + "'>" + name + "</option>");
+
+                    //$("#AccountCity").append("<option value='" + id + "'>" + name + "</option>");
+                }
+            }
+
+
+        });
+            debugger
+
+
+
+        var city = JSON.parse('@Html.Raw(Json.Encode(ViewBag.CityId))');
+
+        //$('#AccountCity').prop('disabled', true);
+        $('#Complaint').prop('disabled', true);
+        var usercity = city.substring(2, city.length);
+        if (city != null) {
+           //$('#AccountCity').val(usercity).trigger('change');
+            $('#Complaint').val(usercity).trigger('change');
+            }
+            else {
+            //$('#AccountCity').val('').trigger('change');
+            $('#Complaint').val('').trigger('change');
+        }
+        }
+        CheckingRolls();
+    });
+
+
+    $("#Issue").change(function () {
+
+        debugger
+        var e = document.getElementById("Issue");
+        var Natureid = e.options[e.selectedIndex].value;
+
+        var checkingvalidation = $("#Issue").val()
+        if (checkingvalidation == "0")
+        {
+
+            swal("Error", "Please Select Value", "error");
+            return;
+        }
+        debugger
+        $.ajax({
+            url: '@Url.Action("GetTicketType", "Complaint")' + '?Natureid=' + Natureid,
+            type: "GET",
+            async: false,
+            contentType: "application/json; charset=utf-8",
+            dataType: 'json',
+            success: function (returnValue) {
+
+                //returnValue.unshift({ CategoryId: '0', CategoryName: 'All' })
+                var len = returnValue.length;
+
+                $("#Request").empty();
+                for (var i = 0; i < len; i++) {
+                    var id = returnValue[i]['Value'];
+                    var name = returnValue[i]['Text'];
+
+                    $("#Request").append("<option value='" + id + "'>" + name + "</option>");
+
+                }
+                $('#processing').modal("hide");
+            }
+        });
+    });
+
+    //$("#Service").change(function (Service) {
+
+    //    var e = document.getElementById("Service");
+    //    var result = e.options[e.selectedIndex].value;
+    //    $.ajax({
+    //        url: uriERP + "Ticket/GetIssueTypes?serviceType=" + result,
+    //        type: "GET",
+    //        async: false,
+    //        contentType: "application/json; charset=utf-8",
+    //        dataType: 'json',
+    //        success: function (returnValue) {
+
+    //            //returnValue.unshift({ CategoryId: '0', CategoryName: 'All' })
+    //            var len = returnValue.length;
+
+    //            $("#Issue").empty();
+    //            for (var i = 0; i < len; i++) {
+    //                var id = returnValue[i]['Id'];
+    //                var name = returnValue[i]['Name'];
+
+    //                $("#Issue").append("<option value='" + id + "'>" + name + "</option>");
+
+    //            }
+    //            $('#processing').modal("hide");
+    //        }
+    //    });
+
+    //});
+
+
+
+
+
+
+
+    $("#Request").change (function (Request) {
+
+        var e = document.getElementById("Request");
+        var result = e.options[e.selectedIndex].value;
+        var id = $(this).val();
+
+        if (id == "3") {
+            $('#hidebypick').css("display", "block");
+            $('#AccountCodeAndName').select2();
+            $('#AccountCity').select2();
+
+        } else {
+            $('#hidebypick').css("display", "none");
+
+        }
+        $.ajax({
+            url: uriERP + "Ticket/GetStatus?roleId=" + result,
+            type: "GET",
+            async: false,
+            contentType: "application/json; charset=utf-8",
+            dataType: 'json',
+            success: function (returnValue) {
+
+                //returnValue.unshift({ CategoryId: '0', CategoryName: 'All' })
+                var len = returnValue.length;
+
+                $("#Status").empty();
+                for (var i = 0; i < len; i++) {
+                    var id = returnValue[i]['Id'];
+                    var name = returnValue[i]['Name'];
+
+                    $("#Status").append("<option value='" + id + "'>" + name + "</option>");
+
+                }
+                $('#processing').modal("hide");
+            }
+        });
+
+    });
+
+    $('#clearfields').click(function () {
+
+
+
+        $("#txtCn_Number").val('').trigger("change");
+
+        $("#txtOrigin").val('').trigger("change");
+
+        $("#txtDestination").val('').trigger("change");
+
+        $("#txtBookingDate").prop("disabled", false);
+
+        $("#txtWeight").val('').trigger("change");
+        $("#txtPieces").val('').trigger("change");
+        $("#txtShipper").val('').trigger("change");
+        $("#txtShipperContact").val('').trigger("change");
+        $("#txtShipperAddress").val('').trigger("change");
+        $("#txtConsignee").val('').trigger("change");
+        $("#txtConsigneeContact").val('').trigger("change");
+        $("#txtContent").val('').trigger("change");
+        $("#txtComplaintName").val('').trigger("change");
+        $("#txtComplaintContact").val('').trigger("change");
+        $("#Service").val('').trigger("change");
+        $("#Issue").val('').trigger("change");
+        $("#Request").val('').trigger("change");
+
+
+
+    });
+
+        $('body').on('click', '#btnReset', function () {
+            window.location.href = '@Url.Action("Index", "Complaint")';
+    });
+
+
+
+    function Base64(input) {
+        debugger
+        const fileInput = document.querySelector(input);
+
+        // Listen for the change event so we can capture the file
+        fileInput.addEventListener('change', (e) => {
+            // Get a reference to the file
+            const file = e.target.files[0];
+
+            // Encode the file using the FileReader API
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                console.log(reader.result);
+                // Logs data:<type>;base64,wL2dvYWwgbW9yZ...
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+
+
+    function SaveComplaintTicket() {
+
+        if (CN() == true && complain() == true && complaincontact() == true && service() == true && issue() == true && origins() == true && destinations() == true) {
+            var e = document.getElementById("Request");
+            var result = e.options[e.selectedIndex].value;
+
+            var o = document.getElementById('txtOrigin');
+            var txtOrigin = $('#txtOrigin').val();
+            var opt = o.options[o.selectedIndex];
+
+            var selectOrigin = opt.text;
+            var origin = "";
+            if (txtOrigin == "") {
+                origin = selectOrigin;
+            }
+            else {
+                origin = txtOrigin;
+            }
+            var d = document.getElementById('txtOrigin');
+            var txtDestination = $('#txtDestination').val();
+            var opt1 = d.options[d.selectedIndex];
+            var selectDestination = opt1.text;
+            var destination = "";
+            if (txtDestination == "") {
+                destination = selectDestination;
+            }
+            else {
+                destination = txtDestination;
+            }
+
+            debugger
+
+            var TicketType = $('#Request option:selected').val();
+            if (TicketType == "0" ) {
+                swal("Error", `Ticket Type is Mandatory`, "error");
+                return false;
+            }
+
+
+
+            var  ConsigneeContactvalidate = $('#txtConsigneeContact').val();
+            var filter = /^[0-9-+]+$/;
+            if (filter.test(ConsigneeContactvalidate)) {
+            
+            }
+            else {
+                swal("Error", `Consignee Contact Must be Number`, "error");
+                return false;
+            }
+
+            if (ConsigneeContactvalidate.length <= 10)
+            {
+                swal("Error", `Consignee Contact Must be 11 Digit`, "error");
+                return false;
+            }
+
+
+            var txtShipperContactvalidate = $('#txtShipperContact').val();
+            var filter = /^[0-9-+]+$/;
+            if (filter.test(txtShipperContactvalidate)) {
+               
+            }
+            else {
+                swal("Error", `Shipper Contact Must be 11 Digit`, "error");
+                return false;
+            }
+
+            if (txtShipperContactvalidate.length <= 10) {
+                swal("Error", `Consignee Contact Must be Number`, "error");
+                return false;
+            }
+
+            var file = $('#txtfile')[0].files[0];
+            if (file != undefined || file != null) {
+                var file_extension = $('#txtfile').val().split('.').pop().toLowerCase();
+                if ($.inArray(file_extension, ['gif', 'png', 'jpg', 'jpeg', 'pdf', 'docx', 'xml', 'xlsx', 'txt']) == -1) {
+                    $(".modal-mask").fadeOut("slow");
+                    swal("Error", "File extension is not supported", "error");
+                    return false;
+                }
+                else {
+                    if (file.size > 2000000) {
+                        $(".modal-mask").fadeOut("slow");
+                        swal("Error", `File size limit 2MB is exceeded`, "error");
+                        return false;
+                    }
+                }
+            }
+
+            else
+            {
+                swal("Error", `File is Mandatory`, "error");
+                return false;
+            }
+
+
+            var city = JSON.parse('@Html.Raw(Json.Encode(ViewBag.CityId))');
+            var userid = JSON.parse('@Html.Raw(Json.Encode(ViewBag.UserId))');
+            var user = JSON.parse('@Html.Raw(Json.Encode(ViewBag.Username))');
+            usercity = city.substring(2, city.length);
+            $("#processing").modal();
+
+
+            var formdata = new FormData();
+            formdata.append("CN", $("#txtCn_Number").val());
+            formdata.append("Destination", $('#txtDestination option:selected').text());
+            formdata.append("destinationId", $("#txtDestination option:selected").val());
+            formdata.append("Origin", $('#txtOrigin option:selected').text());
+            formdata.append("originId", $('#txtOrigin option:selected').val());
+            formdata.append("BookingDate", $('#txtBookingDate').val());
+            formdata.append("Weight", $('#txtWeight').val());
+            formdata.append("Pieces", $('#txtPieces').val());
+            formdata.append("Shipper", $('#txtShipper').val());
+            formdata.append("ShipperContact", $('#txtShipperContact').val());
+            formdata.append("ShipperAddress", $('#txtShipperAddress').val());
+            formdata.append("Consignee", $('#txtConsignee').val());
+            formdata.append("ConsigneeContact", $('#txtConsigneeContact').val());
+            formdata.append("ConsigneeAddress", $('#txtConsigneeAddress').val());
+            formdata.append("Content", $('#txtContent').val());
+            formdata.append("ComplaintName", $('#txtComplaintName').val());
+            formdata.append("ComplaintContact", $('#txtComplaintContact').val());
+            formdata.append("ServiceType", $('#Service').val());
+            formdata.append("Nature", $('#Issue').val());
+            formdata.append("IssueType", $('#Request').val());
+            formdata.append("Priority", $('#Priority').val());
+            formdata.append("LastRemarks", $('#txtRemarks').val());
+            formdata.append("CreatedBy", userid);
+            formdata.append("UserId", userid);
+            formdata.append("cityid", usercity);
+            formdata.append("DocFile", file);
+            formdata.append("Username", user);
+            formdata.append("DocType", "." + file_extension);
+            $.ajax({
+                url: '@Url.Action("CreateComplaintTicket", "BankBookingWithout")',
+                type: 'POST',
+                data: formdata,
+                processData: false,
+                contentType: false,
+                enctype: '',
+                success: function (returnValue) {
+                    debugger;
+
+                    console.log(returnValue);
+                    $("#processing").modal("hide");
+                    if (returnValue.status == "1") {
+                        swal({
+
+                            title: "Saved",
+                            text: "Ticket " + returnValue.data[0].ticketID + " Sucessfully Created !",
+                            icon: "success",
+                            button: "OK !",
+                        }).then((value) => {
+                            if (value) {
+                                location.reload();
+                            }
+                        });;
+                        
+/*                        location.reload();*/
+                    }
+                    else {
+
+                        swal({
+
+                            title: "Errors",
+                            text: returnValue.data[0].message + "!",
+                            icon: "error",
+                            button: "OK !",
+                        }).then((value) => {
+                            if (value) {
+                                location.reload();
+                            }
+                        });;
+
+                        ////swal({
+
+                        ////    title: "Error",
+                        ////    text: "Ticket " + returnValue.data[0].message + "!",
+                        ////    /*text: returnValue.data[0].message,*/
+                        ////    text: returnValue,
+                        ////    icon: "error",
+                        ////    button: "OK !",
+                        ////});
+
+                      /*  location.reload();*/
+                    }
+
+                },
+                error: function (objerr) {
+                    $("#processing").modal("hide");
+                    var err = objerr.responseText;
+                    error_modal(err + "..!");
+                }
+            });
+        }
+        else {
+            complain();
+            complaincontact();
+            service();
+            issue();
+            origins();
+            destinations();
+            CN();
+        }
+    }
+
+
+
+
+
+
+
+     @*$("#btnTicketSave").click(function (Request) {
+
+         if (CN() == true && complain() == true && complaincontact() == true && service() == true && issue() == true && origins() == true && destination() == true) {
+
+                 var formdata = new FormData();
+
+                    var file = $('#txtfile')[0].files[0];
+                    if (file != undefined || file != null) {
+                        var file_extension = $('#txtfile').val().split('.').pop().toLowerCase();
+                        if ($.inArray(file_extension, ['gif', 'png', 'jpg', 'jpeg', 'pdf', 'docx', 'xml', 'xlsx', 'txt']) == -1) {
+                            $(".modal-mask").fadeOut("slow");
+                            swal("Error", "File extension is not supported", "error");
+                            return false;
+                        }
+                        else {
+                            if (file.size > 2000000) {
+                                $(".modal-mask").fadeOut("slow");
+                                swal("Error", `File size limit 2MB is exceeded`, "error");
+                                return false;
+                            }
+                        }
+                    }
+                    formdata.e = document.getElementById("Request");
+                    formdata.result = formdata.e.options[formdata.e.selectedIndex].value;
+                    formdata.txtCn_Number = $('#txtCn_Number').val();
+
+                    formdata.o = document.getElementById('txtOrigin');
+                    formdata.txtOrigin = $('#txtOrigin').val();
+                     formdata.opt = formdata.o.options[formdata.o.selectedIndex];
+                    formdata.selectOrigin = formdata.opt.text;
+                    formdata.origin = "";
+                    if (formdata.txtOrigin == "") {
+                        formdata.origin = formdata.selectOrigin;
+                    }
+                    else {
+                        formdata.origin = formdata.txtOrigin;
+                    }
+                    formdata.d = document.getElementById('txtOrigin');
+                    formdata.txtDestination = $('#txtDestination').val();
+                    formdata.opt1 = formdata.d.options[formdata.d.selectedIndex];
+                    formdata.selectDestination = formdata.opt1.text;
+                    formdata.destination = "";
+                    if (formdata.txtDestination == "") {
+                    formdata.destination = formdata.selectDestination;
+                    }
+                    else {
+                        formdata.destination = formdata.txtDestination;
+                    }
+                     debugger
+
+                    formdata.txtBookingDate = $('#txtBookingDate').val();
+                    formdata.txtWeight = $('#txtWeight').val();
+                    formdata.txtPieces = $('#txtPieces').val();
+                    formdata.txtShipper = $('#txtShipper').val();
+                    formdata.txtShipperContact = $('#txtShipperContact').val();
+                    formdata.txtShipperAddress = $('#txtShipperAddress').val();
+                    formdata.txtConsignee = $('#txtConsignee').val();
+                    formdata.txtConsigneeContact = $('#txtConsigneeContact').val();
+                    formdata.txtConsigneeAddress = $('#txtConsigneeAddress').val();
+                    formdata.txtContent = $('#txtContent').val();
+                    formdata.txtComplaintName = $('#txtComplaintName').val();
+                    formdata.txtComplaintContact = $('#txtComplaintContact').val();
+                    formdata.s = document.getElementById('Service');
+                    formdata.opts = formdata.s.options[formdata.s.selectedIndex];
+                    formdata.Service = formdata.opts.value;
+                    formdata.Issue = $('#Issue').val();
+                    formdata.Request = $('#Request').val();
+                    formdata.Priority = $('#Priority').val();
+                    formdata.txtRemarks = $('#txtRemarks').val();
+                    formdata.city = JSON.parse('@Html.Raw(Json.Encode(ViewBag.CityId))');
+                    formdata.userid = JSON.parse('@Html.Raw(Json.Encode(ViewBag.UserId))');
+                    formdata.user = JSON.parse('@Html.Raw(Json.Encode(ViewBag.Username))');
+                    formdata.append("DocFile", file);
+                    formdata.usercity = formdata.city.substring(2, formdata.city.length);
+                    $('#processing').modal("hide");
+                       $.ajax({
+                       url:  '@Url.Action("TicketCreateComplaint", "Complaint")',
+                       type: 'POST',
+                       data: formdata,
+                       processData: false,
+                       contentType: false,
+                       success: function (returnValue) {
+                               debugger
+                            if (returnValue.Status == "200") {
+
+
+                                swal({
+
+                                    title: "Saved",
+                                    text: "Ticket " + returnValue.TicketID + " Sucessfully Created !",
+                                    icon: "success",
+                                    button: "OK !",
+                                });
+                            }
+                            else {
+                                swal({
+
+                                    title: "Error",
+                                    text: returnValue.Message,
+                                    icon: "error",
+                                    button: "OK !",
+                                });
+                            }
+                        }
+
+
+                    });
+        }
+        else {
+            complain();
+            complaincontact();
+            service();
+            issue();
+            origin();
+            destination();
+            CN();
+        }
+
+         function tblListExpress() {
+
+                var ticketid=  JSON.parse('@Html.Raw(Json.Encode(ViewBag.TicketId))');
+                $.ajax({
+                    url: uriLCSAPI + "Ticket/GetTicketRemarks?TicketId="+ticketid,
+                    type: "GET",
+                    headers: { 'ApiKey': 'Nr088oU9FRpaB1mshH0LWw==' },
+                    async: false,
+                    contentType: "application/json; charset=utf-8",
+                    'contentType': 'application/json'
+                }).done(function (data) {
+
+                    $('#tblListExpress').dataTable({
+                        "aaData": data.Data,
+                        ordering: false,
+                        paging: false,
+                        searching: false,
+                            fnClearTable: true,
+                            info: false,
+                            destroy: true,
+                            "columns": [
+                            {
+                                data: "DateTime",
+                                    render: function (d) {
+
+                                    return moment(d).format("YYYY-MM-DD");
+                                }
+                            },
+
+                                { "data": "User" },
+                            { "data": "Remarks" },
+                            {
+                                "render": function (data, type, item, meta) {
+
+                                    switch (item.LastStatus) {
+                                        case 1: return 'Pending'; break;
+                                        case 2: return 'Completed'; break;
+                                        case 3: return 'Closed'; break;
+                                        case 4: return 'Opened'; break;
+                                        case 5: return 'Cancelled'; break;
+                                        case 6: return 'Missed'; break;
+
+                                        default: return 'Pending';
+                                    }
+                                }
+                            },
+                        ]
+                    });
+
+                });
+    }
+        });*@
+</script>
+<script src="~/Content/SweetAlert_v_2/sweetalert.min.js"></script>
+<script src="~/Content/select2/select2.min.js"></script>
+<script src="~/Content/Dataparsley_v_2.8.1/parsley.min.js"></script>
+<script src="~/Content/MaskedTextbox/jquery.inputmask.bundle.js"></script>
+<script src="~/Scripts/ApiHandler.js"></script>

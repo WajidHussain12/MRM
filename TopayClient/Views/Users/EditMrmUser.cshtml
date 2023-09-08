@@ -1,0 +1,856 @@
+﻿@model DAL.Users
+
+@{
+    //Layout = "~/Views/Shared/_Layout_mrm.cshtml";
+    Layout = null;
+    //ViewBag.Title = "Edit - MRM User";
+}
+
+@*<script src="~/Scripts/bootstrap-multiselect.js"></script>
+    <link href="~/Content/bootstrap-multiselect.css" rel="stylesheet" />
+
+    <link href="~/Content/select2/select2.min.css" rel="stylesheet" />
+    <script src="~/Content/select2/select2.min.js"></script>*@
+
+<style>
+    .lbl {
+        padding-left: 0px !important;
+        padding-right: 2px !important;
+        text-align: right;
+        color: #4e4b3c;
+    }
+
+    fieldset {
+        padding-top: 10px;
+        margin-top: 0px;
+        margin-bottom: 2px;
+    }
+
+    legend {
+        margin-bottom: 0px;
+    }
+
+    .select2-container--default .select2-search--inline .select2-search__field {
+        color: #4e4b3c;
+    }
+
+    .select2-container--default .select2-selection--multiple .select2-selection__choice {
+        background-color: #757575;
+        color: #fff;
+    }
+
+    .select2 {
+        width: 100% !important;
+    }
+
+    input[type=text] {
+        text-transform: uppercase;
+    }
+</style>
+
+<div class="ed_header" style="background-color: #ffa69f">
+    <h3 class="heading_text">Edit MRM User</h3>
+</div>
+
+
+<div class="col-xs-12 col-sm-12 ed_body">
+
+    @* 1st Sets *@
+    <div>
+        <fieldset>
+
+            <input id="txtUserId" name="txtUserId" type="hidden" class="txt_clear form-control input-sm" value="@Model.Userid" />
+
+
+            <legend class="edit_legend" style="font-size: small; width: auto;">Optional Fields</legend>
+
+            <div class="col-sm-6 col-md-4" style="margin-bottom:10px;">
+                <div class="form-group">
+                    <label class="lbl col-sm-3 col-md-4 control-label" for="txtFName" style="margin-top: 5px;">First Name</label>
+                    <div class="col-sm-8 col-md-8" style=" margin-left:0; padding:0px;">
+                        <input id="txtFName" name="txtFName" type="text" class="txt_clear form-control input-sm bk_detail" value="@Model.first_name" />
+                    </div>
+                    <span></span>
+                </div>
+            </div>
+
+
+            <div class="col-sm-6 col-md-4" style="margin-bottom:10px;">
+                <div class="form-group">
+                    <label class="lbl col-sm-4 col-md-4 control-label" for="txtLName" style="margin-top: 5px;">Last Name</label>
+                    <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                        <input id="txtLName" name="txtLName" type="text" class="txt_clear form-control input-sm bk_detail" value="@Model.last_name" />
+                    </div>
+                    <span></span>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-md-4" style="margin-bottom:10px;">
+                <div class="form-group">
+                    <label class="lbl col-sm-3 col-md-4 control-label" for="cmbUserLevel" style="margin-top: 5px;">User Level</label>
+                    <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                        <select id="cmbUserLevel" name="cmbUserType" class="form-control input-sm" disabled>
+                            <option value="1" selected="selected">Employee</option>
+                            <option value="2">Client</option>
+                        </select>
+                    </div>
+                    <span></span>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-md-4" style="margin-bottom:10px;">
+                <div class="form-group">
+                    <label class="lbl col-sm-4 col-md-4 control-label" for="txtEmpNo" style="margin-top: 5px;">Employe Code</label>
+                    <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                        <input id="txtEmpNo" name="txtEmpNo" maxlength="5" type="text" class="txt_clear form-control input-sm bk_detail numeric" value="@Model.user_employee_no" />
+                    </div>
+                    <span></span>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-md-4" style="margin-bottom:10px;">
+                <div class="form-group">
+                    <label class="lbl col-sm-3 col-md-4 control-label" for="txtMobile" style="margin-top: 5px;">Mobile</label>
+                    <div class="col-sm-8 col-md-8" style=" margin-left:0; padding:0px;">
+                        <input id="txtMobile" name="txtMobile" maxlength="11" type="text" class="txt_clear form-control input-sm bk_detail numeric" value="@Model.mobile" />
+                    </div>
+                    <span></span>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-md-4" style="margin-bottom:10px;">
+                <div class="form-group">
+                    <label class="lbl col-sm-4 col-md-4 control-label" for="txtWorkPhn" style="margin-top: 5px;">Work Phone</label>
+                    <div class="col-sm-8 col-md-8" style=" margin-left:0; padding:0px;">
+                        <input id="txtWorkPhn" name="txtWorkPhn" maxlength="11" type="text" class="txt_clear form-control input-sm bk_detail numeric" value="@Model.phone" />
+                    </div>
+                    <span></span>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-md-4" style="margin-bottom:10px;">
+                <div class="form-group">
+                    <label class="lbl col-sm-3 col-md-4 control-label" for="txtEmail" style="margin-top: 5px;">Email</label>
+                    <div class="col-sm-8 col-md-8" style=" margin-left:0; padding:0px;">
+                        <input id="txtEmail" name="txtEmail" type="text" class="txt_clear form-control input-sm bk_detail" value="@Model.useremail" />
+                    </div>
+                    <span></span>
+                </div>
+            </div>
+
+        </fieldset>
+    </div>
+
+
+    @* 2nd Fieldset *@
+    @*<div>
+            <fieldset>
+                <legend class="edit_legend" style="font-size: small; width: auto;">Optional Fields</legend>
+
+                <div class="col-xs-12 levelHeader">
+                    <div class="col-xs-12 PocLevelTop">
+                        <div class="col-sm-5 col-md-4">
+                            <label class="lbl col-sm-5 col-md-4 control-label" for="txtFName" style="margin-top: 5px;"></label>
+                            <div class="form-group">
+                                <div class="col-sm-7 col-md-8" style="margin-left: 0; padding: 0px; text-align: center">
+                                    <span style="font-size: 14px; font-weight: bold; color: #2e2d2d; text-decoration: underline;">Full Name</span>
+                                </div>
+                                <span></span>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3 col-md-4">
+                            <div class="form-group">
+                                <label class="lbl col-sm-1 col-md-4 control-label" style="margin-top: 5px;"></label>
+                                <div class="col-sm-11 col-md-8" style="padding-left: 0px; padding-right: 0px; text-align: center">
+                                    <span style="font-size: 14px; font-weight: bold; color: #2e2d2d; text-decoration: underline; ">Mobile #</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label class="lbl col-sm-1 col-md-4 control-label" style="margin-top: 5px;"></label>
+                                <div class="col-sm-11 col-md-8" style="margin-left:0; padding:0px;text-align:center">
+                                    <span style="font-size: 14px; font-weight: bold; color: #2e2d2d; text-decoration: underline; ">Email Address</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="PocLevelLow">
+                    <div class="col-sm-5 col-md-4" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="lbl col-sm-5 col-md-5 col-lg-4 control-label" for="txtLowName" style="margin-top: 5px;">POC Level Lower</label>
+                            <div class="col-sm-7 col-md-7 col-lg-8" style="margin-left:0; padding:0px;">
+                                <input id="txtLowName" name="txtLowName" type="text" class="txt_clear form-control input-sm bk_detail" />
+                            </div>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3 col-md-4" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="lbl col-sm-1 col-md-4 control-label" style="margin-top: 5px;"></label>
+                            <div class="col-sm-11 col-md-8" style="padding-left:0px; padding-right:0px">
+                                <input id="txtLowMobile" name="txtLowMobile" maxlength="11" type="text" class="txt_clear form-control input-sm bk_detail numeric" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-4 col-md-4" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="lbl col-sm-1 col-md-4 control-label" style="margin-top: 5px;"></label>
+                            <div class="col-sm-11 col-md-8" style="margin-left:0; padding:0px;">
+                                <input id="txtLowEmail" name="txtLowEmail" type="text" class="txt_clear form-control input-sm bk_detail" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="PocLevelMid">
+                    <div class="col-sm-5 col-md-4" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="lbl col-sm-5 col-md-5 col-lg-4 control-label" for="txtMidName" style="margin-top: 5px;">POC Level Mid</label>
+                            <div class="col-sm-7 col-md-7 col-lg-8" style="margin-left:0; padding:0px;">
+                                <input id="txtMidName" name="txtMidName" type="text" class="txt_clear form-control input-sm bk_detail" />
+                            </div>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3 col-md-4" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="lbl col-sm-1 col-md-4 control-label" style="margin-top: 5px;"></label>
+                            <div class="col-sm-11 col-md-8" style="padding-left:0px; padding-right:0px">
+                                <input id="txtMidMobile" name="txtMidMobile" maxlength="11" type="text" class="txt_clear form-control input-sm bk_detail numeric" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-4 col-md-4" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="lbl col-sm-1 col-md-4 control-label" style="margin-top: 5px;"></label>
+                            <div class="col-sm-11 col-md-8" style="margin-left:0; padding:0px;">
+                                <input id="txtMidEmail" name="txtMidEmail" type="text" class="txt_clear form-control input-sm bk_detail" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="PocLevelTop">
+                    <div class="col-sm-5 col-md-4" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="lbl col-sm-5 col-md-5 col-lg-4 control-label" for="txtTopName" style="margin-top: 5px;">POC Level Top</label>
+                            <div class="col-sm-7 col-md-7 col-lg-8" style="margin-left:0; padding:0px;">
+                                <input id="txtTopName" name="txtTopName" type="text" class="txt_clear form-control input-sm bk_detail" />
+                            </div>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3 col-md-4" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="lbl col-sm-1 col-md-4 control-label" style="margin-top: 5px;"></label>
+                            <div class="col-sm-11 col-md-8" style="padding-left:0px; padding-right:0px">
+                                <input id="txtTopMobile" name="txtTopMobile" maxlength="11" type="text" class="txt_clear form-control input-sm bk_detail numeric" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-4 col-md-4" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="lbl col-sm-1 col-md-4 control-label" style="margin-top: 5px;"></label>
+                            <div class="col-sm-11 col-md-8" style="margin-left:0; padding:0px;">
+                                <input id="txtTopEmail" name="txtTopEmail" type="text" class="txt_clear form-control input-sm bk_detail" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="LcsSalesPerson">
+                    <div class="col-sm-5 col-md-4" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="lbl col-sm-5 col-md-5 col-lg-4 control-label" for="txtFName" style="margin-top: 5px;">LCS Sale Person</label>
+                            <div class="col-sm-7 col-md-7 col-lg-8" style="margin-left:0; padding:0px;">
+                                <input id="txtLcsName" name="txtFName" type="text" class="txt_clear form-control input-sm bk_detail" />
+                            </div>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3 col-md-4" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="lbl col-sm-1 col-md-4 control-label" style="margin-top: 5px;"></label>
+                            <div class="col-sm-11 col-md-8" style="padding-left:0px; padding-right:0px">
+                                <input id="txtLcsMobile" maxlength="11" type="text" class="txt_clear form-control input-sm bk_detail numeric" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-4 col-md-4" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="lbl col-sm-1 col-md-4 control-label" style="margin-top: 5px;"></label>
+                            <div class="col-sm-11 col-md-8" style="margin-left:0; padding:0px;">
+                                <input id="txtLcsEmail" type="text" class="txt_clear form-control input-sm bk_detail" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="Leopard">
+                    <div class="col-sm-5 col-md-4" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="lbl col-sm-5 col-md-5 col-lg-4 control-label" for="txtLeopardName" style="margin-top: 5px;">Leopard</label>
+                            <div class="col-sm-7 col-md-7 col-lg-8" style="margin-left:0; padding:0px;">
+                                <input id="txtLeopardName" name="txtLeopardName" type="text" class="txt_clear form-control input-sm bk_detail" />
+                            </div>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3 col-md-4" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="lbl col-sm-1 col-md-4 control-label" style="margin-top: 5px;"></label>
+                            <div class="col-sm-11 col-md-8" style="padding-left:0px; padding-right:0px">
+                                <input id="txtLeopardMobile" name="txtLeopardMobile" maxlength="11" type="text" class="txt_clear form-control input-sm bk_detail numeric" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-4 col-md-4" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="lbl col-sm-1 col-md-4 control-label" style="margin-top: 5px;"></label>
+                            <div class="col-sm-11 col-md-8" style="margin-left:0; padding:0px;">
+                                <input id="txtLeopardEmail" name="txtLeopardEmail" type="text" class="txt_clear form-control input-sm bk_detail" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </fieldset>
+        </div>*@
+
+
+    @* 3rd Fieldset *@
+    <div>
+        <fieldset>
+            <legend class="edit_legend" style="font-size: small; width: auto; color: #F44336; border: 1px solid #F44336; ">Required Fields</legend>
+            <div class="col-sm-6 col-md-4" style="margin-bottom:10px;">
+                <div class="form-group">
+                    <label class="lbl col-sm-3 col-md-4 control-label" for="txtUsername" style="margin-top: 5px;">Username</label>
+                    <div class="col-sm-8 col-md-8" style=" margin-left:0; padding:0px;">
+                        <input id="txtUsername" name="txtUsername" min="3" type="text" style="text-transform:none;" class="txt_clear form-control input-sm bk_detail" value="@Model.userName" disabled />
+                    </div>
+                    <span></span>
+                </div>
+            </div>
+
+
+            @*<div class="col-sm-6 col-md-4" style="margin-bottom:10px;">
+                    <div class="form-group">
+                        <label class="lbl col-sm-4 col-md-4 control-label" for="txtPassword" style="margin-top: 5px;">Password</label>
+                        <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                            <input id="txtPassword" name="txtPassword" type="password" class="form-control input-sm bk_detail" />
+                        </div>
+                        <span></span>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-4" style="margin-bottom:10px;">
+                    <div class="form-group">
+                        <label class="lbl col-sm-3 col-md-4 control-label" for="txtConfirmPass" style="margin-top: 5px;">Confirm Password</label>
+                        <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                            <input id="txtConfirmPass" name="txtConfirmPass" type="password" class="form-control input-sm bk_detail" />
+                        </div>
+                        <span></span>
+                    </div>
+                </div>*@
+
+            <div class="col-sm-6 col-md-4" style="margin-bottom:10px;">
+                <div class="form-group">
+                    <label class="lbl col-sm-4 col-md-4 control-label" for="cmbUserType" style="margin-top: 5px;">User Type</label>
+                    <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                        <select id="cmbUserType" name="cmbUserType" class="form-control input-sm" disabled>
+                            <option value="7" selected="selected">MRM</option>
+                        </select>
+                    </div>
+                    <span></span>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-md-4" style="margin-bottom:10px;">
+                <div class="form-group">
+                    <label class="lbl col-sm-3 col-md-4 control-label" for="cmbRole" style="margin-top: 5px;">Role</label>
+                    <div class="col-sm-8 col-md-8" style=" margin-left:0; padding:0px;">
+                        @*<select id="cmbRole" name="cmbRole" class="form-control input-sm"></select>*@
+                        @Html.DropDownList("cmbRole", ViewBag.Role as SelectList, new { @class = "form-control  input-sm cmbRole", @id = "cmbRole" })
+                    </div>
+                    <span></span>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-md-4" style="margin-bottom:10px;">
+                <div class="form-group">
+                    <label class="lbl col-sm-4 col-md-4 control-label" for="cmbDefaultCity" style="margin-top: 5px;">Default City</label>
+                    <div class="col-sm-8 col-md-8" style=" margin-left:0; padding:0px;">
+                        @Html.DropDownList("cmbDefaultCity", ViewBag.DefaultCity as SelectList, new { @class = "form-control input-sm cmbDefaultCity", @id = "cmbDefaultCity" })
+                        @*<select id="cmbDefaultCity" class="form-control input-sm cmbDefaultCity"></select>*@
+                    </div>
+                </div>
+            </div>
+            <div class="clearfix" style="clear:both"></div>
+
+            <div class="col-sm-6 col-md-4" style="margin-bottom:10px;">
+                <div class="form-group">
+                    <label class="lbl col-sm-3 col-md-4 control-label" for="cmbOtherCities" style="margin-top: 5px;">Other Cities</label>
+                    <div class="col-sm-8 col-md-8" style=" margin-left:0; padding:0px;">
+                        @Html.DropDownList("cmbOtherCities", ViewBag.OtherCity as MultiSelectList, new { @class = "form-control  input-sm cmbOtherCities", @id = "cmbOtherCities", @multiple = "multiple" })
+                        @*<select id="cmbOtherCities" class="form-control input-sm cmbOtherCities" multiple="multiple"></select>*@
+                    </div>
+                    <div class="col-sm-8 col-sm-offset-2  col-md-8" style="text-align: right;color: #000;">
+                        <label style="font-size:15px;font-weight:bold" class="checkbox-inline lbl">
+                            @if (Model.other_city_ids == "ALL")
+                            {
+                                <input id="chkAllCities" type="checkbox" checked="checked" style="width:18px;height:18px"><text>Select All Cities</text>
+                            }
+                            else
+                            {
+                                <input id="chkAllCities" type="checkbox" style="width:18px;height:18px"><text>Select All Cities</text>
+                            }
+                        </label>
+                    </div>
+                    <span></span>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-md-4" style="margin-bottom:10px;">
+                <div class="form-group">
+                    <label class="lbl col-sm-3 col-md-4 control-label" for="cmbClient" style="margin-top: 5px;">Assign Clients</label>
+                    <div class="col-sm-8 col-md-8" style=" margin-left:0; padding:0px;">
+                        @if (ViewBag.Clients != null)
+                        {
+                            @Html.DropDownList("cmbClient", ViewBag.Clients as MultiSelectList, new { @class = "form-control  input-sm cmbClient", @id = "cmbClient", @multiple = "multiple" })
+                        }
+                        else
+                        {
+                            <select id="cmbClient" class="form-control input-sm cmbClient" multiple="multiple"></select>
+                        }
+
+                    </div>
+                    <div class="col-sm-8 col-sm-offset-2  col-md-8" style="text-align: right;color: #000;">
+                        <label style="font-size:15px;font-weight:bold" class="checkbox-inline lbl">
+                            @if (Model.assign_client_ids == "ALL")
+                            {
+                                <input id="chkAllClients" type="checkbox" checked="checked" style="width:18px;height:18px"><text>Select All Clients</text>
+                            }
+                            else
+                            {
+                                <input id="chkAllClients" type="checkbox" style="width:18px;height:18px"><text>Select All Clients</text>
+                            }
+                        </label>
+                    </div>
+                    <span></span>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-md-4" style="margin-bottom:10px;">
+                <div class="form-group">
+                    <label class="lbl col-sm-3 col-md-4 control-label" for="cmbAssignCentral" style="margin-top: 5px;">Assign Central</label>
+                    <div class="col-sm-8 col-md-8" style=" margin-left:0; padding:0px;">
+                        @*<select id="cmbAssignCentral" class="form-control input-sm" multiple="multiple"></select>*@
+                        @if (ViewBag.CentralIds != null)
+                        {
+                            @Html.DropDownList("cmbAssignCentral", ViewBag.CentralIds as MultiSelectList, new { @class = "form-control  input-sm cmbAssignCentral", @id = "cmbAssignCentral", @multiple = "multiple" })
+                        }
+                        else
+                        {
+                            <select id="cmbAssignCentral" class="form-control input-sm" multiple="multiple"></select>
+                        }
+                    </div>
+                    @*<div class="col-sm-8 col-sm-offset-2  col-md-8" style="text-align: right;color: #000;">
+                            <label style="font-size:15px;font-weight:bold" class="checkbox-inline lbl">
+                                <input id="chkAllCentrals" type="checkbox" style="width:18px;height:18px">Select All Central
+                            </label>
+                        </div>*@
+                    <span></span>
+                </div>
+            </div>
+
+
+        </fieldset>
+    </div>
+
+
+    <div style="margin-bottom: 10px; margin-top: 10px; text-align: right">
+        <button id="cancel_btn" style="width: 100px;" type="button" class="btn"> Cancel</button>
+        <button id="upd_btn" style="width: 100px" type="button" class="btn btn-primary rg_btn"> Update</button>
+    </div>
+
+
+</div>
+
+
+
+
+<script>
+
+    $(document).ready(function () {
+
+        $("#cmbDefaultCity, #cmbOtherCities, #cmbClient").select2();
+
+
+        if ($("#chkAllCities").is(":checked")) {
+            //$('#cmbOtherCities').val([]);
+            $('#cmbOtherCities').val(null).trigger('change');
+            $('#cmbOtherCities').attr("disabled", true);
+        }
+        else {
+            $('#cmbOtherCities').attr("disabled", false);
+        }
+
+
+        if ($("#chkAllClients").is(":checked")) {
+            //$('#cmbClient').val([]);
+            $('#cmbClient').val(null).trigger('change');
+            $('#cmbClient').attr("disabled", true);
+
+            fillClients();
+        }
+        else {
+            $('#cmbClient').attr("disabled", false);
+        }
+
+
+        $("#cmbDefaultCity").change(function () {
+            var d_ct = $("#cmbDefaultCity option:selected").val();
+
+            if (d_ct != "") {
+                fillClients();
+            }
+
+        });
+
+
+        function fillClients() {
+            debugger
+            $("#processing").modal();
+            var d_ct = $("#cmbDefaultCity option:selected").val();
+            $("#processing").modal();
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("FillClientsByStationId", "Users")",
+                data: {
+                    StationId: d_ct
+                },
+                dataType: 'json',
+                success: function (data) {
+                    debugger
+
+                    //if (data.length > 0) {
+                    //    // var defaultCity = $('#default_city').empty();
+                    //    var cmb_client = $('#cmbClient').empty();
+
+
+                    //    $.each(data, function (i, value) {
+                    //        $("#cmbClient").append('<option value="' + value.Clnt_Id + '">' +
+                    //        value.Clnt_Name + '</option>');
+                    //    });
+
+                    //    //$("#cmbClient").multiselect('rebuild');
+
+                    //}
+
+                    debugger;
+                    $("#processing").modal("hide");
+
+                },
+                error: function (err) {
+                    debugger
+                    $("#processing").modal("hide");
+                    info_modal("Clients not found");
+                }
+            });
+        }
+
+
+
+
+        $(".cmbClient").select2({
+            //placeholder: "Select Clients",
+            minimumInputLength: 3,
+            quietMillis: 250,
+            ajax: {
+                url: '@Url.Action("GetRemoteClients", "Users")',
+                width: 'resolve',
+                data: function (params) {
+                    return {
+                        sch: params.term// search term
+                    };
+                },
+                processResults: function (data) {
+                    debugger
+                    return {
+                        results: data.items
+                    };
+                },
+                width: 'resolve'
+            }
+        });
+
+
+
+        $("#cmbAssignCentral").select2({
+            placeholder: "Select Central Id",
+            minimumInputLength: 1,
+            maximumInputLength: 6,
+            tags: ["0"],
+        });
+
+
+
+        $("#chkAllCities").on("change", function () {
+
+            if ($("#chkAllCities").is(":checked")) {
+
+                //$('#cmbOtherCities').val([]).trigger("change");
+                $('#cmbOtherCities').val(null).trigger("change");
+                $('#cmbOtherCities').attr("disabled", true);
+            }
+            else {
+                $('#cmbOtherCities').attr("disabled", false);
+            }
+
+        })
+
+
+        $("#chkAllClients").change(function () {
+            debugger
+            if ($(this).is(":checked")) {
+                //$('#cmbClient').val([]);
+                /////$('#cmbClient').trigger("change");
+                $('#cmbClient').val(null).trigger('change');
+                $('#cmbClient').attr("disabled", true);
+            }
+            else {
+                $('#cmbClient').attr("disabled", false);
+            }
+
+        })
+
+
+
+
+        $("#upd_btn").click(function () {
+            debugger
+
+            if (!validate()) {
+                return false;
+            }
+
+            var obj = {
+                User_Id: $("#txtUserId").val(),
+                Username: $("#txtUsername").val(),
+                Password: $("#txtPassword").val(),
+                Employee_No: $("#txtEmpNo").val(),
+                User_Type: $("#cmbUserType option:selected").val(),
+                Role_Id: $("#cmbRole option:selected").val(),
+                Default_City_Id: $("#cmbDefaultCity option:selected").val(),
+                Other_Citie_Ids: $("#chkAllCities").is(":checked") ? "ALL" : "",
+                OtherCitiesList: $("#cmbOtherCities").val(),
+                Assign_Client_Ids: $("#chkAllClients").is(":checked") ? "ALL" : "",
+                ClientsList: $("#cmbClient").val(),
+                //Assign_Central_Ids: $("#chkAllCentrals").is(":checked") ? "ALL" : "",
+                CentralClientsList: $("#cmbAssignCentral").val(),
+                First_Name: $("#txtFName").val(),
+                Last_Name: $("#txtLName").val(),
+                User_Level: $("#cmbUserLevel option:selected").val(),
+                Phone: $("#txtWorkPhn").val(),
+                Mobile: $("#txtMobile").val(),
+                Email: $("#txtEmail").val()
+                //Poc_Low_Name: $("#txtLowName").val(),
+                //Poc_Low_Mobile: $("#txtLowMobile").val(),
+                //Poc_Low_Email: $("#txtLowEmail").val(),
+                //Poc_Mid_Name: $("#txtMidName").val(),
+                //Poc_Mid_Mobile: $("#txtMidMobile").val(),
+                //Poc_Mid_Email: $("#txtMidEmail").val(),
+                //Poc_Top_Name: $("#txtTopName").val(),
+                //Poc_Top_Mobile: $("#txtTopMobile").val(),
+                //Poc_Top_Emai: $("#txtTopEmail").val(),
+                //Sale_Person_Name: $("#txtLcsName").val(),
+                //Sale_Person_Mobile: $("#txtLcsMobile").val(),
+                //Sale_Person_Email: $("#txtLcsEmail").val(),
+                //Leopard_Name: $("#txtLeopardName").val(),
+                //Leopard_Mobile: $("#txtLeopardMobile").val(),
+                //Leopard_Email: $("#txtLeopardEmail").val()
+            }
+
+            var clnts = $("#cmbClient").val();
+            var cent_clnts = $("#cmbAssignCentral").val();
+            var cts = $("#cmbOtherCities").val();
+
+            $("#processing").modal();
+
+            $.ajax({
+                type: 'POST',
+                contentType: "application/json;charset=utf-8",
+                url: "@Url.Action("UpdateMrmUser", "Users")",
+                dataType: 'json',
+                data: JSON.stringify(obj),
+                success: function (data) {
+                    debugger
+
+                    $("#processing").modal("hide");
+                    if (data.length > 0) {
+
+                        alert(data);
+
+                        if (data == "Successfully Updated..!") {
+                            window.location.href = window.location.href
+                        }
+
+                    }
+                    //if (data == true) {
+                    //    alert("Successfully Registered");
+                    //}
+                    //else {
+                    //    alert("Error Occured");
+                    //}
+
+                },
+                error: function (err) {
+                    debugger
+                    $("#processing").modal("hide");
+                    alert("Error Occured");
+                }
+            });
+
+        });
+
+
+
+
+
+        function validate() {
+
+            var isValid = true;
+
+            if ($('#txtUsername').val() == "") {
+                $('#txtUsername').css('border-color', 'Red');
+                $('#txtUsername').select();
+                $('#txtUsername').focus();
+                isValid = false;
+                return isValid;
+            }
+            else {
+                $('#txtUsername').css('border-color', 'lightgrey');
+            }
+
+            if ($('#txtPassword').val() == "") {
+                $('#txtPassword').css('border-color', 'Red');
+                $('#txtPassword').select();
+                $('#txtPassword').focus();
+                isValid = false;
+                return isValid;
+            }
+            else {
+                $('#txtPassword').css('border-color', 'lightgrey');
+            }
+
+
+            if ($('#txtConfirmPass').val() == "" || ($('#txtPassword').val() != $('#txtConfirmPass').val())) {
+                $('#txtConfirmPass').css('border-color', 'Red');
+                $('#txtConfirmPass').select();
+                $('#txtConfirmPass').focus();
+                isValid = false;
+                return isValid;
+            }
+            else {
+                $('#txtConfirmPass').css('border-color', 'lightgrey');
+            }
+
+            if ($('#cmbUserType option:selected').val() == "") {
+                $('#cmbUserType').css('border-color', 'Red');
+                $('#cmbUserType').focus();
+                isValid = false;
+                return isValid;
+            }
+            else {
+                $('#cmbUserType').css('border-color', 'lightgrey');
+            }
+
+            if ($('#cmbRole option:selected').val() == "") {
+                $('#cmbRole').css('border-color', 'Red');
+                $('#cmbRole').focus();
+                isValid = false;
+                return isValid;
+            }
+            else {
+                $('#cmbRole').css('border-color', 'lightgrey');
+            }
+
+            if ($('#cmbDefaultCity option:selected').val() == "") {
+                $('#cmbDefaultCity').css('border-color', 'Red');
+                alert("Please select default city.");
+                $('#cmbDefaultCity').focus();
+                isValid = false;
+                return isValid;
+            }
+            else {
+                $('#cmbDefaultCity').css('border-color', 'lightgrey');
+            }
+
+            if (!$('#chkAllCities').is(":checked") && ($('#cmbOtherCities option:selected').val() == "" || $('#cmbOtherCities').val() == null)) { //not check all and not selected
+                $('#cmbOtherCities').css('border-color', 'Red');
+                alert("Please select other cities.");
+                $('#cmbOtherCities').focus();
+                isValid = false;
+                return isValid;
+            }
+            else {
+                $('#cmbOtherCities').css('border-color', 'lightgrey');
+            }
+
+            if (!$('#chkAllClients').is(":checked") && ($('#cmbClient option:selected').val() == "" || $('#cmbClient').val() == null)) {  //not check all clients and not selected
+                $('#cmbClient').css('border-color', 'Red');
+                alert("Please select assigned clients.");
+                $('#cmbClient').focus();
+                isValid = false;
+                return isValid;
+            }
+            else {
+                $('#cmbClient').css('border-color', 'lightgrey');
+            }
+
+            //if (!$('#chkAllCentrals').is(":checked") && ($('#cmbAssignCentral option:selected').val() == "" || $('#cmbAssignCentral').val() == null)) {  //not check all centrals and not selected
+            //    $('#cmbAssignCentral').css('border-color', 'Red');
+            //    alert("Please select assigned central clients.");
+            //    $('#cmbAssignCentral').focus();
+            //    isValid = false;
+            //    return isValid;
+            //}
+            //else {
+            //    $('#cmbAssignCentral').css('border-color', 'lightgrey');
+            //}
+
+            return isValid;
+
+
+        }
+
+
+
+
+
+
+
+        $("#cancel_btn").click(function () {
+
+            window.location.href = window.location.href
+        });
+
+    });
+
+</script>

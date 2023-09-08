@@ -1,0 +1,141 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout_mrm.cshtml";
+}
+
+<div class="col-xs-12">
+    <div id="maindiv">
+        <div class="bg_header">
+            <h3 class="heading_text">Download Report</h3>
+        </div>
+
+        <form id="report_form" class="bg_body  form-signin">
+
+            <div class="col-sm-12 col-md-10 col-md-offset-1">
+                <fieldset style="margin:0px 15% 5% 15%">
+
+                    <legend class="edit_legend" style="font-size: small;width:auto">Return Reasons</legend>
+
+                    <div class="col-xs-12" style="margin-bottom:10px">
+                        <label class="col-xs-3">Client Id: </label>
+                        <div class="col-xs-9">
+                            <input type="text" id="txtClntId" name="txtClntId" maxlength="6" style="border-radius: 3px; text-transform: uppercase" class="form-control  input-sm" placeholder="" required />
+                        </div>
+                    </div>
+
+                    @*<div class="col-xs-12" style="margin-bottom:10px">
+                        <label class="col-xs-3">Courier Id: </label>
+                        <div class="col-xs-9">
+                            <input type="text" id="txtCourId" name="txtCourId" maxlength="5" style="border-radius: 3px; text-transform: uppercase" class="form-control  input-sm" placeholder="" required />
+                        </div>
+                    </div>*@
+
+                    @*<div class="col-xs-12" style="margin-bottom:10px">
+                        <label class="col-xs-3">Return Date: </label>
+                        <div class="col-xs-9">
+                            <div class="input-daterange input-group" id="datepicker" data-provide="datepicker" data-date-format="yyyy-mm-dd">
+                                <input type="text" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date_from" name="start" />
+                                <span class="input-group-addon" style="border:none">to</span>
+                                <input type="text" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date_to" name="end" />
+                            </div>
+                        </div>
+                    </div>*@
+
+                    <div class="col-xs-12" style="margin-bottom:10px">
+                        <label class="col-xs-3">Return Date: </label>
+                        <div class="col-xs-9">
+                            <div class="input-group date" id="datepicker" data-provide="datepicker" data-date-format="yyyy-mm-dd">
+                                <input type="text" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="return_dt" name="start" />
+                                <span class="input-group-addon">
+                                    <i class="glyphicon glyphicon-th"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12" style="margin-bottom:20px">
+                        <label class="col-xs-3"></label>
+                        <div class="col-xs-9">
+                            <button style="width:100px" id="dwn_btn" type="button" class="btn btn-primary">Download</button>
+                            <button style="width: 100px;" id="cancel_btn" type="button" class="btn">Cancel</button>
+                        </div>
+                    </div>
+
+                    <div style="clear:both"></div>
+
+                </fieldset>
+            </div>
+            <div style="clear:both"></div>
+
+        </form>
+    </div>
+
+    <div id="editDiv">
+
+    </div>
+
+</div>
+
+
+<script>
+
+    $(document).ready(function () {
+
+        $('#datepicker').datepicker({
+            //format: 'dd/mm/yyyy',
+            //todayHighlight: 'TRUE',
+            dateFormat: "yyyy-mm-dd",
+            autoclose: true,
+            //startDate: "dateToday"
+            endDate: "dateToday"
+        });
+
+
+
+        $('#dwn_btn').click(function () {
+            debugger;
+            if (validate()) {
+                var cln_id = $("#txtClntId").val();
+                var cour_id = $("#txtCourId").val();
+                var return_dt = $("#return_dt").val();
+
+                //$('#processing').modal();
+
+                var url = "@Url.Action("ExportReturnReasonReport", "BankReports")" + "?clnt_id=" + cln_id + "&cour_id=" + cour_id + "&return_dt=" + return_dt + " ";
+                // window.location.href = url
+                window.open(url, '_blank');
+            }         
+        });
+
+
+        $("#cancel_btn").click(function () {
+            debugger;
+            $('#reason').val("");
+        });
+
+        function validate() {
+            debugger;
+            var isValid = true;
+            if ($('#txtClntId').val() == "") {
+                $('#txtClntId').css('border-color', 'Red');
+                isValid = false;
+                return isValid;
+            }
+            else {
+                $('#txtClntId').css('border-color', 'lightgrey');
+            }
+
+            if ($('#txtCourId').val()== "") {
+                $('#txtCourId').css('border-color', 'Red');
+                isValid = false;
+                return isValid;
+            }
+            else {
+                $('#txtCourId').css('border-color', 'lightgrey');
+            }
+            return isValid;
+
+        }
+
+    });
+
+</script>

@@ -1,0 +1,165 @@
+﻿
+@{
+    ViewBag.Title = "MRM Booking Tracking";
+    Layout = "~/Views/Shared/_Layout_mrm.cshtml";
+}
+<div class="col-xs-12">
+    <div id="maindiv">
+        <div class="bg_header">
+            <h3 class="heading_text">MRM Booking Tracking</h3>
+        </div>
+        <form id="report_form" class="bg_body  form-signin">
+            <div class="col-sm-12 col-md-10 col-md-offset-1">
+                <fieldset style="margin:0px 15% 5% 15%">
+                    <legend class="edit_legend" style="font-size: small;width:auto">Print</legend>
+                    <div class="col-xs-12" style="margin-bottom:10px">
+                        <label class="col-xs-3" style="padding-top: 7px;">Account Number: </label>
+                        <div class="col-xs-9">
+
+                            <input id="accnt_no" type="text" maxlength="6" class="form-control" value="" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" />
+                        </div>
+                    </div>
+                    <div class="col-xs-12" style="margin-bottom:10px">
+                        <label class="col-xs-3" style="padding-top: 7px;">Reference Number: </label>
+                        <div class="col-xs-9">
+
+                            <input id="ref_no" type="text" maxlength="12" class="form-control" value="" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" />
+                        </div>
+                    </div>
+                    <div class="col-xs-12" style="margin-bottom:10px">
+                        <label class="col-xs-3" style="padding-top: 7px;">Consignment Number: </label>
+                        <div class="col-xs-9">
+
+                            <input id="cn_no" type="text" maxlength="12" class="form-control" value="" />
+                        </div>
+                    </div>
+                    <div id="btns" class="col-xs-12" style="margin-bottom:20px;">
+                        <label class="col-xs-10"></label>
+                        <div class="col-xs-2">
+                            <button style="width:100px" id="btnView" type="button" class="btn btn-primary">View</button>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </form>
+    </div>
+    <div id="viewdiv">
+        <table id="viewtrack" class="table table-bordered" style="width:100%">
+            <thead>
+                <tr style="background-color:#3d3d3d; color:white">
+                    <td>Booking Date</td>
+                    <td>Reference Number</td>
+                    <td>CN Number</td>
+                    <td>Shipper</td>
+                    <td>Consignee</td>
+                    <td>Weight</td>
+                    <td>Pieces</td>
+                    <td>Origin</td>
+                    <td>Destination</td>
+                    <td>Status</td>
+                </tr>
+            </thead>
+        </table>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $('#btnView').click(function () {
+        $("#processing").modal("show");
+        var account = $('#accnt_no').val();
+        var reference = $('#ref_no').val();
+        var cn = $('#cn_no').val();
+        if (account != "") {
+            if (reference != "" || cn != "") {
+                var params = "?AccountNo=" + account + "&ReferenceNo=" + reference + "&CNNumber=" + cn;
+                $.ajax({
+                    type: 'GET',
+                    url: "@Url.Action("getBookingReportByReference", "BookingReportByReference")" + params,
+                    dataType: 'json',
+                    success: function (data) {
+                        debugger;
+                        $("#processing").modal("hide");
+                        $('#viewtrack').DataTable({
+                            data: data,
+                            ordering: true,
+                            paging: false,
+                            searching: false,
+                            fnClearTable: true,
+                            info: false,
+                            destroy: true,
+                            "scrollY": 600,
+                            "scrollX": true,
+                            "columns": [
+                                {
+                                    "data": "Booking_Date",
+                                    "className": "text-center"
+                                },
+                                {
+                                    "data": "Reference_No",
+                                    "className": "text-center"
+                                },
+                                {
+                                    "data": "Cn_Number",
+                                    "className": "text-center"
+                                },
+                                {
+                                    "data": "Shipper_Name",
+                                    "className": "text-center"
+                                },
+                                {
+                                    "data": "Customer_Name",
+                                    "className": "text-center"
+                                },
+                                {
+                                    "data": "Weight",
+                                    "className": "text-center"
+                                },
+                                {
+                                    "data": "Pcs",
+                                    "className": "text-center"
+                                },
+                                {
+                                    "data": "Origin",
+                                    "className": "text-center"
+                                },
+                                {
+                                    "data": "Destination",
+                                    "className": "text-center"
+                                },
+                                {
+                                    "data": "Status",
+                                    "className": "text-center"
+                                }
+
+                            ]
+                        });
+
+                    },
+                    error: function () {
+                        $("#processing").modal("hide");
+                    }
+                });
+            }
+            else {
+                $("#processing").modal("hide");
+                swal({
+                    title: "Error",
+                    text: "Please fill CN or Reference Number!",
+                    icon: "error",
+                    button: "Close !",
+                });
+            }
+        }
+        else {
+            $("#processing").modal("hide");
+            swal({
+                title: "Error",
+                text: "Please fill your Account Number!",
+                icon: "error",
+                button: "Close !",
+            });
+        }
+
+    });
+</script>
+<script src="~/Content/SweetAlert_v_2/sweetalert.min.js"></script>

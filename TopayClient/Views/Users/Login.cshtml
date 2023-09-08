@@ -1,0 +1,375 @@
+﻿@*@model DAL.Users*@
+@{
+    Layout = null;
+    //ViewBag.Title = "Index";
+}
+
+@*<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.0/css/font-awesome.min.css">*@
+<link href="~/Content/bootstrap.css" rel="stylesheet" />
+<link href="~/Content/CustomStyle.css" rel="stylesheet" />
+<link href="~/Content/Login.css" rel="stylesheet" />
+
+<script src="~/Scripts/jquery-1.12.4.min.js"></script>
+<script src="~/Scripts/jquery.validate.min.js"></script>
+<script src="~/Scripts/bootstrap.js"></script>
+
+<div class="col-lg-4 col-lg-offset-4 col-sm-6 col-sm-offset-3">
+    <div class="login_wrapper" style="box-shadow:0px 0px 3px #999;">
+
+
+        <div class="login_heading">
+            <span style="float:left">
+                <img src="~/Content/Images/new_logo_black.png" width="50" height="30" />
+            </span>
+            <span style="margin-left:-40px">
+                Login
+            </span>
+        </div>
+
+        <div class="account-wall">
+            <div class="form-signin">
+
+
+                <div class="col-sm-12" style="margin-bottom:20px;margin-left:55px">
+                    @*<label class="col-xs-3" style="padding-top: 5px;">Select Application: </label>*@
+                    <div class="col-xs-9">
+                        <input id="rdoMRM" class="rdo" name="rdo" style="transform: scale(2.5);" type="radio" /><label for="rdoMRM" style="padding-left:10px;  font-weight: bold; font-size: 18px; color: #4e4b3c"> MRM</label>
+                        <input id="rdoTopay" class="rdo" name="rdo" style="transform: scale(2.5); margin-left:40px" type="radio" checked="checked"/> <label for="rdoTopay" style="padding-left: 5px; font-weight: bold; font-size: 18px; color: #4e4b3c; ">TOPAY</label>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom:15px">
+                    <label style="margin-left: 15%; color: #504f4f">Username </label>
+                    <div class="row">
+                        <div class="col-xs-9">
+                            <input type="text" id="login_user" style="margin-left:20%; border-radius:3px" class="form-control" placeholder="Username" autofocus />
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label style="margin-left: 15%; color: #504f4f">Password </label>
+                    <div class="row">
+                        <div class="col-xs-9">
+                            <input type="password" id="login_pass" style="margin-left:20%; border-radius:3px" class="form-control" placeholder="Password" autofocus />
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top:50px">
+                    <div class="row">
+                        <div class="col-xs-9">
+                            <input id="login_btn" style="margin-left:20%;" type="button" value="Login" class="btn btn-primary btn-block" />
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+        @*<a href="#" class="text-center new-account">Create an account </a>*@
+    </div>
+</div>
+
+
+
+<!-- Message Modal Start-->
+<div class="modal  fade" id="msgModal" role="dialog">
+    <div style="width:420px" class="modal-dialog">
+        <div class="modal-content" style="    background-color: #f3f3f3;opacity: 0.95;">
+            <div class="modal-header" style="padding: 10px 15px;">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h3 class="modal-title" style="color:#fff;text-align:center"></h3>
+            </div>
+            <div style="text-align: center; font-size: initial; padding: 20px 25px 5px 25px;" class="modal-body">
+                <p></p>
+            </div>
+            <div class="modal-footer" style="padding:5px 15px 12px 10px">
+                <button style="width:65px;color:#fff" type="button" class="btn modal_btn" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal End-->
+
+
+<!-- Modal Processing-->
+<div class="modal fade-scale" id="processing" data-keyboard="false" data-backdrop="static">
+    <div style="width:125px" class="modal-dialog processing">
+        @* 450px *@
+        <div class="modal-content">
+            <div class="modal-body">
+                <p class="text-warning" style="text-align:center">
+                    @*<small>
+                            <div class="progress progress-striped active">
+                                <div class="progress-bar progress-bar-warning progress-bar-animated" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="width: 100%"></div>
+                            </div>
+                        </small>*@
+                    @*<img src="~/Content/Images/lcs3.gif" width="90" height="45" />*@
+                    <img src="~/Content/Images/navigator_60.gif" width="50" height="50" />
+                </p>
+                <p style="color: #222121; font-size: small; font-weight: bold; text-align: center; ">Please wait...</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal Processing End-->
+
+
+<script>
+
+    $(document).ready(function () {
+        //$('#processing').modal();
+        $("footer").hide();
+
+
+        function fieldValidation() {
+
+            if (!$("#rdoMRM").is(":checked") && !$("#rdoTopay").is(":checked")) {
+                alert("Please select application before login");
+                return false;
+            }
+         
+
+            if ($("#login_user").val() == "") {
+                $("#login_user").next("span").html("Enter Username").addClass("color");
+                $("#login_user").next("span").show();
+                return false;
+            }
+            else {
+                $("#login_user").next("span").html("");
+                $("#login_user").next("span").hide();
+            }
+
+            if ($("#login_pass").val() == "") {
+                $("#login_pass").next("span").html("Enter Password").addClass("color");
+                $("#login_pass").next("span").show();
+                return false;
+            }
+            else {
+                $("#login_pass").next("span").html("");
+                $("#login_pass").next("span").hide();
+            }
+        }
+
+
+        $("#login_btn").click(function () {
+            login();
+        });
+
+
+
+        $(document).on('keypress', function (e) {
+            if (e.which && e.which == 13) {
+                debugger
+                $("#login_btn").css({ "background-color": "#3d3d3d", "color": "#fff" })
+                $('#processing').modal();
+                login();
+                return false;
+            } else {
+                return true;
+            }
+        });
+
+
+
+        function login() {
+            if (fieldValidation() == false) {
+                $('#processing').modal("hide");
+                return;
+            }
+            else {
+                var app = $('#rdoMRM').is(":checked") ? "MRM" : $('#rdoTopay').is(":checked") ? "TOPAY" : "" ;
+                var username = $('#login_user').val();
+                var pass = $('#login_pass').val();
+                debugger
+                $('#processing').modal();
+
+                $.ajax({
+                    type: 'GET',
+                    url: "@Url.Action("Login","Base")",
+                    data: {
+                        user: username,
+                        pass: pass,
+                        type:app
+                    },
+                    success: function (result) {
+                        debugger
+                        if (result == "wrong") {
+                            $('#processing').modal("hide");
+                            error_modal("Username or Password is wrong.");
+                            return;
+                        }
+                        else if (result == "empty") {
+                            $('#processing').modal("hide");
+                            error_modal("Please enter user and password.");
+                            return;
+                        }
+                            //$('#processing').modal("hide");
+                        else if (result.roleId == 9 && result.userType != 7) {
+                            window.location.href = "@Url.Action("LeopardsHome", "Home")"
+                        }
+                            //MRM Users
+                        else if (result.userType == 7) {
+                            window.location.href = "@Url.Action("Index", "Home")"
+                        }
+                        else if (result.roleId == 15) {
+                            window.location.href = "@Url.Action("OrderList", "LoveLine")"
+                        }
+                        else if (result.roleId == 13) {
+                            window.location.href = "@Url.Action("Index", "COD")"
+                        }
+                        else if (result.roleId == 16) {
+                            window.location.href = "@Url.Action("AirportArrival", "International")"
+                        }
+                        else {
+                            window.location.href = "@Url.Action("Index", "ToPay")"
+                        }
+                        $('#processing').modal("hide");
+                    },
+                    error: function (objerr) {
+                        debugger
+                        $('#processing').modal("hide");
+                        var err = objerr.responseText;
+                        var status = objerr.status;
+                        var msg = objerr.statusText;
+                        if (err == "In Correct Login") {
+                            error_modal("Username or Password is wrong..!");
+                        }
+                        else {
+                            error_modal("Status: " + status + " \n Unable to connect to remote server..!");
+                        }
+                    }
+                });
+            }
+        }
+
+
+
+
+        @*function login() {
+            if (fieldValidation() == false) {
+                $('#processing').modal("hide");
+                return;
+            }
+            else {
+                var username = $('#login_user').val().trim();
+                var pass = $('#login_pass').val();
+                debugger
+
+                $('#processing').modal();
+
+                $.ajax({
+                    type: 'POST',
+                    url: 'http://leopardscourier.pk:8080/api/UserLogin',
+                    data: {
+                        User_Name: username,
+                        User_Password: pass
+                    },
+                    success: function (data1) {
+                        debugger
+                        if (data1 != null && data1.User_Type == "3" || data1.User_Type == "4" || data1.User_Type == "7") {
+                            var usr = {
+                                useremail: data1.User_Email,
+                                userid: data1.User_Id,
+                                expid: data1.Express_Id,
+                                userEmpNo: data1.User_Employee_No,
+                                cityId: data1.City_Id,
+                                Default_CityId: data1.City_Id,
+                                userName: data1.User_Name,
+                                usertype: data1.User_Type,
+                                Userrolecity: data1.Userrolecity,
+                            }
+
+                            var user = JSON.stringify({ 'user': usr });
+
+                            debugger
+
+                            $.ajax({
+                                type: 'POST',
+                                contentType: 'application/json; charset=utf-8',
+                                url: '@Url.Action("isLogin", "Base")',
+                                data: user,
+                                success: function (result) {
+                                    debugger;
+                                    //$('#processing').modal("hide");
+                                    if (result.roleId == 15) {
+                                        window.location.href = "@Url.Action("OrderList", "LoveLine")"
+                                    }
+                                    else if (result.roleId == 13) {
+                                        window.location.href = "@Url.Action("Index", "COD")"
+                                    }
+                                    else if (result.roleId == 16) {
+                                        window.location.href = "@Url.Action("AirportArrival", "International")"
+                                    }
+                                    else if (result.userType == 7) {
+                                        window.location.href = "@Url.Action("Index", "Home")"
+                                    }
+                                    else {
+                                        window.location.href = "@Url.Action("Index", "ToPay")"
+                                    }
+                                    $('#processing').modal("hide");
+                                }
+                            });
+                        }
+                        else {
+                            debugger
+                            $('#processing').modal("hide");
+                            error_modal("Username Password is wrong..!");
+                        }
+                    },
+                    error: function (objerr) {
+                        debugger
+                        $('#processing').modal("hide");
+                        var err = objerr.responseText;
+                        var status = objerr.status;
+                        var msg = objerr.statusText;
+                        if (err == "In Correct Login") {
+                            error_modal("Username or Password is wrong..!");
+                        }
+                        else {
+                            error_modal("Status: " + status + " <br /> \n Message: Unable to connect to remote server..!");
+                        }
+                    }
+                });
+            }
+        }*@
+
+
+
+
+
+        function info_modal(msg) {
+            $('#msgModal .modal-header').css({ "background-color": "#3c94c7", "border-bottom": "none" });
+            $('#msgModal .modal-footer').css({ "border-top": "none" });
+            $('#msgModal .modal_btn').css({ "background-color": "#3c94c7" });
+            $('#msgModal .modal-title').html("Info..!");
+            $('#msgModal .modal-body').html("<img src='/Content/Images/info.png' class = 'icon_img' /><span style='margin-left:15px' class='info'  style='white-space: pre'>" + msg + "</span>").css({ "color": "#3c94c7" });
+            $('#msgModal').modal();
+        }
+
+        function success_modal(msg) {
+            $('#msgModal .modal-header').css({ "background-color": "#17B186", "border-bottom": "none" });
+            $('#msgModal .modal-footer').css({ "border-top": "none" });
+            $('#msgModal .modal_btn').css({ "background-color": "#17B186" });
+            $('#msgModal .modal-title').html("Done..!");
+            $('#msgModal .modal-body').html("<img src='/Content/Images/success.png' class = 'icon_img' /><span style='margin-left:15px' class='success' style='white-space: pre'>" + msg + "</span>").css({ "color": "#17B186" });
+            $('#msgModal').modal();
+        }
+
+
+        function error_modal(msg) {
+            $('#msgModal .modal-header').css({ "background-color": "#ff6b6b", "border-bottom": "none" });
+            $('#msgModal .modal-footer').css({ "border-top": "none" });
+            $('#msgModal .modal_btn').css({ "background-color": "#ff6b6b" });
+            $('#msgModal .modal-title').html("Error..!");
+            $('#msgModal .modal-body').html("<img src='/Content/Images/error.png' class = 'icon_img' /> <span class='error_img' style='white-space: pre'>" + msg + "</span>");
+            $('#msgModal').modal();
+        }
+
+    });
+
+</script>
+

@@ -1,0 +1,2080 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout_mrm.cshtml";
+    ViewBag.Title = "BulkWithData";
+}
+
+
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Booking</title>
+
+    <script src="~/Scripts/bootstrap-multiselect.js"></script>
+    <link href="~/Content/bootstrap-multiselect.css" rel="stylesheet" />
+
+</head>
+
+<input id="s_userid" type="text" hidden value="@Session["userId"].ToString()" />
+<input id="s_username" type="text" hidden value="@Session["userName"].ToString()" />
+<input id="s_cityid" type="text" hidden value="@Session["ctid"].ToString()" />
+<input id="s_empno" type="text" hidden value="@Session["userEmpNo"].ToString()" />
+<input id="s_barcode" type="text" hidden value="@Session["barcode"].ToString()" />
+
+
+<style>
+    .bk_detail {
+        /*color: #fff;*/
+        background-color: #f9f9f9;
+        padding: 2px 5px;
+        border-radius: 2px;
+        /*display: block;*/
+        overflow: auto;
+        /*width: 215px;*/
+        min-height: 25px;
+        font-size: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+
+    /*label {
+        margin-left: 0;
+        padding-left: 0px;
+        float: left;
+    }*/
+    label.error {
+        color: #f96262;
+        font-size: small;
+        border: none;
+        padding-top: 3px;
+        padding-bottom: 3px;
+    }
+
+    .no_margin_padding {
+        margin-left: 0px;
+        margin-right: 0px;
+        padding-left: 0px;
+        padding-right: 0px;
+    }
+
+
+    .highlight {
+        background: red;
+    }
+
+
+
+
+    #bank_tbl {
+        /*font-family: "Trebuchet MS", Arial, Helvetica, sans-serif;*/
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+        #bank_tbl td, #bank_tbl th {
+            border: 1px solid #ddd;
+            padding: 5px;
+        }
+
+        #bank_tbl tr:nth-child(even) {
+            background-color: #eaeaea;
+        }
+
+        #bank_tbl tr:nth-child(odd) {
+            background-color: #f2f2f2;
+        }
+
+        /*#bank_tbl tr:hover {
+            background-color: #ddd;
+        }*/
+
+        #bank_tbl th {
+            padding-top: 6px;
+            padding-bottom: 6px;
+            text-align: left;
+            background-color: #9db6ca;
+            color: #1b1a1a;
+        }
+
+        td{
+            text-transform:uppercase;
+        }
+
+    /*.one, .two, .three {
+        position: absolute;
+        margin-top: -10px;
+        z-index: 1;
+        height: 40px;
+        width: 40px;
+        border-radius: 25px;
+    }
+
+    .one {
+        left: 0%;
+    }
+
+    .two {
+        left: 50%;
+    }
+
+    .three {
+        left: 100%;
+    }
+
+    .primary-color {
+        background-color: #4989bd;
+    }
+
+    .success-color {
+        background-color: #5cb85c;
+    }
+
+    .danger-color {
+        background-color: #d9534f;
+    }
+
+    .start-color {
+        background-color: #b7b7b7;
+    }
+
+    .warning-color {
+        background-color: #f0ad4e;
+    }
+
+    .info-color {
+        background-color: #5bc0de;
+    }
+
+    .no-color {
+        background-color: inherit;
+    }*/
+
+
+    input[type=checkbox] {
+        zoom: 1.5;
+    }
+
+
+
+    .container_pg {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .progressbar {
+        counter-reset: step;
+    }
+
+        .progressbar li {
+            list-style-type: none;
+            float: left;
+            width: 33.33%;
+            position: relative;
+            text-align: center;
+            font-weight: 700;
+        }
+
+            .progressbar li:before {
+                /* CSS for creating steper block before the li item*/
+                content: counter(step);
+                counter-increment: step;
+                height: 35px;
+                width: 35px;
+                line-height: 30px;
+                border: 2px solid #ddd;
+                display: block;
+                text-align: center;
+                margin: 0 auto 10px auto;
+                border-radius: 40%;
+                background-color: white;
+            }
+
+            .progressbar li:after {
+                /* CSS for creating horizontal line*/
+                content: '';
+                position: absolute;
+                width: 94%;
+                height: 7px;
+                background-color: #ddd;
+                top: 15px;
+                left: -47%;
+                /*z-index: -1;*/
+            }
+
+            .progressbar li:first-child:after {
+                content: none;
+            }
+
+            .progressbar li.active {
+                color: #27ae60;
+                z-index: 100;
+            }
+
+                .progressbar li.active:before {
+                    border-color: #27ae60;
+                }
+
+                /***1st active line***/
+                .progressbar li.active + li:after {
+                    /*background-color: #27ae60;*/
+                    /*z-index: 100;*/
+                }
+
+    #pg_1 {
+    }
+
+    #pg_2 {
+    }
+
+    #pg_3 {
+    }
+
+    .active_step {
+        height: 45px;
+        width: 45px;
+        line-height: 35px;
+        margin-top: -5px;
+        border: 5px solid;
+    }
+
+    .nonactive_step {
+        height: 35px;
+        width: 35px;
+        line-height: 30px;
+        border: 2px solid #ddd;
+        display: block;
+        text-align: center;
+        margin: 0 auto 10px auto;
+    }
+</style>
+
+
+
+<div class="col-xs-12">
+
+    @if (TempData["Msg"] != null)
+    {
+        <div class="alert alert-dismissible alert-warning">
+            <button type="button" class="close" data-dismiss="alert">x</button>
+            <p style="color:#242323;padding:5px">@TempData["Msg"].ToString()</p>
+        </div>
+    }
+
+
+    <div class="container_pg">
+        <ul class="progressbar">
+            <li id="pg_1" class="active">Data Load</li>
+            <li id="pg_2">Data Validation</li>
+            <li id="pg_3">Result Data</li>
+        </ul>
+    </div>
+    <div style="clear:both"></div>
+
+    <div class="sample_div">
+        <div style="background-color: #ffb9b9; margin-top: 3px; margin-bottom: 2px;">
+            <span style="font-size: 16px; font-weight: bold; color: #e64d4d;padding-left:10px">NOTE: </span> <span style=" font-size: 12px; font-weight: bold;">Do not create any extra column in sample file. Data should be entered in same format as the file contains.</span>
+        </div>
+        <div style="clear:both"></div>
+        <div style="width:100%;overflow-y:scroll">
+            <img src="~/Content/Images/Columns.PNG" />
+        </div>
+    </div>
+    <div style="clear:both"></div>
+
+    <div class="row" style="margin-bottom:10px">
+        <form id="fileform" style="margin-bottom: -4px;">
+
+            <div class="col-sm-8 col-md-6" style="margin-top:15px; ">
+                <div class="col-sm-10" style="padding:0px;">
+                    <input type="file" id="excelFile" name="excelFile" class="form-control" placeholder="" accept=".xlsx" />
+                </div>
+                <div class="col-sm-2" style="padding-left: 0px;padding-right:0px">
+                    <button id="upload_btn" type="button" style="width:100%" class="btn btn-primary btn-block"> Upload File</button>
+                </div>
+            </div>
+
+            <div class="col-sm-2 col-md-4" style="margin-top:15px;">
+                @*<a class="btn export_btn" href="@Url.Action("DownloadMrmFile","BankBooking")">Download Sample File</a>*@
+
+                <div class="dropdown">
+                    <button class="btn export_btn dropdown-toggle" type="button" data-toggle="dropdown">
+                        Download Files
+                        <span class="caret"></span>
+                    </button>
+                    <ul class="dropdown-menu">
+                        <li><a href="@Url.Action("DownloadMrmFile","BankBooking")">Sample Data File</a></li>
+                        <li><a href="@Url.Action("DownloadCityFile","BankBooking")">City File</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            @*<div class="col-sm-12 col-md-2" style="margin-top:15px;">
+                    <button id="export_btn" style="width:110px;" type="button" class="btn btn-primary btn-block pull-right"> Export Data</button>
+                </div>*@
+
+            <div style="clear:both"></div>
+
+        </form>
+    </div>
+</div>
+<div style="clear:both"></div>
+
+
+<div>
+
+    <div class="col-sm-12 col-md-4" style="margin-bottom:10px;">
+        <div class="form-group">
+            <label class="col-sm-4 col-md-3 control-label" for="acnt_no" style="padding-left: 0px; margin-top: 5px; text-align: left">Client ID</label>
+            <div class="col-sm-2 col-md-2" style="margin-left:0px; padding:0px;">
+                <input id="acnt_no" name="acnt_no" type="text" class="form-control input-sm bk_detail" maxlength="6" />
+            </div>
+            <div class="col-sm-6 col-md-7" style="margin-left:0; padding:0px;">
+                <input id="acnt_name" name="acnt_name" type="text" class="form-control input-sm bk_detail" readonly />
+            </div>
+            <span></span>
+        </div>
+    </div>
+    <div class="col-sm-12 col-md-3" style="margin-bottom: 10px;">
+        <div class="form-group">
+            <label class="col-sm-4 col-md-4 control-label" for="odate" style="padding-left: 0px; margin-top: 5px; text-align: right">O_Date</label>
+            <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                <input type="text" class="form-control input-sm bk_detail" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="odate" name="odate" required readonly>
+            </div>
+            <span></span>
+        </div>
+    </div>
+    <div class="col-sm-12 col-md-2" style="margin: 0px; padding: 0px;">
+        @*<div class="form-group " style="margin: 0px; padding: 0px;">*@
+        <div class="col-sm-6 col-md-6" style="margin: 0px; padding: 0px;">
+            <button id="load_btn" style="width:120px;height:30px;padding-top:5px;" type="button" class="btn btn-primary"> Load Client Data</button>
+        </div>
+    </div>
+
+    @*<div class="col-sm-2 col-md-3">
+            <div class="dropdown">
+                <button class="btn export_btn dropdown-toggle" style="height: 30px; padding-top: 5px;" type="button" data-toggle="dropdown">
+                    Download Sample Files
+                    <span class="caret"></span>
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a href="@Url.Action("DownloadMrmFile","BankBooking")">Sample Data File</a></li>
+                    <li><a href="@Url.Action("DownloadCityFile","BankBooking")">City File</a></li>
+                </ul>
+            </div>
+
+        </div>*@
+
+
+</div>
+
+
+@*<form id="with_data_from " class="ed_body">
+
+        <input id="fileid" type="hidden" />
+
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div class="form-group pull-right" style="margin-bottom:0px;">
+                    <label class="col-sm-6 col-md-6 control-label" for="search" style="padding-left: 0px; margin-top: 5px; text-align: right">SearchBy CN/Reference</label>
+                    <div class="col-sm-6 col-md-6" style="margin-left:0;margin-bottom:0px; padding:0px;">
+                        <input id="search" name="search" type="text" maxlength="25" class="form-control input-sm bk_detail" />
+                    </div>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="update" style="text-align:right;margin-top:5px;display:none">
+            <input id="cancel_btn" style="width:100px;" type="button" class="btn btn-default" value="Cancel">
+        </div>
+
+    </form>*@
+
+<div class="row" id="error_msg_wrapper" style="display:none">
+    <div class="col-md-12">
+        <div id="alert_container">
+            <div class="alert alert-danger" style="margin-bottom:5px">
+                <div class="bg-red alert-icon">
+                    <i class="glyph-icon icon-times"></i>
+                </div>
+                <div class="alert-content">
+                    <span id="txt_error_msg" style="margin-bottom: 0px; font-weight: bold; font-size: larger;"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="bankdiv" style="width:100%;overflow-y:scroll;display:none">
+
+    <table id="bank_tbl">
+        <thead>
+            <tr id="tr_label">
+                <th style="text-align: center;">Ser No.</th>
+                <th style="text-align: left; min-width: 180px;">Customer@*<span class="glyphicon glyphicon-asterisk" style="color:red;padding-left: 5px;font-size:10px"></span>*@</th>
+                <th style="text-align: center;">Reference No</th>
+                <th style="text-align: left; min-width: 200px;">Address</th>
+                <th style="text-align: left; min-width: 110px;">Contact</th>
+                <th style="text-align: center;">Product Name</th>
+                <th style="text-align: center;">Branch Code</th>
+                <th style="text-align: center;">Br Name</th>
+                <th style="text-align: center;">Br Address</th>
+                <th style="text-align: center;">Client Id</th>
+                <th style="text-align: left; min-width:80px;">O_Date</th>
+                <th style="text-align: center;">PCS</th>
+                <th style="text-align: center;">Weight</th>
+                <th style="text-align: center;">Service ID</th>
+                <th style="text-align: center;">Cost Center</th>
+                <th style="text-align: center;">Insurance</th>
+                <th style="text-align: left; min-width: 110px;">Cell 1</th>
+                <th style="text-align: left; min-width: 110px;">Cell 2</th>
+                <th style="text-align: left;">Email</th>
+                <th style="text-align: center;">Dest ID</th>
+                <th style="text-align: left; min-width: 200px;">Remaks</th>
+                <th style="text-align: center;">Consignment No</th>
+                <th style="text-align: center;">P Bag</th>
+                <th style="text-align: center;min-width:50px">Validation</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+</div>
+ 
+
+
+
+<script>
+    $(document).ready(function () {
+
+        var tr_sr = "";
+
+        $("#processing").modal();
+
+        $("#msgModal").on('show.bs.modal', function (event) {
+            $(this).find('[autofocus]').focus();
+        });
+
+        //$('#chkref').click(function (e) {
+        //    $('#cn').prop('readonly', true);
+        //});
+
+
+        $('#cmbColumn').multiselect({
+            selectAllValue: 'multiselect-all',
+            enableFiltering: true,
+            includeSelectAllOption: true,
+            enableCollapsibleOptGroups: true,
+            collapseOptGroupsByDefault: true,
+            maxHeight: 300,
+            buttonWidth: '100%',
+            enableCaseInsensitiveFiltering: true,
+
+        });
+
+
+        getCities();
+        var counter = 1;
+        var rowid = 0;
+        var isedit = false;
+
+        $("#search").keypress(function (e) {
+            if (e.which == 13) {
+                debugger;
+                searchTableByCn();
+
+            }
+        });
+
+        $("#menifest_no").keypress(function (e) {
+            if (e.which == 13) {
+                $("#ship_type").focus();
+            }
+        });
+
+        $("#ship_type").keypress(function (e) {
+            if (e.which == 13) {
+                $("#dest").focus();
+            }
+        });
+
+        $("#acnt_no").keypress(function (e) {
+            if (e.which == 13) {
+                if ($(this).val() != "") {
+                    getByClientId();
+                }
+            }
+        });
+
+
+        $("#cour_code").keypress(function (e) {
+            if (e.which == 13) {
+                debugger
+                if ($('#dest').is(':disabled')) {
+                    $("#ref_no").focus();
+                }
+                else if ($('#ref_no').is(':disabled')) {
+                    $("#cn").focus();
+                }
+                else {
+                    $("#dest").focus();
+                }
+
+            }
+        });
+
+        $("#dest").keypress(function (e) {
+            if (e.which == 13) {
+                event.preventDefault();
+                $("#ref_no").focus();
+            }
+        });
+
+        $("#cn").keypress(function (e) {
+
+            debugger;
+            if (e.which == 13) {
+
+                var cn = $(this).val();
+
+                if (cn != "" && cn.length == 11) {
+
+                    if (getByCn(isedit) == true) {
+
+                        save(isedit);
+
+                    }
+                    // $("#ref_no").focus();
+                }
+                else {
+                    info_modal("Please enter 11 digit Cn number!");
+                }
+
+            }
+        });
+
+
+        $("#ref_no").on("keypress", function (e) {
+            if (e.which == 13) {
+                var ref = $(this).val();
+                if (ref != "") {
+                    $('#cn').focus();
+                }
+                else {
+                    $("#ref_no").focus();
+                }
+            }
+        });
+
+        $("#ref_no").on("blur", function (e) {
+
+            var ref = $(this).val();
+            if (ref != "") {
+                getByRef();
+                debugger;
+                if ($('#chkref').prop('checked')) {
+                    $('#cn').val($('#ref_no').val());
+                }
+            }
+            else {
+                //info_modal("Please enter Reference No!");
+                //$("#ref_no").focus();
+            }
+
+        });
+
+        $('#date').datepicker({
+            //startDate: '0', //previous 3 days
+            //endDate: '+0d', //disale future dates
+            format: "yyyy-mm-dd",
+            calendarWeeks: true,
+            autoclose: true,
+            todayHighlight: true,
+            toggleActive: true,
+            endDate: "dateToday",
+        });
+
+        $('#odate').datepicker({
+            //startDate: '0', //previous 3 days
+            //endDate: '+0d', //disale future dates
+            format: "yyyy-mm-dd",
+            calendarWeeks: true,
+            autoclose: true,
+            todayHighlight: true,
+            toggleActive: true,
+            endDate: "dateToday",
+        });
+
+        $("#upload_btn").click(function () {
+            debugger;
+
+            var fileid = $('#excelFile').val();
+
+            debugger;
+            if (fileid == "") {
+                alert("Please select file");
+                $("#excelFile").focus();
+                return;
+            }
+
+            $("#processing").modal();
+            var fileData = new FormData();
+            var fileUpload = $("#excelFile").get(0).files;
+            for (var i = 0; i < fileUpload.length; i++) {
+                fileData.append(fileUpload[i].name, fileUpload[i]);
+            }
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("BulkExcelUpload", "Staging")',
+                data: fileData,
+                datatype: 'JSON',
+                contentType: false,
+                processData: false,
+                success: function (result) {
+                    $("#processing").modal("hide");
+                    debugger;
+                    if (result.Item2 != null && result.Item1 == "File Uploaded") {
+
+                        $("#excelFile").val("");
+
+                        var cln = result.Item2.Client_Id;
+                        var clnt_id = ('000000' + cln).slice(-6);
+                        var odt = result.Item2.ODate;
+
+                        load_bulk_data(clnt_id, odt);
+
+                        //success_modal("Successfully added");
+
+                    }
+                    else if (result.Item2 != null && result.Item1 != "File Uploaded") {
+
+                        $("#excelFile").val("");
+
+                        $("#processing").modal("hide");
+                        error_modal("Error occured");
+                    }
+                    else {
+
+                        $("#excelFile").val("");
+
+                        $("#processing").modal("hide");
+                        error_modal(result.Item1);
+                    }
+
+                },
+                error: function (objerr) {
+
+                    $("#excelFile").val("");
+
+                    $("#processing").modal("hide");
+                    var err = objerr.responseText;
+                    error_modal(err + "..!");
+                }
+            });
+        });
+
+
+        $('#okexport_btn').click(function () {
+            debugger;
+            var fileid = $('#file_uploaded option:selected').val();
+            //var columns = $('#cmbColumn').val();
+            var columns = ""; // not required now
+            var odate = $("#odate").val();
+            var clntid = ('000000' + $('#acnt_no').val()).slice(-6);
+
+            $("#processing").modal();
+
+            debugger;
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("BulkExportToExcel", "Staging")' + "?ODate=" + odate + "&ClientId=" + clntid + "&Columnlist=" + columns + "",
+                success: function (data) {
+                    debugger;
+                    if (data != "NoRecord") {
+                        window.location.href = '@Url.Action("BulkExportToExcel", "Staging")' + "?ODate=" + odate + "&ClientId=" + clntid + "&Columnlist=" + columns;
+                        $('#processing').modal("hide");
+                    }
+                    else {
+                        $('#processing').modal("hide");
+                        info_modal("No data found..!");
+                    }
+                },
+                error: function () {
+                    debugger
+                    $(".dropdown_loader").hide();
+                    $("#processing").modal("hide");
+                    info_modal("No data found..!");
+                }
+            });
+        });
+
+
+        //function searchTableByCn() {
+        //    debugger;
+
+        //    $('#bank_tbl tbody>tr').show();
+        //    $('#bank_tbl tbody>tr').each(function () {
+
+        //        if ($(this).find('td').eq(0).text() == $("#search").val().toUpperCase() || $(this).find('td').eq(1).text() == $("#search").val().toUpperCase()) {
+
+
+        //            debugger;
+
+
+
+        //            //var dest = $(this).find('td').eq(8).text();
+        //            //$('#dest option').filter(function () {
+        //            //    return ($(this).val() == dest);
+        //            //}).prop('selected', true);
+
+        //            //var shipment = $(this).find('td').eq(9).text()
+
+        //            //$('#ship_type option').filter(function () {
+        //            //    return ($(this).val() == shipment);
+        //            //}).prop('selected', true);
+        //            //debugger;
+
+        //            //var date = new Date($(this).find('td').eq(4).text());
+        //            //bdate = date;
+        //            //$('#date').datepicker('setDate', date);
+        //            //$('#acnt_no').val($(this).find('td').eq(2).text());
+        //            //$('#cour_code').val($(this).find('td').eq(11).text());
+        //            //$('#wght').val(250);
+        //            //$('#menifest_no').val($(this).find('td').eq(12).text());
+        //            //$('#cn').val($(this).find('td').eq(0).text());
+        //            //$('#ref_no').val($(this).find('td').eq(1).text());
+
+        //            //$('#consignee').val($(this).find('td').eq(6).text());
+        //            //$('#addrs').val($(this).find('td').eq(10).text());
+
+
+        //            $('#bank_tbl tbody>tr').not($(this)).hide();
+        //            $("#search").val('');
+        //            // $('#consignee').focus();
+
+
+        //            //isedit = true;
+        //            return false;
+        //        }
+
+        //    });
+
+
+        //    return false;
+        //}
+
+
+        $("#load_btn").click(function () {
+
+            var cln = $("#acnt_no").val();
+            var clnt_id = ('000000' + cln).slice(-6);
+
+            var odt = $("#odate").val();
+
+            if (clnt_id == "") {
+                alert("Please select acount no.");
+                $("#acnt_no").focus();
+                return;
+            }
+            else if (odt == "") {
+                alert("Please select Odate");
+                $("#odate").focus();
+                return;
+            }
+            else {
+                load_bulk_data(clnt_id, odt);
+            }
+
+        });
+
+
+
+        function load_bulk_data(client_id, odate) {
+
+
+            $("#processing").modal();
+
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("getBulkFileDataByFileId", "Staging")' + "?ClientId=" + client_id + "&ODate=" + odate,
+                dataType: 'json',
+                success: function (data) {
+                    debugger;
+
+                    $("#bank_tbl > tbody:last").children().remove();
+
+                    if (data == "") {
+                        $("#processing").modal("hide");
+                        info_modal("No record found.");
+                        return;
+                    }
+                    if (data != "undefined") {
+
+                        if (data.Item1 == "ok") {
+                            counter = 1;
+                            //$("#counter").text('Counter : ' + data.length);
+                            if (data.Item2.length > 0) {
+
+                                $(".sample_div").hide();
+                                $("#bankdiv").show();
+                                $("#pg_2").addClass("active");
+
+                                $("#acnt_no").val("");
+                                $("#acnt_name").val("");
+
+                                $.each(data.Item2, function (i, value) {
+                                    debugger;
+                                    filltable(i, value);
+                                });
+
+                                debugger
+                                //var _err = 0
+                                //$('#bank_tbl tbody tr td').each(function (i, val) {
+                                //    debugger
+                                //    if ($(this).text() == "") {
+                                //        debugger
+                                //        $(this).css("background-color", "#ff6a6a");
+                                //        $(this).attr("contenteditable", true);
+
+                                //        $(".tr_" + i + "").css("background-color", "#ffebea");
+                                //        $(".valid_" + i + "").hide();
+                                //        $(".btn_upd_" + i + "").show();
+
+                                //        _err = 1;
+                                //    }
+                                //});
+
+                                ////for error msg only
+                                //if (_err == 1) {
+                                //    $("#error_msg_wrapper").show();
+                                //    $("#txt_error_msg").html("Please correct highlighted fields.");
+                                //    $("#processing").modal("hide");
+                                //    return;
+                                //}
+                                //else {
+                                //    $("#txt_error_msg").html("");
+                                //    $("#error_msg_wrapper").hide();
+                                //}
+
+
+                                var _err = 0
+                                $('#bank_tbl tbody tr').each(function (i, val) {
+                                    debugger
+                                    $(this).find('td').each(function (j,vl) {
+                                        if ($(this).text() == "") {
+                                            debugger
+                                            //$(".tr_" + i + "").find('td').eq(i).css("background-color", "#ff6a6a");
+                                            //$(".tr_" + i + "").find('td').eq(i).attr("contenteditable", true);
+
+                                            $(this).css("background-color", "#ff6a6a");
+                                            $(this).attr("contenteditable", true);
+                                            $(this).addClass("editable");
+
+                                            $(".tr_" + i + "").css("background-color", "#ffebea");
+                                            $(".valid_" + i + "").hide();
+                                            $(".btn_upd_" + i + "").show();
+
+                                            _err = 1;
+                                        }
+                                    });
+                                });
+
+                                //for error msg only
+                                if (_err == 1) {
+                                    $("#error_msg_wrapper").show();
+                                    $("#txt_error_msg").html("Please correct highlighted fields.");
+                                    $("#processing").modal("hide");
+                                    return;
+                                }
+                                else {
+                                    $("#txt_error_msg").html("");
+                                    $("#error_msg_wrapper").hide();
+                                }
+
+
+                            }
+
+                            success_modal("Successfully Loaded File Data");
+
+                            $("#processing").modal("hide");
+                            $('#cour_code', this).focus();
+                        }
+                        else { //for if exception occured
+                            $("#processing").modal("hide");
+                            info_modal(data.Item1);
+                        }
+                    }
+                    else {
+                        $("#processing").modal("hide");
+                        info_modal("No record found.");
+                    }
+
+
+                },
+                error: function () {
+                    debugger
+                    $(".dropdown_loader").hide();
+                    $("#processing").modal("hide");
+                    info_modal("No File found..!");
+                }
+            });
+        };
+
+
+        @*$('#load_btn').click(function () {
+            var fileid = $('#file_uploaded option:selected').val();
+
+
+
+            $("#processing").modal();
+
+            debugger;
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("getFileDataByFileId", "BankBooking")' + "?ClientId=" + ('000000' + $('#acnt_no').val()).slice(-6) + "&ODate=" + $('#odate').val(),
+                dataType: 'json',
+                success: function (data) {
+                    debugger;
+
+                    $("#bank_tbl > tbody:last").children().remove();
+
+                    $.each(data, function (i, value) {
+                        debugger;
+                        filltable(value);
+                    });
+
+                    success_modal("Successfully Load Data");
+
+                    $("#processing").modal("hide");
+                    $('#cour_code',this).focus();
+                },
+                error: function () {
+                    debugger
+                    $(".dropdown_loader").hide();
+                    $("#processing").modal("hide");
+                    info_modal("No File found..!");
+                }
+            });
+        });*@
+
+
+
+        function save(isedit) {
+            debugger;
+
+            if (!validatebag()) {
+                alert('Please enter valid bag');
+                $('#menifest_no');
+                return false;
+            }
+
+
+            if (validate() == false) {
+                return false;
+            }
+
+
+            //if ($("#with_data_from").valid()) {
+            debugger;
+            $("#processing").modal();
+
+            //var data = {
+            //    Customer_Name: $('#consignee').val(),
+            //    Address: $("#addrs").val(),
+            //}
+
+            var obj = {
+                Destination_Id: $('#dest option:selected').val(),
+                Destination: $('#dest option:selected').text(),
+                Shipment_Type_Id: $('#ship_type option:selected').val(),
+                Shipment: $('#ship_type option:selected').text(),
+                Booking_Date: $('#date').val(),
+                Client_Id: ('000000' + $('#acnt_no').val()).slice(-6),
+                Cour_Id: ('00000' + $('#cour_code').val()).slice(-5),
+                ODate: $("#odate").val(),
+                Weight: $('#wght').val(),
+                Pbag: $('#menifest_no').val(),
+                Cn_Number: $('#cn').val().toUpperCase(),
+                Reference_No: $('#ref_no').val(),
+                Customer_Name: $('#consignee').val(),
+                Address: $("#addrs").val(),
+                User_Id: $("#s_userid").val(),
+                UserName: $("#s_username").val(),
+                Insurance: $("#insurance").val(),
+
+                Pcs: $("#pcs").val(),
+                CostCenter: $("#costcenter").val(),
+                Remarks: $("#remarks").val(),
+
+                Shipper_Name: $('#acnt_name').val(),
+                Cell1: $("#cell1").val(),
+                Cell2: $("#cell2").val(),
+                Email: $("#email").val(),
+                FileId: $("#fileid").val(),
+
+                BookingType: "GENERAL"
+            }
+
+
+            var NEW_URL;
+            if (isedit == true) {
+                NEW_URL = '@Url.Action("UpdateBulkBankData", "Staging")';
+            }
+            else {
+                NEW_URL = '@Url.Action("SaveBulkBankData", "Staging")';
+            }
+
+            $.ajax({
+                type: 'POST',
+                contentType: 'application/json; charset=utf-8',
+                url: NEW_URL,
+                data: JSON.stringify(obj),
+                success: function (data) {
+                    debugger;
+
+                    if (data == "duplicate") {
+                        $("#processing").modal("hide");
+                        alert("CN already exists.");
+                        $('#cn').select();
+                        $('#cn').focus();
+                        return;
+                    }
+
+                    if (data == true) {
+                        $('#ref_no').prop("disabled", false);
+                        if (isedit) {
+                            $("#bank_tbl tbody>tr:eq(" + rowid + ")").remove();
+                            counter = counter - 1;
+                        }
+
+                        var cnno = $('#cn').val().toString();
+
+                        //filltable(obj);
+                        clearControls();
+                        isedit = false;
+
+
+                        //auto check cn start
+                        debugger
+                        var check = $('#chkauto').prop('checked');
+
+                        if (isedit == false && check == true) {
+
+                            var bar = cnno.substr(0, 2);
+                            var next_cn = parseInt(cnno.substr(2, 11)) + 1;
+
+                            //Pad Left cn number
+                            var str = "" + next_cn
+                            var pad = "000000000"
+                            var new_next_cn = pad.substring(0, pad.length - str.length) + str
+
+
+                            $('#cn').val(bar.toUpperCase() + new_next_cn);
+                        }
+                        //auto check cn ends
+
+
+
+
+                        $('#bank_tbl tbody>tr').show();
+                        //success_modal("Successfully added");
+                        $("#processing").modal("hide");
+                        $('#ref_no').focus();
+
+                    }
+                    else {
+                        $("#processing").modal("hide");
+                        error_modal("An error occured..!");
+                    }
+
+                },
+                error: function (objerr) {
+                    $("#processing").modal("hide");
+                    var err = objerr.responseText;
+                    error_modal(err + "..!");
+                }
+            });
+        }
+
+
+
+
+
+        $("#export_btn").click(function () {
+
+            getColumns();
+            $("#dataexportModal").modal();
+
+
+
+        });
+
+
+        @*$("#update_btn").click(function () {
+            if (validate() == false) {
+                return false;
+            }
+
+
+            if ($("#with_data_from").valid()) {
+                debugger;
+                $("#processing").modal();
+
+                //var data = {
+                //    Customer_Name: $('#consignee').val(),
+                //    Address: $("#addrs").val(),
+                //}
+
+                var obj = {
+                    Destination_Id: $('#dest option:selected').val(),
+                    Destination: $('#dest option:selected').text(),
+                    Shipment_Type_Id: $('#ship_type option:selected').val(),
+                    Shipment: $('#ship_type option:selected').text(),
+                    Booking_Date: $('#date').val(),
+                    Client_Id: ('000000' + $('#acnt_no').val()).slice(-6),
+                    Cour_Id: ('00000' + $('#cour_code').val()).slice(-5),
+                    Weight: $('#wght').val(),
+                    Pbag: $('#menifest_no').val(),
+                    Cn_Number: $('#cn').val().toUpperCase(),
+                    Ref_No: $('#ref_no').val(),
+                    Customer_Name: $('#consignee').val(),
+                    Address: $("#addrs").val(),
+                    User_Id: $("#s_userid").val(),
+                    Insurance: $("#insurance").val(),
+                }
+
+                $.ajax({
+                    type: 'POST',
+                    contentType: 'application/json; charset=utf-8',
+                    url: '@Url.Action("SaveBulkBankData", "Staging")',
+                    data: JSON.stringify(obj),
+                    success: function (data) {
+                        debugger;
+                        $("#processing").modal("hide");
+                        if (data == true) {
+                            debugger
+                            filltable(obj);
+                            clearControls();
+                            //$('#save_btn').show();
+                            $('#update_btn').hide();
+
+                            //success_modal("Successfully added");
+                            $('#ref_no').focus();
+
+                        }
+                        else {
+                            $("#processing").modal("hide");
+                            error_modal("An error occured..! \n" + data);
+                        }
+
+                    },
+                    error: function (objerr) {
+                        $("#processing").modal("hide");
+                        var err = objerr.responseText;
+                        error_modal(err + "..!");
+                    }
+                });
+            }
+
+        });*@
+
+        function filltable(i,value) {
+            var tbl_data = $('#bank_tbl');
+
+            //var tr = $("<tr rid=" + counter + "></tr>");
+            //tr.append($("<td  style  ='text-align:left'>" + value.Cn_Number + "</td><td style  ='text-align:left'>" + value.Ref_No + "</td><td  style='text-align:left'>" + value.Client_Id + "</td><td style='text-align:left'>" + value.Shipment + "</td><td>" + value.Booking_Date + "</td><td style='text-align:left'>" + value.Destination + "</td><td style='text-align:left;min-width:250px;width:250px;'>" + value.Customer_Name + "</td>" +
+            //                       "<td  style='text-decoration:none;cursor:pointer; text-align: center'> <a id='edit_tp' style='text-decoration:none; cursor:pointer;' data-toggle='tooltip' data-placement='top' title='Edit' class='glyphicon glyphicon-pencil' eid='" + value.Ref_No + "'><a/> " +
+            //                       "<a style='text-decoration:none;margin-left:2px; cursor:pointer;' id='delete_tp' data-toggle='tooltip' data-placement='top' title='Delete' class='glyphicon glyphicon-trash' did='" + value.Ref_No + "'><a/></td><td style='display:none'>" + value.Destination_Id + "</td><td style='display:none'>" + value.Shipment_Type_Id + "</td>"));
+            //tbl_data.prepend(tr);
+            $("#counter").text('Counter : ' + i+1);
+            var tr = $("<tr  class='tr_" + i + "'  fileid=" + value.FileId + " rid=" + i + " style='font-size:smaller'></tr>");
+            //tr.append($("<td  style  ='text-align:left;min-width: 120px;'>" + value.Customer_Name + "</td><td style  ='text-align:left; min-width: 180px;'>" + value.Reference_No + "</td>" +
+            //            "<td  style='text-align:left;'>" + value.Address + "</td><td style='text-align:left;'>" + value.Contact_No + "</td>" +
+            //            "<td style='text-align:left;'>" + value.Product_Name + "</td><td style='text-align:left;'>" + value.Br_Code + "</td>" +
+            //            "<td style='text-align:left;'>" + value.Br_Name + "</td><td style='text-align:left;'>" + value.Br_Address + "</td>" +
+            //            "<td style='text-align:left;'>" + value.Client_Id + "</td><td style='text-align:left;'>" + value.ODate + "</td>" +
+            //            "<td style='text-align:center;'>" + value.Pcs + "</td><td style='text-align:center;'>" + value.Weight + "</td>" +
+            //            "<td style='text-align:center;'>" + value.Shipment_Type_Id + "</td><td style='text-align:left;'>" + value.CostCenter + "</td>" +
+            //            "<td style='text-align:left;'>" + value.Cell1 + "</td><td style='text-align:left;'>" + value.Cell2 + "</td>" +
+            //            "<td style='text-align:left;'>" + value.Email + "</td><td style='text-align:left;'>" + value.Destination_Id + "</td>" +
+            //            "<td style='text-align:left;'>" + value.Remarks + "</td><td style='text-align:left;'>" + value.Cn_Number + "</td>" +
+            //            "<td  style='text-decoration:none;cursor:pointer; text-align: center'> <a id='edit_tp' style='text-decoration:none; cursor:pointer;' data-toggle='tooltip' data-placement='top' title='Edit' class='glyphicon glyphicon-pencil' eid='" + value.Reference_No + "' cn='" + value.Cn_Number + "'><a/></td>" +
+            //            "<td style='display:none'>" + value.Destination_Id + "</td><td style='display:none'>" + value.Shipment_Type_Id + "</td><td style='display:none'>" + value.Address + "</td><td style='display:none'>" + value.Cour_Id + "</td><td style='display:none'>" + value.Pbag + "</td>"));
+
+            var pcs = (value.Pcs) > 0 ? value.Pcs : "";
+            var wgt = (value.Weight) > 0 ? value.Weight : "";
+            //var shp = (value.Shipment_Type_Id) > 0 ? value.Shipment_Type_Id : "";
+            var insr = (value.Insurance) > 0 ? value.Insurance : "";
+            var cont = i + 1;
+            tr.append($("<td style ='text-align:center;'>" + cont + "</td><td  style ='text-align:left;min-width: 180px;'>" + value.Customer_Name + "</td><td style='text-align:left;'>" + value.Reference_No + "</td>" +
+                        "<td  style='text-align:left;min-width: 200px;'>" + value.Address + "</td><td style='text-align:left;min-width: 110px;'>" + value.Contact_No + "</td>" +
+                        "<td style='text-align:left;'>" + value.Product_Name + "</td><td style='text-align:left;'>" + value.Br_Code + "</td>" +
+                        "<td style='text-align:left;'>" + value.Br_Name + "</td><td style='text-align:left;'>" + value.Br_Address + "</td>" +
+                        "<td style='text-align:left;'>" + value.Client_Id + "</td><td style='text-align:left;min-width:80px;'>" + value.ODate + "</td>" +
+                        "<td style='text-align:center;'>" + pcs + "</td><td style='text-align:center;'>" + wgt + "</td>" +
+                        "<td style='text-align:center;'>" + value.Shipment_Type_Id + "</td><td style='text-align:center;'>" + value.CostCenter + "</td><td style='text-align:center;'>" + insr + "</td>" +
+                        "<td style='text-align:left;min-width: 110px;'>" + value.Cell1 + "</td><td style='text-align:left;min-width: 110px;'>" + value.Cell2 + "</td>" +
+                        "<td style='text-align:left;'>" + value.Email + "</td><td style='text-align:center;'>" + value.Destination_Id + "</td>" +
+                        "<td style='text-align:left;min-width: 200px;'>" + value.Remarks + "</td><td style='text-align:left;'>" + value.Cn_Number + "</td><td style='text-align:left;'>" + value.Pbag + "</td>" +
+                        "<td  style='text-align: center;min-width:50px'><span class='valid_" + i + "'>Valid</span><input style ='display:none' type='button' sr=" + i + " fileid = " + value.FileId + " odate = " + value.ODate + " clnt_id = " + value.Client_Id + " cn = " + value.Cn_Number + " class='btn_upd btn_upd_" + i + "' value='Update'></td>"));
+
+            tbl_data.append(tr);
+
+            //if (value.Customer_Name == "" || value.Reference_No == "" || value.Client_Id == "" || value.ODate == "" || value.Pcs == "" || value.Weight == "" || value.Shipment_Type_Id == "" || value.Destination_Id == "" || value.Cn_Number == "") {
+            //    $(".tr_" + i + "").css("background-color", "#ffebea");
+            //    $(".valid_" + i + "").hide();
+            //    $(".btn_upd_" + i + "").show();
+            //}
+
+            ////$("td:empty").css("background-color", "#ff6a6a");
+       
+            $('#bank_tbl tbody tr').each(function () {
+
+                //validation td => customer_name, reference_no, client_id, odate, pcs, weight, shipment_type_id, dest_city_id, , consignment_no
+
+                //if ($(this).find('td').eq(1).text() == "") {
+                //    $(this).find('td').eq(1).css("background-color", "#ff6a6a");
+                //    $(this).find('td').eq(1).attr("contenteditable", true);
+                //}
+                //if ($(this).find('td').eq(2).text() == "") {
+                //    $(this).find('td').eq(2).css("background-color", "#ff6a6a");
+                //    $(this).find('td').eq(2).attr("contenteditable", true);
+                //}
+                //if ($(this).find('td').eq(9).text() == "") {
+                //    $(this).find('td').eq(9).css("background-color", "#ff6a6a");
+                //    $(this).find('td').eq(9).attr("contenteditable", true);
+                //}
+                //if ($(this).find('td').eq(10).text() == "") {
+                //    $(this).find('td').eq(10).css("background-color", "#ff6a6a");
+                //    $(this).find('td').eq(10).attr("contenteditable", true);
+                //}
+                //if ($(this).find('td').eq(11).text() == "") {
+                //    $(this).find('td').eq(11).css("background-color", "#ff6a6a");
+                //    $(this).find('td').eq(11).attr("contenteditable", true);
+                //}
+                //if ($(this).find('td').eq(12).text() == "") {
+                //    $(this).find('td').eq(12).css("background-color", "#ff6a6a");
+                //    $(this).find('td').eq(12).attr("contenteditable", true);
+                //}
+                //if ($(this).find('td').eq(13).text() == "") {
+                //    $(this).find('td').eq(13).css("background-color", "#ff6a6a");
+                //    $(this).find('td').eq(13).attr("contenteditable", true);
+                //}
+                //if ($(this).find('td').eq(18).text() == "") {
+                //    $(this).find('td').eq(18).css("background-color", "#ff6a6a");
+                //    $(this).find('td').eq(18).attr("contenteditable", true);
+                //}
+                //if ($(this).find('td').eq(20).text() == "") {
+                //    $(this).find('td').eq(20).css("background-color", "#ff6a6a");
+                //    $(this).find('td').eq(20).attr("contenteditable", true);
+                //}
+
+            });
+
+            counter++;
+
+
+
+
+            //if (counter <= 7) {
+            //    $('#bank_tbl').removeClass("tblStatus");
+            //    $('#bank_tbl').addClass("tblStatusfull");
+            //}
+            //else {
+            //    $('#bank_tbl').removeClass("tblStatusfull");
+            //    $('#bank_tbl').addClass("tblStatus");
+            //}
+
+            //$("#processing").modal("hide");
+
+        }
+
+
+
+        //for City
+        function getCities() {
+            var ctid = $("#s_cityid").val();
+            $("#processing").modal();
+
+            debugger;
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("getCities", "BankBooking")",
+                dataType: 'json',
+                success: function (data) {
+                    debugger;
+
+                    $('.dest').empty();
+                    var Destination = $('.dest');
+
+                    Destination.append($("<option  style='padding: 5px 10px'>")
+                        .attr("value", "")
+                       .text("- Select -"));
+
+                    $.each(data, function (i, value) {
+                        Destination.append($("<option  style='padding: 5px 10px'>")
+                                      .attr("value", value.CityId)
+                                      .text(value.City_Name));
+                    });
+                    debugger
+                    $('.dest').val(ctid);
+                    $("#processing").modal("hide");
+                },
+                error: function () {
+                    debugger
+                    $(".dropdown_loader").hide();
+                    $("#processing").modal("hide");
+                    info_modal("No city found..!");
+                }
+            });
+        }
+
+        function getColumns() {
+            $("#cmbColumn").empty();
+            $("#processing").modal();
+
+            debugger;
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("getColumns", "BankBooking")",
+                dataType: 'json',
+                success: function (data) {
+                    debugger;
+
+
+                    $.each(data, function (i, value) {
+                        $("#cmbColumn").append('<option value="' + value + '">' +
+                        value + '</option>');
+                    });
+
+                    $("#cmbColumn").multiselect('rebuild');
+                    $("#processing").modal("hide");
+                },
+                error: function () {
+                    debugger
+                    $(".dropdown_loader").hide();
+                    $("#processing").modal("hide");
+                    info_modal("No city found..!");
+                }
+            });
+        }
+
+
+
+
+
+        $('#bank_tbl').on('click', ".btn_upd", function () {
+            $("#processing").modal();
+            debugger
+            tr_sr = $(this).attr('sr');
+            var sr = $(this).attr('sr');
+            var cn = $(this).attr('cn');
+            var fileid = $(this).attr('fileid');
+            var odate = $(this).attr('odate');
+            var clnt_id = $(this).attr('clnt_id');
+
+            var obj = {};
+
+            $("#bank_tbl tbody tr").each(function () {
+                debugger
+                if ($(this).attr('rid') == sr) {
+                    obj = {
+                        Customer_Name: $(this).find('td').eq(1).text(),
+                        Reference_No: $(this).find('td').eq(2).text(),
+                        Address: $(this).find('td').eq(3).text(),
+                        Contact_No: $(this).find('td').eq(4).text(),
+                        Product_Name: $(this).find('td').eq(5).text(),
+                        Br_Code: $(this).find('td').eq(6).text(),
+                        Br_Name: $(this).find('td').eq(7).text(),
+                        Br_Address: $(this).find('td').eq(8).text(),
+                        Client_Id: $(this).find('td').eq(9).text(),
+                        ODate: $(this).find('td').eq(10).text(),
+                        Pcs: $(this).find('td').eq(11).text(),
+                        Weight: $(this).find('td').eq(12).text(),
+                        Shipment_Type_Id: $(this).find('td').eq(13).text(),
+                        CostCenter: $(this).find('td').eq(14).text(),
+                        Insurance: $(this).find('td').eq(15).text(),
+                        Cell1: $(this).find('td').eq(16).text(),
+                        Cell2: $(this).find('td').eq(17).text(),
+                        Email: $(this).find('td').eq(18).text(),
+                        Destination_Id: $(this).find('td').eq(19).text(),
+                        Remarks: $(this).find('td').eq(20).text(),
+                        Cn_Number: $(this).find('td').eq(21).text(),
+                        Pbag: $(this).find('td').eq(22).text(),
+                        FileId: fileid
+                    }
+                }
+            });
+
+            debugger;
+
+            $.ajax({
+                type: 'POST',
+                contentType: 'application/json; charset=utf-8',
+                url: '@Url.Action("UpdateBulkBankData", "Staging")',
+                data:JSON.stringify(obj),
+                datatype: 'JSON',
+                success: function (result) {
+                    debugger;
+                    if (result == true) {
+                        debugger
+                                       
+                        //var err = 0;
+                        //$('#bank_tbl tbody tr').each(function (i,val) {
+                        //    debugger
+                        //    if ($(this).find('td').text() == "") {
+                        //        $(this).css("background-color", "#ff6a6a");
+                        //        $(this).attr("contenteditable", true);                               
+                        //        err = 1;
+                        //    }
+                        //});
+
+                        ////for error msg only
+                        //debugger
+                        //if (err == 1) {
+                        //    $("#error_msg_wrapper").show();
+                        //    $("#txt_error_msg").html("Please correct highlighted fields.");
+
+                        //    $(".btn_upd_" + sr + "").show();
+                        //    $(".valid_" + sr + "").hide();
+                        //    return;
+                        //}
+                        //else {
+
+                        //    $(".tr_" + sr + "").css("background-color", "#a1f9a4");
+                        //    $(".tr_" + sr + " td").css("background-color", "#a1f9a4");
+                        //    $(".tr_" + sr + " td").removeAttr("contenteditable", false);
+
+                        //    $("#txt_error_msg").html("");
+                        //    $("#error_msg_wrapper").hide();
+
+                        //    $(".btn_upd_" + sr + "").hide();
+                        //    $(".valid_" + sr + "").show();
+                        //}
+
+
+                        var _err = 0
+                        $('#bank_tbl tbody tr').each(function (i, val) {
+                            debugger
+                            var empt_cell = 0;
+                            $(this).find('td').each(function (j, vl) {
+                                if ($(this).text() == "") {
+                                    debugger
+                                    //$(".tr_" + i + "").find('td').eq(i).css("background-color", "#ff6a6a");
+                                    //$(".tr_" + i + "").find('td').eq(i).attr("contenteditable", true);
+
+                                    $(this).css("background-color", "#ff6a6a");
+                                    $(this).attr("contenteditable", true);
+
+                                    $(".tr_" + i + "").css("background-color", "#ffebea");
+                                    $(".valid_" + i + "").hide();
+                                    $(".btn_upd_" + i + "").show();
+
+                                    _err = 1;
+                                    empt_cell = 1;
+                                }
+                                else {
+
+                                    if ($(this).hasClass("editable")) {
+                                        $(this).css("background-color", "#ffebea");
+                                        $(this).attr("contenteditable", false);
+                                    }
+
+                                }
+                            });
+
+                            if (empt_cell == 0) {
+                                $(".tr_" + i + "").css("background-color", "#f2f2f2");//light greay - normal color
+                                $(".btn_upd_" + i + "").hide();
+                                $(".valid_" + i + "").show();
+                                
+                            }
+
+                        });
+
+                        //for error msg only
+                        if (_err == 1) {
+                            $("#error_msg_wrapper").show();
+                            $("#txt_error_msg").html("Please correct highlighted fields.");
+                            $("#processing").modal("hide");
+                            return;
+                        }
+                        else {
+                            $("#txt_error_msg").html("");
+                            $("#error_msg_wrapper").hide();
+                        }
+
+
+                        $("#processing").modal("hide");
+                    }
+                    else {
+                        debugger
+                        alert("error occured");
+                    }
+
+                },
+                error: function () {
+                    debugger
+
+                    $("#processing").modal("hide");
+                    info_modal("No file loaded..!");
+                }
+            });
+
+
+        });
+
+
+
+
+
+
+
+        @*$('#bank_tbl').on('click', "#edit_tp", function () {
+            var reference = $(this).attr('eid');
+            var cn = $(this).attr('cn');
+            //var row = $(this).closest("tr");
+            //rowid = row.attr('rid');
+            //  $(this).parent().parent().remove();
+            debugger;
+            $(".update").show();
+            rowid = $(this).parent().parent().index();
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("getBulkEditByReference", "Staging")' + '?Reference=' + reference + '&Cn=' + cn,
+                datatype: 'JSON',
+                success: function (result) {
+                    debugger;
+                    if (result != "") {
+                        $('#dest option').filter(function () {
+                            return ($(this).val() == result.Destination_Id);
+                        }).prop('selected', true);
+
+                        $('#ship_type option').filter(function () {
+                            return ($(this).val() == result.Shipment_Type_Id);
+                        }).prop('selected', true);
+
+                        var date = new Date(result.Booking_Date);
+                        bdate = date;
+                        $('#date').datepicker('setDate', date);
+                        $('#acnt_no').val(result.Client_Id);
+                        $('#acnt_name').val(result.Shipper_Name);
+                        $('#cour_code').val(result.Cour_Id);
+                        $('#wght').val(result.Weight);
+                        $('#menifest_no').val(result.Pbag);
+                        $('#cn').val(result.Cn_Number);
+                        $('#ref_no').val(result.Reference_No);
+                        $("#insurance").val(result.Insurance);
+                        $("#pcs").val(result.Pcs);
+                        $("#costcenter").val(result.CostCenter);
+                        $("#remarks").val(result.Remarks);
+                        $('#consignee').val(result.Customer_Name);
+                        $('#addrs').val(result.Address);
+                        //$('#save_btn').hide();
+                        //  $('#update_btn').show();
+                        $('#ref_no').prop("disabled", true);
+
+
+                        $('#cn').attr("readonly", true);
+                        $('#ref_no').attr("readonly", true);
+                        $('#acnt_no').attr("readonly", true);
+
+                        isedit = true;
+                        //$('#save_btn').focus();
+                    }
+                    else {
+                        info_modal("No Reference no in file loaded..!");
+                        $('#ref_no').focus();
+
+                    }
+
+                },
+                error: function () {
+                    debugger
+
+                    $("#processing").modal("hide");
+                    info_modal("No file loaded..!");
+                }
+            });
+
+
+        });*@
+
+
+        @*$('#bank_tbl').on('click', "#delete_tp", function () {
+            var reference = $(this).attr('did');
+            if (confirm('Do you want to delete this record?')) {
+
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("DeleteBulkBankData", "Staging")',
+                    data: { Reference: reference },
+                    datatype: 'JSON',
+                    success: function (result) {
+                        debugger;
+                        if (result == true) {
+
+                            // $(this).parent().parent().remove();
+
+                            //$('#save_btn').focus();
+                        }
+                        else {
+                            info_modal("No Reference no in file loaded..!");
+
+                            return false;
+                        }
+
+                    },
+                    error: function () {
+                        debugger
+
+                        $("#processing").modal("hide");
+                        info_modal("No file loaded..!");
+                        return false;
+                    }
+                });
+
+                $(this).closest("tr").remove();
+            }
+        });
+
+        $("#cancel_btn").click(function () {
+            debugger
+            clearForm();
+        });*@
+
+
+        function getByCn(IsEdit) {
+            $("#processing").modal();
+            var isvalid = true;
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("getBulkByCn", "Staging")' + '?CN=' + $('#cn').val() + "&IsEdit=" + IsEdit,
+                // contentType: 'application/json; charset=utf-8',
+                datatype: 'JSON',
+                async: false,
+                success: function (result) {
+                    debugger;
+
+                    $("#processing").modal("hide");
+
+                    if (result == '') {
+                        info_modal("Cn Already Saved..!");
+                        $('#cn').focus();
+                        isvalid = false;
+                        return false;
+                    }
+
+                    if (result.toUpperCase() == 'FALSE') {
+                        info_modal("Cn not found ..!");
+                        $('#cn').focus();
+                        isvalid = false;
+                        return false;
+                    }
+
+                    if (result.toUpperCase() == 'ERROR') {
+
+                        alert("CN validation failed..!\n\nUnable to connect to remote server.");
+                        $('#cn').focus();
+                        isvalid = false;
+                        return false;
+                    }
+
+
+
+                },
+                error: function () {
+                    debugger
+                    isvalid = false;
+                    $("#processing").modal("hide");
+                    info_modal("No file loaded..!");
+                    return false;
+                }
+            });
+
+            return isvalid;
+        }
+
+        function getByRef() {
+
+            $("#processing").modal();
+            debugger
+            var ref = $('#ref_no').val().toUpperCase();
+            var clntid = ('000000' + $('#acnt_no').val()).slice(-6);
+
+            var _url = "@Url.Action("getBulkByReference", "Staging")" + "?Reference=" + ref + "&ClientId=" + clntid + "";
+
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("getBulkByReference", "Staging")" + "?Reference=" + ref + "&ClientId=" + clntid + "",
+                // contentType: 'application/json; charset=utf-8',
+                datatype: 'JSON',
+                success: function (result) {
+                    debugger;
+
+                    $("#processing").modal("hide");
+
+                    $('#consignee').val('');
+                    $('#addrs').val('');
+
+                    if (result != "") {
+
+                        //if (result.IsUsed == true) {
+
+                        //    error_modal(result.Reference_No + " Already Booked");
+                        //    $('#ref_no').focus();
+                        //    return false;
+                        //}
+
+
+                        $('#bank_tbl tbody>tr').each(function () {
+
+                            if ($(this).find('td').eq(0).text() == $("#cn").val().toUpperCase()) {
+                                $(this).css('background', 'rgb(255, 129, 129)');
+                                info_modal(result.Cn_Number + " Already Booked");
+                                $('#cn').focus();
+                                //return false;
+                            }
+
+                            //if ($(this).find('td').eq(1).text() == $("#ref_no").val().toUpperCase()) {
+                            //    $(this).css('background', 'rgb(255, 129, 129)');
+                            //    error_modal(result.Reference_No + " Already Booked");
+                            //    $('#ref_no').focus();
+                            //    return false;
+                            //}
+                        });
+
+
+                        //$('#pcs').val(result.Pcs);
+                        $('#costcenter').val(result.CostCenter);
+                        //$('#dest').val(result.Destination_Id).trigger("change");
+                        $('#consignee').val(result.Customer_Name);
+                        $('#addrs').val(result.Address);
+                        $('#cell1').val(result.Cell1);
+                        $('#cell2').val(result.Cell2);
+                        $('#email').val(result.Email);
+                        $("#fileid").val(result.FileId);
+
+                        if (result.Pcs != "" && result.Pcs != null && result.Pcs > 0) {
+                            $('#pcs').attr("disabled", true);
+                            $('#pcs').val(result.Pcs);
+                        }
+                        else {
+                            $('#pcs').val(1);
+                            $('#pcs').attr("disabled", false);
+                        }
+
+                        if (result.CostCenter != "" && result.CostCenter != null) {
+                            $('#costcenter').attr("disabled", true);
+                        }
+                        else {
+                            $('#costcenter').attr("disabled", false);
+                        }
+
+                        if (result.Destination_Id != "" && result.Destination_Id != null) {
+
+                            if ($('#dest > option[value="' + result.Destination_Id + '"]').length > 0) {
+                                $('#dest').val(result.Destination_Id).trigger("change");
+                                $('#dest').attr("disabled", true);
+                            }
+                            else {
+                                $('#dest').val("").trigger("change");
+                                $('#dest').attr("disabled", false);
+                            }
+
+                        }
+                        else {
+                            $('#dest').attr("disabled", false);
+                        }
+
+                        if (result.Customer_Name != "" && result.Customer_Name != null) {
+                            $('#consignee').attr("disabled", true);
+                        }
+                        else {
+                            $('#consignee').attr("disabled", false);
+                        }
+
+                        if (result.Address != "" && result.Address != null) {
+                            $('#addrs').attr("disabled", true);
+                        }
+                        else {
+                            $('#addrs').attr("disabled", false);
+                        }
+
+                        if (result.Cell1 != "" && result.Cell1 != null) {
+                            $('#cell1').attr("disabled", true);
+                        }
+                        else {
+                            $('#cell1').attr("disabled", false);
+                        }
+
+                        if (result.Cell2 != "" && result.Cell2 != null) {
+                            $('#cell2').attr("disabled", true);
+                        }
+                        else {
+                            $('#cell2').attr("disabled", false);
+                        }
+
+                        if (result.Email != "" && result.Email != null) {
+                            $('#email').attr("disabled", true);
+                        }
+                        else {
+                            $('#email').attr("disabled", false);
+                        }
+
+                        $('#cn').focus();
+                        return true
+                    }
+                    else {
+                        info_modal("No Reference no in file loaded..!");
+                        $('#ref_no').focus();
+                        return false;
+
+                    }
+
+                },
+                error: function (xhr, status, error) {
+                    debugger
+
+                    $("#processing").modal("hide");
+                    info_modal("No file loaded..!");
+                    return false;
+                }
+            });
+
+            return true;
+        }
+
+        function getByClientId() {
+
+            $("#processing").modal();
+
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("getClientById", "BankBooking")' + '?ClientId=' + ('000000' + $('#acnt_no').val()).slice(-6),
+                // contentType: 'application/json; charset=utf-8',
+                datatype: 'JSON',
+                success: function (result) {
+                    debugger;
+
+                    $("#processing").modal("hide");
+
+                    $('#consignee').val('');
+                    $('#addrs').val('');
+
+                    if (result != "") {
+                        //$('#consignee').val(resutl.Customer_Name);
+                        //$('#addrs').val(resutl.Address);
+                        $('#acnt_name').val(result.Clnt_Name);
+                        $('#odate').focus();
+
+
+                    }
+                    else {
+
+                        info_modal("No Client found..!");
+                        $('#acnt_no').focus();
+
+                    }
+
+                },
+                error: function () {
+                    debugger
+
+                    $("#processing").modal("hide");
+                    info_modal("No file loaded..!");
+                }
+            });
+        }
+
+        function clearControls() {
+            // $('#dest').val('');
+            // $('#ship_type').val('');
+            // $('#date').val('');
+            //  $('#acnt_no').val('');
+            //$('#acnt_name').val("");
+            //  $('#cour_code').val('');
+            // $('#wght').val('');
+            // $('#menifest_no').val('');
+            $('#cn').val('');
+            $('#ref_no').val('');
+            $('#consignee').val('');
+            $('#addrs').val('');
+            $('#shp_add').val("");
+            $('#shp_cell1').val("");
+
+            $('#cn').attr("readonly", false);
+            $('#ref_no').attr("readonly", false);
+            $('#ref_no').attr("disabled", false);
+            $('#acnt_no').attr("readonly", false);
+
+            $(".form-control").removeClass("errorClass");
+            $(".form-control").removeClass("validClass");
+            $("#with_data_from label.error").remove();
+
+            isedit = false;
+
+        }
+
+
+
+        function clearForm() {
+
+            clearControls();
+
+            $('#dest').val('');
+            $('#ship_type').val('1');
+            //$('#date').val('');
+            $('#acnt_no').val('');
+            $('#acnt_name').val("");
+            $('#cour_code').val('');
+            $('#pcs').val('');
+            $('#wght').val('');
+            $('#costcenter').val('');
+            $('#remarks').val('');
+            $('#menifest_no').val('');
+            $('#cell1').val('');
+            $('#cell2').val('');
+            $('#email').val('');
+
+            $('#ref_no').attr("readonly", false);
+            $('#ref_no').attr("disabled", false);
+
+            isedit = false;
+
+            $(".update").hide();
+
+            debugger
+            var d = new Date();
+            var currDay = d.getDate();
+            var currMonth = d.getMonth();
+            var currYear = d.getFullYear();
+            var currDate = new Date(currYear, currMonth, currDay);
+
+            $("#date").datepicker();
+            $("#date").datepicker("setDate", currDate);
+
+        }
+
+
+
+    });
+
+    function validatebag() {
+
+        var validbag = false;
+        var bag = $('#menifest_no').val().trim();
+
+        if (bag != '') {
+            if (bag.length < 11) {
+                validbag = false;
+                return validbag;
+            }
+            if ((bag.substr(2, 1).toUpperCase() == 'P' || bag.substr(2, 1).toUpperCase() == 'M') && bag.substr(0, 2).toUpperCase() == $('#s_barcode').val().toUpperCase()) {
+
+                validbag = true;
+            }
+            else {
+                validbag = false;
+            }
+        }
+        else {
+            validbag = true;
+        }
+
+        return validbag;
+    }
+
+
+
+    function validate() {
+
+        var isValid = true;
+
+        if ($('#odate').val() == "") {
+            $('#odate').css('border-color', 'Red');
+            $('#odate').focus();
+            isValid = false;
+            return isValid;
+        }
+        else {
+            $('#odate').css('border-color', 'lightgrey');
+        }
+
+
+        if ($('#date').val() == "") {
+            $('#date').css('border-color', 'Red');
+            $('#date').focus();
+            isValid = false;
+            return isValid;
+        }
+        else {
+            $('#date').css('border-color', 'lightgrey');
+        }
+
+        if ($('#dest option:selected').val() == "0" || $('#dest option:selected').val() == "") {
+            $('#dest').css('border-color', 'Red');
+            $('#dest').focus();
+            isValid = false;
+            return isValid;
+        }
+        else {
+            $('#dest').css('border-color', 'lightgrey');
+        }
+        if ($('#ship_type option:selected').val() == "0" || $('#ship_type option:selected').val() == "") {
+            $('#ship_type').css('border-color', 'Red');
+            $('#ship_type').focus();
+            isValid = false;
+            return isValid;
+        }
+        else {
+            $('#ship_type').css('border-color', 'lightgrey');
+        }
+
+
+        if ($('#acnt_no').val() == "") {
+            $('#acnt_no').css('border-color', 'Red');
+            $('#acnt_no').focus();
+            isValid = false;
+            return isValid;
+        }
+        else {
+            $('#acnt_no').css('border-color', 'lightgrey');
+        }
+
+        if ($('#cour_code').val().trim() == "") {
+            $('#cour_code').css('border-color', 'Red');
+            $('#cour_code').focus();
+            isValid = false;
+            return isValid;
+        }
+        else {
+            $('#cour_code').css('border-color', 'lightgrey');
+        }
+        var cn = $('#cn').val();
+        if ($('#cn').val() == "" || cn.length < 11) {
+            $('#cn').css('border-color', 'Red');
+            $('#cn').focus();
+            isValid = false;
+            return isValid;
+        }
+        else {
+            $('#cn').css('border-color', 'lightgrey');
+        }
+
+        if ($('#ref_no').val() == "") {
+            $('#ref_no').css('border-color', 'Red');
+            $('#ref_no').focus();
+            isValid = false;
+            return isValid;
+        }
+        else {
+            $('#ref_no').css('border-color', 'lightgrey');
+        }
+
+        return isValid;
+    }
+
+
+</script>

@@ -1,0 +1,1519 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout_mrm.cshtml";
+    ViewBag.Title = "International Booking";
+}
+<style type="text/css">
+    span#select2-ItemManufacture-container {
+        font-size: 12px;
+    }
+    span.select2.select2-container.select2-container--default.select2-container--focus {
+        font-size: 12px;
+    }
+    span#select2-CustomInvoice-container {
+        font-size: 9px;
+    }
+
+    ul#select2-CustomInvoice-results {
+        font-size: 10px;
+    }
+
+    label {
+        padding-top: 4px;
+    }
+
+    .important {
+        color: red;
+    }
+
+    .btn-primary {
+        filter: none;
+        border: 0px solid #3d3d3d;
+        width: 12%;
+        padding: 4px 0px;
+        background-color: #f5bc4a;
+        background-image: none;
+        color: #000;
+        -webkit-transition-duration: 0.4s;
+        transition-duration: 0.3s;
+    }
+
+    hr {
+        margin-top: 4px;
+        margin-bottom: 4px;
+        border: 0;
+        border-top: 1px solid #eeeeee;
+    }
+
+    .row {
+        margin-left: -15px;
+        margin-right: -15px;
+        margin-top: 2px;
+    }
+
+    .nav-tabs > li.active > a, .nav-tabs > li.active > a:hover, .nav-tabs > li.active > a:focus {
+        color: black;
+        background-color: #f5bc4a;
+        border: 1px solid #dddddd;
+        border-bottom-color: transparent;
+        cursor: default;
+        font-weight: bold;
+    }
+
+    .nav-tabs > li > a {
+        margin-right: 2px;
+        line-height: 1.42857143;
+        border: 1px solid transparent;
+        border-radius: 4px 4px 0 0;
+        background-color: #FFF;
+        color: black;
+        font-weight: bold;
+        box-shadow: 4px -2px 11px #f5bc4a;
+    }
+
+    .tab-content {
+        border: 1px solid darkgray;
+        padding: 15px 15px 15px 15px;
+        box-shadow: 4px -2px 11px black;
+    }
+
+    .modal-header {
+        padding: 15px;
+        border-bottom: 1px solid #e5e5e5;
+        background-color: #f5bc4a;
+    }
+    thead > tr > td {
+        border: 1px solid white;
+    }
+    .form-control-feedback {
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: 2;
+        display: block;
+        width: 14px;
+        height: 51px;
+        line-height: 28px;
+        text-align: center;
+        pointer-events: none;
+        color: #4e4b3c;
+        font-size: 18px;
+    }
+</style>
+
+
+
+<div class="ed_header">
+    <h3 class="heading_text">International Booking</h3>
+</div>
+<br/>
+<div class="row">
+    <div class="col-md-8" style="text-align:right">
+    </div>
+    <div class="col-md-2" style="text-align:right">
+        <label id="ShipmentDateLabel">Shipment Date :</label>
+    </div>
+    <div class="col-md-2">
+        <input type="text" class="form-control input-sm" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="ShipmentDate" name="ShipmentDate" disabled>
+    </div>
+</div>
+<hr />
+
+<ul class="nav nav-tabs" role="tablist">
+    <li class="nav-item active">
+        <a class="nav-link active" href="#Shipper" role="tab" data-toggle="tab">Shipper Details</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="#Consignee" role="tab" data-toggle="tab">Consignee Details</a>
+    </li>
+</ul>
+
+<!-- Tab panes -->
+<div class="tab-content">
+    <div role="tabpanel" class="tab-pane fade in active" id="Shipper">
+        <div class="row">
+            <div class="col-md-1">
+                <label id="ClientIDLabel"><span class="important">*</span>Client ID :</label>
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control input-sm" id="ClientIDShipper" name="ClientID" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');">
+            </div>
+            <div class="col-md-1">
+                <label id="CompanyLabel"><span class="important">*</span>Company :</label>
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control input-sm" id="CompanyShipper" name="Company">
+            </div>
+            <div class="col-md-1">
+                <label id="NameLabel"><span class="important">*</span>Name :</label>
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control input-sm" id="NameShipper" name="Name">
+            </div>
+            <div class="col-md-1">
+                <label id="CountryLabel"><span class="important">*</span>Country :</label>
+            </div>
+            <div class="col-md-2">
+                <select class="form-control input-sm" id="CountryShipper" name="Country" disabled>
+                    <option value="PK" selected>PAKISTAN</option>
+                </select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-1">
+                <label id="Address1Label"><span class="important">*</span>Address1 :</label>
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control input-sm" id="Address1Shipper" name="Address1">
+            </div>
+            <div class="col-md-1">
+                <label id="Address2Label">Address2 :</label>
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control input-sm" id="Address2Shipper" name="Address2">
+            </div>
+            <div class="col-md-1">
+                <label id="Address1Label">Address3 :</label>
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control input-sm" id="Address3Shipper" name="Address3">
+            </div>
+            <div class="col-md-1">
+                <label id="CityLabel"><span class="important">*</span>City :</label>
+            </div>
+            <div class="col-md-2">
+                <select class="form-control input-sm" id="CityShipper" name="CityShipper" disabled></select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-1">
+                <label id="ZipLabel">Postcode/Zip :</label>
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control input-sm" id="ZipShipper" name="Zip" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');">
+            </div>
+            <div class="col-md-1">
+                <label id="ProvinceLabel">State/Province :</label>
+            </div>
+            <div class="col-md-2">
+                <select class="form-control input-sm" id="ProvinceShipper" name="Province">
+                    <option value="SINDH">SINDH</option>
+                    <option value="SINDH">PUNJAB</option>
+                    <option value="SINDH">BALOCHISTAN</option>
+                    <option value="KPK">KPK</option>
+                </select>
+            </div>
+            <div class="col-md-1">
+                <label id="TelephoneLabel"><span class="important">*</span>Telephone :</label>
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control input-sm" id="TelephoneShipper" name="Telephone" data-mask="0000-0000000" autocomplete="off" maxlength="12" minlength="12">
+            </div>
+            <div class="col-md-1">
+                <label id="MobileLabel"><span class="important">*</span>Mobile :</label>
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control input-sm" id="MobileShipper" name="Mobile" data-mask="0000-0000000" autocomplete="off" maxlength="12" minlength="12">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-1">
+                <label id="EmailLabel"><span class="important">*</span>Email :</label>
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control input-sm" id="EmailShipper" name="Email">
+            </div>
+            <div class="col-md-1">
+                <label id="CNICLabel"><span class="important">*</span>CNIC :</label>
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control input-sm" id="CNICShipper" name="CNIC" data-mask="00000-0000000-0" maxlength="12" minlength="12" autocomplete="off">
+            </div>
+        </div>
+    </div>
+    <div role="tabpanel" class="tab-pane fade" id="Consignee">
+        <div class="row">
+            <div class="col-md-4"></div>
+            <div class="col-md-2">
+                <label id="ReferenceLabel"><span class="important">*</span>Reference Number :</label>
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control input-sm" id="Reference" name="Reference">
+            </div>
+            <div class="col-md-4"></div>
+        </div>
+        <div class="row">
+            <div class="col-md-1">
+                <label id="ComapanyLabel"><span class="important">*</span>Comapany :</label>
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control input-sm" id="ComapanyConsignee" name="Comapany">
+            </div>
+            <div class="col-md-1">
+                <label id="AttentionLabel"><span class="important">*</span>Attention :</label>
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control input-sm" id="Attention" name="Attention">
+            </div>
+            <div class="col-md-1">
+                <label id="CountryLabel"><span class="important">*</span>Country :</label>
+            </div>
+            <div class="col-md-2">
+                <select class="form-control input-sm" id="CountryConsignee" name="Country" style="width:100%"></select>
+            </div>
+            <div class="col-md-1">
+                <label id="CityLabel"><span class="important">*</span>City :</label>
+            </div>
+            <div class="col-md-2">
+                <select class="form-control input-sm" id="CityConsignee" name="City" style="width:100%"></select>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-1">
+                <label id="Address1Label"><span class="important">*</span>Address1 :</label>
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control input-sm" id="Address1Consignee" name="Address1">
+            </div>
+            <div class="col-md-1">
+                <label id="Address2Label">Address2 :</label>
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control input-sm" id="Address2Consignee" name="Address2">
+            </div>
+            <div class="col-md-1">
+                <label id="Address1Label">Address3 :</label>
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control input-sm" id="Address3Consignee" name="Address3">
+            </div>
+            <div class="col-md-1">
+                <label id="EmailLabel"><span class="important">*</span>Email :</label>
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control input-sm" id="EmailConsignee" name="Email">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-1">
+                <label id="ZipLabel">Postcode/Zip :</label>
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control input-sm" id="ZipConsignee" name="Zip" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" disabled>
+            </div>
+            <div class="col-md-1">
+                <label id="ProvinceLabel">State/Province :</label>
+            </div>
+            <div class="col-md-2">
+                <input class="form-control input-sm" id="ProvinceConsignee" name="Province"/>
+            </div>
+            <div class="col-md-1">
+                <label id="TelephoneLabel"><span class="important">*</span>Telephone :</label>
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control input-sm" id="TelephoneConsignee" name="Telephone" data-mask="0000-0000000" autocomplete="off"maxlength="12" minlength="12">
+            </div>
+            <div class="col-md-1">
+                <label id="MobileLabel"><span class="important">*</span>Mobile :</label>
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control input-sm" id="MobileConsignee" name="Mobile" data-mask="0000-0000000" autocomplete="off" maxlength="12" minlength="12">
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<hr />
+<div class="main">
+    <div class="row">
+        <div class="col-lg-3"></div>
+        <div class="col-md-2" style="text-align:right; font-size:20px">
+            <label id="CNLabel"><span class="important">*</span>AWB No :</label>
+        </div>
+        <div class="col-md-2">
+            <input type="text" class="form-control input-sm" id="CN" name="CN" style="height: 42px; width: 110%; font-size: 20px;" maxlength="11" minlength="11" autocomplete="off">
+        </div>
+        <div class="col-md-2">
+            <label id="AutoCNLabel">Auto AWB# :</label> <input type="checkbox" id="IsAutoCN" />
+        </div>
+        <div class="col-lg-3"></div>
+    </div>
+    <div class="row">
+        <div class="col-md-1" style="text-align:right">
+            <label id="ProductLabel">Product :</label>
+        </div>
+        <div class="col-md-2">
+            <select class="form-control input-sm" id="Product" name="Product"></select>
+        </div>
+        <div class="col-md-4">
+            <button type="button" id="Customs" class="btn-primary" data-toggle="modal" data-target="#CustomsModal">Customs</button>
+        </div>
+        
+    </div>
+    <div class="row">
+        <div class="col-md-1" style="text-align:right">
+            <label id="ContentsLabel"><span class="important">*</span>Contents :</label>
+        </div>
+        <div class="col-md-3">
+            <textarea class="form-control input-sm" id="Contents" name="Contents"></textarea>
+        </div>
+
+    </div>
+    <div class="row">
+
+        <div class="col-md-1" style="text-align:right">
+            <label id="PiecesLabel"><span class="important">*</span>Pieces :</label>
+        </div>
+        <div class="col-md-1">
+            <input type="text" class="form-control input-sm" id="Pieces" name="Pieces" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');"/>
+        </div>
+        <div class="col-md-1" style="text-align:right">
+            <label id="WeightLabel"><span class="important">*</span>Weight(KG) :</label>
+        </div>
+        <div class="col-md-1">
+            <input type="text" class="form-control input-sm" id="Weight" name="Weight" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');"/>
+        </div>
+        <div class="col-md-2" style="text-align:right">
+            <label id="VolumeLabel">Total Volume Weight(KG):</label>
+        </div>
+        <div class="col-md-1">
+            <input type="text" class="form-control input-sm" id="Volume" name="Volume" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" disabled/>
+        </div>
+        <div class="col-md-5">
+            <button type="button" id="VolumeWeight" class="btn-primary" data-toggle="modal" data-target="#CalculateModal">Calculate</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-1" style="text-align:right">
+            <label id="DeclareValueLabel"><span class="important">*</span>Declare Value :</label>
+        </div>
+        <div class="col-md-1">
+            <input type="text" class="form-control input-sm" id="DeclareValue" name="DeclareValue" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" />
+        </div>
+        <div class="col-md-1" style="text-align:right">
+            <label id="CurrencyLabel">Currency :</label>
+        </div>
+        <div class="col-md-1">
+            <select class="form-control input-sm" id="Currency" name="Currency">
+                <option value="USD">USD</option>
+            </select>
+        </div>
+        <div class="col-md-2" style="text-align:right">
+            <label id="InsuredAmountLabel"><span class="important">*</span>Insured Amount (PKR):</label>
+        </div>
+        <div class="col-md-1">
+            <input type="text" class="form-control input-sm" id="InsuredAmount" name="InsuredAmount" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" />
+        </div>
+        <div class="col-md-1" style="text-align:right">
+            <input type="checkbox" id="IsInsured" />Insured
+        </div>
+        <div class="col-md-1">
+            <div class="form-group has-search">
+                <span class="form-control-feedback">%</span>
+                <input type="text" class="form-control input-sm" id="InsuredPercentage" name="InsuredPercentage" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" value="2" disabled/>
+            </div>
+            
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6"></div>
+        <div class="col-md-6" style="text-align:right;">
+            <button type="button" id="SavePrint" class="btn-primary">Save & Print</button>
+            <button type="button" id="Clear" class="btn-primary">Clear</button>
+        </div>
+    </div>
+</div>
+<!-- Modal -->
+<div class="modal fade bd-example-modal-lg" id="CustomsModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"  style=" color: black; font-weight: bold; font-size: large;">Invoice Details</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-2"><label id="CustomInvoiceType" style="font-size:x-small;">Custom Invoice Type</label></div>
+                    <div class="col-md-2"><select id="CustomInvoice" class="form-control input-sm" style="width:100%"></select></div>
+                    <div class="col-md-2"><label id="InvoiceNoLabel" style="font-size:x-small;">Invoice Number</label></div>
+                    <div class="col-md-2"><input type="text" id="InvoiceNo" class="form-control input-sm" /></div>
+                    <div class="col-md-2"><label id="TermOfPaymentLabel" style="font-size:x-small;">Term Of Payment</label></div>
+                    <div class="col-md-2"><input type="text" id="TermOfPayment" class="form-control input-sm" /></div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2"><label id="PackageRemarksLabel" style="font-size:x-small;">Package Remarks</label></div>
+                    <div class="col-md-2"><input type="text" id="PackageRemarks" class="form-control input-sm" /></div>
+                    <div class="col-md-2"><label id="InvoiceDateLabel" style="font-size:x-small;">Invoice Date</label></div>
+                    <div class="col-md-2"><input type="text" id="InvoiceDate" class="form-control input-sm" style="font-size:9px !important;" autocomplete="off"/></div>
+                    <div class="col-md-2"><label id="NamedDestinationPortLabel" style="font-size:x-small;">Named Destination Port</label></div>
+                    <div class="col-md-2"><input type="text" id="NamedDestinationPort" class="form-control input-sm" /></div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2"><label id="TypeOfExportLabel" style="font-size:x-small;">Type Of Export</label></div>
+                    <div class="col-md-2"><select id="TypeOfExport" class="form-control input-sm"><option value="Permanent" selected>Permanent</option></select></div>
+                    <div class="col-md-2"><label id="IncoTermLabel" style="font-size:x-small;">Inco Term</label></div>
+                    <div class="col-md-2"><select id="IncoTerm" class="form-control input-sm"></select></div>
+                </div>
+                <div class="row">
+                    <div class="col-md-2"><label id="ReasonForExportLabel" style="font-size:x-small;">Reason For Export</label></div>
+                    <div class="col-md-2"><textarea id="ReasonForExport" class="form-control input-sm"></textarea></div>
+                    <div class="col-md-2"><label id="CommentsLabel" style="font-size:x-small;">Comments</label></div>
+                    <div class="col-md-2"><textarea id="Comments" class="form-control input-sm"></textarea></div>
+                    <div class="col-md-2"><label id="CurrencyLabel" style="font-size:x-small;">Currency</label></div>
+                    <div class="col-md-2"><select id="Currency" class="form-control input-sm"><option value="USD">USD</option></select></div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12" style="text-align:right"><button id="AddItems" style="font-size:x-small;" type="button" data-toggle="modal" data-target="#AddItemModal">Add Item</button></div>
+                </div>
+                <hr/>
+                <div style="overflow-x:scroll; overflow-y:scroll">
+                    <table style="font-size:x-small"  class="table table-striped" id="InvoiceDetailChild">
+                        <thead style="background-color:#f5bc4a">
+                            <tr>
+                                <td>Description</td>
+                                <td>Unit type</td>
+                                <td>No Of Pack</td>
+                                <td>Unit Value</td>
+                                <td>Gross Weight</td>
+                                <td>Manufacture</td>
+                                <td>State Of Origin</td>
+                                <td>Commodity Code</td>
+                                <td>Total Items Price</td>
+                                <td></td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="SaveInvoiceDetailBtn">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade bd-example-modal-lg" id="CalculateModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" style=" color: black; font-weight: bold; font-size: large;">Calculate Total Volume Weight (KG)</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-1"><label id="PieceLabel" style="font-size:initial;">Piece</label></div>
+                    <div class="col-md-1">
+                        <input type="text" id="Piece" class="form-control input-sm" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" value="1" disabled/>
+                    </div>
+                    <div class="col-md-1"></div>
+                    <div class="col-md-1"><label id="WidthLabel" style="font-size:initial;">Width</label></div>
+                    <div class="col-md-1">
+                        <div class="form-group has-search">
+                            <span class="form-control-feedback">cm</span>
+                            <input type="text" id="Width" class="form-control input-sm" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" />
+                        </div>
+                    </div>
+                    <div class="col-md-1"></div>
+                    <div class="col-md-1"><label id="LengthLabel" style="font-size: initial;">Length</label></div>
+                    <div class="col-md-1">
+                        <div class="form-group has-search">
+                            <span class="form-control-feedback">cm</span>
+                            <input type="text" id="Length" class="form-control input-sm" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" />
+                        </div>
+                    </div>
+                    <div class="col-md-1"></div>
+                    <div class="col-md-1"><label id="HeightLabel" style="font-size:initial;">Height</label></div>
+                    <div class="col-md-1">
+                        <div class="form-group has-search">
+                            <span class="form-control-feedback">cm</span>
+                            <input type="text" id="Height" class="form-control input-sm" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-10"></div>
+                    <div class="col-md-2"><button type="button" id="Acceptbtn" class="btn btn-sm">Accept</button></div>
+                </div>
+                <hr />
+                <div style="overflow-x:scroll; overflow-y:scroll">
+                    <table style="font-size:x-small" class="table table-striped" id="VolumeWeightTable">
+                        <thead style="background-color:#f5bc4a">
+                            <tr>
+                                <td>Width (cm)</td>
+                                <td>Length (cm)</td>
+                                <td>Height (cm)</td>
+                                <td>Volume Weight (KG)</td>
+                                <td></td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="row">
+                    <div class="col-md-5"></div>
+                    <div class="col-md-4"><label id="TotalVolWeightLabel" style="font-size:initial;">Total Volume Weight (KG)</label></div>
+                    <div class="col-md-2">
+                        <div class="form-group has-search">
+                            <span class="form-control-feedback">cm</span>
+                            <input type="text" id="TotalVolWeight" class="form-control input-sm" disabled />
+                        </div>
+                    </div>
+                    <div class="col-md-1"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="SaveTotalVolumeWeightbtn" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade bd-example-modal" id="AddItemModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" style=" color: black; font-weight: bold; font-size: large;">Add Items</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-3"><label id="ItemDescriptionLabel" style="font-size:x-small;">Description</label></div>
+                    <div class="col-md-3"><input type="text" id="ItemDescription" class="form-control input-sm" /></div>
+                    <div class="col-md-3"><label id="ItemQuantityLabel" style="font-size:x-small;">Quantity</label></div>
+                    <div class="col-md-3"><input type="text" id="ItemQuantity" class="form-control input-sm" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');"/></div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3"><label id="ItemUnitValueLabel" style="font-size:x-small;">Unit Value</label></div>
+                    <div class="col-md-3"><input type="text" id="ItemUnitValue" class="form-control input-sm" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');"/></div>
+                    <div class="col-md-3"><label id="ItemManufactureLabel" style="font-size:x-small;">Manufacture Country</label></div>
+                    <div class="col-md-3"><select type="text" id="ItemManufacture" class="form-control input-sm" style="width:100%;font-size: 12px;"><option value="PAKISTAN" selected>PAKISTAN</option></select></div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3"><label id="ItemShipmentValueLabel" style="font-size:x-small;">Shipment Value</label></div>
+                    <div class="col-md-3"><input type="text" id="ItemShipmentValue" class="form-control input-sm" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');"/></div>
+                    <div class="col-md-3"><label id="ItemTotalInvoiceAmountLabel" style="font-size:x-small;">Total Invoice Amount</label></div>
+                    <div class="col-md-3"><input type="text" id="ItemTotalInvoiceAmount" class="form-control input-sm" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" disabled/></div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3"><label id="ItemItemSubTotalLabel" style="font-size:x-small;">Item SubTotal</label></div>
+                    <div class="col-md-3"><input type="text" id="ItemSubTotal" class="form-control input-sm" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" disabled /></div>
+                    <div class="col-md-3"><label id="ItemBoxLabel" style="font-size:x-small;">Box</label></div>
+                    <div class="col-md-3"><input type="text" id="ItemBoxNumber" class="form-control input-sm" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" /></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="AddItemsSavebtn">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    var PieceNo = 1;
+    var item = 0;
+    var box = 1;
+    var rates = 0;
+    $('#ShipmentDate').datepicker({
+        format: "yyyy-mm-dd",
+        autoclose: true,
+        todayHighlight: true,
+    });
+
+    $('#InvoiceDate').datepicker({
+        format: "yyyy-mm-dd",
+        autoclose: true,
+        todayHighlight: true,
+    });
+
+    function ValidateEmail(id) {
+        var selectorid = "#" + id.toString();
+        var e = $(selectorid).val();
+        if (!e.match(/^\w+([\.-]?\w+)*@@\w+([\.-]?\w+)*(\.\w{2,3})+$/)) {
+            return false;
+        }
+        else {
+            return true;
+        }
+    }
+
+    function ValidateText(id) {
+        var selectorid = "#" + id.toString();
+        var d = $(selectorid).val();
+        if (!d.match(/^[a-zA-Z\s]+$/)) {
+            return false;
+        }
+        else {
+            return true;
+        }
+    }
+
+    function ValidatePhone(id) {
+        var selectorid = "#" + id.toString();
+        var c = $(selectorid).val();
+        if (c == "") {
+            return false;
+        }
+        else if (c.length != 12) {
+            return false;
+        }
+        else {
+            return true;
+        }
+    }
+
+    function ValidateEmpty(id) {
+        
+        var selectorid = "#" + id.toString();
+        var e = $(selectorid).val();
+        if (e == "" || e == null) {
+            $(selectorid).css("border", "1px solid red");
+            return false;
+        }
+        else {
+            $(selectorid).css("border", "1px solid green");
+            return true;
+        }
+    }
+    function ValidateDropDown(id) {
+        
+        var selectorid = "#" + id.toString();
+        var e = $(selectorid).val();
+        if (e == "" || e == null) {
+            $(selectorid).siblings(".select2-container").css('border', '1px solid red');
+            return false;
+        }
+        else {
+            $(selectorid).siblings(".select2-container").css('border', '1px solid green');
+            return true;
+        }
+    }
+
+    $(document).ready(function () {
+        getShipperCities();
+        getProducts();
+        getConsigneeCountries();
+        getInvoiceTypes();
+        $('#ItemBoxNumber').val(box);
+        getDollarRatesToPKR();
+        //PrintPerformaSlip();
+        //PrintBookingSlip();
+        //PrintPackingList();
+    });
+
+    $('#ClientIDShipper').focusout(function () {
+        
+        var client = $('#ClientIDShipper').val();
+        $.ajax({
+                url: '@Url.Action("getClient", "BankBooking")' + '?ClientId=' + client,
+                type: 'GET',
+                dataType: 'json',
+                success: function (data) {
+                    
+                    $('#NameShipper').val(data.Clnt_Name);
+                    $('#CompanyShipper').val(data.Clnt_Name.substring(6));
+                    $('#Address1Shipper').val(data.Address);
+                    $('#TelephoneShipper').val(data.Cell1);
+
+                }
+        });
+
+    });
+    $('#CityShipper').select2();
+    $('#CityConsignee').select2();
+    $('#Product').select2();
+    $('#CountryConsignee').select2();
+    $('#ItemManufacture').select2();
+
+    function getShipperCities() {
+
+        $.ajax({
+                url: '@Url.Action("getCities", "BankBooking")',
+                type: 'GET',
+                dataType: 'json',
+                success: function (data) {
+                    $('#CityShipper').html('');
+                    var data = $.map(data, function (obj) {
+                        obj.id = obj.CityId;
+                        obj.text = obj.City_Name;
+                        return obj;
+                    });
+                    
+                    var city = JSON.parse('@Html.Raw(Json.Encode(ViewBag.CityId))');
+                    $('#CityShipper').select2({ data: data }).val(city).trigger("change");
+            }
+        });
+    }
+
+    $('#CityConsignee').change(function () {
+        var zip = $('#CityConsignee').val();
+        if (zip == "") {
+            $('#ZipConsignee').prop('disabled', false);
+            $('#ZipConsignee').val("");
+        }
+        else {
+            $('#ZipConsignee').prop('disabled', true);
+            $('#ZipConsignee').val(zip);
+        }
+
+    });
+
+
+    function getConsigneeCities() {
+        var country = $('#CountryConsignee').val();
+        $.ajax({
+                url: '@Url.Action("getConsigneeCity", "InternationalBooking")' + '?CountryCode=' + country,
+                type: 'GET',
+                dataType: 'json',
+                success: function (data) {
+                    $('#CityConsignee').html('');
+                    var data = $.map(data, function (obj) {
+                        obj.id = obj.zip_long;
+                        obj.text = obj.City;
+                        return obj;
+                    });
+                    $('#CityConsignee').select2({ data: data }).val('').trigger("change");
+            }
+        });
+    }
+
+    function getConsigneeCountries() {
+        $.ajax({
+                url: '@Url.Action("getConsigneeCountry", "InternationalBooking")',
+                type: 'GET',
+                dataType: 'json',
+                success: function (data) {
+                    $('#CountryConsignee').html('');
+                    var data = $.map(data, function (obj) {
+                        obj.id = obj.country_code;
+                        obj.text = obj.country_name;
+                        return obj;
+                    });
+                    $('#CountryConsignee').select2({ data: data }).val('').trigger("change");
+            }
+        });
+    }
+
+    $('#Product').change(function () {
+        
+        var product = $('#Product').val();
+        if (product == "30") {
+            $('#Customs').prop('disabled', false);
+            $('#Customs').css("display","inline-block");
+        }
+        else {
+            $('#Customs').prop('disabled', true);
+            $('#Customs').css("display", "none");
+        }
+    });
+
+    $('#CountryConsignee').change(function () {
+        getConsigneeCities();
+    });
+
+    function getStates() {
+
+    }
+
+    function getCurrency() {
+
+    }
+
+    function getProducts() {
+        $.ajax({
+                url: '@Url.Action("getShipmentType", "InternationalBooking")',
+                type: 'GET',
+                dataType: 'json',
+                success: function (data) {
+                    
+                    $('#Product').html('');
+                    var data = $.map(data, function (obj) {
+                        obj.id = obj.shipment_code_id;
+                        obj.text = obj.shipment_type;
+                        return obj;
+                    });
+                    $('#Product').select2({ data: data }).val('31').trigger("change");
+                }
+        });
+    }
+
+    function getInvoiceTypes() {
+        $.ajax({
+                url: '@Url.Action("getInvoiceType", "InternationalBooking")',
+                type: 'GET',
+                dataType: 'json',
+                success: function (data) {
+                    
+                    $('#CustomInvoice').html('');
+                    var data = $.map(data, function (obj) {
+                        obj.id = obj.Id;
+                        obj.text = obj.Name;
+                        return obj;
+                    });
+                    $('#CustomInvoice').select2({ data: data }).val('').trigger("change");
+                }
+        });
+    }
+
+    $('#Acceptbtn').click(function () {
+        var PieceNumber = $('#Piece').val();
+        PieceNo = PieceNo + 1;
+        $('#Piece').val(parseInt(PieceNo));
+        var length = $('#Length').val();
+        var width = $('#Width').val();
+        var height = $('#Height').val();
+        var tableVol = document.getElementById('VolumeWeightTable').getElementsByTagName('tbody')[0];
+        tableVol.insertRow().innerHTML =
+            "<tr><td>" + width + "</td><td>" + length + "</td><td>" + height + "</td><td class='someClass'>" + (parseFloat(width) * parseFloat(length) * parseFloat(height)) / 5000 + "</td><td><button id='DeleteVolumnTbl" + PieceNumber + "' class='btn btn-sm' onClick='DeleteVolumnbtn(" + PieceNumber + ")'>Delete</button></td></tr>"
+        $('#Length').val("");
+        $('#Width').val("");
+        $('#Height').val("");
+        CalculateToatalVolumeWeight();
+    });
+    function DeleteVolumnbtn(row) {
+        var v = '#DeleteVolumnTbl' + row + '';
+        $(v).closest('tr').remove();
+        CalculateToatalVolumeWeight();
+        PieceNo = PieceNo - 1;
+        $('#Piece').val(PieceNo);
+    }
+
+    $('#SaveTotalVolumeWeightbtn').click(function () {
+        var totalVolWeight = $("#TotalVolWeight").val();
+        $('#Volume').val(totalVolWeight);
+        $('#CalculateModal').modal('toggle');
+    });
+    function CalculateToatalVolumeWeight() {
+        var totalQuantity = 0;
+        $(".someClass").each(function () {
+            totalQuantity += parseFloat($(this).html());
+            $("#TotalVolWeight").val(totalQuantity);
+        });
+        if (totalQuantity == 0) {
+            $("#TotalVolWeight").val(0);
+        }
+    }
+
+    $('#AddItemsSavebtn').click(function () {
+        
+        if (ValidateEmpty("ItemUnitValue") == false || ValidateEmpty("ItemQuantity") == false || ValidateEmpty("ItemDescription") == false || ValidateDropDown("ItemManufacture") == false) {
+        }
+        else {
+            var ItemDescription = $('#ItemDescription').val();
+            var ItemQuantity = $('#ItemQuantity').val();
+            var ItemUnitValue = $('#ItemUnitValue').val();
+            var ItemManufacture = $('#ItemManufacture').val();
+            var ItemShipmentValue = $('#ItemShipmentValue').val();
+            var ItemTotalInvoiceAmount = $('#ItemTotalInvoiceAmount').val();
+            var ItemSubTotal = $('#ItemSubTotal').val();
+            var BoxNo = $('#ItemBoxNumber').val();
+            var None = "-"
+            item = item + 1;
+            box = box + 1;
+            var tableVol = document.getElementById('InvoiceDetailChild').getElementsByTagName('tbody')[0];
+            tableVol.insertRow().innerHTML =
+                "<tr><td>" + ItemDescription + "</td><td>" + None + "</td><td>" + ItemQuantity + "</td><td>" + ItemUnitValue + "</td><td>" + None + "</td><td>" + ItemManufacture + "</td><td>" + ItemManufacture + "</td><td>" + BoxNo + "</td></td><td>" + ItemSubTotal + "</td><td><button id='DeleteInvoiceItemTbl" + item + "' class='btn btn-sm' onClick='DeleteInvoiceItembtn(" + item + ")'>Delete</button></td></tr>"
+            $('#AddItemModal').modal('toggle');
+            $('#ItemDescription').val("");
+            $('#ItemQuantity').val("");
+            $('#ItemUnitValue').val("");
+            $('#ItemManufacture').val("");
+            $('#ItemShipmentValue').val("");
+            $('#ItemTotalInvoiceAmount').val("");
+            $('#ItemSubTotal').val("");
+            $('#ItemBoxNumber').val(box);
+        }
+    });
+    function ItemSubTotal() {
+        
+        var quantity = $('#ItemQuantity').val();
+        var unitprice = $('#ItemUnitValue').val();
+        if (quantity == "" || unitprice=="") {
+            quantity = 0;
+            unitprice = 0;
+        }
+        var subtoatal = parseFloat(quantity) * parseFloat(unitprice);
+        $('#ItemSubTotal').val(subtoatal);
+        $('#ItemTotalInvoiceAmount').val(subtoatal);
+    }
+    $('#ItemQuantity').keyup(function () {
+        ItemSubTotal();
+    });
+    $('#ItemUnitValue').keyup(function () {
+        ItemSubTotal();
+    });
+    function DeleteInvoiceItembtn(row) {
+        var v = '#DeleteInvoiceItemTbl' + row + '';
+        $(v).closest('tr').remove();
+        box = box - 1;
+        if (box < 0) {
+            box = 0;
+        }
+        $('#ItemBoxNumber').val(box);
+    }
+
+    $('#SaveInvoiceDetailBtn').click(function () {
+        
+        if (ValidateDropDown("CustomInvoice") == false || ValidateEmpty("InvoiceNo") == false || ValidateEmpty("InvoiceDate") == false ) {
+        }
+        else {
+
+        var sel = document.getElementById('CustomInvoice');
+        var opt = sel.options[sel.selectedIndex];
+        var CN = $('#CN').val();
+        var Custom_Invoice_Type = opt.text;
+        var Invoice_No = $('#InvoiceNo').val();
+        var Term_Of_Payment = $('#TermOfPayment').val();
+        var Package_Remarks = $('#PackageRemarks').val();
+        var Invoice_Date = $('#InvoiceDate').val();
+        var Named_Destination_Port = $('#NamedDestinationPort').val();
+        var Type_Of_Export = $('#TypeOfExport').val();
+        var IncoTerm = $('#IncoTerm').val();
+        var Reason_For_Export = $('#ReasonForExport').val();
+        var Comments = $('#Comments').val();
+        var Currency = $('#Currency').val();
+        var SNO = "";
+        var invoice_no = $('#InvoiceNo').val();
+        var Description = "";
+        var Unit_Type = "";
+        var No_Of_Package = "";
+        var Quantity = "";
+        var Unit_Value = "";
+        var Net_Weight = "";
+        var Gross_Weight = "";
+        var Commodity_Code = "";
+        var Manufacture_Country = "";
+        var State_Of_Origin = "";
+        var Item_SubTotal = "";
+        var TotalPrice = 0;
+        var invoiceModel = new Array();
+        $('#InvoiceDetailChild > tbody  > tr').each(function (index, tr) {
+
+            console.log(index);
+            console.log(tr.children);
+            Description = tr.children[0].innerHTML;
+            Unit_Type = tr.children[1].innerHTML;
+            No_Of_Package = tr.children[2].innerHTML;
+            Quantity = tr.children[2].innerHTML;
+            Unit_Value = parseFloat(tr.children[3].innerHTML).toFixed(2);
+            Net_Weight = parseFloat(0).toFixed(2);
+            Gross_Weight = parseFloat(0).toFixed(2);
+            Commodity_Code = tr.children[7].innerHTML;
+            Manufacture_Country = tr.children[5].innerHTML;
+            State_Of_Origin = tr.children[6].innerHTML;
+            Item_SubTotal = parseFloat(tr.children[8].innerHTML).toFixed(2);
+            TotalPrice = parseFloat(TotalPrice) + parseFloat(tr.children[8].innerHTML)
+            invoiceModel.push({
+                CN: CN,
+                Custom_Invoice_Type: Custom_Invoice_Type,
+                Invoice_No: Invoice_No,
+                Term_Of_Payment: Term_Of_Payment,
+                Package_Remarks: Package_Remarks,
+                Invoice_Date: Invoice_Date,
+                Named_Destination_Port: Named_Destination_Port,
+                Type_Of_Export: Type_Of_Export,
+                IncoTerm: IncoTerm,
+                Reason_For_Export: Reason_For_Export,
+                Comments: Comments,
+                Currency: Currency,
+                SNO: index + 1,
+                invoice_no_item: invoice_no,
+                Description: Description,
+                Unit_Type: Unit_Type,
+                No_Of_Package: No_Of_Package,
+                Quantity: Quantity,
+                Unit_Value: Unit_Value,
+                Net_Weight: Net_Weight,
+                Gross_Weight: Gross_Weight,
+                Commodity_Code: Commodity_Code,
+                Manufacture_Country: Manufacture_Country,
+                State_Of_Origin: State_Of_Origin,
+                Item_SubTotal: Item_SubTotal
+            });
+        });
+        
+
+        //invoiceModel = JSON.stringify({invoiceModel});
+        $.ajax({
+                url: '@Url.Action("SaveInvoiceData", "InternationalBooking")',
+                type: 'POST',
+                dataType: 'json',
+                data:JSON.stringify(invoiceModel),
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+                    
+                    if (data == 0) {
+                        swal({
+                            title: "Error",
+                            text: "Please add items OR CN is already used!",
+                            icon: "error",
+                            button: "Close !",
+                        });
+                    }
+                    else {
+                        $('#CustomsModal').modal('toggle');
+                        swal({
+                            title: "Success",
+                            text: "Invoice saved!",
+                            icon: "success",
+                            button: "Close !",
+                        });
+                        $('#DeclareValue').val(TotalPrice);
+                        var IsInsure = $('#IsInsured').prop('checked');
+                        var productselect = $('#Product').val();
+                        if (productselect == "30") {
+                            if (IsInsure == true) {
+                                
+                                //var rates = getDollarRatesToPKR();
+                                var insureper = parseInt($('#InsuredPercentage').val());
+                                var insuredamount = TotalPrice * rates;
+                                insuredamount = insuredamount * insureper;
+                                $('#InsuredAmount').val(insuredamount);
+                                $('#DeclareValue').prop("disabled", true);
+                                $('#InsuredAmount').prop("disabled", true);
+                            }
+                            else {
+                                $('#DeclareValue').prop("disabled", true);
+                                $('#InsuredAmount').prop("disabled", false);
+                            }
+
+                            
+                        }
+                        else {
+                            $('#DeclareValue').prop("disabled", false);
+                            $('#InsuredAmount').prop("disabled", false);
+                        }
+
+                    }
+
+                }
+        });
+        }
+    });
+
+    $('#SavePrint').click(function () {
+        
+        if (ValidateEmpty("ClientIDShipper") == false || ValidateEmpty("CompanyShipper") == false || ValidateEmpty("NameShipper") == false || ValidateDropDown("CountryShipper") == false || ValidateEmpty("Address1Shipper") == false || ValidateDropDown("CityShipper") == false || ValidateEmpty("TelephoneShipper") == false || ValidateEmpty("MobileShipper") == false || ValidateEmpty("EmailShipper") == false || ValidateEmpty("CNICShipper") == false || ValidateEmpty("Reference") == false || ValidateEmpty("ComapanyConsignee") == false || ValidateEmpty("Attention") == false || ValidateDropDown("CountryConsignee") == false || ValidateDropDown("CityConsignee") == false || ValidateEmpty("Address1Consignee") == false || ValidateEmpty("EmailConsignee") == false || ValidateEmpty("TelephoneConsignee") == false || ValidateEmpty("MobileConsignee") == false || ValidateEmpty("CN") == false || ValidateEmpty("Contents") == false || ValidateEmpty("Pieces") == false || ValidateEmpty("Weight") == false || ValidateEmpty("DeclareValue") == false || ValidateEmpty("InsuredAmount") == false) {
+            if (ValidateEmpty("ClientIDShipper") == false || ValidateEmpty("CompanyShipper") == false || ValidateEmpty("NameShipper") == false || ValidateDropDown("CountryShipper") == false || ValidateEmpty("Address1Shipper") == false || ValidateDropDown("CityShipper") == false || ValidateEmpty("TelephoneShipper") == false || ValidateEmpty("MobileShipper") == false || ValidateEmpty("EmailShipper") == false || ValidateEmpty("CNICShipper") == false) {
+                var tabs = $('.nav-tabs > li'),
+                    active = tabs.filter('.active'),
+                    next = active.next('li'),
+                    toClick = next.length ? next.find('a') : tabs.eq(0).find('a');
+
+                toClick.trigger('click');
+            }
+            else {
+                var tabs = $('.nav-tabs > li'),
+                    active = tabs.filter('.active'),
+                    next = active.next('li'),
+                    toClick = next.length ? next.find('a') : tabs.eq(0).find('a');
+
+                toClick.trigger('click');
+            }
+        }
+        else {
+            var IsAutoCN = $('#IsAutoCN').prop('checked');
+            var nextCN = "";
+            var awb_no = $('#CN').val();
+            var cn_number = $('#CN').val();
+            var pieces = parseInt($('#Pieces').val()) || 0;
+            var weight = parseFloat($('#Weight').val()) || 0;
+            var vol_weight = parseFloat($('#Volume').val()) || 0;
+            var contents = $('#Contents').val();
+            var shipment_value = parseFloat("0");
+            var currency_code = $('#Currency').val();
+            var shipment_date = $('#ShipmentDate').val();
+            var product = $('#Product').val();
+            var rcv_id = $('#Reference').val();
+            var rcv_company = $('#ComapanyConsignee').val();
+            var rcv_attention = $('#Attention').val();
+            var rcv_country = $('#CountryConsignee').val();
+            var rcv_country_code = $('#CountryConsignee').val();
+            var rcv_address1 = $('#Address1Consignee').val();
+            var rcv_address2 = $('#Address2Consignee').val();
+            var rcv_address3 = $('#Address3Consignee').val();
+            var csel = document.getElementById('CityConsignee');
+            var copt = csel.options[csel.selectedIndex];
+            var rcv_city = copt.text;
+            var rcv_zip_code = $('#ZipConsignee').val();
+            var rcv_city_code = $('#CityConsignee').val();
+            var rcv_state = $('#Province').val();
+            var rcv_telephone = $('#TelephoneConsignee').val();
+            var rcv_mobile = $('#MobileConsignee').val();
+            var rcv_email = $('#EmailConsignee').val();
+            var shp_company = $('#CompanyShipper').val();
+            var shp_name = $('#NameShipper').val();
+            var shp_country = $('#CountryShipper').val();
+            var shp_country_code = $('#CountryShipper').val();
+            var shp_address1 = $('#Address1Shipper').val();
+            var shp_address2 = $('#Address2Shipper').val();
+            var shp_address3 = $('#Address3Shipper').val();
+            var shp_zip_code = $('#ZipShipper').val();
+            var shp_city_code = $('#CityShipper').val();
+            var ssel = document.getElementById('CityShipper');
+            var sopt = ssel.options[ssel.selectedIndex];
+            var shp_city = sopt.text;
+            var shp_state = $('#ProvinceShipper').val();
+            var shp_mobile = $('#MobileShipper').val();
+            var shp_telephone = $('#TelephoneShipper').val();
+            var shp_email = $('#EmailShipper').val();
+            var CNIC = $('#CNICShipper').val();
+            var ShipService = $('#Currency').val();
+            var AmountPkr = parseFloat($('#DeclareValue').val()) || 0;
+            var InsuredAmount = parseFloat($('#InsuredAmount').val()) || 0;
+            var ntn_no = "";
+            var gst_per = parseFloat("0") || 0;
+            var gst_amount = parseFloat("0") || 0;
+            var disc_amount = parseFloat("0") || 0;
+            var cust_value = parseFloat("0") || 0;
+            var ClientID = parseInt($('#ClientIDShipper').val());
+            var internationalShipmentModel = {
+                 awb_no: awb_no,
+                 cn_number: cn_number,
+                 pieces: pieces,
+                 weight: weight,
+                 vol_weight: vol_weight,
+                 contents: contents,
+                 shipment_value: shipment_value,
+                 currency_code: currency_code,
+                 shipment_date: shipment_date,
+                 product: product,
+                 rcv_id: rcv_id,
+                 rcv_company: rcv_company,
+                 rcv_attention: rcv_attention,
+                 rcv_country: rcv_country,
+                 rcv_country_code: rcv_country_code,
+                 rcv_address1: rcv_address1,
+                 rcv_address2: rcv_address2,
+                 rcv_address3: rcv_address3,
+                 rcv_city: rcv_city,
+                 rcv_zip_code: rcv_zip_code,
+                 rcv_city_code: rcv_city_code,
+                 rcv_state: rcv_state,
+                 rcv_telephone: rcv_telephone,
+                 rcv_mobile: rcv_mobile,
+                 rcv_email: rcv_email,
+                 shp_company: shp_company,
+                 shp_name: shp_name,
+                 shp_country: shp_country,
+                 shp_country_code: shp_country_code,
+                 shp_address1: shp_address1,
+                 shp_address2: shp_address2,
+                 shp_address3: shp_address3,
+                 shp_zip_code: shp_zip_code,
+                 shp_city_code: shp_city_code,
+                 shp_city: shp_city,
+                 shp_state: shp_state,
+                 shp_mobile: shp_mobile,
+                 shp_telephone: shp_telephone,
+                 shp_email: shp_email,
+                 CNIC: CNIC,
+                 ShipService: ShipService,
+                 AmountPkr: AmountPkr,
+                 InsuredAmount: InsuredAmount,
+                 ntn_no: ntn_no,
+                 gst_per: gst_per,
+                 gst_amount: gst_amount,
+                 disc_amount: disc_amount,
+                 cust_value: cust_value,
+                 ClientID:ClientID
+            }
+            $.ajax({
+                    url: '@Url.Action("SaveInternationalBooking", "InternationalBooking")',
+                    type: 'POST',
+                    dataType: 'json',
+                    data:JSON.stringify(internationalShipmentModel),
+                    contentType: "application/json; charset=utf-8",
+                    success: function (data) {
+                        
+                        if (data == 1) {
+                            PrintBookingSlip();
+                            PrintPerformaSlip();
+                            PrintPackingList();
+                            ClearControls();
+                            swal({
+                                title: "Success",
+                                text: "Booking Successfully Done!",
+                                icon: "success",
+                                button: "Close !",
+                            });
+                            if (IsAutoCN == true) {
+
+                                var bar = awb_no.substr(0, 2);
+                                var next_cn = parseInt(awb_no.substr(2, 11)) + 1;
+
+                                //Pad Left cn number
+                                var str = "" + next_cn
+                                var pad = "000000000"
+                                nextCN = pad.substring(0, pad.length - str.length) + str
+
+
+                                $('#CN').val(bar + nextCN);
+                            }
+                            
+                        }
+                        else {
+                            swal({
+                                 title: "Error",
+                                 text: "Please provide valid information to save form!",
+                                 icon: "error",
+                                 button: "Close !",
+                             });
+                        }
+                    }
+            });
+        }
+    });
+
+    $("#CN").keydown(function (e) {
+
+        
+        var isedit = true;
+        if (e.which == 9 || e.which == 13) {
+            e.preventDefault();
+            var cn = $(this).val();
+            if (cn != "" && cn.length == 11) {
+                if (getByCn(isedit) != true) {
+                    $("#CN").focus();
+                }
+            }
+            else {
+                alert('Please enter 11 digit Cn number!');
+                $("#CN").focus();
+            }
+            return false;
+        }
+
+    });
+
+    function getByCn(IsEdit) {
+            
+            var isvalid = true;
+            $("#processing").modal();
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("getByCn", "BankBookingWithout")' + '?CN=' + $('#cn').val() + "&IsEdit=" + IsEdit,
+                // contentType: 'application/json; charset=utf-8',
+                datatype: 'JSON',
+                async: false,
+                success: function (result) {
+                    
+                    $("#processing").modal("hide");
+                    if (result == false) {
+                        // info_modal("Cn not found ..!");
+                        alert('Cn not found ..!');
+                        $('#track1_btn').prop('disabled', true);
+                        isvalid = false;
+                        $('#CN').focus();
+                        return isvalid;
+                    }
+                    if (result == "AS") {
+                        // info_modal("Cn Already Saved..!");
+                        alert('Cn Already Saved');
+                        //$('#track1_btn').prop('disabled', false);
+                        isvalid = false;
+                        return isvalid;
+                        $('#CN').focus();
+                    }
+
+                    //$('#track1_btn').prop('disabled', false);
+
+                },
+                error: function () {
+                    debugger
+
+                    $("#processing").modal("hide");
+                    // info_modal("No file loaded..!");
+                    // Cn not found ..!
+                    return false;
+                }
+            });
+
+            return isvalid;
+    }
+
+    function ClearControls() {
+        $('#CN').val("");
+        $('#Pieces').val("");
+        $('#Weight').val("");
+        $('#Volume').val("");
+        $('#Contents').val("");
+        $('#Currency').val("");
+        $('#Product').val("");
+        $('#Reference').val("");
+        $('#ComapanyConsignee').val("");
+        $('#Attention').val("");
+        $('#CountryConsignee').val("");
+        $('#CountryConsignee').val("");
+        $('#Address1Consignee').val("");
+        $('#Address2Consignee').val("");
+        $('#Address3Consignee').val("");
+        $('#CityConsignee').val("");
+        $('#ZipConsignee').val("");
+        $('#CityConsignee').val("");
+        $('#Province').val("");
+        $('#TelephoneConsignee').val("");
+        $('#MobileConsignee').val("");
+        $('#EmailConsignee').val("");
+        $('#CompanyShipper').val("");
+        $('#NameShipper').val("");
+        $('#CountryShipper').val("");
+        $('#CountryShipper').val("");
+        $('#Address1Shipper').val("");
+        $('#Address2Shipper').val("");
+        $('#Address3Shipper').val("");
+        $('#ZipShipper').val("");
+        $('#CityShipper').val("");
+        $('#CityShipper').val("");
+        $('#ProvinceShipper').val("");
+        $('#MobileShipper').val("");
+        $('#TelephoneShipper').val("");
+        $('#EmailShipper').val("");
+        $('#CNICShipper').val("");
+        $('#Currency').val("");
+        $('#DeclareValue').val("");
+        $('#InsuredAmount').val("");
+        $('#ClientIDShipper').val("");
+        $('#CustomInvoice').val("");
+        $('#InvoiceNo').val("");
+        $('#TermOfPayment').val("");
+        $('#PackageRemarks').val("");
+        $('#InvoiceDate').val("");
+        $('#NamedDestinationPort').val("");
+        $('#TypeOfExport').val("");
+        $('#IncoTerm').val("");
+        $('#ReasonForExport').val("");
+        $('#Comments').val("");
+        $('#Currency').val("");
+        $('#InvoiceNo').val("");
+        $('#ItemDescription').val("");
+        $('#ItemQuantity').val("");
+        $('#ItemUnitValue').val("");
+        $('#ItemManufacture').val("");
+        $('#ItemShipmentValue').val("");
+        $('#ItemTotalInvoiceAmount').val("");
+        $('#ItemSubTotal').val("");
+        $('#ItemBoxNumber').val("");
+        $('#TotalVolWeight').val("");
+        $("#VolumeWeightTable > tbody").empty();
+        $("#InvoiceDetailChild > tbody").empty();
+        PieceNo = 1;
+        item = 0;
+        box = 1;
+        rates = 0;
+        getShipperCities();
+        getProducts();
+        getConsigneeCountries();
+        getInvoiceTypes();
+        $('#ItemBoxNumber').val(box);
+        getDollarRatesToPKR();
+        ClearValidations();
+    }
+
+    function getDollarRatesToPKR() {
+        
+        $.ajax({
+                url: '@Url.Action("getDollarToPKRRates", "InternationalBooking")',
+                type: 'GET',
+                dataType: 'json',
+                success: function (data) {
+                    
+                    rates = data[0];
+                }
+        });
+        return rates;
+    }
+
+    function PrintBookingSlip() {
+        var client = $('#ClientIDShipper').val();
+        var cn = $('#CN').val();
+        var url = "/BankBookingWithout/PrintInternationalBookingSlip?Client_Id=" + client + "&CNs=" + cn;
+
+        var win = window.open("", "_blank")
+        win.location = url;
+    }
+
+    $('#Clear').click(function () {
+        ClearControls();
+    });
+
+    function PrintPerformaSlip() {
+        var client = $('#ClientIDShipper').val();
+        var cn = $('#CN').val();
+        var type = $('#Product').val();
+        if (type == "30") {
+            var url = "/BankBookingWithout/PrintInternationalPerformaInvoice?CNs=" + cn;
+
+            var win = window.open("", "_blank")
+            win.location = url;
+        }
+        
+    }
+
+    function PrintPackingList() {
+        var client = $('#ClientIDShipper').val();
+        var cn = $('#CN').val();
+        var type = $('#Product').val();
+        if (type == "30") {
+            var url = "/BankBookingWithout/PrintPackingListItems?CN=" + cn;
+
+            var win = window.open("", "_blank")
+            win.location = url;
+        }
+    }
+
+    function ClearValidations() {
+        debugger;
+        $('#ItemUnitValue').css('border', '1px solid #999');
+        $('#ItemQuantity').css('border', '1px solid #999');
+        $('#ItemDescription').css('border', '1px solid #999');
+        $('#ItemManufacture').css('border', '1px solid #999');
+        $('#CustomInvoice').css('border', '1px solid #999');
+        $('#InvoiceNo').css('border', '1px solid #999');
+        $('#InvoiceDate').css('border', '1px solid #999');
+        $('#ClientIDShipper').css('border', '1px solid #999');
+        $('#CompanyShipper').css('border', '1px solid #999');
+        $('#NameShipper').css('border', '1px solid #999');
+        $('#CountryShipper').css('border', '1px solid #999');
+        $('#Address1Shipper').css('border', '1px solid #999');
+        $('#CityShipper').css('border', '1px solid #999');
+        $('#TelephoneShipper').css('border', '1px solid #999');
+        $('#MobileShipper').css('border', '1px solid #999');
+        $('#EmailShipper').css('border', '1px solid #999');
+        $('#CNICShipper').css('border', '1px solid #999');
+        $('#Reference').css('border', '1px solid #999');
+        $('#ComapanyConsignee').css('border', '1px solid #999');
+        $('#Attention').css('border', '1px solid #999');
+        $('#CountryConsignee').css('border', '1px solid #999');
+        $('#CityConsignee').css('border', '1px solid #999');
+        $('#Address1Consignee').css('border', '1px solid #999');
+        $('#EmailConsignee').css('border', '1px solid #999');
+        $('#TelephoneConsignee').css('border', '1px solid #999');
+        $('#MobileConsignee').css('border', '1px solid #999');
+        $('#CN').css('border', '1px solid #999');
+        $('#Contents').css('border', '1px solid #999');
+        $('#Pieces').css('border', '1px solid #999');
+        $('#Weight').css('border', '1px solid #999');
+        $('#DeclareValue').css('border', '1px solid #999');
+        $('#InsuredAmount').css('border', '1px solid #999');
+        $('#ClientIDShipper').css('border', '1px solid #999');
+        $('#CompanyShipper').css('border', '1px solid #999');
+        $('#NameShipper').css('border', '1px solid #999');
+        $('#CountryShipper').css('border', '1px solid #999');
+        $('#Address1Shipper').css('border', '1px solid #999');
+        $('#CityShipper').css('border', '1px solid #999');
+        $('#TelephoneShipper').css('border', '1px solid #999');
+        $('#MobileShipper').css('border', '1px solid #999');
+        $('#EmailShipper').css('border', '1px solid #999');
+        $('#CNICShipper').css('border', '1px solid #999');
+    }
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.js"></script>
+<script src="~/Content/SweetAlert_v_2/sweetalert.min.js"></script>

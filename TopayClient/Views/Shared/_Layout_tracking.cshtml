@@ -1,0 +1,660 @@
+﻿
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+
+    <style>
+        body {
+            padding-right: 0 !important;
+        }
+
+        .navbar .nav > li > a {
+            -webkit-transition: all ease .3s;
+            -moz-transition: all ease .3s;
+            -o-transition: all ease .3s;
+            transition: all ease .3s;
+        }
+
+            .navbar .nav > li > a:hover {
+                background-color: #000;
+                color: #fff;
+            }
+
+        .navbar .nav > li > .dropdown-menu > li > a {
+            -webkit-transition: all ease .2s;
+            -moz-transition: all ease .2s;
+            -o-transition: all ease .2s;
+            transition: all ease .2s;
+        }
+
+
+        .dropdown {
+            position: relative;
+        }
+
+            .dropdown:hover .dropdown-menu {
+                visibility: visible; /* shows sub-menu */
+                opacity: 1;
+                z-index: 1;
+                transform: translateY(0%);
+                transition-delay: 0s, 0s, 0.2s; /* this removes the transition delay so the menu will be visible while the other styles transition */
+            }
+
+        .navbar-toggle:hover .icon-bar {
+            background-color: #4d4d4d;
+        }
+
+        .modal-open {
+            padding-right: 0 !important;
+            padding-left: 0 !important;
+        }
+
+        html {
+            overflow-y: scroll !important;
+        }
+
+        * {
+            border-radius: 0 !important;
+        }
+
+
+        body.modal-open {
+            padding-right: 0px !important;
+            overflow-y: auto;
+        }
+
+        .fade-scale {
+            transform: scale(0.9);
+            opacity: 0;
+            -webkit-transition: all .2s linear;
+            -o-transition: all .2s linear;
+            transition: all .2s linear;
+        }
+
+            .fade-scale.in {
+                opacity: 1;
+                transform: scale(1);
+            }
+    </style>
+
+
+    <!-- Font Awesome -->
+    @*<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.0/css/font-awesome.min.css">*@
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap-datepicker.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap-datepicker3.min.css" rel="stylesheet" />
+    <link href="~/Content/css/bootstrap-timepicker.min.css" rel="stylesheet" />
+    <link href="~/Content/jquery.tree-multiselect.css" rel="stylesheet" />
+    <link href="~/Content/CustomStyle.css" rel="stylesheet" />
+
+    <script src="~/Scripts/jquery-1.12.4.min.js"></script>
+    <script src="~/Scripts/jquery-ui.min.js"></script>
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <script src="~/Content/js/jquery.table2excel.js"></script>
+    @*<script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>*@
+    <script src="~/Scripts/jquery.twbsPagination.js"></script>
+    <script src="~/Scripts/bootstrap.js"></script>
+    <script src="~/Scripts/bootstrap-datepicker.min.js"></script>
+    <script src="~/Content/js/bootstrap-timepicker.min.js"></script>
+    <script src="~/Scripts/jquery.tree-multiselect.min.js"></script>
+    <script src="~/Content/js/jquery.tabletojson.js"></script>
+
+
+
+
+</head>
+<body>
+
+    @{
+        List<DAL.Role> urlList = new List<DAL.Role>();
+        urlList = (List<DAL.Role>)Session["Urls"];
+    }
+
+    @if (Session["userId"] != null)
+    {
+        <div id="wrap_logo_content" style="background-color: #3d3d3d;">
+            <div class="container">
+                <div style="width: 50%; float:left;min-height:80px">
+                    @if (Session["roleid"].ToString() == "13")
+                    {
+                        <a href="@Url.Action("Index","COD")">
+                            <img src="~/Content/Images/bglogo.png" width="130" height="80" />
+                        </a>
+                    }
+                    else
+                    {
+                        <a href="@Url.Action("Index","Topay")">
+                            <img src="~/Content/Images/bglogo.png" width="130" height="80" />
+                        </a>
+                    }
+                </div>
+                <div style="width: 50%; float: right;min-height:80px;">
+                    <div style="padding-top: 5%; padding-left: 50%;">
+                        <p style="text-align:right">
+                            <a id="user_info" href="@Url.Action("UserProfile", "Users")" style="color: #fff; font-family: sans-serif; margin: auto 5px;"><span style="text-decoration:none">Welcome..</span>  <span style="color: #ffd800; font-weight: bold; font-family: sans-serif;">@Session["userName"].ToString() </span></a> <span style="color:#fff">|</span>
+                            <a href="@Url.Action("Logout", "Users")" style="color: #fff; margin: auto 5px; width: 100px"><span style="color: #ffd800; padding-right: 5px;" class="glyphicon glyphicon-log-out"></span>Logout</a>
+                        </p>
+                    </div>
+                </div>
+                <div style="clear:both"></div>
+
+            </div>
+        </div>
+    }
+
+
+    <div class="navbar_wrapper">
+        @if (Session["userId"] != null)
+        {
+            <nav class="navbar navbar-default" style="margin-bottom: 5px;">
+                <div class="container">
+                    <div class="navbar-header">
+                        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                            <span class="sr-only">Toggle navigation</span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </button>
+                        @*<div><a class="navbar-brand" href="/Home/Index">Home</a></div>*@
+                    </div>
+
+                    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                        <ul id="nav_menu" class="nav navbar-nav">
+
+                            @if (urlList.Count > 0)
+                            {
+                                foreach (DAL.Role role in urlList)
+                                {
+                                    if (role.MainMenu.Contains("Home"))
+                                    {
+                                        <li id="home"><a href="@Url.Action("Index", "Home")"> <span class="glyphicon glyphicon-home"></span> Home</a></li>
+                                        @*<li id="exp_center" class="dropdown menu-parent">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"> <span class="glyphicon glyphicon-menu-hamburger"></span> Express Centre <span class="caret"></span></a>
+                    </li>*@
+                                    }
+
+                                    if (role.MainMenu.Contains("Users"))
+                                    {
+                                        <li id="usr" class="dropdown menu-parent">
+                                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"> <span class="glyphicon glyphicon-user"></span> Users <span class="caret"></span></a>
+                                            <ul class="dropdown-menu sub-menu" role="menu">
+                                                @foreach (DAL.SubMenu menu in role.SubMenus)
+                                                {
+                                                    if (menu.Url.Contains("/Users/LeopardUsers"))
+                                                    {
+                                                        <li id="usr_lprd"><a href="@Url.Action("LeopardUsers", "Users")">Users List</a></li>
+                                                    }
+                                                    if (menu.Url.Contains("/Users/RegisterPortal"))
+                                                    {
+                                                        <li id="reg_prt"><a href="@Url.Action("RegisterPortal", "Users")">Register User</a></li>
+                                                    }
+                                                    if (menu.Url.Contains("/Users/UserRoles"))
+                                                    {
+                                                        <li id="reg_rol"><a href="@Url.Action("UserRoles", "Users")"> User Roles</a></li>
+                                                    }
+                                                    @*// new screen
+                                if (menu.Url.Contains("MRM/Complaint/Index"))
+                                {
+                                    <li id="reg_rol"><a href="@Url.Action("Index", "Complaint")"> Complaint</a></li>
+                                }*@
+                                                }
+                                            </ul>
+                                        </li>
+                                    }
+                                    if (role.MainMenu.Contains("Customer Facilitation"))
+                                    {
+                                        <li id="usr" class="dropdown menu-parent">
+                                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">  Leopards Facilitation <span class="caret"></span> </a>
+                                            <ul class="dropdown-menu sub-menu" role="menu">
+                                                @foreach (DAL.Urls menu in role.MenuUrls)
+                                                {
+                                                    // new screen
+                                                    if (menu.Url.Contains("MRM/Complaint/Index"))
+                                                    {
+                                                        <li id="reg_rol"><a href="@Url.Action("Index", "Complaint")"> Open Ticket</a></li>
+                                                    }
+                                                    if (menu.Url.Contains("MRM/Complaint/Index"))
+                                                    {
+                                                        <li id="reg_rol"><a href="@Url.Action("updateandview", "Complaint")"> Ticket Log</a></li>
+                                                    }
+                                                    if (menu.Url.Contains("MRM/Complaint/Index"))
+                                                    {
+                                                        <li id="reg_rol"><a href="@Url.Action("Pickup", "Complaint")"> Pickup Request</a></li>
+                                                    }
+
+                                                }
+                                            </ul>
+                                        </li>
+                                    }
+
+                                    if (role.MainMenu.Contains("ToPay"))
+                                    {
+                                        <li id="topy" class="dropdown menu-parent">
+                                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"> <span class="glyphicon glyphicon-list"></span> ToPay <span class="caret"></span></a>
+                                            <ul class="dropdown-menu sub-menu" role="menu">
+                                                @foreach (DAL.SubMenu menu in role.SubMenus)
+                                                {
+                                                    if (menu.Url.Contains("/ToPay/Index"))
+                                                    {
+                                                        <li id="topy_lst"><a href="@Url.Action("Index", "ToPay")">ToPay List</a></li>
+                                                    }
+                                                    if (menu.Url.Contains("/ToPay/TopayRequest"))
+                                                    {
+                                                        <li id="topy_rqst"><a href="@Url.Action("TopayRequest", "ToPay")">Topay Request</a></li>
+                                                    }
+                                                    if (menu.Url.Contains("/ToPay/TopayPost"))
+                                                    {
+                                                        <li id="post_edit"><a href="@Url.Action("TopayPost", "ToPay")">Topay Post</a></li>
+                                                    }
+                                                    if (menu.Url.Contains("/ToPay/AddReason"))
+                                                    {
+                                                        <li id="resn"><a href="@Url.Action("AddReason", "ToPay")">Add Reasons</a></li>
+                                                    }
+                                                }
+                                            </ul>
+                                        </li>
+                                    }
+
+                                    if (role.MainMenu.Contains("COD"))
+                                    {
+                                        <li id="cod" class="dropdown menu-parent">
+                                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"> <span class="glyphicon glyphicon-list"></span> Cash on Delivery <span class="caret"></span></a>
+                                            <ul class="dropdown-menu sub-menu" role="menu">
+                                                @foreach (DAL.SubMenu menu in role.SubMenus)
+                                                {
+                                                    if (menu.Url.Contains("/COD/Index"))
+                                                    {
+                                                        <li id="cod_lst"><a href="@Url.Action("Index", "COD")">COD List</a></li>
+                                                    }
+                                                    if (menu.Url.Contains("/COD/CodStatus"))
+                                                    {
+                                                        <li id="cod_sts"><a href="@Url.Action("CodStatus", "COD")">COD Status</a></li>
+                                                    }
+                                                }
+                                            </ul>
+                                        </li>
+                                    }
+
+                                }
+                            }
+
+                        </ul>
+
+                        @*<ul class="nav navbar-nav logout">
+                                @if (Session["userId"] != null)
+                                {
+                                    <li id="user_info"><a href="/Users/UserProfile">Welcome..! <span>@Session["userName"].ToString().ToUpper()</span></a></li>
+                                    <li><a href="/Users/Logout"> <span class="glyphicon glyphicon-log-out"></span> Logout</a></li>
+                                }
+                                else
+                                {
+                                    <li id="login"><a href="/Users/Login"> <span class="glyphicon glyphicon-log-in"></span> Login</a></li>
+                                }
+                            </ul>*@
+
+                    </div>
+                </div>
+            </nav>
+        }
+        @*else
+            {
+                <nav class="navbar navbar-default navbar-fixed-top">
+                    <div class="container">
+                        <div class="navbar-header">
+                            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                                <span class="sr-only">Toggle navigation</span>
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                                <span class="icon-bar"></span>
+                            </button>
+                        </div>
+
+                        <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                            <ul id="nav_menu" class="nav navbar-nav"></ul>
+                            <ul class="nav navbar-nav logout">
+                                <li id="login"><a href="/Users/Login"> <span class="glyphicon glyphicon-log-in"></span> Login</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            }*@
+    </div>
+
+
+    <div class="container">
+        <div class="body_wrapper">
+            <div class="body-content">
+
+                @*<div class="col-xs-12">
+                        @if (TempData["Msg"] != null)
+                        {
+                            <div class="alert alert-dismissible alert-warning">
+                                <button type="button" class="close" data-dismiss="alert">x</button>
+                                <p style="color:#242323;padding:5px">@TempData["Msg"].ToString()</p>
+                            </div>
+                        }
+                    </div>*@
+                <!--Left Side start (large scree)-->
+                <div class="left_side col-lg-2" style="flex-shrink: 0; width: 210px; background-color: rgba(99, 98, 98, 0.97); margin: 0px; padding: 0px">
+                    <div class="bg_header">
+                        <h2 class="heading_text">Tracking</h2>
+                    </div>
+                    <div style="width: 200px; margin: auto;">
+                        <br />
+                        <span style="color: #fff;font-size:15px; font-weight:bold">Track Consignment </span>
+                        <br /><br />
+                        <span style="color: #fff; font-size: 12px; font-weight: bold">Please enter numbers separated by commas. ( , )</span>
+                        <br />
+                        <textarea id="trck_input" style="width: 200px;margin-top:5px" rows="3"></textarea>
+                        <br />
+                        <input onclick="Track_Consifnments()" type="button" value="Track" class="btn btn-primary btn-block" style="border: 1px solid #ffe8bb; margin-top: 2px;" />
+                    </div>
+                </div>
+                @*<div class="tracking" style="padding:3px; margin:3px 0px;background-color:#f5bc4a;width:217px">
+                    <span style="font-size:20px;cursor:pointer;" onclick="openNav()">&#9776; Track Consignments</span>
+                </div>*@
+                <!--Left Slide start-->
+
+                <div style="clear:both"></div>
+                <div class="righ_side col-md-12 col-lg-10" style="flex-grow:1;margin:0px;padding:0px">
+                    <!--Left Slide bar start (small screen)-->
+                    <div class="col-xs-12">
+                        <div id="mySidenav" class="sidenav">
+                            <div>
+                                <a href="javascript:void(0)" style="color: #f5bc4a; padding-right: 0px" class="closebtn" onclick="closeNav()">&times;</a>
+                            </div>
+                            <br />
+                            <div style="background-color: #949494; color: #fff; padding: 9px 20px; margin-top: 1px; ">
+                                <span style="font-weight: bold; font-size: 18px; font-family: sans-serif; padding: 10px 0px;margin:auto ">Track Consignments</span>
+                            </div>
+                            <div style="width: 200px; margin: auto;">
+                                <br /><br />
+                                <span style="color: #fff;">Please enter numbers separated by commas. ( , )</span>
+                                <br />
+                                <textarea id="trck_input" style="width: 200px;margin-top:5px" rows="3"></textarea>
+                                <br />
+                                <input onclick="Track_Consifnments()" type="button" value="Track" class="btn btn-primary btn-block" style="border: 1px solid #ffe8bb;" />
+                            </div>
+                        </div>
+                        <div class="tracking" style="margin-bottom:3px;align-content:center">
+                            @*<button style="width: 140px; line-height: 1px; height: 35px; letter-spacing:normal" type="button" onclick="openNav()" class="btn btn-primary">Track Consignments</button>*@
+                            <input style="text-align: center; width: 217px;" type="button" value="Track Consignments" onclick="openNav()" class="btn btn-primary">
+                        </div>
+                    </div>
+                    <!--Left Slide bar end-->
+                    <div style="clear:both"></div>
+                    @RenderBody()
+                </div>
+
+                <div style="clear:both"></div>
+                <!-- Message Modal Start-->
+                <div class="modal  fade" id="msgModal" role="dialog">
+                    <div style="width:420px" class="modal-dialog">
+                        <div class="modal-content" style="background-color: #f3f3f3;opacity: 0.95;">
+                            <div class="modal-header" style="padding: 10px 15px;">
+                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                <h3 class="modal-title" style="color:#fff;text-align:center"></h3>
+                            </div>
+                            <div style="text-align: center; font-size: initial; padding: 20px 25px 5px 25px;" class="modal-body">
+                                <p></p>
+                            </div>
+                            <div class="modal-footer" style="padding:5px 15px 12px 10px">
+                                <button style="width: 65px;color:#fff" type="button" class="btn modal_btn" data-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Modal End-->
+                <!-- Modal Processing-->
+                <div class="modal fade-scale" id="processing" data-keyboard="false" data-backdrop="static">
+                    <div style="width:125px" class="modal-dialog">
+                        @* previous 450px *@
+                        <div class="modal-content">
+                            <div class="modal-body">
+                                <p class="text-warning">
+                                    @*<small>
+                                            <div class="progress progress-striped active">
+                                                <div class="progress-bar progress-bar-warning progress-bar-animated" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="width: 100%"></div>
+                                            </div>
+                                        </small>*@
+                                    <img src="~/Content/Images/lcs3.gif" width="90" height="45" />
+                                </p>
+                                <p style="color: #222121; font-size: small; font-weight: bold; text-align: center;">Please Wait...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Modal Processing End-->
+                <!--Modal Export to Excel-->
+                <div class="modal fade" id="exportModal">
+                    <div class="modal-dialog" style="width:400px">
+                        <div class="modal-content" style="border-radius:0px">
+                            <div class="modal-header" style="background-color: #F5BC4A; padding: 6px; ">
+                                <button type="button" style="margin:4px" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                                <h4 class="modal-title" style="text-align: center; font-size: x-large; color: #636262">Export to Excel</h4>
+                            </div>
+                            <div class="modal-body" style="padding:10px 17px">
+                                <p style="color: #ff757a; font-size: 14px; font-weight: 600; ">Please select date range or leave the inputs blank to export all record.</p>
+                                <div class="input-daterange input-group" id="datepicker" data-provide="datepicker" data-date-format="yyyy-mm-dd">
+                                    <input type="text" class="form-control input-sm" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date_from" name="start" />
+                                    <span class="input-group-addon" style="border:none">to</span>
+                                    <input type="text" class="form-control input-sm" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date_to" name="end" />
+                                </div>
+                            </div>
+                            <div class="modal-footer" style="padding:11px 17px">
+                                <button id="export_ok_btn" type="button" class="btn" style="color: #636262; background-color: #F5BC4A; border: 1px solid #5b5743; width: 65px; ">Ok</button>
+                                <button type="button" class="btn" data-dismiss="modal" style="width:65px; color:#242323">No</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--Modal Export ends-->
+                @*<!--Popup modal - Tracking start-->
+                    <div id="modal-window" style="display:none;" title="Tracking" class="modal fade">
+                        <div class="modal-dialog" style="width: 50%;">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                                    <h4 class="modal-title">Tracking</h4>
+                                </div>
+                                <div class="modal-body">
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" id="btn-close" class="btn btn-default">Close</button>
+                                </div>
+                            </div><!-- /.modal-content -->
+                        </div><!-- /.modal-dialog -->
+                    </div>
+                    <!--Popup modal - Tracking ends-->*@
+
+            </div>
+        </div>
+    </div>
+
+    <div style="clear:both"></div>
+
+    <div class="footer_wrapper">
+
+        <footer style="text-align:center">
+            <div class="footer">
+                <div class="container">
+                    <p style="padding-top:15px">  <strong>ToPay Client</strong> - Leopards Courier Service (Pvt.) Ltd. &copy; 2017</p>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+</body>
+
+</html>
+
+
+
+
+
+
+<script>
+    $(document).ready(function () {
+
+        var pathname = window.location.pathname;
+        var url = window.location.href;
+
+        //if ((url.indexOf("/Home/ExpressCenter") > -1)) {
+        //    $("#cod_sts,#cod_lst,#resn,#topy_rqst,#post_edit,#topy_lst, #user_info, #login, #usr, #reg_prt, #usr_prt,#usr_lprd,#home").removeClass("active");
+        //}
+        //else if ((url.indexOf("/Home/Index") > -1)) {
+        //    $("#cod_sts,#cod_lst,#resn,#topy_rqst,#post_edit,#topy_lst,   #user_info, #login, #usr,#usr_lprd,  #reg_prt,    #usr_prt,#alerts").removeClass("active");
+        //    $("#home").addClass("active");
+        //}
+
+        if ((url.indexOf("/Users/RegisterPortal") > -1)) {
+            $("#cod_sts,#cod_lst,#resn,#topy_rqst,#post_edit,#topy_lst,  #user_info, #login, #home, #usr_prt,#reg_rol,#usr_lprd").removeClass("active");
+            $("#usr, #reg_prt").addClass("active");
+        }
+        else if ((url.indexOf("/Users/UserRoles") > -1)) {
+            $("#cod_sts,#cod_lst,#resn,#topy_rqst,#post_edit,#topy_lst,  #user_info, #login, #home, #usr_prt,#reg_prt,#usr_lprd").removeClass("active");
+            $("#usr, #reg_rol").addClass("active");
+        }
+        else if ((url.indexOf("/Users/LeopardUsers") > -1)) {
+            $("#cod_sts,#cod_lst,#reg_rol,#resn,#topy_rqst,#post_edit,#topy_lst,  #user_info, #login, #home, #usr_prt,#reg_prt").removeClass("active");
+            $("#usr, #usr_lprd").addClass("active");
+        }
+        else if ((url.indexOf("/Users/Login") > -1)) {
+            $("#cod_sts,#cod_lst,#resn,#topy_rqst,#post_edit,#topy_lst,  #usr, #user_info, #reg_prt,#reg_rol, #home, #usr_prt,#usr_lprd").removeClass("active");
+            $("#login").addClass("active");
+        }
+        else if ((url.indexOf("/Users/UserProfile") > -1)) {
+            $("#cod_sts,#cod_lst,#resn,#topy_rqst,#post_edit,#topy_lst,  #usr, #reg_prt,#reg_rol, #login,  #home, #usr_prt,#usr_lprd").removeClass("active");
+            $("#user_info").addClass("active");
+        }
+
+        //if ((url.indexOf("/MobileDNS/AddMobileUser") > -1)) {
+        //    $("#cod_sts,#cod_lst,#resn,#topy_rqst,#post_edit,#topy_lst,  #usr, #reg_prt,#reg_rol, #login,  #home,    #usr_prt,#user_info,#usr_lprd").removeClass("active");
+        //    $("#reg_mob").addClass("active");
+        //}
+        //else if ((url.indexOf("/MobileDNS/Index") > -1) || (url.indexOf("/MobileDNS/") > -1)) {
+        //    $("#cod_sts,#cod_lst,#resn,#topy_rqst,#post_edit,#topy_lst,  #usr, #reg_prt,#reg_rol, #login,  #home,    #usr_prt,#user_info,#usr_lprd").removeClass("active");
+        //    $("#usr_mob").addClass("active");
+        //}
+
+        if ((url.indexOf("/ToPay/TopayRequest") > -1)) {
+            $("#cod_sts,#cod_lst,#resn,#post_edit,#topy_lst, #user_info, #login, #usr, #reg_prt, #usr_prt,#home,#usr_lprd").removeClass("active");
+            $("#topy,#topy_rqst").addClass("active");
+        }
+        else if ((url.indexOf("/ToPay/TopayPost") > -1)) {
+            $("#cod_sts,#cod_lst,#resn,#topy_rqst,#topy_lst, #user_info, #login, #usr, #reg_prt, #usr_prt,#home,#usr_lprd").removeClass("active");
+            $("#topy,#post_edit").addClass("active");
+        }
+        else if ((url.indexOf("/ToPay/AddReason") > -1)) {
+            $("#cod_sts,#cod_lst,#post_edit,#topy_rqst,#topy_lst, #user_info, #login, #usr, #reg_prt, #usr_prt,#home,#usr_lprd").removeClass("active");
+            $("#topy,#resn").addClass("active");
+        }
+        else if ((url.indexOf("/ToPay/Index") > -1) || (url.indexOf("/ToPay") > -1)) {
+            $("#cod_sts,#cod_lst,#resn,#topy_rqst,#post_edit, #user_info, #login, #usr, #reg_prt, #usr_prt,#home,#usr_lprd").removeClass("active");
+            $("#topy,#topy_lst").addClass("active");
+        }
+
+        if ((url.indexOf("/COD/CodStatus") > -1)) {
+            $("#cod_lst,#topy,#resn,#post_edit,#topy_rqst,#topy_lst, #user_info, #login, #usr, #reg_prt, #usr_prt,#home,#usr_lprd").removeClass("active");
+            $("#cod,#cod_sts").addClass("active");
+        }
+        else if ((url.indexOf("/COD/Index") > -1) || (url.indexOf("/COD") > -1)) {
+            $("#cod_sts,#topy,#resn,#post_edit,#topy_rqst,#topy_lst, #user_info, #login, #usr, #reg_prt, #usr_prt,#home,#usr_lprd").removeClass("active");
+            $("#cod,#cod_lst").addClass("active");
+        }
+
+    });
+
+
+    /**** Tracking - Side bar starts ****/
+    function openNav() {
+        document.getElementById("mySidenav").style.width = "250px";
+    }
+
+    function closeNav() {
+        document.getElementById("mySidenav").style.width = "0";
+    }
+    
+    function Track_Consifnments() {
+        var tck = $("#trck_input").val();
+        var pattern = "^[0-9]+(,[0-9]+)*$"; //number and comma
+            debugger
+        @*var location = "@Url.Action("Index","Tracking")" + "?cn=" + tck + " ";
+
+            var pop_win = window.open("", "popupWindow", "width=600, height=400, scrollbars=yes");
+            var pop_win_html = $(win.document.body);
+            $pop_win_html.html("<textarea></textarea>");*@
+
+
+            var left = (screen.width / 2) - (1024 / 2);
+            var top = (screen.height / 2) - (786 / 2);
+
+            var popup = window.open("@Url.Action("Index", "Tracking")" + "?cn=" + tck + "", "popupWindow", "width=1024, height=786, scrollbars=yes,top=" + top + ", left=" + left + " ");
+            $("#trck_input").val("");
+        @*$.ajax({
+            type: 'POST',
+            url: '@Url.Action("Index", "Tracking")',
+            data: {
+                cn: tck,
+            },
+            success: function (data) {
+                debugger;
+                //$("#processing").modal("hide");
+                var left = (screen.width / 2) - (1024 / 2);
+                var top = (screen.height / 2) - (786 / 2);
+
+                var popup = window.open("", "popupWindow", "width=1024, height=786, scrollbars=yes,top=" + top + ", left=" + left + " ");
+                //var popup_head = $(popup.document.head);
+                //popup_head.html("<title>Testt!</title><link href='/Content/bootstrap.min.css' rel='stylesheet' /> <link href='/Content/CustomStyle.css' rel='stylesheet' /> <link href='/Scripts/jquery-1.12.4.min.js' />  <link href='/Scripts/jquery-ui.min.js' /> <link href='/Scripts/bootstrap.min.js' />");
+                ////var result = $('<html><head><title>Testt!</title><link rel="stylesheet" type="text/css" href="styles.css"></head>');
+
+                var popup_win = $(popup.document.body);
+
+                popup_win.html(data);
+
+            },
+            error: function (objerr) {
+                $("#processing").modal("hide");
+                var err = objerr.responseText;
+                error_modal(err + "..!");
+            }
+        });*@
+
+    }
+
+    /**** Tracking - Side bar ends ****/
+
+
+    function info_modal(msg) {
+        $('#msgModal .modal-header').css({ "background-color": "#3c94c7", "border-bottom": "none" });
+        $('#msgModal .modal-footer').css({ "border-top": "none" });
+        $('#msgModal .modal_btn').css({ "background-color": "#3c94c7" });
+        $('#msgModal .modal-title').html("Info..!");
+        $('#msgModal .modal-body').html("<img src='/Content/Images/info.png' class = 'icon_img' /><span style='margin-left:15px' class='info'  style='white-space: pre'>" + msg + "</span>").css({ "color": "#3c94c7" });
+        $('#msgModal').modal();
+    }
+
+    function success_modal(msg) {
+        $('#msgModal .modal-header').css({ "background-color": "#17B186", "border-bottom": "none" });
+        $('#msgModal .modal-footer').css({ "border-top": "none" });
+        $('#msgModal .modal_btn').css({ "background-color": "#17B186" });
+        $('#msgModal .modal-title').html("Done..!");
+        $('#msgModal .modal-body').html("<img src='/Content/Images/success.png' class = 'icon_img' /><span style='margin-left:15px' class='success'  style='white-space: pre'>" + msg + "</span>").css({ "color": "#17B186" });
+        $('#msgModal').modal();
+    }
+
+
+    function error_modal(msg) {
+        $('#msgModal .modal-header').css({ "background-color": "#ff6b6b", "border-bottom": "none" });
+        $('#msgModal .modal-footer').css({ "border-top": "none" });
+        $('#msgModal .modal_btn').css({ "background-color": "#ff6b6b" });
+        $('#msgModal .modal-title').html("Error..!");
+        $('#msgModal .modal-body').html("<img src='/Content/Images/error.png' class = 'icon_img' /><span class='error_img'  style='white-space: pre'>" + msg + "</span>");
+        $('#msgModal').modal();
+    }
+
+
+</script>
+

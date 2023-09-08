@@ -1,0 +1,1117 @@
+﻿@model DAL.ToPay
+
+@{
+    Layout = null;
+}
+
+<input id="s_userid" type="text" hidden value="@Session["userId"].ToString()" />
+<input id="s_cityid" type="text" hidden value="@Session["ctid"].ToString()" />
+<input id="s_brcode" type="text" hidden value="@Session["barcode"].ToString()" />
+<input id="s_roleid" type="text" hidden value="@Session["roleid"].ToString()" />
+
+<style>
+    label {
+        margin-bottom: 1px;
+        color: #504f4f;
+        padding-top: 8px;
+        text-align: right;
+    }
+
+        label.error {
+            color: #f96262;
+            font-size: small;
+            border: none;
+            padding-top: 3px;
+            padding-bottom: 3px;
+            text-align: left;
+        }
+
+    table {
+        border: none;
+    }
+
+    .no_margin_padding {
+        margin-left: 0px;
+        margin-right: 0px;
+        padding-left: 0px;
+        padding-right: 0px;
+    }
+
+    #rspns_tbl tr:nth-child(even) {
+        background-color: rgb(217, 217, 217);
+    }
+
+    #rspns_tbl tr:nth-child(odd) {
+        background-color: rgb(245, 245, 245);
+    }
+
+    #rspns_tbl thead tr:first-child {
+        background-color: #636262;
+        color: #fff;
+        border: 1px solid #636262;
+    }
+</style>
+
+<div id="maindiv">
+    <div class="col-xs-12" style="padding:0px">
+        <div class="bg_header">
+            <h2 class="heading_text">ToPay Response</h2>
+        </div>
+
+        <form id="topay_from" class="bg_body" style="width:100%;">
+
+            <div class="col-sm-12 col-md-10 col-md-offset-1 col-lg-8 col-lg-offset-2">
+                <fieldset>
+
+                    <legend class="edit_legend" style="font-size: small;width:auto;margin-bottom:6px">Topay Response</legend>
+
+                    <input type="hidden" id="req_id" name="req_id" class="form-control" value="@Model.Req_Id" readonly hidden />
+                    <input type="hidden" id="frm_city" name="frm_city" class="form-control" value="@Model.Req_FromCity" readonly hidden /> @*req_from_ctid*@
+                    <input type="hidden" id="bill_time" name="bill_time" class="form-control" value="@Model.Activity_Time" readonly hidden />
+                    <input type="hidden" id="to_city" name="to_city" class="form-control" value="@Model.Req_ToCity" placeholder="0" disabled readonly /> @*pickup_ct_id*@
+                    <input type="hidden" id="pup_city" name="pup_city" class="form-control" value="@Model.Pickup_Cityid" placeholder="0" disabled readonly /> @*pickup_ct_id*@
+
+                    <div class="col-xs-12 no_margin_padding" style="margin-bottom: 5px; z-index: 0;">
+                        <label class="col-xs-3">Pickup Date</label>
+                        <div class="col-xs-9">
+                            <div style="width: 175px;">
+                                <div class="input-group date" id="datepicker" data-provide="datepicker" data-date-format="yyyy-mm-dd">
+                                    <input type="text" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="mb_date" name="start" required>
+                                    <span class="input-group-addon input-sm"><i class="glyphicon glyphicon-th"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12 no_margin_padding" style="margin-bottom:5px">
+                        <label class="col-xs-3">Pickup City</label>
+                        <div class="col-xs-9">
+                            <input type="text" id="station" name="station" value="@Model.Pickup_City" class="form-control" placeholder="0" readonly disabled />
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12 no_margin_padding" style="margin-bottom:5px">
+                        <label class="col-xs-3">Service Type</label>
+                        <div class="col-xs-9">
+                            @Html.DropDownList("service", (IEnumerable<SelectListItem>)ViewBag.Shipment, new { @class = "form-control", @id = "service" })
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12 no_margin_padding" style="margin-bottom:5px">
+                        <label class="col-xs-3">Client Name</label>
+                        <div class="col-xs-9">
+                            @Html.DropDownList("client", (IEnumerable<SelectListItem>)ViewBag.Clients, new { @class = "form-control", @id = "client", @disabled = "disabled" })
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12 no_margin_padding" style="margin-bottom:5px">
+                        <label class="col-xs-3">No. of Consigns</label>
+                        <div class="col-xs-9">
+                            <input type="number" id="consignments" name="consignments" class="form-control" placeholder="0" required />
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12 no_margin_padding" style="margin-bottom:5px">
+                        <label class="col-xs-3">Destination City</label>
+                        <div class="col-xs-9">
+                            @Html.DropDownList("dest_city", (IEnumerable<SelectListItem>)ViewBag.Cities, new { @class = "form-control", @id = "dest_city" })
+                            @*<select id="dest_city" name="dest_city" class="form-control"></select>*@
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12 no_margin_padding" style="margin-bottom:5px">
+                        <label class="col-xs-3 no_margin_padding">CN Number</label>
+                        <div class="col-xs-4">
+                            <input type="text" id="cn" name="cn" maxlength="11" class="form-control" style="text-transform:uppercase" placeholder="LE000000000" required />
+                            <input id="chkAutoCn" style="-ms-transform: scale(1.4);-moz-transform: scale(1.4);-webkit-transform: scale(1.4);-o-transform: scale(1.4);padding: 1px;" type="checkbox" /><label for="chkAutoCn" style="color: #000; font-weight:bold;padding-left:3px;padding-top:0px">Auto CN</label>
+                            <span class="cn"></span>
+                        </div>
+
+                        <label class="col-xs-2">Weight(grm)</label>
+                        <div class="col-xs-3">
+                            <input type="number" id="weight" name="weight" class="form-control" placeholder="0" required />
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12 no_margin_padding" style="margin-bottom:5px">
+                        <label class="col-xs-3 no_margin_padding">Pices</label>
+                        <div class="col-xs-4">
+                            <input type="number" id="pcs" name="pcs" class="form-control" placeholder="0" required />
+                            <span></span>
+                        </div>
+
+                        <label class="col-xs-2">Extra</label>
+                        <div class="col-xs-3">
+                            <input type="number" id="extra" name="extra" class="form-control" placeholder="0" />
+                            <span></span>
+                        </div>
+
+                    </div>
+
+                    <div class="col-xs-12 no_margin_padding" style="margin-bottom:10px">
+                        <label class="col-xs-3">Remarks</label>
+                        <div class="col-xs-9">
+                            <input type="text" id="remarks" name="remarks" class="form-control" placeholder="Remarks" />
+                            <span></span>
+                        </div>
+                    </div>
+
+
+                    <div class="col-xs-12 btns no_margin_padding" style="margin-bottom:10px">
+                        <label class="col-xs-3"></label>
+                        <div class="col-xs-9">
+                            <button id="add_btn" style="width:70px;height:30px;line-height:1px" type="button" class="btn btn-primary"> Add </button>
+                            @*<button id="cancel_btn" style="width: 70px; height: 30px; line-height: 1px; " type="button" class="btn"> Cancel</button>*@
+                        </div>
+                    </div>
+
+                    <div style="clear:both"></div>
+
+                </fieldset>
+            </div>
+            <div style="clear:both"></div>
+
+        </form>
+    </div>
+
+    <div class="col-xs-12" style="margin-top: 10px; padding: 0px">
+        <div class="tbl_title">
+            <h3 class="heading_text">ToPay Response Detail</h3>
+        </div>
+        <div class="table-responsive">
+            <table id="rspns_tbl" style="color:black; text-align:center" class="table table-hover table-striped">
+                <thead>
+                    <tr id="tr_label">
+                        <th style="text-align: center; min-width:80px">Ser No.</th>
+                        <th style="text-align: left;">CN Number</th>
+                        <th style="display:none">Billing Type</th>
+                        <th style="text-align: center;">Pieces</th>
+                        <th style="text-align: center;">Weight</th>
+                        <th style="text-align: center;">Billing Date</th>
+                        <th style="display:none">Billing_Time</th>
+                        <th style="display:none">Client_Id</th>
+                        <th style="display:none">Shipment_Type_Id</th>
+                        <th style="display:none">PickupCity_Id</th>
+                        <th style="display:none">Destination_City_Id</th>
+                        <th style="display:none">Remarks</th>
+                        <th style="display:none">Req_id</th>
+                        <th style="display:none">ToCity_Id</th>
+                        <th style="display:none">User_id</th>
+                        <th style="display:none">Extra</th>
+                        <th style="text-align: left;">Shipment</th>
+                        <th style="text-align: left; word-wrap: break-word; white-space: normal; max-width:150px">Client</th>
+                        <th style="text-align: center;">No. of Consign</th>
+                        <th style="text-align: left;">Destination</th>
+                        <th style="text-align: center;min-width:70px">Action</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+
+            </table>
+        </div>
+
+        @*<div id="loading" class="loading" style="width:10%; margin-left:auto; margin-right:auto;">
+                <img src="~/Content/Images/load.gif" alt="Loading..." class="load_gif" />
+            </div>*@
+
+        <div class="col-xs-12 btns" style="margin-bottom:10px;padding:0px">
+            <div>
+                <button id="save_btn" style="width:100px;" type="button" class="btn btn-primary"> Save </button>
+                <button id="cancel_btn" style="width: 100px;" type="button" class="btn"> Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="editDiv">
+
+</div>
+
+<script>
+    $(document).ready(function () {
+        var total_consigment = 0;
+        var tbl_data = $('#rspns_tbl');
+        var date = $("#mb_date").val();
+        var count = 1;
+        var tempObj = [];
+
+
+        setTimeout(function () {
+            //$("#processing").modal();
+            //getCities();
+        }, 100); //0.5sec
+
+
+        $('#datepicker').datepicker({
+            autoclose: true,
+            startDate: '-3d', //previous 3 days
+            endDate: '+0d', //disale future dates
+        });
+
+        $("#topay_from").validate({
+            rules: {
+                mb_date: {
+                    required: true,
+                },
+                service: {
+                    required: true,
+                },
+                client: {
+                    required: true,
+                },
+                consignments: {
+                    required: true,
+                    min: 1
+                },
+                @*cn: {
+                    maxlength: 11,
+                    minlength:11,
+                    required: true,
+                    remote: "@Url.Action("isCNAvailable", "ToPay")"
+                },*@
+                dest_city: {
+                    required: true,
+                },
+                weight: {
+                    required: true,
+                },
+                pcs: {
+                    required: true,
+                }
+            },
+
+            //messages: {
+            //    cn: {
+            //        remote: "CN alread exists"
+            //    },
+            //},
+
+            highlight: function (element, error) {
+
+                $(element).addClass("errorClass");
+                $(element).removeClass("validClass");
+                $(element.form).find("label[for=" + element.id + "]")
+                               .addClass(error);
+            },
+            unhighlight: function (element, errorClass) {
+
+                $(element).removeClass("errorClass");
+                $(element).addClass("validClass");
+                $(element.form).find("label[for=" + element.id + "-error]")
+                               .removeClass(errorClass);
+            }
+
+        });
+
+
+        $("#cn").change(function () {
+            debugger
+            var cn = $("#cn").val();
+            //validateCN(cn);
+            if (validateCN(cn) == false) {
+                return;
+            }
+        });
+
+
+        function validateCN(cn) {
+            debugger
+            var role = $("#s_roleid").val();
+            var city_code = $("#s_brcode").val();    //user city code
+            var str = cn;
+            var brcode = str.substr(0, 2); //cn barcode
+            var cityid = $("#pup_city").val();
+
+            if (role == 9) {
+                debugger;
+                //validating cn barcode - admin
+                $.ajax({
+                    type: 'Get',
+                    url: '@Url.Action("getCityBarcode","ToPay")',
+                    data: {
+                        ctid: cityid
+                    },
+                    dataType: 'json',
+                    success: function (data) {
+                        debugger;
+                        if (data != "NoBarcode") {
+                            if (brcode.toString().toLocaleLowerCase() == data.toString().toLocaleLowerCase()) {
+                                $("#cn").removeClass("errorClass");
+                                $("#cn").addClass("validClass");
+                                $("span.cn").html("");
+                                $("span.cn").hide();
+                            }
+                            else {
+                                $("#cn").removeClass("validClass");
+                                $("#cn").addClass("errorClass");
+                                $("span.cn").html("Enter correct cn number").addClass("color");
+                                $("span.cn").show();
+                                return false;
+                            }
+                        }
+                    },
+                    error: function (objerr) {
+                        var err = objerr.responseText;
+                        //alert(err);
+                        error_modal("An error occured finding cn barcode..!");
+                        return false;
+                    }
+                });
+            }
+            else {
+                debugger;
+                //validating cn barcode - client
+                if (city_code.toString().toLowerCase() != brcode) {
+                    debugger
+                    $("#cn").removeClass("validClass");
+                    $("#cn").addClass("errorClass");
+                    $("span.cn").html("Enter correct CN").addClass("color");
+                    $("span.cn").show();
+                    return false;
+                }
+                else if (cn != "") {
+                    $("#cn").removeClass("errorClass");
+                    $("#cn").addClass("validClass");
+                    $("span.cn").html("");
+                    $("span.cn").hide();
+                }
+
+            }
+
+
+            //validating 9 digits
+            var reg = /^\d{9}$/;
+            var digits = str.substring(2); //digits
+            if (!reg.test(digits)) {
+                debugger
+                $("#cn").removeClass("validClass");
+                $("#cn").addClass("errorClass");
+                $("span.cn").html("Enter correct CN").addClass("color");
+                $("span.cn").show();
+                return false;
+            }
+            else if (cn != "") {
+                $("#cn").removeClass("errorClass");
+                $("#cn").addClass("validClass");
+                $("span.cn").html("");
+                $("span.cn").hide();
+            }
+
+
+
+            //debugger;
+            //$.ajax({
+            //    type: 'Get',
+            //    url: 'http://leopardscourier.pk:8080/api/ToPayPost',
+            //    data: {
+            //        CN:cn
+            //    },
+            //    dataType: 'json',
+            //    success: function (data) {
+            //        debugger;
+            //        if (data  == true) {
+            //            $("#cn").removeClass("validClass");
+            //            $("#cn").addClass("errorClass");
+            //            $("#cn").next("span").html("CN already exists").addClass("color");
+            //            $("#cn").next("span").show();
+            //            return;
+            //        }
+            //        else {
+            //            $("#cn").removeClass("errorClass");
+            //            $("#cn").addClass("validClass");
+            //            $("#cn").next("span").html("");
+            //            $("#cn").next("span").hide();
+            //        }
+            //    },
+            //    error: function (objerr) {
+            //        var err = objerr.responseText;
+            //        //alert(err);
+            //        error_modal("An error occured..!");
+            //        return false;
+            //    }
+            //});
+
+        }
+
+
+        function loadTempPosting() {
+            debugger;
+
+            //consgs = "1";
+            var reqid = $("#req_id").val();
+            //var st_id = $("#s_cityid").val();
+            //var pickup_ct_id = $("#station").val();
+            //var dest_id = $("#dest_city").val();
+
+            $.ajax({
+                type: 'Get',
+                url: '@Url.Action("GetTempTopayPostings","Topay")',
+                data: {
+                    Req_Id: reqid
+                    //Station_Id: st_id,
+                    //Pickup_City_Id: pickup_ct_id,
+                    //Dest_City_Id: dest_id
+                },
+                dataType: 'json',
+                success: function (data) {
+                    debugger;
+                    if (data.length > 0) {
+
+                        $.each(data, function (i, val) {
+                            var tr;
+                            //$("#rspns_tbl tr:not(:first)").remove();
+                            var tr = $("<tr id=" + val.CN_Number + " cnnum =" + val.CN_Number + " class='temp_tr'></tr>");
+                            tr.append($("<td>" + count + ". </td><td style='text-transform:uppercase; text-align:left'>" + val.CN_Number + "</td><td style='display:none'>credit</td><td>" + val.No_Of_Pieces + "</td><td>" + val.Weight + "</td><td style='min-width:1'>" + val.Billing_Date + "</td><td style='display:none'>" + val.Billing_Time + "</td><td  style='display:none'>" + val.Client_Id + "</td><td  style='display:none'>" + val.Shipment_Type_Id + "</td><td style='display:none'>" + val.From_Cityid + "</td><td style='display:none'>" + val.Dest_City_Id + "</td><td style='display:none'>" + val.Remarks + "</td><td style='display:none'>" + val.Req_Id + "</td><td style='display:none'>" + val.Pickup_Cityid + "</td><td style='display:none'>" + val.User_Id + "</td><td style='display:none'>" + val.Extra_Charges + "</td><td style='text-align:left;'>" + val.Shipment_Type + "</td><td  style='text-align:left;max-width:150px'>" + val.Client_Name + "</td><td>" + val.No_of_Consgmnt + "</td><td style='text-align:left;'>" + val.Destination + "</td><td> <a  style='text-decoration:none; cursor:pointer;' id='edit_tp' data-toggle='tooltip' data-placement='top' title='Edit' class='glyphicon glyphicon-pencil edit_tp' req_id='" + val.Req_Id + "'  cnnum='" + val.CN_Number + "' clnt_id='" + val.Client_Id + "' dest_id='" + val.Dest_City_Id + "'><a/>  <a  style='text-decoration:none; cursor:pointer;' id='del_tp' data-toggle='tooltip' data-placement='top' title='Delete' class='glyphicon glyphicon-trash del_tp' req_id='" + val.Req_Id + "'  cnnum='" + val.CN_Number + "' clnt_id='" + val.Client_Id + "' dest_id='" + val.Dest_City_Id + "'><a/></td>"));
+                            $("#rspns_tbl tbody").append(tr);
+                            //tbl_data.append(tr);
+                            count++;
+                        });
+
+                        $("#consignments").val(data[0].No_of_Consgmnt);
+                        $("#dest_city").val(data[0].Dest_City_Id).trigger("change");
+                        //$("#consignments, #dest_city").attr("disabled", true);
+
+                    }
+
+                    $("#processing").modal("hide");
+                },
+                error: function (objerr) {
+                    $("#processing").modal("hide");
+                    var err = objerr.responseText;
+                    //alert(err);
+                    error_modal("An error occured..!");
+                    return false;
+                }
+            });
+        }
+
+
+        $("#consignments").keypress(function (e) {
+
+            if (e.which == 13) {
+                e.preventDefault();
+                if ($(this).val() != "") {
+                    $("#dest_city").focus();
+                }
+            }
+
+        });
+
+
+        $("#dest_city").keydown(function (e) {
+
+            if (e.which == 13) {
+                e.preventDefault();
+                if ($(this).val() != "") {
+                    $("#cn").focus();
+                }
+            }
+
+        });
+
+        $("#cn").keypress(function (e) {
+
+            if (e.which == 13) {
+                e.preventDefault();
+                if ($(this).val() != "") {
+                    $("#weight").focus();
+                }
+            }
+
+        });
+
+        $("#weight").keypress(function (e) {
+
+            if (e.which == 13) {
+                e.preventDefault();
+                if ($(this).val() != "") {
+                    $("#pcs").focus();
+                }
+            }
+
+        });
+
+
+        $("#pcs").keypress(function (e) {
+
+            if (e.which == 13) {
+                e.preventDefault();
+                if ($(this).val() != "") {
+                    $("#extra").focus();
+                }
+            }
+
+        });
+
+        $("#extra").keypress(function (e) {
+
+            if (e.which == 13) {
+                e.preventDefault();
+                $("#remarks").focus();
+            }
+
+        });
+
+
+        $("#remarks").keypress(function (e) {
+
+            if (e.which == 13) {
+                e.preventDefault();
+                $("#add_btn").focus();
+            }
+
+        });
+
+
+        $("#add_btn").click(function () {
+            debugger
+
+            var cn = $("#cn").val();
+
+            if (cn != "" && $("tr#" + cn + "").length > 0) {
+                alert("CN already entered..!");
+                $("#cn").select();
+                $("#cn").focus();
+                return;
+            }
+            else if ($("#rspns_tbl tr.temp_tr").length >= $("#consignments").val()) {
+                alert("Total number of consignment reached..!\n\n Please save data.");
+                $("#save_btn").focus();
+                return;
+            }
+
+            var role = $("#s_roleid").val();
+            var city_code = $("#s_brcode").val();    //user city code
+            var str = cn;
+            var brcode = str.substr(0, 2); //cn barcode
+            var cityid = $("#pup_city").val();
+
+            $("#processing").modal();
+
+            debugger;
+            $.ajax({
+                type: 'Get',
+                url: '@Url.Action("getCityBarcode","ToPay")',
+                data: {
+                    ctid: cityid
+                },
+                dataType: 'json',
+                success: function (data) {
+                    debugger;
+
+                    if (data != "NoBarcode") {
+                        if (brcode.toString().toLocaleLowerCase() == data.toString().toLocaleLowerCase()) {
+                            $("#cn").removeClass("errorClass");
+                            $("#cn").addClass("validClass");
+                            $("span.cn").html("");
+                            $("span.cn").hide();
+
+                            //validating 9 digits
+                            var reg = /^\d{9}$/;
+                            var digits = str.substring(2); //digits
+                            if (!reg.test(digits)) {
+                                debugger
+
+                                $("#processing").modal("hide");
+
+                                $("#cn").removeClass("validClass");
+                                $("#cn").addClass("errorClass");
+                                $("span.cn").html("Enter correct CN").addClass("color");
+                                $("span.cn").show();
+                                return false;
+                            }
+                            else if (cn != "") {
+                                $("#cn").removeClass("errorClass");
+                                $("#cn").addClass("validClass");
+                                $("span.cn").html("");
+                                $("span.cn").hide();
+                            }
+
+                            if ($("#topay_from").valid() == false) {
+                                $("#processing").modal("hide");
+                                return;
+                            }
+                            else if ($("#topay_from").valid()) {
+                                debugger;
+                                //var pickupcity = $("#station").val();
+                                //var pickupid = $("#to_city").val();
+                                //var reqid = $("#req_id").val();
+                                //var billdate = $('#mb_date').val();
+                                //var billtime = $("#bill_time").val();
+                                //var srvcTypeId = $('#service').val();
+                                //var srvcType = $("#service option:selected").text().trim();
+                                //var clientId = $('#client').val();
+                                //var client = $("#client option:selected").text().trim();
+                                //var consgs = $('#consignments').val();
+                                //var email = $('#email').val();
+                                //var cn_num = $('#cn').val();
+                                //var fromCity = $('#frm_city').val();
+                                //var destcityId = $('#dest_city').val();
+                                //var destcity = $("#dest_city option:selected").text().trim();
+                                //var remark = $("#remarks").val();
+                                //var wgt = $('#weight').val();
+                                //var Pcs = $('#pcs').val();
+                                //var extra = $('#extra').val();
+                                //var userid = $('#s_userid').val();
+
+                                //if (count > consgs) {
+                                //    info_modal("Consignments completed..!");
+                                //}
+                                //else {
+                                //    var tr;
+                                //    //$("#rspns_tbl tr:not(:first)").remove();
+                                //    var tr = $("<tr id=" + cn_num + " cnnum =" + cn_num + "></tr>");
+                                //    tr.append($("<td>" + count + ". </td><td style='text-transform:uppercase; text-align:left'>" + cn_num + "</td><td style='display:none'>credit</td><td>" + Pcs + "</td><td>" + wgt + "</td><td>" + billdate + "</td><td style='display:none'>" + billtime + "</td><td  style='display:none'>" + clientId + "</td><td  style='display:none'>" + srvcTypeId + "</td><td style='display:none'>" + fromCity + "</td><td style='display:none'>" + destcityId + "</td><td style='display:none'>" + remark + "</td><td style='display:none'>" + reqid + "</td><td style='display:none'>" + pickupid + "</td><td style='display:none'>" + userid + "</td><td style='display:none'>" + extra + "</td><td style='text-align:left;'>" + srvcType + "</td><td style='text-align:left;max-width:150px'>" + client + "</td><td>" + consgs + "</td><td style='text-align:left;'>" + destcity + "</td><td> <a  style='text-decoration:none; cursor:pointer;' id='edit_tp' data-toggle='tooltip' data-placement='top' title='Edit' class='glyphicon glyphicon-pencil edit_tp' cnnum='" + cn_num + "'><a/>  <a  style='text-decoration:none; cursor:pointer;' id='del_tp' data-toggle='tooltip' data-placement='top' title='Delete' class='glyphicon glyphicon-trash del_tp' cnnum='" + cn_num + "'><a/></td>"));
+                                //    $("#rspns_tbl tbody").append(tr);
+                                //    //tbl_data.append(tr);
+                                //    count++;
+                                //}
+
+                                //$('#cn').val("");
+                                //$('#email').val("");
+                                //$('#weight').val("");
+                                //$('#pcs').val("");
+                                //$('#extra').val("");
+                                //$('#remarks').val("");
+                                AddTempTopayPost();
+
+                            }
+
+                        }
+                        else {
+                            $("#processing").modal("hide");
+                            $("#cn").removeClass("validClass");
+                            $("#cn").addClass("errorClass");
+                            $("span.cn").html("Enter correct cn number").addClass("color");
+                            $("span.cn").show();
+                            return false;
+                        }
+                    }
+                    else {
+                        if ($("#topay_from").valid() == false) {
+                            $("#processing").modal("hide");
+                            return;
+                        }
+                        else if ($("#topay_from").valid()) {
+                            debugger;
+                            //var pickupcity = $("#station").val();
+                            //var pickupid = $("#pup_city").val();
+                            //var reqid = $("#req_id").val();
+                            //var billdate = $('#mb_date').val();
+                            //var billtime = $("#bill_time").val();
+                            //var srvcTypeId = $('#service').val();
+                            //var srvcType = $("#service option:selected").text().trim();
+                            //var clientId = $('#client').val();
+                            //var client = $("#client option:selected").text().trim();
+                            //var consgs = $('#consignments').val();
+                            //var email = $('#email').val();
+                            //var cn_num = $('#cn').val();
+                            //var fromCity = $('#frm_city').val();
+                            //var destcityId = $('#dest_city').val();
+                            //var destcity = $("#dest_city option:selected").text().trim();
+                            //var remark = $("#remarks").val();
+                            //var wgt = $('#weight').val();
+                            //var Pcs = $('#pcs').val();
+                            //var extra = $('#extra').val();
+                            //var userid = $('#s_userid').val();
+
+                            //if (count > consgs) {
+                            //    info_modal("Consignments completed..!");
+                            //}
+                            //else {
+                            //    var tr;
+                            //    //$("#rspns_tbl tr:not(:first)").remove();
+                            //    var tr = $("<tr id=" + cn_num + " cnnum =" + cn_num + "></tr>");
+                            //    tr.append($("<td>" + count + ". </td><td style='text-transform:uppercase; text-align:left'>" + cn_num + "</td><td style='display:none'>credit</td><td>" + Pcs + "</td><td>" + wgt + "</td><td style='min-width:1'>" + billdate + "</td><td style='display:none'>" + billtime + "</td><td  style='display:none'>" + clientId + "</td><td  style='display:none'>" + srvcTypeId + "</td><td style='display:none'>" + fromCity + "</td><td style='display:none'>" + destcityId + "</td><td style='display:none'>" + remark + "</td><td style='display:none'>" + reqid + "</td><td style='display:none'>" + pickupid + "</td><td style='display:none'>" + userid + "</td><td style='display:none'>" + extra + "</td><td style='text-align:left;'>" + srvcType + "</td><td  style='text-align:left;max-width:150px'>" + client + "</td><td>" + consgs + "</td><td style='text-align:left;'>" + destcity + "</td><td> <a  style='text-decoration:none; cursor:pointer;' id='edit_tp' data-toggle='tooltip' data-placement='top' title='Edit' class='glyphicon glyphicon-pencil edit_tp' cnnum='" + cn_num + "'><a/>  <a  style='text-decoration:none; cursor:pointer;' id='del_tp' data-toggle='tooltip' data-placement='top' title='Delete' class='glyphicon glyphicon-trash del_tp' cnnum='" + cn_num + "'><a/></td>"));
+                            //    $("#rspns_tbl tbody").append(tr);
+                            //    //tbl_data.append(tr);
+                            //    count++;
+                            //}
+
+                            //$('#cn').val("");
+                            //$('#email').val("");
+                            //$('#weight').val("");
+                            //$('#pcs').val("");
+                            //$('#extra').val("");
+                            //$('#remarks').val("");
+
+                            AddTempTopayPost();
+
+                        }
+                    }
+
+
+                },
+                error: function (objerr) {
+                    $("#processing").modal("hide");
+                    var err = objerr.responseText;
+                    //alert(err);
+                    error_modal("An error occured..!");
+                    return false;
+                }
+            });
+
+        });
+
+
+        function AddTempTopayPost() {
+            debugger
+            var pickupcity = $("#station").val();
+            var pickupid = $("#pup_city").val();
+            var reqid = $("#req_id").val();
+            var billdate = $('#mb_date').val();
+            var billtime = $("#bill_time").val();
+            var srvcTypeId = $('#service').val();
+            var srvcType = $("#service option:selected").text().trim();
+            var clientId = $('#client').val();
+            var client = $("#client option:selected").text().trim();
+            var consgs = $('#consignments').val();
+            var email = $('#email').val();
+            var cn_num = $('#cn').val();
+            var fromCity = $('#frm_city').val();
+            var destcityId = $('#dest_city').val();
+            var destcity = $("#dest_city option:selected").text().trim();
+            var remark = $("#remarks").val();
+            var wgt = $('#weight').val();
+            var Pcs = $('#pcs').val();
+            var extra = $('#extra').val();
+            var userid = $('#s_userid').val();
+            debugger;
+            var obj = {
+                No_of_Consgmnt: consgs,
+                CN_Number: cn_num,
+                Billing_Type: "CREDIT",
+                No_Of_Pieces: Pcs,
+                Weight: wgt,
+                Billing_Date: billdate,
+                Billing_Time: billtime,
+                Client_Id: clientId,
+                Shipment_Type_Id: srvcTypeId,
+                Station_Id: fromCity, // request from city
+                Dest_City_Id: destcityId,
+                Remarks: remark,
+                Req_Id: reqid,
+                Pickup_Cityid: pickupid,
+                Extra_Charges: extra,
+                User_Id: userid,
+            };
+
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("AddTempTopayPost", "ToPay")',
+                contentType: "application/json;charset=utf-8",
+                data: JSON.stringify(obj),
+                dataType: "json",
+                success: function (data) {
+                    debugger;
+                    if (data == "success") {
+                        //sendEmail();
+                        var tr;
+                        //$("#rspns_tbl tr:not(:first)").remove();
+                        var tr = $("<tr id=" + cn_num + " cnnum =" + cn_num + " class='temp_tr'></tr>");
+                        tr.prepend($("<td>" + count + ". </td><td style='text-transform:uppercase; text-align:left'>" + cn_num + "</td><td style='display:none'>credit</td><td>" + Pcs + "</td><td>" + wgt + "</td><td>" + billdate + "</td><td style='display:none'>" + billtime + "</td><td  style='display:none'>" + clientId + "</td><td  style='display:none'>" + srvcTypeId + "</td><td style='display:none'>" + fromCity + "</td><td style='display:none'>" + destcityId + "</td><td style='display:none'>" + remark + "</td><td style='display:none'>" + reqid + "</td><td style='display:none'>" + pickupid + "</td><td style='display:none'>" + userid + "</td><td style='display:none'>" + extra + "</td><td style='text-align:left;'>" + srvcType + "</td><td style='text-align:left;max-width:150px'>" + client + "</td><td>" + consgs + "</td><td style='text-align:left;'>" + destcity + "</td><td> <a  style='text-decoration:none; cursor:pointer;' id='edit_tp' data-toggle='tooltip' data-placement='top' title='Edit' class='glyphicon glyphicon-pencil edit_tp' req_id='" + reqid + "'  cnnum='" + cn_num + "' clnt_id='" + clientId + "' dest_id='" + destcityId + "'><a/>  <a  style='text-decoration:none; cursor:pointer;' id='del_tp' data-toggle='tooltip' data-placement='top' title='Delete' class='glyphicon glyphicon-trash del_tp' req_id='" + reqid + "'  cnnum='" + cn_num + "' clnt_id='" + clientId + "' dest_id='" + destcityId + "'><a/></td>"));
+                        $("#rspns_tbl").prepend(tr);
+                        //tbl_data.append(tr);
+                        count++;
+                        $('#cn').attr("disabled", false);
+                        $('#email').val("");
+                        $('#weight').val("");
+                        $('#pcs').val("");
+                        $('#extra').val("");
+                        $('#remarks').val("");
+
+                        var cnno = $('#cn').val().toString();
+
+                        if ($("#chkAutoCn").is(":checked")) {
+                            var bar = cnno.substr(0, 2);
+                            var next_cn = parseInt(cnno.substr(2, 11)) + 1;
+                            //Pad Left cn number
+                            var str = "" + next_cn
+                            var pad = "000000000"
+                            var new_next_cn = pad.substring(0, pad.length - str.length) + str
+
+                            $('#cn').val(bar.toUpperCase() + new_next_cn);
+                        }
+                        else {
+                            $('#cn').val("");
+                        }
+
+                        $("#dest_city").focus();
+
+                        $("#processing").modal("hide");
+                        //success_modal("Added successfully..!");
+                    }
+                    else {
+                        $("#processing").modal("hide");
+                        info_modal(data);
+                    }
+
+                },
+                error: function (objerr) {
+                    debugger;
+                    $("#processing").modal("hide");
+                    var err = objerr.responseText;
+                    error_modal(err + "..!");
+                }
+            });
+
+        }
+
+
+        $("#save_btn").click(function () {
+            //if (fieldValidation() == false) {
+            //    return;
+            //}
+            debugger
+
+            $("#processing").modal();
+
+            var tbl_rows = $("#rspns_tbl tbody tr").length;
+
+            if (tbl_rows < 1) {
+                $("#processing").modal("hide");
+                info_modal("Please add record..!");
+                return;
+            }
+            else {
+                var table = $('table#rspns_tbl').tableToJSON({
+                    ignoreColumns: [0, 16, 17, 18, 19],
+                    headings: ['cn_number', 'billing_type', 'no_of_pieces', 'weight', 'billing_date', 'billing_time', 'client_id', 'shipment_type_id', 'station_id', 'dest_city_id', 'remarks', 'req_id', 'Pickup_City', 'User_id', 'extra_charges']
+                });
+
+                table = table.slice(1);
+
+                debugger
+                $.each(table, function (index, item) {
+                    return item.cn_number = item.cn_number.toUpperCase();
+                });
+
+                var table1 = JSON.stringify(table);
+
+                //var url = 'http://leopardscourier.pk:8080/api/ToPayPost'
+
+                debugger;
+                $.ajax({
+                    type: 'POST',
+                    contentType: 'application/json; charset=utf-8',
+                    url: 'http://leopardscourier.pk:8080/api/ToPayPost',
+                    data: table1,
+                    dataType: 'json',
+                    success: function (data) {
+                        debugger;
+                        if (data.Success == true) {
+
+                            debugger
+                            //delete all temp postings
+                            var req_id = $("#rspns_tbl a").attr("req_id");
+
+                            DeleteAllTemp(req_id);
+
+                        }
+                        else {
+                            debugger
+                            $("#processing").modal("hide");
+                            info_modal(data.Response);
+                        }
+
+
+                    },
+                    error: function (objerr) {
+                        $("#processing").modal("hide");
+                        var err = objerr.responseText;
+                        //alert(err);
+                        debugger
+                        error_modal("An error occured..!");
+                    }
+                });
+            }
+
+
+
+        });
+
+
+
+        function DeleteAllTemp(req_id) {
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("DeleteAllTempPosting", "ToPay")",
+                dataType: 'json',
+            data: {
+                Req_Id: req_id
+            },
+            success: function (data) {
+                debugger
+                if (data == true) {
+
+                    $("#processing").modal("hide");
+
+                    //$("table#rspns_tbl tbody tr#" + cn).remove();
+                    //count = count - 1;
+
+                    $('#cn').val("");
+                    $('#email').val("");
+                    $('#weight').val("");
+                    $('#pcs').val("");
+                    $('#remarks').val("");
+
+                    $("#rspns_tbl tr:not(:first)").remove();
+
+                    success_modal("Successfully saved..!");
+
+                    setTimeout(function () {
+                        window.location = "@Url.Action("Index", "Topay")";
+                    }, 1000);
+
+
+                }
+                else {
+                    $("#processing").modal("hide");
+                    info_modal("Successfully Saved..!\n\nFailed to delete temporary record.");
+                }
+            },
+            error: function (err) {
+                debugger
+                $("#processing").modal("hide");
+                info_modal("Successfully Saved..!\n\nError occured while deleting temporary record.");
+            }
+        });
+        }
+
+
+
+
+        /**** Edit Topay Response ****/
+        $('table#rspns_tbl').on('click', ".edit_tp", function () {
+            debugger;
+            var cn = $(this).attr('cnnum');
+
+            var td = $("table#rspns_tbl tbody tr#" + cn).closest('tr').find('td');
+            var ser = td.eq(0).html();
+            var cn = td.eq(1).html();
+            var billtype = td.eq(2).html();
+            var pcs = td.eq(3).html();
+            var wgt = td.eq(4).html();
+            var billdate = td.eq(5).html();
+            var billtime = td.eq(6).html();
+            var clientid = td.eq(7).html();
+            var shipid = td.eq(8).html();
+            var stationid = td.eq(9).html();
+            var destid = td.eq(10).html();
+            var remark = td.eq(11).html();
+            var reqid = td.eq(12).html();
+            var pickupct = td.eq(13).html();
+            var usrid = td.eq(14).html();
+            var extra = td.eq(15).html();
+            var service = td.eq(16).html();
+            var client = td.eq(17).html();
+            var noconsign = td.eq(18).html();
+            var dest = td.eq(19).html();
+
+            $('#req_id').val(reqid);
+            $('#cn').val(cn);
+            $('#pcs').val(pcs);
+            $('#weight').val(wgt);
+            $("#client option:selected").val(clientid);
+            $("#service option:selected").val(shipid)
+            $('#dest_city option:selected').val(destid);
+            //$('#consignments').val(noconsign);
+            $("#remarks").val(remark);
+
+            $('#cn').attr("disabled", true);
+
+
+            $("table#rspns_tbl tbody tr#" + cn).remove();
+            count = count - 1;
+
+        });
+
+
+        /**** Delete Topay Response ****/
+        $('table#rspns_tbl').on('click', ".del_tp", function () {
+            debugger;
+            var cn = $(this).attr('cnnum');
+            var req_id = $(this).attr('req_id');
+            //var dest_id = $(this).attr('dest_id');
+            $("#processing").modal();
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("DeleteTempPostingByCN", "ToPay")",
+                dataType: 'json',
+                data: {
+                    CN_Number: cn,
+                    Req_Id: req_id
+                },
+                success: function (data) {
+                    debugger
+                    if (data == true) {
+
+                        $("#processing").modal("hide");
+
+                        $("table#rspns_tbl tbody tr#" + cn).remove();
+                        count = count - 1;
+                    }
+                    else {
+                        $("#processing").modal("hide");
+                        info_modal("Failed to delete record.");
+                    }
+                },
+                error: function (err) {
+                    debugger
+                    $("#processing").modal("hide");
+                    info_modal("Error occured while deleting record.");
+                }
+            });
+
+        });
+
+        function getCities() {
+            debugger
+            var stationid = $("#s_cityid").val();
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("Cities", "ToPay")",
+                dataType: 'json',
+                success: function (data) {
+                    debugger
+                    //$('#expcenter').html('');
+                    var destination = $('#dest_city');
+                    $.each(data, function (i, value) {
+                        debugger
+                        destination.append($("<option>")
+                                       .attr("value", value.CityId)
+                                       .text(value.City_Name));
+                    });
+
+                    loadTempPosting();
+                },
+                error: function (err) {
+                    debugger
+                    $("#processing").modal("hide");
+                    info_modal("Cites not found");
+                }
+            });
+        }
+
+
+        $("#cancel_btn").click(function () {
+            //$("#editDiv").hide();
+            //$("#search-btn").show();
+            //$("#mul-btn").show();
+            //$("#maindiv").show();
+            //$("#Export").show();
+            window.location.href = window.location.href
+        });
+
+
+
+
+    });
+
+</script>

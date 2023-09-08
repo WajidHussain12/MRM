@@ -1,0 +1,361 @@
+﻿@{
+    ViewBag.Title = "MRMUsers";
+    Layout = "~/Views/Shared/_Layout_mrm.cshtml";
+}
+
+<link href="~/Content/select2/select2.min.css" rel="stylesheet" />
+<script src="~/Content/select2/select2.min.js"></script>
+
+<input id="s_roleid" type="text" hidden value="@Session["roleid"].ToString()" />
+<input id="s_cityid" type="text" hidden value="@Session["cityId"]" />
+
+
+<style>
+    #exp_tbl tr:nth-child(even) {
+        background-color: rgb(217, 217, 217);
+    }
+
+    #exp_tbl tr:nth-child(odd) {
+        background-color: rgb(245, 245, 245);
+    }
+
+    #exp_tbl thead tr:first-child {
+        background-color: #636262;
+        color: #fff;
+        border: 1px solid #636262;
+    }
+</style>
+
+
+<div class="col-xs-12">
+    <div id="search-btn" style="margin:auto auto 3px auto; width:100%;">
+        <div class="row" style="margin-bottom:3px;">
+
+            @*<div class="col-xs-12" style="margin-bottom:1px">
+                    <label style="width:85px; line-height:2; margin-right:3px; float:left" for="filterby">Filter By:</label>
+                    <select style="width: 145px; font-weight: bold; box-shadow: none; float: left; " class="form-control input-sm" id="filterby">
+                        <option style="padding:5px 10px" value="">- Select -</option>
+                        <option style="padding: 5px 10px" value="Station">From City</option>
+                        <option style="padding: 5px 10px" value="Destination">To City</option>
+                    </select>
+
+                    <img class="dropdown_loader" src="~/Content/Images/load.gif" alt="Loading..." style="display:none; width:25px; height:25px;margin-top:3px;margin-left:3px" />
+
+                    <div style="float:left; display:none" class="srch_ct">
+                        <select style="width: 175px; font-weight: bold; box-shadow: none; margin-left: 1px; float: left;" class="form-control input-sm ct" id="filterbyct"></select>
+                    </div>
+                </div>*@
+
+            @*<div class="col-xs-7">
+                    <label style="width:85px; line-height:2; margin-right:3px; float:left" for="srch_input">Search:</label>
+                    <div style="float: left;" class="srch_all">
+                        <input id="srch_input" style="width: 145px; box-shadow: none; float: left; " type="text" class="form-control input-sm sch_input" placeholder="" />
+                    </div>
+                </div>*@
+
+            <div class="col-xs-5">
+                <div style="float:right">
+                    <button id="back_btn" style="height: 30px;margin-left:2px; line-height: 0.1em; width: 78px; float: right;display:none" type="button" class="btn btn-primary">Back</button>
+                    <button id="Export" style="float: right; width: 78px; height: 30px; line-height: 0.1em;display:none" class="btn export_btn" name="Export">Export</button>
+                </div>
+            </div>
+
+        </div>
+        <div style="clear:both"></div>
+    </div>
+
+
+
+    <div class="row" id="maindiv" style="border: 1px solid #d4ba86;">
+        <div class="tbl_title" style="margin: 0px 0px 4px 0px;">
+            <h3 class="heading_text">
+                MRM Users List
+            </h3>
+        </div>
+        <table id="exp_tbl" style="color: black; text-align: center;" class="table table-hover table-responsive table-striped">
+            <thead>
+                <tr id="tr_label" style="color:#fff">
+                    <th style="text-align: center; min-width:100px">Ser No.</th>
+                    <th style="min-width: 200px; text-align: left">Username</th>
+                    <th style="min-width: 200px; text-align: left">Role</th>
+                    <th style="min-width:250px;text-align:justify;">Default City</th>
+                    <th style="min-width: 150px; max-width: 150px; text-align: justify; text-align: center; word-break: break-all; ">Assigned Accounts</th>
+                    <th style="min-width: 250px; text-align: justify; text-align: center">Assigned Central</th>
+                    <th class="nosort" style="width: 100px; text-align: center">Action</th>
+                </tr>
+            </thead>
+            <tbody class="tbl_body"></tbody>
+
+            @*@{
+                    var count=1;
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td style="width: 100px; text-align: center; vertical-align: middle">@count.</td>
+                            <td style="width: 200px; text-align: left; vertical-align: middle">@item.Username</td>
+                            <td style="width: 200px; text-align: left; vertical-align: middle">@item.Email</td>
+                            <td style="width: 200px; text-align: left; vertical-align: middle"> @item.role_desc</td>
+                            <td style="width: 100px; text-align: center; vertical-align: middle">@item.User_Emp_num</td>
+                            <td style="width: 200px; text-align: justify; vertical-align: middle">@item.CityName</td>
+                            <td style="width: 100px; text-align: center; vertical-align: middle"><a id="edit_user" roleid="@item.role_id" class="btn btn-xs btn-warning edit_user @item.role_id">Edit</a></td>
+                        </tr>
+                        count = count + 1;
+                    }
+                }*@
+
+        </table>
+        @*<ul id="pagination-demo" class="pagination-sm pag"></ul>*@
+    </div>
+
+    <div id="loading" style="width:10%; margin-left:auto; margin-right:auto;" class="loading">
+        <img src="~/Content/Images/load.gif" alt="Loading..." class="load_gif" />
+    </div>
+
+    <div id="editDiv">
+
+    </div>
+
+    <!-- Confirmation Modal Start-->
+    <div class="modal fade" id="cnfm_modal">
+        <div class="modal-dialog" style="width:400px">
+            <div class="modal-content" style="border-radius:0px">
+                <div class="modal-header" style="background-color: #f9932c; padding: 8px; ">
+                    <button type="button" style="margin:4px" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h4 class="modal-title" style="text-align: center;font-size:x-large">Delete User</h4>
+                </div>
+                <div class="modal-body" style="padding:30px">
+                    <p style="color: #636262; font-size: initial;">Are you sure you want to delete this user..?</p>
+                </div>
+                <div class="modal-footer" style="padding:11px 17px">
+                    <button type="button" class="btn" data-dismiss="modal" style="width:65px; color:#242323">No</button>
+                    <button id="ok_btn" type="button" class="btn" style="color: #ffffff; background-color: #f9932c; border: 1px solid #5b5743; width: 65px; ">Yes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal End-->
+</div>
+
+
+
+<script>
+
+    $(document).ready(function () {
+
+
+        var page = 1;
+        var pageSize = 100;
+
+        debugger;
+        var count;
+        var totalRows;
+        var rowlength;
+        var tbl_data = $('#exp_tbl');
+
+        var ft;
+        var sh;
+        var srch;
+        var srchBy;
+        var filtr;
+        var filterby;
+        var cityids = [];
+
+        $('body').tooltip({
+            selector: '[data-toggle=tooltip]'
+        });
+
+
+        $.ajax({
+            type: 'Get',
+            url: "@Url.Action("GetMrmUsers", "Users")",
+            dataType: 'json',
+            success: function (data) {
+                debugger
+                if (data == "error") {
+                    window.location.href = "@Url.Action("Error", "Home")";
+                }
+                else {
+                    rowlength = data.length;
+                    totalRows = data;
+
+                    if (rowlength > 0) {
+
+                        //var number_of_pages = Math.ceil(rowlength / pageSize);
+                        //if ($('.pag').data("twbs-pagination")) {
+                        //    $('.pag').twbsPagination('destroy');
+                        //}
+                        //$('#pagination-demo').twbsPagination({
+                        //    totalPages: number_of_pages,
+                        //    visiblePages: 5,
+                        //    startPage: 1,
+                        //    onPageClick: function (event, page) {
+
+                        //        showPage(page, totalRows);
+
+                        //        //$("#search-btn").show();
+                        //        //$("#mul-btn").hide();
+                        //        //$('#maindiv').hide();
+                        //        //$('#editDiv').html('');
+                        //        //$('#editDiv').html(data);
+                        //        //$('#editDiv').show();
+
+                        //    }
+                        //});
+
+
+                        //count = start + 1;
+                        var tr;
+                        $("#exp_tbl tr:not(:first)").remove();
+
+                        //Destroy DataTable if already initilized
+                        if ($.fn.DataTable.isDataTable('#exp_tbl')) {
+                            $('#exp_tbl').DataTable().destroy();
+                        }
+                        $("#exp_tbl tr:not(:first)").remove();
+
+                        var tbl_body = $('#exp_tbl.tbl_body')
+
+                        count = 1;
+                        $.each(data, function (i, value) {
+                            debugger
+                            if (value.role_id == "9") {
+                                city_name = "All";
+                            }
+                            else {
+                                city_name = value.CityName
+                            }
+
+                            var tr = $("<tr id='" + value.userid + "'></tr>");
+                            tr.append($("<td style='text-align:center'>" + count + ".</td><td style='text-align:left'>" + value.userName + "</td><td style='text-align:left'>" + value.RoleName + "</td><td style='text-align:left'>" + value.default_city + "</td><td style='text-align:center;min-width:150px;max-width:150px;word-break: break-all;'>" + value.assign_client_ids + "</td><td style='text-align:center;min-width:150px;max-width:150px;word-break: break-all;'>" + value.assign_central_ids + "</td><td style ='min-width:100px'><a id='edit_user' style='display:none;' data-toggle='tooltip' data-placement='top' title='Edit' class='glyphicon glyphicon-pencil glyph_icon edit_user' default_ctid = '" + value.default_cityid + "'  userid='" + value.Userid + "' roleid='" + value.roleId + "'><a/> <a id='del_user' style='display:none; ' data-toggle='tooltip' data-placement='top' title='Delete' class='glyphicon glyphicon-trash glyph_icon del_user' default_ctid = '" + value.default_cityid + "'   userid='" + value.Userid + "' roleid='" + value.roleId + "'><a/></td>"));
+                            tbl_data.append(tr);
+                            count++;
+                            $('#loading').hide();
+
+                            if ($("#s_roleid").val() == 20 || $("#s_roleid").val() == 22) {
+                                $(".edit_user").show();
+                                //$(".del_user").show();
+                            }
+                            else {
+                                $(".edit_user").hide();
+                                $(".del_user").hide();
+                            }
+                            //$("#all_btn").show();
+
+                        });
+
+
+
+
+                        $('#exp_tbl').DataTable({
+                            "scrollX": true,
+                            "paging": true,
+                            "pageLength": 10,
+                            "ordering": true,
+                            "bDestroy": true,
+                            'aoColumnDefs': [{//for disabling sort on specific column  - with class name
+                                'bSortable': false,
+                                'aTargets': ['nosort']
+                            }]
+                        });
+
+                        $($.fn.dataTable.tables(true)).css('width', '100%');
+
+                        $('#loading').hide();
+                        $("#all_btn").hide();
+
+                    }
+                    else {
+                        debugger
+                        if ($('.pag').data("twbs-pagination")) {
+                            $('.pag').twbsPagination('destroy');
+                        }
+                        $("#exp_tbl tr:not(:first)").remove();
+                        $('#loading').hide();
+                        var tr = $("<tr></tr>");
+                        tr.append($("<td colspan = 11  class='no_record_found'>No Record Found.. !</td>"));
+                        tbl_data.append(tr);
+
+                        $('#msgModal .modal-header').css({ "background-color": "#3c94c7", "border-bottom": "none" });
+                        $('#msgModal .modal-footer').css({ "border-top": "none" });
+                        $('#msgModal .modal-title').html("Info..!");
+                        $('#msgModal .modal-body').html("<img src='/Content/Images/info.png' class = 'icon_img' /><span class = 'info_img''>No record found...!</span>");
+                        $('#msgModal').modal();
+
+                        $('#loading').hide();
+                        $("#all_btn").hide();
+
+                    }
+                }
+            },
+            error: function (objerr) {
+                debugger;
+                var err = objerr.responseText;
+                //alert(err);
+                $('#msgModal .modal-header').css({ "background-color": "#ed1b2e", "border-bottom": "none" });
+                $('#msgModal .modal-footer').css({ "border-top": "none" });
+                $('#msgModal .modal-title').html("Error..!");
+                $('#msgModal .modal-body').html("<img src='/Content/Images/error.png' class = 'icon_img' /><span class = 'error_img'>" + err + "</span>");
+                $('#msgModal').modal();
+            }
+        });
+
+
+
+
+
+
+        /**** Edit User ****/
+        $('#exp_tbl').on('click', "#edit_user", function () {
+            debugger;
+            $("#processing").modal();
+            var rolid = $(this).attr('roleid');
+            var uid = $(this).attr('userid');
+            var d_ctid = $(this).attr('default_ctid');
+            $.ajax({
+                type: 'Get',
+                url: "@Url.Action("EditMrmUser", "Users")",
+                data: {
+                    userid: uid
+                },
+                success: function (result) {
+                    debugger;
+                    $("#processing").modal("hide");
+                    $('.loading').hide();
+
+                    if (result == "UnAuthorized") {
+                        $("#Export").hide();
+                        $("#search-btn").hide();
+                        $("#mul-btn").hide();
+                        $('#maindiv').hide();
+                        $('#editDiv').html('');
+                        $('#editDiv').html("<div style='text-align:center;'> " +
+                                                         "<h4 style='background-color: #cacaca;color: #3d3d3d;margin:10px 10px 0px 10px;padding:5px;font-weight:600'>Access Denied</h4> " +
+                                                         "<h4 style ='height:350px;background-color: rgba(255, 255, 255, 0.69);margin:0px 10px 0px 10px;padding:40px;'>You are not authorized to access this page..!</h3> </div>");
+                        $('#editDiv').show();
+                    }
+                    else {
+                        $("#search-btn").hide();
+                        $("#mul-btn").hide();
+                        $('#maindiv').hide();
+                        $('#editDiv').html('');
+                        $('#editDiv').html(result);
+                        $('#editDiv').show();
+                    }
+
+                },
+                error: function (objerr) {
+                    $("#processing").modal("hide");
+                    var err = objerr.responseText;
+                    $('#msgModal .modal-body').html("<img src='/Content/Images/error.png' class = 'icon_img' /><span class = 'error_img'>An error occured...!</span>");
+                    $('#msgModal').modal();
+                }
+            });
+        });
+
+
+
+
+
+    });
+
+</script>

@@ -1,0 +1,713 @@
+﻿@model IEnumerable<DAL.City>
+@{
+    ViewBag.Title = "RegisterPortal";
+}
+
+<link href="~/Content/jquery.tree-multiselect.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-ui.min.js"></script>
+<script src="~/Scripts/jquery.tree-multiselect.min.js"></script>
+
+<style>
+    label {
+        margin-bottom: 1px;
+        color: #504f4f;
+    }
+
+    div.tree-multiselect > div.selected > div.item {
+        background: #efb84a;
+        color: #010100;
+    }
+
+    div.tree-multiselect div.title {
+        /*background: #454548;*/
+        background: #818182;
+        border: 1px solid #d8d8d8;
+    }
+
+    /*div.tree-multiselect {
+        border: 2px solid #ff4848;
+    }*/
+
+    #city_select > label.error {
+        margin-left: 0;
+    }
+</style>
+
+
+
+<input id="s_userid" type="text" hidden value="@Session["userId"].ToString()" />
+<input id="s_cityid" type="text" hidden value="@Session["cityId"].ToString()" />
+<input id="s_usrtype" type="text" hidden value="@Session["usertype"].ToString()" />
+<input id="s_appid" type="text" hidden value="@Session["appid"].ToString()" />
+
+<div class="col-xs-12">
+    <div class="bg_header">
+        <h3 class="heading_text">Register - Portal Users</h3>
+    </div>
+
+    <form id="reg_form" class="bg_body  form-signin">
+
+        <div class="col-sm-12 col-md-10 col-md-offset-1">
+            <fieldset style="margin: 0px 10% 5% 10%;">
+
+                <legend class="edit_legend" style="font-size: small;width:auto">Add New</legend>
+
+                <div class="col-xs-12" style="margin-bottom:10px">
+                    <label class="col-xs-12">Username</label>
+                    <div class="col-xs-12">
+                        <input type="text" id="user" name="user" style="border-radius:3px" class="form-control" placeholder="(Minimum 3 charecters)" required />
+                    </div>
+                </div>
+
+                <div class="col-xs-12" style="margin-bottom:10px">
+                    <label class="col-xs-12">Password</label>
+                    <div class="col-xs-12">
+                        <input type="password" id="pass" name="pass" style="border-radius: 3px" class="form-control" placeholder="(Minimum 3 charecters)" required />
+                    </div>
+                </div>
+
+                <div class="col-xs-12" style="margin-bottom:10px">
+                    <label class="col-xs-12">Confirm Password</label>
+                    <div class="col-xs-12">
+                        <input type="password" id="confirmPass" name="confirmPass" style="border-radius: 3px" class="form-control" placeholder="Confirm Password" />
+                    </div>
+                </div>
+
+                <div class="col-xs-12" style="margin-bottom:10px">
+                    <label class="col-xs-12">User Type</label>
+                    <div class="col-xs-12">
+                        @Html.DropDownList("user_type", ViewBag.UserType as SelectList, "  - Select -", new { @class = "form-control", @id = "user_type" })
+                    </div>
+                </div>
+
+                @*<div class="col-xs-12" style="margin-bottom:10px">
+                        <label class="col-xs-12">Client No</label>
+                        <div class="col-xs-12">
+                            <input type="number" id="empNum" name="empNum" style="border-radius: 3px" class="form-control" placeholder="Client number" required />
+                        </div>
+                    </div>*@
+
+                <div class="col-xs-12" style="margin-bottom:10px">
+                    <label class="col-xs-12">Role </label>
+                    <div class="col-xs-12">
+                        @*@Html.DropDownList("role", ViewBag.Role as SelectList, "  - Select -", new { @class = "form-control", @id = "role" })*@
+                        <select id="role" class="form-control"></select>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 df_city city" style="margin-bottom:10px;">
+                    <label class="col-xs-12">Default City</label>
+                    <div class="col-xs-12">
+                        <select id="city" name="city" class=" form-control"></select>
+                    </div>
+                </div>
+
+                <div class="col-xs-12 multi_city" style="margin-bottom: 10px; display: none">
+                    <label class="col-xs-12">Other Cities</label>
+                    <div class="col-xs-12">
+                        <select id="city_select" multiple="multiple" name="city_select" class="form-control">
+                            @foreach (var item in @Model)
+                            {
+                                if (@item.City_Short_Code == "")
+                                {
+                                    <option value=@item.City_Id data-section="@item.Leopards_Zone">@item.City_Name</option>
+                                }
+                                else
+                                {
+                                    <option value=@item.City_Id data-section="@item.Leopards_Zone" selected="selected">@item.City_Name</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                @*<div class="col-xs-12 city" style="margin-bottom:10px;display:none">
+                        <label class="col-xs-12">City</label>
+                        <div class="col-xs-12">
+                            <select id="city" name="city" class=" form-control"></select>
+                        </div>
+                    </div>*@
+
+                <div class="col-xs-12" style="margin-bottom:10px">
+                    <label class="col-xs-12"></label>
+                    <div class="col-xs-12">
+                        <button id="reg_btn" style="width: 100px" type="button" class="btn btn-primary rg_btn"> Register</button>
+                        <button id="cancel_btn" style="width: 100px;" type="button" class="btn"> Cancel</button>
+                    </div>
+                </div>
+
+                <div style="clear:both"></div>
+            </fieldset>
+        </div>
+        <div style="clear:both"></div>
+
+    </form>
+
+
+    @*<div class="row" style="margin-top:5px">
+            <div class="col-xs-12 ceate_btn">
+                <button id="reg_btn" style="width: 100px" type="button" class="btn btn-primary rg_btn"> Register</button>
+                <button id="cancel_btn" style="width: 100px;" type="button" class="btn"> Cancel</button>
+            </div>
+        </div>*@
+
+</div>
+
+
+
+
+
+<script>
+    $(document).ready(function () {
+
+
+        $("#user").bind('keypress', function (event) {
+            var regex = new RegExp("^[a-zA-Z0-9\b\.]+$");//allow alpha numeric and dots
+            //var regex = new RegExp("^[a-zA-Z0-9\b\ .]+$"); //allow alpha, numeric, dots and space
+            var key = String.fromCharCode(!event.charCode ? event.which : event.charCode);
+            if (!regex.test(key)) {
+                event.preventDefault();
+                return false;
+            }
+        });
+
+        $("#processing").modal();
+        getCities();
+
+        debugger;
+        $("#city_select").treeMultiselect({ searchable: true, collapsible: true, startCollapsed: true, freeze: false });
+        //var roleid = $("#role option:selected").val();
+        //if (roleid == 14) {
+        //    $('.multi_city').hide();
+        //    $('.city').show();
+        //    getCities();
+        //}
+        //else if (roleid != 14) {
+        //    $('.city').hide();
+        //    $('.multi_city').show();
+        //    $("#city_select").treeMultiselect({ searchable: true, collapsible: true, startCollapsed: true, freeze: false });
+        //}
+
+        @*var user = "@Session["UserName"].ToString()";
+        if (user != "admin") {
+            getExp();
+        }*@
+        var rid = $("#role").val();
+        $("#reg_form").validate({
+            rules: {
+                user: {
+                    required: true,
+                    minlength: 3,
+                    remote: "@Url.Action("isUserAvailable", "Validation")"
+                },
+                pass: {
+                    required: true,
+                    minlength: 3
+                },
+                confirmPass: {
+                    required: true,
+                    equalTo: "#pass"
+                },
+                user_type: {
+                    required: true,
+                },
+                @*empNum: {
+                    required: true,
+                    digits: true,
+                    remote: "@Url.Action("isEmpNumAvailable", "Validation")"
+                },*@
+                role: {
+                    required: true
+                },
+                //default_city: {                        //for multi cities
+                //    required: function () {
+                //        if ($("#role").val() != 14) {
+                //            return true;
+                //        }
+                //        return false;
+                //    }
+                //},
+                city_select: {                      //for multi cities
+                    required: function () {
+                        if ($("#role").val() != 14) {
+                            return true;
+                        }
+                        return false;
+                    }
+                },
+                city: {                                 //for single city - topay client
+                    //required: function () {
+                    //    if ($("#role").val() == 14) {
+                    //        return true;
+                    //    }
+                    //    return false;
+                    //}
+                    required: true
+                }
+            },
+
+            ignore: ':hidden:not("#city_select")', //for city_select
+
+            messages: {
+                user: {
+                    remote: "Username is not available"
+                },
+                email: {
+                    remote: "Email Address is not available"
+                },
+                empNum: {
+                    remote: "Employee number already exists"
+                }
+            },
+
+            //highlight: function (element, error) {
+
+            //    $(element).addClass("errorClass");
+            //    $(element).removeClass("validClass");
+            //    $(element.form).find("label[for=" + element.id + "]")
+            //                   .addClass(error);
+            //},
+            //unhighlight: function (element, errorClass) {
+
+            //    $(element).removeClass("errorClass");
+            //    $(element).addClass("validClass");
+            //    $(element.form).find("label[for=" + element.id + "-error]")
+            //                   .removeClass(errorClass);
+            //}
+
+
+        });
+
+
+
+        $("#role").change(function () {
+            debugger;
+            var roleid = $("#role option:selected").val();
+
+            if (roleid == 14) {    //topay client only
+                $('.multi_city').hide();
+                //$('.df_city').hide();
+                $('#city').val("");
+                //$('.city').show();
+            }
+            else if (roleid == "") {
+                $('#city').val("");
+                //$('.city').hide();
+                $('#city_select').val("");
+                $('.multi_city').hide();
+                //$('#default_city').val("");
+                //$('.df_city').hide();
+            }
+            else {
+                $('#city').val("");
+                //$('.city').show();
+                $('.multi_city').show();
+                //$('#default_city').val("");
+                //$('.df_city').show();
+                ////$("#city_select").treeMultiselect({ searchable: true, collapsible: true, startCollapsed: true, freeze: false });
+            }
+        });
+
+
+        /**** old register with Api ****/
+        //$("#reg_btn").click(function () {
+        //    debugger;
+        //    var roleid = $("#role option:selected").val();
+        //    var UserType;
+        //    var citylst = [];
+
+        //    if ($("#reg_form").valid()) {
+        //        $("#processing").modal("show");
+        //        debugger
+        //        if (roleid == 14) {
+        //            debugger
+        //            //for client user & loveline users
+        //            var ctid = $('#city option:selected').val();
+        //            citylst.push({
+        //                Role_Id: $("#role option:selected").val(),
+        //                City_Id: ctid,
+        //            });
+        //        }
+        //        else {
+        //            debugger
+        //            //for Topay portal users
+        //            $('#city_select :checked').each(function () {
+        //                citylst.push({
+        //                    Role_Id: $("#role option:selected").val(),
+        //                    City_Id: $(this).val(),
+        //                });
+        //            });
+        //        }
+
+        //        debugger;
+        //        var username = $('#user').val();
+        //        var pass = $('#pass').val();
+        //        var empno = $('#empNum').val();
+        //        var email = $('#email').val();
+        //        //var appid = $("#s_appid").val();
+        //        var rolid = $("#role").val();
+        //        //var defaultCity = $("#default_city").val();
+        //        var default_city = $("#city").val(); //'topay client' OR default city for multi city users
+
+        //        if (rolid == 14) {
+        //            //topay client
+        //            UserType = 4
+        //        }
+        //        else if (rolid == 20) {
+        //            //Bank Booking rmr
+        //            UserType = 7
+        //        }
+        //        else {
+        //            //other topay users
+        //            UserType = 3
+        //        }
+
+        //        var user = {
+        //            User_Name: username,
+        //            User_Password: pass,
+        //            User_Type: UserType,
+        //            User_Employee_No: empno,
+        //            User_Email: email,
+        //            City_Id: default_city,
+        //            Express_Id: 0,
+        //            Userrolecity: citylst
+        //        }
+
+        //        debugger
+        //        $.ajax({
+        //            type: 'POST',
+        //            //contentType: 'application/json; charset=utf-8',
+        //            url: 'http://leopardscourier.pk:8080/api/Users',
+        //            data: user,
+        //            success: function (data) {
+        //                debugger;
+        //                $("#processing").modal("hide");
+        //                success_modal("Successfully register..!");
+        //                //alert_msg("alert alert-success", "glyphicon glyphicon-ok-sign", "Successfully saved..!");
+
+        //                //setTimeout(function () {
+        //                //    $('.alert_msg').fadeOut('slow');
+        //                //}, 2000);
+
+        //            },
+        //            error: function (objerr) {
+        //                debugger;
+        //                $("#processing").modal("hide");
+        //                var err = objerr.responseText;
+        //                //alert(err);
+        //                //$('#msgModal .modal-body').html("<img src='/Content/Images/error.png' class = 'icon_img' /><span class = 'error_img'>" + err + "...!</span>");
+        //                //$('#msgModal').modal();
+        //                error_modal(err + " ..!");
+
+        //                //$('#user').val('');
+        //                //$('#pass').val('');
+        //                //$('#confirmPass').val('');
+        //                //$('#email').val('');
+        //                //$('#empNum').val('');
+
+        //            }
+        //        });
+        //    }
+        //    else {
+
+        //    }
+
+
+        //});
+
+
+
+
+        $("#reg_btn").click(function () {
+            debugger;
+            var roleid = $("#role option:selected").val();
+            var UserType;
+            var citylst = [];
+
+            if ($("#reg_form").valid()) {
+                $("#processing").modal("show");
+                debugger
+                if (roleid == 14) {
+                    debugger
+                    //for client user & loveline users
+                    var ctid = $('#city option:selected').val();
+                    citylst.push({
+                        Role_Id: $("#role option:selected").val(),
+                        City_Id: ctid,
+                    });
+                }
+                else {
+                    debugger
+                    //for Topay portal users
+                    $('#city_select :checked').each(function () {
+                        citylst.push({
+                            Role_Id: $("#role option:selected").val(),
+                            City_Id: $(this).val(),
+                        });
+                    });
+                }
+
+                debugger;
+                var username = $('#user').val();
+                var pass = $('#pass').val();
+                var user_type = $('#user_type option:selected').val();
+                //var appid = $("#s_appid").val();
+                var rolid = $("#role option:selected").val();
+                //var defaultCity = $("#default_city").val();
+                var default_city = $("#city").val(); //'topay client' OR default city for multi city users
+
+                //if (rolid == 14) {
+                //    //topay client
+                //    UserType = 4
+                //}
+                //else if (rolid == 20) {
+                //    //Bank Booking rmr
+                //    UserType = 7
+                //}
+                //else {
+                //    //other topay users
+                //    UserType = 3
+                //}
+
+                var user = {
+                    Username: username,
+                    Password: pass,
+                    User_type: user_type,
+                    City_Id: default_city,
+                    ExprCenterid: 0,
+                    Userrolecity: citylst
+                }
+
+                debugger
+                $.ajax({
+                    type: 'POST',
+                    contentType: 'application/json; charset=utf-8',
+                    url: '@Url.Action("SaveUser","Users")',
+                    data: JSON.stringify(user),
+                    dataType: "json",
+                    success: function (data) {
+                        debugger;
+                        $("#processing").modal("hide");
+                        if (data == "ok") {
+                            alert("Successfully register..!");
+
+                            $('#user').val('');
+                            $('#pass').val('');
+                            $('#confirmPass').val('');
+                            $('#user_type').val('');
+                            $('#role').val('');
+
+                        }
+                        else {
+                            $("#processing").modal("hide");
+                            alert(data);
+                        }
+
+                    },
+                    error: function (objerr) {
+                        debugger;
+                        $("#processing").modal("hide");
+                        var err = objerr.responseText;
+                        //alert(err);
+                        //$('#msgModal .modal-body').html("<img src='/Content/Images/error.png' class = 'icon_img' /><span class = 'error_img'>" + err + "...!</span>");
+                        //$('#msgModal').modal();
+                        error_modal(err + " ..!");
+
+                        //$('#user').val('');
+                        //$('#pass').val('');
+                        //$('#confirmPass').val('');
+                        //$('#email').val('');
+                        //$('#empNum').val('');
+
+                    }
+                });
+            }
+            else {
+                $("#processing").modal("hide");
+            }
+
+
+        });
+
+
+
+
+        //function getUser() {
+        //    debugger;
+        //    $.ajax({
+        //        type: 'GET',
+        //        url: '/Roles/GetLastUser',
+        //        success: function (result) {
+        //            debugger
+        //            addRolesCity(result.user_id);
+        //        },
+        //        error: function (objerr) {
+        //            debugger
+        //            var err = objerr.responseText;
+
+        //        }
+        //    });
+        //}
+
+
+
+        //function addRolesCity(userid) {
+        //    debugger;
+        //    var citylst = [];
+        //    $('#city_select :checked').each(function () {
+        //        citylst.push({
+        //            Role_Id: $("#reg_role option:selected").val(),
+        //            City_Id: $(this).val(),
+        //            User_Id: userid
+        //        });
+        //    });
+
+        //    var lst = JSON.stringify({ 'lst': citylst });
+        //    $.ajax({
+        //        type: 'POST',
+        //        url: '/Roles/AddRoleCity',
+        //        contentType: 'application/json',
+        //        data: lst,
+        //        success: function (result) {
+        //            debugger
+        //            alert("suucess");
+        //            window.location.href = window.location.href
+        //        },
+        //        error: function (objerr) {
+        //            debugger
+        //            var err = objerr.responseText;
+
+        //        }
+        //    });
+        //}
+
+
+        $("#user_type").change(function () {
+
+            if ($("#user_type option:selected").val() != "") {
+                getRoles();
+            }
+
+        });
+
+
+        function getRoles() {
+            debugger
+            $("#processing").modal();
+            var usertype = $("#user_type option:selected").val();
+            $.ajax({
+                type: 'GET',
+                data: {
+                    UserType: usertype
+                },
+                url: "@Url.Action("GetUserRoles", "Users")",
+                dataType: 'json',
+                success: function (data) {
+                    debugger
+
+                    // var defaultCity = $('#default_city').empty();
+                    var roleLst = $('#role').empty();
+
+                    //defaultCity.append($("<option>")
+                    //    .attr("value", "")
+                    //   .text("- Select City -"));
+
+                    roleLst.append($("<option>")
+                         .attr("value", "")
+                        .text("- Select Role -"));
+
+                    $.each(data, function (i, value) {
+
+                        //defaultCity.append($("<option>")
+                        //             .attr("value", value.CityId)
+                        //             .text(value.City_Name));
+
+                        roleLst.append($("<option>")
+                                       .attr("value", value.Role_Id)
+                                       .text(value.Role_Desc));
+                    });
+
+                    debugger;
+                    $("#processing").modal("hide");
+                    ////$("#login_city select").val(stationid);
+                    //$('#login_city  option[value="' + stationid + '"]').prop("selected", true);
+                },
+                error: function (err) {
+                    debugger
+                    $("#processing").modal("hide");
+                    info_modal("Roles not found");
+                }
+            });
+        }
+
+
+
+        function getCities() {
+            debugger
+            //var id = $("#s_cityid").val();
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("Cities", "ToPay")",
+                dataType: 'json',
+                success: function (data) {
+                    debugger
+
+                    // var defaultCity = $('#default_city').empty();
+                    var cityLst = $('#city').empty();
+
+                    //defaultCity.append($("<option>")
+                    //    .attr("value", "")
+                    //   .text("- Select City -"));
+
+                    cityLst.append($("<option>")
+                         .attr("value", "")
+                        .text("- Select City -"));
+
+                    $.each(data, function (i, value) {
+
+                        //defaultCity.append($("<option>")
+                        //             .attr("value", value.CityId)
+                        //             .text(value.City_Name));
+
+                        cityLst.append($("<option>")
+                                       .attr("value", value.CityId)
+                                       .text(value.City_Name));
+                    });
+
+                    debugger;
+                    $("#processing").modal("hide");
+                    ////$("#login_city select").val(stationid);
+                    //$('#login_city  option[value="' + stationid + '"]').prop("selected", true);
+                },
+                error: function (err) {
+                    debugger
+                    $("#processing").modal("hide");
+                    info_modal("Cities not found");
+                }
+            });
+        }
+
+
+        $("#cancel_btn").click(function () {
+
+            $('#user').val('');
+            $('#pass').val('');
+            $('#empNum').val('');
+            $('#confirmPass').val('');
+            $('#email').val('');
+            $(".form-control").removeClass("errorClass");
+            $(".form-control").removeClass("validClass");
+            $("#reg_form label.error").remove();
+            //$(".form-control").addClass("validClass");
+            //$("#reg_form div span").html("");
+        });
+
+
+
+    });
+
+
+
+
+</script>
+

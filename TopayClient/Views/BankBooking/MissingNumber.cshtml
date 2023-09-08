@@ -1,0 +1,229 @@
+﻿@*@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+   
+}*@
+
+
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Bank Booking</title>
+
+    <script src="~/Scripts/bootstrap-multiselect.js"></script>
+    <link href="~/Content/bootstrap-multiselect.css" rel="stylesheet" />
+
+</head>
+
+<input id="s_userid" type="text" hidden value="@Session["userId"].ToString()" />
+<input id="s_username" type="text" hidden value="@Session["userName"].ToString()" />
+<input id="s_cityid" type="text" hidden value="@Session["ctid"].ToString()" />
+<input id="s_empno" type="text" hidden value="@Session["userEmpNo"].ToString()" />
+
+
+<style>
+    .bk_detail {
+        /*color: #fff;*/
+        background-color: #f9f9f9;
+        padding: 2px 5px;
+        border-radius: 2px;
+        /*display: block;*/
+        overflow: auto;
+        /*width: 215px;*/
+        min-height: 25px;
+        font-size: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+
+    /*label {
+        margin-left: 0;
+        padding-left: 0px;
+        float: left;
+    }*/
+    label.error {
+        color: #f96262;
+        font-size: small;
+        border: none;
+        padding-top: 3px;
+        padding-bottom: 3px;
+    }
+
+    .no_margin_padding {
+        margin-left: 0px;
+        margin-right: 0px;
+        padding-left: 0px;
+        padding-right: 0px;
+    }
+
+
+    .highlight {
+        background: red;
+    }
+
+
+
+
+    .tblStatus tbody {
+        display: block;
+        height: 210px;
+        overflow: auto;
+    }
+
+    .tblStatus thead {
+        display: table;
+        table-layout: fixed;
+        background-color: orange;
+    }
+
+    .tblStatus tbody > tr {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .tblStatus thead > tr {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .tblStatus thead {
+        width: calc( 100% - 1.2em );
+    }
+
+
+    .tblStatusfull thead {
+        width: 100%;
+    }
+
+    .tblStatusfull thead {
+        display: table;
+        table-layout: fixed;
+        background-color: orange;
+    }
+
+    .tblStatusfull tbody > tr {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .tblStatusfull tbody {
+        display: block;
+        height: 210px;
+        overflow: auto;
+    }
+
+    .tblStatusfull thead > tr {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+    }
+</style>
+
+
+
+<div class="col-xs-12">
+
+
+
+    <div class="ed_header">
+        <h3 class="heading_text">Missing Numbers</h3>
+    </div>
+
+
+
+    <form id="with_data_from" class="ed_body">
+
+
+                <div class="row">
+
+
+                    <div class="col-sm-12 col-md-4" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="col-sm-4 col-md-4 control-label" for="ref_no" style="padding-left: 0px; margin-top: 5px; text-align: right">Reference#</label>
+                            <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                                <input id="ref_no" name="ref_no" type="text" maxlength="25" class="form-control input-sm bk_detail" />
+                            </div>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-4" style="margin-bottom:15px;">
+                        <div class="form-group">
+                            <label class="col-sm-4 col-md-4 control-label" for="cn" style="padding-left: 0px; margin-top: 5px; text-align: right">CN #</label>
+                            <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                                <input id="cn" name="cn" type="text" maxlength="11" class="form-control input-sm bk_detail" />
+                            </div>
+                            <span></span>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-4" style="margin-bottom:15px;">
+                        <div class="form-group">
+                            <label class="col-sm-4 col-md-4 control-label" for="cn" style="padding-left: 0px; margin-top: 5px; text-align: right">CN #</label>
+                            <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                                <button id="save_btn" style="width:100px;" type="button" class="btn btn-primary"> Save</button>
+                            </div>
+                            <span></span>
+                        </div>
+                    </div>
+
+                </div>
+           
+ 
+
+    </form>
+
+
+    </div>
+
+
+
+
+
+
+
+
+<script>
+    $(document).ready(function () {
+
+       // $("#processing").modal();
+
+        //$("#msgModal").on('show.bs.modal', function (event) {
+        //    $(this).find('[autofocus]').focus();
+        //});
+
+        $('#okexport_btn').click(function () {
+            debugger;
+            var bdate = $('#date').val();
+            //  var columns = $('#cmbColumn option:selected').val();
+            var columns = $('#cmbColumn').val();
+
+            $("#processing").modal();
+
+            debugger;
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("ExportToExcel", "BankBookingWithout")' + "?BookingDate=" + bdate + "&Columnlist=" + columns,
+                success: function (data) {
+                    debugger;
+                    if (data != "NoRecord") {
+                        window.location.href = '@Url.Action("ExportToExcel", "BankBookingWithout")' + "?BookingDate=" + bdate + "&Columnlist=" + columns;
+                        $('#processing').modal("hide");
+                    }
+                    else {
+                        $('#processing').modal("hide");
+                        info_modal("No data found..!");
+                    }
+                },
+                error: function () {
+                    debugger
+                    $(".dropdown_loader").hide();
+                    $("#processing").modal("hide");
+                    info_modal("No data found..!");
+                }
+            });
+        });
+
+    });
+
+</script>

@@ -1,0 +1,534 @@
+﻿@model DAL.ComplaintModels
+
+
+@{
+    Layout = "~/Views/Shared/_Layout_mrm.cshtml";
+    ViewBag.Title = "Pickup Request";
+}
+<link href="~/Content/Dataparsley_v_2.8.1/parsely.css" rel="stylesheet" />
+<link href="~/Content/select2/select2.min.css" rel="stylesheet" />
+<script src="~/Content/jquery_v_3.3.1/jquery.validate.min.js"></script>
+<script src="~/Content/jquery_v_3.3.1/jquery.validate.unobtrusive.min.js"></script>
+<script src="~/Content/jquery_v_3.3.1/jquery.unobtrusive-ajax.min.js"></script>
+<style>
+    #formbox {
+        padding: 12px;
+        border: 1px solid black;
+    }
+</style>
+
+<input type="hidden" value="@ViewBag.CityId" id="d_city_id" />
+
+
+<div class="row">
+    <div class="col-md-2">
+
+    </div>
+
+    <div class="col-md-8">
+
+        <div id="formbox">
+
+            <div class="row no-gutters">
+
+                <div class="col-md-12">
+                    <div class="bg_header">
+                        <h3 class="heading_text"> Pickup Request</h3>
+                    </div>
+                    <label class="control-label">Requester Name <span style="color:red">*</span></label><br>
+
+                    @Html.TextBoxFor(x => x.ComplaintName, new { @class = "form-control", @maxlength = "25", @id = "txtComplaintName" })
+                    @Html.ValidationMessageFor(x => x.ComplaintName, "", new { @id = "validateComplaintName", @class = "validate" })
+                    <label id="complainvalidate" style="color:red"></label>
+                </div>
+            </div>
+            <div class="row no-gutters">
+                <div class="col-md-6">
+                    <label class="control-label">Requester Contact <span style="color:red">*</span></label><br>
+                    @Html.TextBoxFor(x => x.ComplaintContact, new { @class = "form-control", @maxlength = "11", @id = "txtComplaintContact" })
+                    @Html.ValidationMessageFor(x => x.ComplaintContact, "", new { @id = "validateComplaintContact", @class = "validate" })
+                    <label id="contactvalidate" style="color:red"></label>
+                </div>
+                <div class="col-md-6">
+                    <label class="control-label">Service Type</label><br>
+                    <select id="Service" class="form-control"></select>
+                    <label id="Servicevalidate" style="color:red"></label>
+
+                </div>
+            </div>
+
+            <div class="row no-gutters">
+                <div class="col-md-6 ">
+                    <label class="control-label">Account City</label><br>
+                    <select id="AccountCity" class="form-control"></select>
+                    <label id="contactvalidate" style="color:red"></label>
+                </div>
+                <div class="col-md-6">
+                    <label class="control-label">Account Code and Name</label><br>
+                    <select id="AccountCodeAndName" class="form-control"></select>
+
+
+                </div>
+            </div>
+
+            <div class="row no-gutters">
+
+                <div class="col-md-12">
+                    <label class="control-label">Shipper Address</label><br>
+                    @Html.TextBoxFor(x => x.ShipperAddress, new { @class = "form-control", @id = "txtShipperAddress" })
+                    @Html.ValidationMessageFor(x => x.ShipperAddress, "", new { @id = "validateShipperAddress", @class = "validate" })
+                </div>
+            </div>
+
+            <div class="row no-gutters">
+                <div class="col-md-6 ">
+                    <label class="control-label">Destination</label><br>
+                    <select id="txtDestination" class="form-control"></select>
+                    <label id="Destinationvalidate" style="color:red"></label>
+                </div>
+                <div class="col-md-6">
+                    <label class="control-label">Consignee</label><br>
+                    @Html.TextBoxFor(x => x.Consignee, new { @class = "form-control", @id = "txtConsignee" })
+                    @Html.ValidationMessageFor(x => x.Consignee, "", new { @id = "validateConsignee", @class = "validate" })
+
+                </div>
+            </div>
+
+            <div class="row no-gutters">
+
+                <div class="col-md-12">
+                    <label class="control-label">Consignee Address</label><br>
+                    @Html.TextBoxFor(x => x.ConsigneeAddress, new { @class = "form-control", @id = "txtConsigneeAddress" })
+                    @Html.ValidationMessageFor(x => x.ConsigneeAddress, "", new { @id = "validateConsigneeAddress", @class = "validate" })
+                </div>
+            </div>
+
+
+            <div class="row no-gutters">
+                <div class="col-md-6">
+                    <label class="control-label">Weight</label><br>
+                    @Html.TextBoxFor(x => x.Weight, new { @class = "form-control", @maxlength = "12", @id = "txtWeight" })
+                    @Html.ValidationMessageFor(x => x.Weight, "", new { @id = "validateWeight", @class = "validate" })
+                    <label id="Weightvalidate" style="color:red"></label>
+
+                </div>
+                <div class="col-md-6">
+                    <label class="control-label">Pieces</label><br>
+                    @Html.TextBoxFor(x => x.Pieces, new { @class = "form-control", @maxlength = "11", @id = "txtPieces" })
+                    @Html.ValidationMessageFor(x => x.Pieces, "", new { @id = "validatePieces", @class = "validate" })
+                    <label id="Piecevalidate" style="color:red"></label>
+                </div>
+            </div>
+
+
+            <div class="row no-gutters">
+                <div class="col-md-6">
+                    <label class="control-label">Content</label><br>
+                    @Html.TextAreaFor(x => x.Content, new { @class = "form-control z-depth-1", @id = "txtContent", @rows = "3", @placeholder = "Write your comments here...", @maxlength = "1000" })
+                    @Html.ValidationMessageFor(x => x.Content, "", new { @id = "validateContent", @class = "validate" })
+
+                </div>
+                <div class="col-md-6">
+                    <label class="control-label">Special Instructions</label><br>
+                    @Html.TextAreaFor(x => x.Comments, new { @class = "form-control z-depth-1", @id = "txtRemarks", @rows = "3", @placeholder = "Write your comments here...", @maxlength = "1000" })
+                    @Html.ValidationMessageFor(x => x.Comments, "", new { @id = "validateComments", @class = "validateComments" })
+
+                </div>
+            </div>
+
+            <div class="row no-gutters">
+                <div class="col-md-12 " style="position:relative; left:39.1em;">
+                    @*<button id="btnTicketUpdate" type="button" class="d-none btn btn-primary mr-2">Update</button>*@
+                    <br />
+                    <button id="btnTicketSave" type="button" class="btn btn-primary ">Submit</button>
+
+                    <button id="btnReset" type="button" class="btn btn-warning" onclick="clearfields()">Reset</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal Processing-->
+    <div class="modal fade-scale" id="processing" data-keyboard="false" data-backdrop="static">
+        <div style="width:125px" class="modal-dialog processing">
+            @* 450px *@
+            <div class="modal-content">
+                <div class="modal-body">
+                    <p class="text-warning" style="text-align:center">
+                        @*<small>
+                                <div class="progress progress-striped active">
+                                    <div class="progress-bar progress-bar-warning progress-bar-animated" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="width: 100%"></div>
+                                </div>
+                            </small>*@
+                        @*<img src="~/Content/Images/lcs3.gif" width="90" height="45" />*@
+                        <img src="~/Content/Images/navigator_60.gif" width="50" height="50" />
+                    </p>
+                    <p style="color: #222121; font-size: small; font-weight: bold; text-align: center; ">Please wait...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal Processing End-->
+</div>
+<script src="~/Content/SweetAlert_v_2/sweetalert.min.js"></script>
+<script src="~/Content/select2/select2.min.js"></script>
+<script src="~/Content/Dataparsley_v_2.8.1/parsley.min.js"></script>
+<script src="~/Content/MaskedTextbox/jquery.inputmask.bundle.js"></script>
+<script src="~/Scripts/ApiHandler.js"></script>
+
+
+
+
+
+
+
+<script>
+
+    //$(function () {
+    //    $('#AccountCodeAndName').select2();
+
+    //});
+    $(document).ready(function () {
+        $('#processing').modal();
+        //$('#processing').modal("hide");
+        GetService();
+
+        $('#processing').modal("hide");
+
+    });
+
+    $('#txtComplaintName').change(function () {
+        complain();
+
+
+    });
+    $('#txtComplaintContact').change(function () {
+        debugger;
+        complaincontact();
+
+    });
+
+    function complain() {
+        var v = $('#txtComplaintName').val();
+
+        if (!v.match(/^[a-zA-Z\s]+$/)) {
+            document.getElementById('complainvalidate').innerHTML = 'Please insert complaint name';
+            return false;
+        }
+        else {
+            document.getElementById('complainvalidate').innerHTML = ' ';
+            return true;
+        }
+    }
+    function complaincontact() {
+        $("#ComplaintContact").inputmask({ "mask": "(+92) 999-9999999" });
+        var v = $('#txtComplaintContact').val();
+        if (!v.match(/^\d\d\d\d\d\d\d\d\d\d\d/)) {
+            document.getElementById('contactvalidate').innerHTML = 'Please insert complaint number';
+            return false;
+        }
+        else {
+            document.getElementById('contactvalidate').innerHTML = ' ';
+            return true;
+        }
+    }
+
+    function service() {
+        var Service = $('#Service').val();
+        if (Service == "" || Service == "0") {
+            document.getElementById('Servicevalidate').innerHTML = 'Please insert Service Type';
+            return false;
+        }
+        else {
+            return true;
+        }
+
+    }
+    function destination() {
+        var destination = $('#txtDestinatio').val();
+        if (Service == "" || Service == "0") {
+            document.getElementById('Destinationvalidate').innerHTML = 'Please insert Service Type';
+            return false;
+        }
+        else {
+            return true;
+        }
+
+    }
+    function weight() {
+        var v=$("#txtWeight").val();
+
+        if (!v.match(/^[+]?([0-9]+(?:[\.][0-9]*)?|\.[0-9]+)$/)) {
+            document.getElementById('Weightvalidate').innerHTML = 'Please insert Positive Weight';
+            return false;
+        }
+        else if (v == "") {
+            document.getElementById('cnvalidate').innerHTML = 'Please insert Weight';
+            return false;
+        }
+        else {
+            document.getElementById('Weightvalidate').innerHTML = ' ';
+            return true;
+        }
+    }
+    function piece() {
+        var v = $("#txtPieces").val();
+        if (!v.match(/^[+]?([0-9]+(?:[\.][0-9]*)?|\.[0-9]+)$/)) {
+            document.getElementById('Weightvalidate').innerHTML = 'Please insert Positive Weight';
+            return false;
+        }
+        else if (v == "") {
+            document.getElementById('Piecevalidate').innerHTML = 'Please insert Weight';
+            return false;
+        }
+        else {
+            document.getElementById('Piecevalidate').innerHTML = ' ';
+            return true;
+        }
+
+    }
+
+    function GetService() {
+        $.ajax({
+            url: uriERP + "Ticket/GetServiceTypes",
+            type: "GET",
+            async: false,
+            contentType: "application/json; charset=utf-8",
+            dataType: 'json',
+            success: function (returnValue) {
+                debugger;
+
+                Getcities();
+
+
+                //returnValue.unshift({ CategoryId: '0', CategoryName: 'All' })
+                var len = returnValue.length;
+
+                $("#Service").empty();
+                for (var i = 0; i < len; i++) {
+                    var id = returnValue[i]['Id'];
+                    var name = returnValue[i]['Name'];
+
+                    $("#Service").append("<option value='" + id + "'>" + name + "</option>");
+
+                }
+            }
+
+
+
+        });
+
+    }
+    function Getcities() {
+        $.ajax({
+            url: uriERP + "Ticket/GetCities",
+            type: "GET",
+            async: false,
+            contentType: "application/json; charset=utf-8",
+            dataType: 'json',
+            success: function (returnValue) {
+                debugger;
+                $('#processing').modal("hide");
+                //returnValue.unshift({ CategoryId: '0', CategoryName: 'All' })
+                var len = returnValue.length;
+                returnValue.unshift({ Id: '0', Name: '' })
+                $("#Complaint").empty();
+                for (var i = 0; i < len; i++) {
+                    var id = returnValue[i]['Id'];
+                    var name = returnValue[i]['Name'];
+
+                    $("#Complaint").append("<option value='" + id + "'>" + name + "</option>");
+
+                    $("#txtDestination").append("<option value='" + id + "'>" + name + "</option>");
+
+                    $("#AccountCity").append("<option value='" + id + "'>" + name + "</option>");
+                }
+            }
+
+
+        });
+
+        var city = JSON.parse('@Html.Raw(Json.Encode(ViewBag.CityId))');
+        debugger;
+        //var d_city_id = $("#d_city_id").val();
+
+        $('#AccountCity').prop('disabled', true);
+
+        var usercity = city.substring(2, city.length);
+        if (city != null) {
+            $('#AccountCity').val(usercity).trigger('change');
+
+            }
+            else {
+            $('#AccountCity').val('').trigger('change');
+
+    }
+     var user = JSON.parse('@Html.Raw(Json.Encode(ViewBag.Username))');
+        $("#txtComplaintName").val("" + user[0].first_name + " " + user[0].last_name + " ");
+        $("#txtComplaintContact").val(user[0].mobile);
+
+        GetClients(usercity);
+
+    }
+
+
+
+    function GetClients(usercity) {
+         $.ajax({
+            url: '@Url.Action("FillClientsByStationId", "Users")' + '?StationId=' + usercity,
+            type: "GET",
+            async: false,
+            contentType: "application/json; charset=utf-8",
+            dataType: 'json',
+            success: function (returnValue) {
+                debugger;
+                var len = returnValue.length;
+
+                $("#AccountCodeAndName").empty();
+                for (var i = 0; i < len; i++) {
+                    var id = returnValue[i]['Clnt_Id'];
+                    var name = returnValue[i]['Clnt_Name'];
+
+                    $("#AccountCodeAndName").append("<option value='" + id + "'>" + name + "</option>");
+
+                }
+                //LoadAccountVirtulization(returnValue);
+            }
+
+    });
+    }
+
+
+    $('#clearfields').click(function () {
+
+        debugger;
+        $("#txtDestination").val('').trigger("change");
+        $("#txtWeight").val('').trigger("change");
+        $("#txtPieces").val('').trigger("change");
+        $("#txtComplaintName").val('').trigger("change");
+        $("#txtComplaintContact").val('').trigger("change");
+        $("#txtShipperAddress").val('').trigger("change");
+        $("#txtConsignee").val('').trigger("change");
+        $("#txtConsigneeAddress").val('').trigger("change");
+        $("#txtContent").val('').trigger("change");
+        $("#Service").val('').trigger("change");
+        $("#txtRemarks").val('').trigger("change");
+
+    });
+    $('body').on('click', '#btnReset', function () {
+        debugger;
+            window.location.href = '@Url.Action("Pickup", "Complaint")';
+    });
+    $("#btnTicketSave").click(function (Request) {
+        debugger;
+        if (complain() == true && complaincontact() == true && service() == true && destination() == true && weight() == true && piece() == true) {
+
+            $.ajax({
+
+                url: uriLCSAPI + "Ticket/APIKey",
+                type: "GET",
+                headers: { 'ApiKey': 'Nr088oU9FRpaB1mshH0LWw==' },
+                async: false,
+                contentType: "application/json; charset=utf-8",
+                dataType: 'json',
+                success: function (sessionKey) {
+                    debugger;
+                    var key = sessionKey.SessionAPIID;
+
+                    var txtDestination = $('#txtDestination').val();
+                    var des = document.getElementById('txtDestination');
+                    var desopt = des.options[des.selectedIndex];
+                    var destinationName = desopt.text;
+                    var destinationId = desopt.value;
+
+                    var txtWeight = $('#txtWeight').val();
+                    var txtPieces = $('#txtPieces').val();
+                    var AccountCodeValue = $('#AccountCodeAndName').val();
+
+                    var AccountCode = document.getElementById('AccountCodeAndName');
+                    var AccountName = $('#AccountCodeAndName').val();
+                    var opt = AccountCode.options[AccountCode.selectedIndex];
+                    var AccountName = opt.text;
+                    var AccountNameValue = AccountName.substring(7, AccountName.length);
+                    var txtShipperAddress = $('#txtShipperAddress').val();
+                    var txtConsignee = $('#txtConsignee').val();
+                    var txtConsigneeAddress = $('#txtConsigneeAddress').val();
+                    var txtContent = $('#txtContent').val();
+                    var txtComplaintName = $('#txtComplaintName').val();
+                    var txtComplaintContact = $('#txtComplaintContact').val();
+                    var Service = $('#Service').val();
+                    var txtRemarks = $('#txtRemarks').val();
+                    var city = JSON.parse('@Html.Raw(Json.Encode(ViewBag.CityId))');
+                    var userid = JSON.parse('@Html.Raw(Json.Encode(ViewBag.UserId))');
+                    var user = JSON.parse('@Html.Raw(Json.Encode(ViewBag.Username))');
+                    var usercity = city.substring(2, city.length);
+                    //var parm = "CN=null&Origin=null&Destination=" + txtDestination + "&Weight=" + txtWeight + "&Pieces=" + txtPieces + "&ShipperAddress=" + txtShipperAddress + "&Consignee=" + txtConsignee + "&ConsigneeContact=null&ConsigneeAddress=" + txtConsigneeAddress + "&Content=" + txtContent + "&ComplaintName=" + txtComplaintName + "&ComplaintContact=" + txtComplaintContact + "&Service=" + Service + "&Comments=" + txtRemarks + "&CreatedBy=" + userid + "&Username=" + user[0].userName + "&AccountCity=" + usercity + "&Via=1&sessionKey=" + key + "";
+                    var parm = "Origin="+user[0].default_city+"&Destination=" + destinationName +"&Weight="+txtWeight +"&Pieces="+txtPieces+"&ShipperAddress="+txtShipperAddress+"&Consignee="+txtConsignee+"&ConsigneeAddress="+txtConsigneeAddress+"&Content="+ txtContent + "&ComplaintName=" + txtComplaintName + "&ComplaintContact=" + txtComplaintContact + "&Service=" + Service + "&RequestType=3&Comments=" + txtRemarks + "&DestinationId=" + txtDestination + "&OriginId=" + usercity + "&CreatedBy=" + userid + "&Username=" + user[0].userName + "&Via=1&AccountId=" + AccountCodeValue + "&AccountName=" + AccountNameValue + "&AccountCity=" + user[0].default_city + "&AccountCityId=" + usercity + "&sessionKey=" + key + "";
+                    debugger;
+                    $.ajax({
+
+                        url: uriLCSAPI + "Ticket/InsertTicket?" + parm,
+                        type: "GET",
+                        headers: { 'ApiKey': 'Nr088oU9FRpaB1mshH0LWw==' },
+                        async: false,
+                        contentType: "application/json; charset=utf-8",
+                        dataType: 'json',
+                        success: function (returnValue) {
+                            debugger;
+                            if (returnValue.Status == "200") {
+
+
+                                swal({
+
+                                    title: "Saved",
+                                    text: "Ticket " + returnValue.TicketID + " Sucessfully Created !",
+                                    icon: "success",
+                                    button: "OK !",
+                                });
+                            }
+                            else {
+                                swal({
+
+                                    title: "Error",
+                                    text: returnValue.Message,
+                                    icon: "error",
+                                    button: "OK !",
+                                });
+                            }
+                        }
+                    });
+                }
+
+            });
+        }
+        else {
+            complain();
+            complaincontact();
+            service();
+            destination();
+            weight();
+            piece();
+        }
+    });
+    //select2
+    $('#Service').select2();
+    $('#AccountCity').select2();
+
+    $('#Complaint').select2();
+
+    $('#AccountCodeAndName').select2();
+
+    $('#txtDestination').select2();
+    //Virtulization//
+
+
+
+</script>
+
+
+
+
+
+
+
+
+

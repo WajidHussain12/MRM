@@ -1,0 +1,19 @@
+﻿
+label {
+        width: 110px;
+        margin-left:0px;
+        padding-left:0px;
+    }  
+@media (max-width: 991px) {
+        .form-inline .form-control {
+            width: 100%;
+        }   
+    }
+
+@media (min-width: 992px) {
+.form-inline .form-control {
+    /*display: inline-block;*/
+    width: 60%;
+    /*vertical-align: middle;*/
+}
+}

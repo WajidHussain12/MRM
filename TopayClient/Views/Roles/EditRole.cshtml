@@ -1,0 +1,167 @@
+﻿@model IEnumerable<DAL.Role>
+
+@{
+    Layout = null;
+}
+
+<input id="s_userid" type="text" hidden value="@Session["userId"].ToString()" />
+<input id="s_username" type="text" hidden value="@Session["userName"].ToString()" />
+<input id="s_roleid" type="text" hidden value="@Session["roleid"].ToString()" />
+@*<input id="s_cityid" type="text" hidden value="@Session["cityId"].ToString()" />*@
+
+
+@* multi select tree *@
+<link href="~/Content/jquery.tree-multiselect.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-ui.min.js"></script>
+<script src="~/Scripts/jquery.tree-multiselect.min.js"></script>
+
+<style>
+    div.tree-multiselect > div.selected > div.item {
+        background: #efb84a;
+        color: #010100;
+    }
+</style>
+
+<div class="col-xs-12" style="padding:0px">
+    <div class="bg_header">
+        <h3 class="heading_text"> @ViewBag.Rol </h3>
+    </div>
+
+    <div id="perms_form" class="bg_body  form-signin" style="min-height: 500px;">
+
+        <input id="usr_rol" type="hidden" value="@ViewBag.RoleId" />
+
+        <div class="form-group">
+            <label style="margin-bottom: 5px; margin-left: 8%; ">Select Permissions Urls</label>
+            <div class="row">
+                <div class="col-xs-10 col-xs-offset-1">
+                    <select id="perms" multiple="multiple">
+                        @foreach (var item in @Model)
+                        {
+                            if (@item.Role_Id == "")
+                            {
+                                <option value=@item.Permission_Id data-section="@item.MainMenu">@item.Url</option>
+                            }
+                            else
+                            {
+                                <option value=@item.Permission_Id data-section="@item.MainMenu" selected="selected">@item.Url</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+            </div>
+        </div>
+
+
+
+    </div>
+
+
+    <div class="row" style="margin-top:5px">
+        <div class="col-xs-12 ceate_btn">
+            <button id="save_btn" style="width:100px;" type="button" class="btn btn-primary">Save</button>
+            <button id="cancel_btn" style="width:100px;" type="button" class="btn btn-default">Cancel</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    $(document).ready(function () {
+
+        $("#save_btn").click(function () {
+            debugger
+            var lstPrms = [];         
+            var rolid = $("#usr_rol").val(); //edited user roleid
+
+            var s_userid = $("#s_userid").val() //current user id
+            var s_roleid = $("#s_roleid").val(); //current user roleid
+            debugger
+            if ($('#perms :checked').length > 0) {
+                debugger
+                $('#perms :checked').each(function () {
+                    lstPrms.push({
+                        Role_Id: rolid,
+                        Permission_Id: $(this).val()
+                    });
+                });
+            }
+            else {
+                lstPrms.push({
+                    Role_Id: rolid,
+                    Permission_Id: null
+                });
+            }
+
+            //$('#perms :checked').each(function () {
+            //    lstPrms.push({ Role_Id: rolid, Permission_Id: $(this).val() });
+            //});
+
+            var lstPrms = JSON.stringify({ 'lstPrms': lstPrms });
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("EditRole", "Roles")',
+                contentType: 'application/json',
+                data: lstPrms,
+                success: function (result) {
+                    debugger
+                    $('#processing').modal("hide");
+
+                    if (result == true) {
+                        success_modal("Roles updated successfully..!")
+
+                        if (rolid == s_roleid) {
+                            //start updating sessions for current user only - BaseController
+                            setTimeout(function () {
+                                debugger
+                                var usrname = $("#s_username").val();
+                                var usrid = $("#s_userid").val();
+
+                                $.ajax({
+                                    type: 'POST',
+                                    contentType: 'application/json; charset=utf-8',
+                                    url: "@Url.Action("UpdateUrlSession", "Base")",
+                                    data: lstPrms,
+                                    success: function (result) {
+                                        debugger;
+                                        $('#processing').modal("hide");
+                                        window.location.href = "@Url.Action("UserRoles", "Users")";
+                                    },
+                                    error: function (xhr, status, error) {
+                                        $('#processing').modal("hide");
+                                        var err = JSON.parse(xhr.responseText);
+                                        error_modal(err);
+                                    }
+                                });
+                                //end updating sessions - BaseController
+
+                            }, 500);
+                        }
+                        else {
+                            setTimeout(function () {
+                                $('#processing').modal("hide");
+                                window.location.href = "@Url.Action("UserRoles", "Users")";
+                            }, 500);
+                        }
+                    }
+                },
+                error: function (objerr) {
+                    debugger
+                    $('#processing').modal("hide");
+                    var err = objerr.responseText;
+                }
+            });
+
+        });
+
+        $("#perms").treeMultiselect({ searchable: true, collapsible: true, startCollapsed: true, freeze: false });
+
+    });
+
+    $("#cancel_btn").click(function () {
+        window.location.href = window.location.href
+    });
+
+
+</script>

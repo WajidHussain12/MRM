@@ -1,0 +1,433 @@
+﻿@model DAL.RegisterUser
+
+<style>
+    label.error {
+        margin-left: 15%;
+        color: #f9bf61;
+    }
+
+    .bk_detail {
+        /*color: #fff;
+        background-color: #696868;*/
+        color: #000;
+        background-color: #e8e8e8;
+        padding: 2px 5px;
+        border-radius: 2px;
+        /*display: block;*/
+        overflow: auto;
+        /*width: 250px;*/
+        min-height: 25px;
+    }
+
+    label {
+        margin-left: 0;
+        padding-left: 0px;
+        /*width: 42%;
+        float: left;*/
+    }
+</style>
+
+<input id="s_userid" type="text" hidden value="@Session["userId"].ToString()" />
+<input id="s_cityid" type="text" hidden value="@Session["ctid"].ToString()" />
+
+
+<div class="pr_header">
+    <div class="row">
+        <div class="col-xs-12">
+            <h3 class="heading_text">User Profile</h3>
+        </div>
+    </div>
+</div>
+
+<div class="pr_body">
+    <div class="row">
+        <div class="col-md-4 col-md-offset-0 col-sm-4 col-sm-offset-4 col-xs-6 col-xs-offset-3">
+            @*<h2>@Html.DisplayFor(model => model.Username)</h2>*@
+            <div class="col-md-10 col-md-offset-2  col-sm-12 " align="center">
+                <div style="margin-bottom: 50px; width: 35%;">
+                    <img alt="User Pic" src="~/Content/Images/profile.png" class="img-circle img-responsive">
+                </div>
+                <div style="margin-bottom: 10px;">
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <p id="u_name" style="color: #454548; width: 72%; text-align: center; white-space: normal; background-color: #cdced1; font-weight: 800; border-radius: 4px; height: 35px; line-height: 29px;">@Model.Username</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12">
+                            <button id="ed_profile_btn" style="width: 72%; text-align: center; white-space: normal;" type="button" class="btn btn-primary">Change Password</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            @*<h2>Profile Detail</h2>*@
+            <div class=" col-xs-10 col-xs-offset-1">
+
+                <div id="edt_profile">
+                    @*<table class="table">
+                        <tbody>
+                            <tr>
+                                <td style="border-top: none">Username:</td>
+                                <td style="border-top: none">@Model.Username</td>
+                            </tr>
+                            <tr>
+                                <td>Employee No:</td>
+                                <td>@Model.User_Emp_num</td>
+                            </tr>
+                            <tr>
+                                <td>Email Address:</td>
+                                <td>@Model.Email</td>
+                            </tr>
+                            <tr>
+                                <td>City:</td>
+                                <td>@Model.CityName</td>
+                            </tr>
+                            <tr>
+                                <td>City Short Code:</td>
+                                <td>@Model.CityShortCode</td>
+                            </tr>
+                            <tr>
+                                <td>Express Center:</td>
+                                <td>@Model.ExpressCenterName</td>
+                            </tr>
+                        </tbody>
+                    </table>*@
+
+                    <fieldset style="padding:15px">
+                        <legend class="edit_legend" style="font-size: small;">User Detail</legend>
+
+                        <div class="row">
+                            <div style="margin-bottom:15px;">
+                                <div class="col-xs-12 col-sm-4">
+                                    <label>Username : </label>
+                                </div>
+                                <div class="col-xs-12 col-sm-8">
+                                    <p class="bk_detail"> @Model.Username</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div style="margin-bottom:15px;">
+                                <div class="col-xs-12 col-sm-4">
+                                    <label>Client No : </label>
+                                </div>
+                                <div class="col-xs-12 col-sm-8">
+                                    <p class="bk_detail"> @Model.User_Emp_num</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div style="margin-bottom:15px;">
+                                <div class="col-xs-12 col-sm-4">
+                                    <label>Email Address : </label>
+                                </div>
+                                <div class="col-xs-12 col-sm-8">
+                                    <p class="bk_detail"> @Model.Email</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div style="margin-bottom:15px;">
+                                <div class="col-xs-12 col-sm-4">
+                                    <label>City : </label>
+                                </div>
+                                <div class="col-xs-12 col-sm-8">
+                                    <p class="bk_detail">
+                                        @if (Model.role_desc == "Client")
+                                        {
+                                        @Model.CityName
+                                        }
+                                        else
+                                        {
+                                        <text> * </text>
+                                        }
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div style="margin-bottom:15px;">
+                                <div class="col-xs-12 col-sm-4">
+                                    <label>Barcode : </label>
+                                </div>
+                                <div class="col-xs-12 col-sm-8">
+                                    <p class="bk_detail">
+                                        @if (Model.role_desc == "Client")
+                                        {
+                                        @Model.CityShortCode
+                                        }
+                                        else
+                                        {
+                                        <text> * </text>
+                                        }
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div style="margin-bottom:15px;">
+                                <div class="col-xs-12 col-sm-4">
+                                    <label>User Role : </label>
+                                </div>
+                                <div class="col-xs-12 col-sm-8">
+                                    <p class="bk_detail">@Model.role_desc </p>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                </div>
+
+
+                <form id="profile_form">
+                    <div id="upd_profile" style="display:none">
+                        @*<div class=" form-group">
+                            <label style="margin-left: 12%;">Old Password</label>
+                            <div class="row">
+                                <div class="col-xs-10">
+                                    <input style="margin-left: 15%;" type="password" id="ed_oldpass" name="ed_oldpass" class="form-control" placeholder="Old Password" />
+                                    <span id="msg"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <br />
+
+                        <div class="form-group">
+                            <label style="margin-left: 12%; ">New Password</label>
+                            <div class="row">
+                                <div class="col-xs-10">
+                                    <input style="margin-left: 15%; " type="password" id="ed_newpass" name="ed_newpass" class="form-control" placeholder="New Password" />
+                                    <span id="msg"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label style="margin-left: 12%; ">Confirm New Password</label>
+                            <div class="row">
+                                <div class="col-xs-10">
+                                    <input style="margin-left: 15%; " type="password" id="ed_newcnpass" name="ed_newcnpass" class="form-control" placeholder="Confirm New Password" />
+                                    <span id="msg"></span>
+                                </div>
+                            </div>
+                        </div>*@
+
+                        <fieldset style="padding:15px">
+
+                            <legend class="edit_legend" style="font-size: small;">Change Password</legend>
+
+                            <div class="row" style="margin-bottom:15px;">
+                                <div class="col-xs-12 col-sm-5">
+                                    <label style="line-height: 35px">Old Password : </label>
+                                </div>
+                                <div class="col-xs-12 col-sm-7">
+                                    <input type="password" id="ed_oldpass" name="ed_oldpass" class="form-control" placeholder="Old Password" />
+                                    <span id="msg"></span>
+                                </div>
+                            </div>
+
+                            <br />
+
+                            <div class="row" style="margin-bottom:15px;">
+                                <div class="col-xs-12 col-sm-5">
+                                    <label style="line-height: 35px">New Password : </label>
+                                </div>
+                                <div class="col-xs-12 col-sm-7">
+                                    <input type="password" id="ed_newpass" name="ed_newpass" class="form-control" placeholder="New Password" />
+                                    <span id="msg"></span>
+                                </div>
+                            </div>
+
+                            <div class="row" style="margin-bottom:15px;">
+                                <div class="col-xs-12 col-sm-5">
+                                    <label style="line-height: 35px">Confirm New Password : </label>
+                                </div>
+                                <div class="col-xs-12 col-sm-7">
+                                    <input type="password" id="ed_newcnpass" name="ed_newcnpass" class="form-control" placeholder="Confirm New Password" />
+                                    <span id="msg"></span>
+                                </div>
+                            </div>
+
+                            @*
+                            Unique eemail
+                            <div class="form-group">
+                                <label style="margin-left: 12%;">Email Address</label>
+                                <div class="row">
+                                    <div class="col-xs-10">
+                                        <input style="margin-left: 15%; " type="email" id="ed_email" name="ed_email" class="form-control" placeholder="Email Address" />
+                                        <span id="msg"></span>
+                                    </div>
+                                </div>
+                            </div>*@
+                            <div class="row" style="margin-bottom:15px;">
+                                <div class="col-xs-12 col-sm-5">
+                                    <label></label>
+                                </div>
+                                <div class="col-xs-12 col-sm-7">
+                                    <button id="upd_btn" style="width:100px" type="button" class="btn btn-primary"> Update</button>
+                                    <button id="cancel_btn" style="width: 100px;" type="button" class="btn cancel_btn"> Cancel</button>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <div style="clear:both"></div>
+
+                    </div>
+                </form>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function () {
+
+        $("#profile_form").validate({
+            rules: {
+                ed_oldpass: {
+                    minlength: 1,
+                    required: true
+                },
+                ed_newpass: {
+                    required: true,
+                    minlength: 3
+                },
+                ed_newcnpass: {
+                    required: true,
+                    minlength: 3,
+                    equalTo: "#ed_newpass"
+                },
+                ed_email: {
+                    required: true,
+                    email: true,
+                    remote: "@Url.Action("isEmailAvailable", "Validation")"
+                }
+
+            },
+
+            messages: {
+                ed_email: {
+                    remote: "Email Address is not available"
+                }
+
+            },
+            highlight: function (element, error) {
+
+                $(element).addClass("errorClass");
+                $(element).removeClass("validClass");
+                $(element.form).find("label[for=" + element.id + "]")
+                               .addClass(error);
+            },
+            unhighlight: function (element, errorClass) {
+
+                $(element).removeClass("errorClass");
+                $(element).addClass("validClass");
+                $(element.form).find("label[for=" + element.id + "-error]")
+                               .removeClass(errorClass);
+            }
+
+        });
+
+
+        $("#upd_profile").hide();
+
+        $("#ed_profile_btn").click(function () {
+            $("#ed_profile_btn").hide();
+            $("#edt_profile").hide();
+            $("#upd_profile").show();
+        });
+
+
+
+        $("#upd_btn").click(function () {
+
+            //if (fieldValidation() == false) {
+            //    return;
+            //}
+
+            if ($("#profile_form").valid()) {
+                var oldpass = $("#ed_oldpass").val();
+                var pass = $("#ed_newpass").val();
+                var email = $("#ed_email").val();
+
+
+                $.ajax({
+                    type: 'Post',
+                    url: "@Url.Action("EditProfile", "Users")",
+                    data: {
+                        OldPassword: oldpass,
+                        Password: pass,
+                    },
+                    success: function (result) {
+
+                        if (result == 'fail') {
+                            //$('#msgModal .modal-body').html("<img src='/Content/Images/error.png' class = 'icon_img' /><span class = 'error_img'>Old Password is wrong</span>");
+                            //$('#msgModal').modal();
+                            info_modal("Old Password is wrong..!");
+
+                            $("#ed_oldpass").val("");
+                            $("#ed_oldpass").removeClass("validClass");
+                            $("#ed_oldpass").removeClass("errorClass");
+
+                        }
+                        else if (result == 'same') {
+                            //$('#msgModal .modal-body').html("<img src='/Content/Images/error.png' class = 'icon_img' /><span class = 'error_img'>'Old Password' and 'New Password' cannot be same</span>");
+                            //$('#msgModal').modal();
+
+                            info_modal("Old and New Password cannot be same..!");
+
+                            $("#ed_oldpass,#ed_newpass,#ed_newcnpass").val("");
+
+                            $("#ed_oldpass,#ed_newpass,#ed_newcnpass").removeClass("validClass");
+                            $("#ed_oldpass,#ed_newpass,#ed_newcnpass").removeClass("errorClass");
+
+                        }
+
+                        else {
+                            $("#ed_profile_btn").show();
+
+                            $("#ed_oldpass,#ed_newpass,#ed_newcnpass,#ed_email").removeClass("validClass");
+                            $("#ed_oldpass,#ed_newpass,#ed_newcnpass,#ed_email").removeClass("errorClass");
+                            $("#ed_oldpass, #ed_newpass, #ed_newcnpass, #ed_email").val("");
+
+                            $("#ed_profile_btn").show();
+                            $("#edt_profile").show();
+                            $("#upd_profile").hide();
+
+                            //$('#msgModal .modal-body').html("<img src='/Content/Images/success.png' class = 'icon_img' /><span class = 'success_img'>Update Successfully</span>");
+                            //$('#msgModal').modal();
+                            success_modal("Successfully updated..!");
+
+                        }
+
+                    },
+                    error: function (objerror) {
+                        alert("error occured");
+                    }
+
+                });
+            }
+
+
+        });
+
+
+        $("#cancel_btn").click(function () {
+            $("#ed_profile_btn").show();
+            $("#edt_profile").show();
+            $("#upd_profile").hide();
+        });
+
+
+    });
+
+
+
+
+</script>

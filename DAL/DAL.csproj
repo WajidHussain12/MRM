@@ -1,0 +1,205 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{30B828A7-E01E-4109-81C1-43B0D47FBF2C}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DAL</RootNamespace>
+    <AssemblyName>DAL</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine">
+      <HintPath>c:\program files (x86)\sap businessobjects\crystal reports for .net framework 4.0\common\sap businessobjects enterprise xi 4.0\win32_x86\dotnet\CrystalDecisions.CrystalReports.Engine.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportSource">
+      <HintPath>c:\program files (x86)\sap businessobjects\crystal reports for .net framework 4.0\common\sap businessobjects enterprise xi 4.0\win32_x86\dotnet\CrystalDecisions.ReportSource.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.Shared">
+      <HintPath>c:\program files (x86)\sap businessobjects\crystal reports for .net framework 4.0\common\sap businessobjects enterprise xi 4.0\win32_x86\dotnet\CrystalDecisions.Shared.dll</HintPath>
+    </Reference>
+    <Reference Include="Dapper, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Dapper.2.0.35\lib\net461\Dapper.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\ALI\Desktop\DocumentFormat.OpenXml.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus">
+      <HintPath>..\TopayClient\bin\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="MySql.Data, Version=6.9.8.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\ALI\Desktop\OMS\DAL\bin\Debug\MySql.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Mvc, Version=4.0.0.1, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CRMTicket.cs" />
+    <Compile Include="EShipBooking.cs" />
+    <Compile Include="BankBooking.cs" />
+    <Compile Include="BankBookings.cs" />
+    <Compile Include="BankBranch.cs" />
+    <Compile Include="BankBulkEdit.cs" />
+    <Compile Include="BankDashBoard.cs" />
+    <Compile Include="BankFileUpload.cs" />
+    <Compile Include="BankPouch.cs" />
+    <Compile Include="BankReport.cs" />
+    <Compile Include="BankTracking.cs" />
+    <Compile Include="Booking.cs" />
+    <Compile Include="BookingReportByReferenceHelper.cs" />
+    <Compile Include="BookType.cs" />
+    <Compile Include="BulkBookingHelper.cs" />
+    <Compile Include="CardHelper.cs" />
+    <Compile Include="City.cs" />
+    <Compile Include="Client.cs" />
+    <Compile Include="CNTrackingModel.cs" />
+    <Compile Include="COD.cs" />
+    <Compile Include="CODHelper.cs" />
+    <Compile Include="ComplaintModels.cs" />
+    <Compile Include="ComplaintRepositry.cs" />
+    <Compile Include="ConsigneeCountry.cs" />
+    <Compile Include="Counter.cs" />
+    <Compile Include="CounterHelper.cs" />
+    <Compile Include="Country.cs" />
+    <Compile Include="globalVariables.cs" />
+    <Compile Include="ExportHelper.cs" />
+    <Compile Include="infrastructure\Interface\IReport.cs" />
+    <Compile Include="infrastructure\Models\BookingCountModel.cs" />
+    <Compile Include="infrastructure\Models\BookingGraphModel.cs" />
+    <Compile Include="infrastructure\Models\DeliveryStatusWiseModel.cs" />
+    <Compile Include="infrastructure\Models\ReportDashboadAccountWiseSummaryModel.cs" />
+    <Compile Include="infrastructure\Models\ReportDashboadModel.cs" />
+    <Compile Include="infrastructure\Models\ReportDashboadSummaryModel.cs" />
+    <Compile Include="infrastructure\Repositories\ReportRepository.cs" />
+    <Compile Include="InternationalBookingHelper.cs" />
+    <Compile Include="LoveLine.cs" />
+    <Compile Include="LovelineHelper.cs" />
+    <Compile Include="NatureType.cs" />
+    <Compile Include="PagingHelper.cs" />
+    <Compile Include="PbagModels.cs" />
+    <Compile Include="PbagRepositry.cs" />
+    <Compile Include="PerformaInvoice.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RegisterUser.cs" />
+    <Compile Include="ReportHelper.cs" />
+    <Compile Include="Reports\LovelineOrderReport.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LovelineOrderReport.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Role.cs" />
+    <Compile Include="RoleCity.cs" />
+    <Compile Include="RoleHelper.cs" />
+    <Compile Include="SampleBankBookingModel.cs" />
+    <Compile Include="Select2DTO.cs" />
+    <Compile Include="ShipmentType.cs" />
+    <Compile Include="ShipperAdviseGridModel.cs" />
+    <Compile Include="ShipperAdviseHelper.cs" />
+    <Compile Include="SMS.cs" />
+    <Compile Include="SmsHelper.cs" />
+    <Compile Include="SMSLogReportModel.cs" />
+    <Compile Include="Summary.cs" />
+    <Compile Include="SummaryHelper.cs" />
+    <Compile Include="ToPay.cs" />
+    <Compile Include="TopayHelper.cs" />
+    <Compile Include="Users.cs" />
+    <Compile Include="UsersHelper.cs" />
+    <Compile Include="UserType.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Reports\LovelineOrderReport.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>LovelineOrderReport.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{C0C07587-41A7-46C8-8FBD-3F9C8EBE2DDC}" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="bin\Debug\DocumentFormat.OpenXml.dll" />
+    <Content Include="bin\Release\BouncyCastle.Crypto.dll" />
+    <Content Include="bin\Release\CrystalDecisions.CrystalReports.Engine.dll" />
+    <Content Include="bin\Release\CrystalDecisions.ReportAppServer.ClientDoc.dll" />
+    <Content Include="bin\Release\CrystalDecisions.ReportAppServer.CommLayer.dll" />
+    <Content Include="bin\Release\CrystalDecisions.ReportAppServer.CommonControls.dll" />
+    <Content Include="bin\Release\CrystalDecisions.ReportAppServer.CommonObjectModel.dll" />
+    <Content Include="bin\Release\CrystalDecisions.ReportAppServer.Controllers.dll" />
+    <Content Include="bin\Release\CrystalDecisions.ReportAppServer.CubeDefModel.dll" />
+    <Content Include="bin\Release\CrystalDecisions.ReportAppServer.DataDefModel.dll" />
+    <Content Include="bin\Release\CrystalDecisions.ReportAppServer.DataSetConversion.dll" />
+    <Content Include="bin\Release\CrystalDecisions.ReportAppServer.ObjectFactory.dll" />
+    <Content Include="bin\Release\CrystalDecisions.ReportAppServer.Prompting.dll" />
+    <Content Include="bin\Release\CrystalDecisions.ReportAppServer.ReportDefModel.dll" />
+    <Content Include="bin\Release\CrystalDecisions.ReportAppServer.XmlSerialize.dll" />
+    <Content Include="bin\Release\CrystalDecisions.ReportSource.dll" />
+    <Content Include="bin\Release\CrystalDecisions.Shared.dll" />
+    <Content Include="bin\Release\DAL.dll" />
+    <Content Include="bin\Release\DAL.pdb" />
+    <Content Include="bin\Release\Dapper.dll" />
+    <Content Include="bin\Release\Dapper.xml" />
+    <Content Include="bin\Release\DocumentFormat.OpenXml.dll" />
+    <Content Include="bin\Release\DocumentFormat.OpenXml.xml" />
+    <Content Include="bin\Release\EPPlus.dll" />
+    <Content Include="bin\Release\Google.Protobuf.dll" />
+    <Content Include="bin\Release\K4os.Compression.LZ4.dll" />
+    <Content Include="bin\Release\K4os.Compression.LZ4.Streams.dll" />
+    <Content Include="bin\Release\K4os.Hash.xxHash.dll" />
+    <Content Include="bin\Release\MySql.Data.dll" />
+    <Content Include="bin\Release\MySql.Data.xml" />
+    <Content Include="bin\Release\Renci.SshNet.dll" />
+    <Content Include="bin\Release\stdole.dll" />
+    <Content Include="bin\Release\System.Buffers.dll" />
+    <Content Include="bin\Release\System.Memory.dll" />
+    <Content Include="bin\Release\System.Numerics.Vectors.dll" />
+    <Content Include="bin\Release\System.Runtime.CompilerServices.Unsafe.dll" />
+    <Content Include="bin\Release\Ubiety.Dns.Core.dll" />
+    <Content Include="bin\Release\Zstandard.Net.dll" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

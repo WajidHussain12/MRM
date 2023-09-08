@@ -1,0 +1,297 @@
+﻿@{
+   Layout = "~/Views/Shared/_Layout_mrm.cshtml";
+    ViewBag.Title = "Dashboard";
+}
+@*<head>
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/css/font-awesome.min.css" rel="stylesheet" />
+
+    <link href="~/Content/CustomStyle.css" rel="stylesheet" />
+
+    <script src="~/Scripts/jquery-1.12.4.min.js"></script>
+    <script src="~/Scripts/bootstrap.js"></script>
+</head>*@
+
+<style>
+    .btnclick {
+        background-color:#d89714;
+    }
+</style>
+
+<div class="container-fluid">
+    @*<button class="btn label-primary">DashBoard</button>*@
+    <div >
+        <h2 style="margin:0px;padding:0px"><u>Dashboard</u></h2>
+        <h5 style="margin:0px;padding:0px">@string.Format("{0:dd-MMM-yyyy HH:mm}",DateTime.Now)</h5>
+    </div>
+  <div class="row" style="margin-top: 20px; ">
+      <div class="col-md-4" style="padding-right: 0px;">
+          <input type="button" style="width: 100%; min-width: 100%; font-weight: bold; " class="btn btn-primary" value="Today" id="today_btn" />
+      </div>
+      <div class="col-md-4" style="padding-right: 0px;">
+          <input type="button" style="width: 100%; min-width: 100%; font-weight: bold; " class=" btn btn-primary" value="This Week" id="week_btn" />
+      </div>
+      <div class="col-md-4" style="padding-right: 0px;">
+          <input type="button" style="width: 100%; min-width: 100%; font-weight: bold; " class=" btn btn-primary" value="This Month" id="month_btn" />
+      </div>
+   </div>
+
+    <div class="row" style="margin-top: 5px;" >
+        <div class="col-md-4" style="padding-right: 0px; text-align: center; ">
+            <div style="background-color: #1965ed; font-weight: bold; margin-bottom: 0px;height:100px;">
+                <h4><label style="margin-top: 5px; color: white;margin-bottom:0px;">Accounts<br /></label></h4>
+                <hr style="padding:0px;margin:0px;"/>
+                <hr style="padding:0px;margin:2px 0px;" />
+                <h1 style="color: white"><span id="account" style="padding-left:40px;">0</span><span style="float:right;margin-right:10px;"><img src="~/Content/Images/Accounts.png" /></span></h1>
+                
+            </div>
+        </div>
+        <div class="col-md-4" style="padding-right: 0px; text-align: center; ">
+            <div style="background-color: #901229; font-weight: bold; margin-bottom: 0px; height: 100px;">
+                <h4><label style="margin-top: 5px; color: white;margin-bottom:0px;">Shipments<br /></label></h4>
+                <hr style="padding:0px;margin:0px;" />
+                <hr style="padding:0px;margin:2px 0px;" />
+                <h1 style="color: white"><span id="shipments" style="padding-left:40px;">0</span><span style="float:right;margin-right:10px;"><img src="~/Content/Images/Shipments.png" /></span></h1>
+            </div>
+        </div>
+        <div class="col-md-4" style="padding-right: 0px; text-align: center; ">
+            <div style="background-color: #c26e2f; font-weight: bold; margin-bottom: 0px; height: 100px;">
+                <h4><label style="margin-top: 5px; color: white;margin-bottom:0px;">InWard Mail<br /></label></h4>
+                <hr style="padding:0px;margin:0px;" />
+                <hr style="padding:0px;margin:2px 0px;" />
+                <h1 style="color: white"><span id="" style="padding-left:30px;">0</span><span style="float:right;margin-right:10px;"><img src="~/Content/Images/Inward.png" /></span></h1>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row" style="margin-top: 5px;">
+        <div class="col-md-4" style="padding-right: 0px; text-align: center; ">
+            <div class="form-group" >
+                <label for="acnt">Account Number</label>
+                <select id="acnt" class="form-control" style="text-align-last:center"><option value="0">ALL</option></select>
+            </div>
+        </div>
+        <div class="col-md-4" style="padding-right: 0px; text-align: center; ">
+            <div class="form-group">
+                <label for="fdate" style="text-align: center">Date From</label>
+                @*<input type="text" class="form-control" value="@ViewBag.beforeweek.ToString("yyyy-MM-dd")" id="fdate" name="fdate" style="text-align:center" required>*@
+                <input type="text" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="fdate" name="fdate" style="text-align:center" required>
+            </div>
+           
+        </div>
+        <div class="col-md-4" style="padding-right: 0px; text-align: center; ">
+            <div class="form-group">
+                <label for="tdate" style="text-align: center">Date To</label>
+                <input type="text" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="tdate" name="tdate" style="text-align:center" required>
+            </div>
+        </div>
+    </div>
+    <div class="table-responsive" style="height:300px;">
+
+        <table id="dashboard_tbl" style="color:black; text-align:center" class="table tblStatusfull table-hover table-striped">
+            <thead>
+                <tr id="tr_label">
+                    <th style="text-align: center; min-width: 33%; width: 33%;">Booking Date</th>
+                    <th style="text-align: center; min-width: 33%; width: 33%; ">Account Number</th>
+                    <th style="text-align: center; min-width: 33%; width: 33%; ">Shipments</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+
+</div>
+
+<script>
+    var lastdate = '';
+    var rowno = 0;
+    $(document).ready(function () {
+        $('#fdate').datepicker({
+            format: "yyyy-mm-dd",
+            autoclose: true,
+            todayHighlight: true,
+
+
+        });
+
+        $('#tdate').datepicker({
+            format: "yyyy-mm-dd",
+            autoclose: true,
+            todayHighlight: true,
+
+        });
+
+        $('#week_btn').click(function (e) {
+            lastdate = '';
+            var date = new Date();
+            $("#fdate").datepicker({ dateFormat: "yyyy-mm-dd" }).datepicker("setDate", new Date(date.setDate(date.getDate() - 7)));
+            LoadData($('#fdate').val(), $('#tdate').val(), ('000000' + $('#acnt').val()).slice(-6));
+            $('#week_btn').removeClass("btn-primary");
+            $('#week_btn').addClass("btnclick");
+            $('#today_btn').removeClass("btnclick");
+            $('#today_btn').addClass("btn-primary");
+            $('#month_btn').removeClass("btnclick");
+            $('#month_btn').addClass("btn-primary");
+            $('#week_btn').css('color', 'white');
+            $('#today_btn').css('color', 'black');
+            $('#month_btn').css('color', 'black');
+            return false;
+        });
+
+        $('#today_btn').click(function (e) {
+            lastdate = '';
+            $("#fdate").datepicker({ dateFormat: "yyyy-mm-dd" }).datepicker("setDate", new Date());
+            LoadData($('#fdate').val(), $('#tdate').val(), ('000000' + $('#acnt').val()).slice(-6));
+
+            $('#week_btn').removeClass("btnclick");
+            $('#week_btn').addClass("btn-primary");
+            $('#today_btn').removeClass("btn-primary");
+            $('#today_btn').addClass("btnclick");
+            $('#month_btn').removeClass("btnclick");
+            $('#month_btn').addClass("btn-primary");
+            $('#week_btn').css('color', 'black');
+            $('#today_btn').css('color', 'white');
+            $('#month_btn').css('color', 'black');
+            
+            return false;
+        });
+
+        $('#month_btn').click(function (e) {
+            lastdate = '';
+            var date = new Date();
+            $("#fdate").datepicker({ dateFormat: "yyyy-mm-dd" }).datepicker("setDate", new Date(date.getFullYear(), date.getMonth(), 1));
+            LoadData($('#fdate').val(), $('#tdate').val(), ('000000' + $('#acnt').val()).slice(-6));
+            $('#week_btn').removeClass("btnclick");
+            $('#week_btn').addClass("btn-primary");
+            $('#today_btn').removeClass("btnclick");
+            $('#today_btn').addClass("btn-primary");
+            $('#month_btn').removeClass("btn-primary");
+            $('#month_btn').addClass("btnclick");
+            $('#week_btn').css('color', 'black');
+            $('#today_btn').css('color', 'black');
+            $('#month_btn').css('color', 'white');
+            return false;
+        });
+
+
+      
+
+
+        $("#week_btn").trigger('click');
+
+
+       
+
+        
+
+        $('#acnt').change(function (e) {
+            LoadData($('#fdate').val(), $('#tdate').val(), ('000000' + $('#acnt').val()).slice(-6));
+        });
+
+
+
+        function LoadData(datef, datet,clientid) {
+            //var bookingdate = $('#bankdate').val();
+            debugger;
+           // $("#dashboard_tbl > tbody").children().remove();
+            $('#dashboard_tbl tr:not(:first)').remove();
+           
+            $("#processing").modal();
+            var list = [];
+
+
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("getDashBoardSummery", "Home")?Dfrom=' + datef + '&Dto=' + datet + '&ClientId=' + clientid,
+                dataType: 'json',
+                success: function (data) {
+
+                    
+                   
+                    debugger;
+                    if (clientid == "000000") {
+                        debugger;
+                        var total_shipments = 0;
+                        $("#acnt").empty();
+                        $.each(data, function (i, value) {
+                            total_shipments += value.Shipments;
+                            list.push(value.ClientId);
+                            filltable(value);
+                        });
+                       
+
+                        list = list.filter(function (x, i, a) {
+                            return a.indexOf(x) == i;
+                        });
+
+                        $("#acnt").append('<option value="0">ALL</option>');
+                        $.each(list, function (i, value) {
+                            $("#acnt").append('<option value="' + value + '">' +
+                            value + '</option>');
+                        })
+                        $('#account').text(list.length);
+                        $('#shipments').text(total_shipments);
+                    }
+                    else {
+
+                        $.each(data, function (i, value) {
+                          //  total_shipments += value.Shipments;
+                            filltable(value);
+                        });
+                    }
+
+                   
+                    //success_modal("Successfully Load Data");
+
+                    $("#processing").modal("hide");
+                },
+                error: function () {
+                    debugger
+
+                    $("#processing").modal("hide");
+
+                }
+            });
+        }
+
+
+        function filltable(value) {
+            var tbl_data = $('#dashboard_tbl > tbody:first');
+            debugger;
+            var tr = $("<tr  style='font-size:large'></tr>");
+            //$("#counter").text('Counter : ' + counter);
+            var bdate = value.BookingDate;
+
+            if (lastdate != '') {
+                if (lastdate == bdate) {
+
+                        value.BookingDate = '';
+
+                    }
+
+                }
+
+
+
+            tr.append($("<td  style  ='text-align:center;min-width: 33%; width: 33%;'>" + value.BookingDate + "</td>" +
+                      "<td  style='text-align:center; min-width: 33%; width: 33%;'>" + value.ClientId + "</td><td style='text-align:center; min-width: 34%; width: 34%;'><span style='text-align:right;'>" + value.Shipments + "</span></td>"));
+
+            // tbl_data.prepend(tr);
+            tr.insertBefore('#dashboard_tbl > tbody:first');
+            //counter++;
+            lastdate = bdate;
+
+            //if (counter <= 10) {
+            //    $('#bank_tbl').removeClass("tblStatus");
+            //    $('#bank_tbl').addClass("tblStatusfull");
+            //}
+            //else {
+            //    $('#bank_tbl').removeClass("tblStatusfull");
+            //    $('#bank_tbl').addClass("tblStatus");
+            //}
+
+        }
+
+    });
+</script>

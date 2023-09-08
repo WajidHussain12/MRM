@@ -1,0 +1,948 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<input id="s_userid" type="text" hidden value="@Session["userId"].ToString()" />
+<input id="s_cityid" type="text" hidden value="@Session["ctid"].ToString()" />
+<input id="s_roleid" type="text" hidden value="@Session["roleid"].ToString()" />
+
+<style>
+    .highlight {
+        background: red;
+    }
+
+    #exp_tbl tr:nth-child(even) {
+        background-color: rgb(217, 217, 217);
+    }
+
+    #exp_tbl tr:nth-child(odd) {
+        background-color: rgb(245, 245, 245);
+    }
+
+    #exp_tbl tr:first-child {
+        background-color: #636262;
+        color: #fff;
+        border: 1px solid #636262;
+    }
+
+    #exp_tbl > th, td {
+        vertical-align: middle;
+    }
+</style>
+
+
+<div class="col-xs-12">
+
+
+    @*@if (TempData["Msg"] != null)
+    {
+        <div class="alert alert-dismissible alert-warning">
+            <button type="button" class="close" data-dismiss="alert">x</button>
+            <p style="color:#242323;padding:5px">@TempData["Msg"].ToString()</p>
+        </div>
+    }*@
+
+
+    <div id="search-btn" style="margin:auto auto 3px auto; width:100%;">
+        <div class="row" style="margin-bottom:3px;">
+
+            <div class="col-xs-12" style="margin-bottom:1px">
+                <label style="width:70px; line-height:2; margin-right:3px; float:left" for="filterby">Filter By:</label>
+                <select style="width: 145px; font-weight: bold; box-shadow: none; float: left; " class="form-control input-sm" id="filterby">
+                    <option style="padding:5px 10px" value="">- Select -</option>
+                    <option style="padding: 5px 10px" value="Station">From City</option>
+                    <option style="padding: 5px 10px" value="Destination">To City</option>
+                </select>
+
+                <img class="dropdown_loader" src="~/Content/Images/load.gif" alt="Loading..." style="display:none; width:25px; height:25px;margin-top:3px;margin-left:3px" />
+
+                <div style="float:left; display:none" class="srch_ct">
+                    <select style="width: 175px; font-weight: bold; box-shadow: none; margin-left: 1px; float: left;" class="form-control input-sm ct" id="filterbyct"></select>
+                </div>
+            </div>
+
+            <div class="col-sm-7 col-xs-12" style="margin-bottom:2px">
+                <label style="width:70px; line-height:2; margin-right:3px; float:left" for="srch_input">Search:</label>
+                <div style="float: left;" class="srch_all">
+                    <input id="srch_input" style="width: 145px; box-shadow: none; float: left; " type="text" class="form-control input-sm sch_input" placeholder="" />
+                </div>
+            </div>
+
+            <div class="col-sm-5  col-xs-12">
+                <div style="float:right">
+                    <button id="back_btn" style="display: block; height: 30px;margin-left:2px; line-height: 0.1em; width: 78px; float: right;display:none" type="button" class="btn btn-primary">Back</button>
+                    <button id="Export" style="float: right; width: 78px; display: block; height: 30px; line-height: 0.1em;display:none" class="btn export_btn" name="Export">Export</button>
+                </div>
+            </div>
+
+        </div>
+        <div style="clear:both"></div>
+    </div>
+
+
+    <div id="maindiv">
+        <div id="page-content">
+            <div class="tbl_title">
+                <h3 class="heading_text">Pending Requests</h3>
+            </div>
+            <div class="table-responsive">
+                <table id="exp_tbl" style="color:black; text-align:center" class="table table-hover table-striped">
+                    <tr id="tr_label">
+                        <th style="text-align: center; min-width:80px">Ser No.</th>
+                        <th style="text-align: left;">From City</th>
+                        <th style="text-align: left;">To City</th>
+                        <th style="text-align: center;">Create Date</th>
+                        <th style="text-align: center;">Last Modify Date</th>
+                        <th style="text-align: left;">Pending Reason</th>
+                        <th style="text-align: center;"></th>
+                    </tr>
+                </table>
+            </div>
+
+            @*<div id="loading" class="loading" style="width:10%; margin-left:auto; margin-right:auto;">
+                    <img src="~/Content/Images/load.gif" alt="Loading..." class="load_gif" />
+                </div>*@
+
+            @*<div style="margin-top:15px;">
+                <button id="back_btn" style="width:100px;color:black; display:none; float:right" type="button" class="btn btn-primary">Back</button>
+                <button id="Export" style="float: right; display: none; width: 120px; margin-right:3px" class="btn btn-success" name="Export">Export to Excel</button>
+                </div>*@
+            <ul id="pagination-demo" class="pagination-sm pag"></ul>
+        </div>
+    </div>
+
+    <div id="loading" class="loading" style="width:10%; margin-left:auto; margin-right:auto;">
+        <img src="~/Content/Images/load.gif" alt="Loading..." class="load_gif" />
+    </div>
+
+    <div id="editDiv">
+    </div>
+
+    <!-- Confirmation Modal Start-->
+    @*<div class="modal fade" id="cnfm_modal">
+        <div class="modal-dialog" style="width:400px">
+            <div class="modal-content" style="border-radius:0px">
+                <div class="modal-header" style="background-color: #f9932c; padding: 8px; ">
+                    <button type="button" style="margin:4px" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h4 class="modal-title" style="text-align: center; font-size: large; color: #fff; font-weight: bold;">Delete Request</h4>
+                </div>
+                <div class="modal-body" style="padding:30px">
+                    <p style="color: #636262; font-size: initial;">Are you sure you want to delete this..?</p>
+                </div>
+                <div class="modal-footer" style="padding:11px 17px;border-top:none">
+                    <button type="button" class="btn" data-dismiss="modal" style="width:65px; color:#242323">No</button>
+                    <button id="ok_btn" type="button" class="btn" style="color: #ffffff; background-color: #f9932c; border: 1px solid #5b5743; width: 65px; ">Yes</button>
+                </div>
+            </div>
+        </div>
+    </div>*@
+
+    @*<div class="modal fade" id="exportModal">
+            <div class="modal-dialog" style="width:400px">
+                <div class="modal-content" style="border-radius:0px">
+                    <div class="modal-header" style="background-color: #F5BC4A; padding: 6px; ">
+                        <button type="button" style="margin:4px" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                        <h4 class="modal-title" style="text-align: center; font-size: x-large; color: #636262">Export to Excel</h4>
+                    </div>
+                    <div class="modal-body" style="padding:30px">
+                        <p style="color: #636262; font-size: initial;">Please select date range</p>
+                        <div class="input-daterange input-group" id="datepicker" data-provide="datepicker" data-date-format="yyyy-mm-dd">
+                            <input type="text" class="form-control input-sm" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date_from" name="start" />
+                            <span class="input-group-addon" style="border:none">to</span>
+                            <input type="text" class="form-control input-sm" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date_to" name="end" />
+                        </div>
+                    </div>
+                    <div class="modal-footer" style="padding:11px 17px">
+                        <button id="export_ok_btn" type="button" class="btn" style="color: #636262; background-color: #F5BC4A; border: 1px solid #5b5743; width: 65px; ">Ok</button>
+                        <button type="button" class="btn" data-dismiss="modal" style="width:65px; color:#242323">No</button>
+                    </div>
+                </div>
+            </div>
+        </div>*@
+
+</div>
+
+
+<script>
+
+    $(document).ready(function () {
+
+        setTimeout(function () {
+            $('div.alert').fadeOut('fast');
+        }, 4000);
+
+        //$('#datepicker').datepicker({
+        //    autoclose: true,
+        //    endDate: '+0d', //disale future dates
+        //});
+
+        var page = 1;
+        var pageSize = 50;
+        var visible = 5;
+        var start = 1;
+        var end;
+
+        $('body').tooltip({
+            selector: '[data-toggle=tooltip]'
+        });
+
+        var roleid = $("#s_roleid").val();
+
+        $('.loading').show();
+        debugger;
+        var count;
+        var totalRows;
+        var rowlength;
+        var tbl_data = $('#exp_tbl');
+
+        var ft;
+        var sh;
+        var srch;
+        var srchBy;
+        var filtr;
+        var filterby;
+
+        //FilterSearchResults();
+        debugger
+        var roleid = $("#s_roleid").val();
+
+        loadData();
+
+        function loadData() {
+            FilterSearchResults();
+            var srch_input = $(".sch_input").val().trim();
+
+            if (srch_input != "" || filterby != "") {
+                $('#back_btn').show();
+            }
+            else {
+                $('#back_btn').hide();
+            }
+
+            $.ajax({
+                type: 'Get',
+                url: "@Url.Action("TopayList", "ToPay")",
+                data:{
+                    filter: filtr,
+                    filter_by: filterby,
+                    search: srch_input,
+                    type:"3"
+                },
+                success: function (data) {
+                    var roleid = $("#s_roleid").val();
+                    var stationid = $("#s_cityid").val();
+                    debugger
+
+                    ////var filterData = $.grep(data, function (element, index) {
+                    ////    //return element.Date == stationid;
+                    ////    debugger;
+                    ////    arr = element.Date.split('/');
+                    ////    var dt = new Date(arr[2], arr[1] - 1, arr[0]);
+                    ////    element.Date = dt;
+                    ////});
+                    ////data = filterData
+
+                    $("#exp_tbl tr:not(:first)").remove();
+                    rowlength = data.length;
+                    totalRows = data;
+                    if (rowlength > 0) {
+
+                        var number_of_pages = Math.ceil(rowlength / pageSize);
+                        if ($('.pag').data("twbs-pagination")) {
+                            $('.pag').twbsPagination('destroy');
+                        }
+                        $('#pagination-demo').twbsPagination({
+                            totalPages: number_of_pages,
+                            visiblePages: 5,
+                            startPage: 1,
+                            onPageClick: function (event, page) {
+                                debugger
+                                showPage(page, totalRows);
+                            }
+                        });
+
+                        $('#loading').hide();
+                        $("#all_btn").hide();
+                    }
+                    else {
+                        if ($('.pag').data("twbs-pagination")) {
+                            $('.pag').twbsPagination('destroy');
+                        }
+                        $('.loading').hide();
+                        var tr = $("<tr></tr>");
+                        tr.append($("<td colspan = 7  class='no_record_found'>No Record Found.. !</td>"));
+                        tbl_data.append(tr);
+
+                        $('#processing').modal("hide");
+                        $('.loading').hide();
+                        $('#Export').hide();
+                        info_modal("Record not found..!");
+                    }
+
+                },
+                error: function (objerr) {
+                    var err = objerr.responseText;
+                    $('#processing').modal("hide");
+                    error_modal("Unable to connect to the remote server..!\n " + err + " \n " + objerr.status);
+                }
+            });
+        }
+
+        function showPage(page, data) {
+            debugger
+
+            var start = (pageSize * page) - pageSize;
+            end = start + pageSize;
+            var tblRows_per_page = data.slice(start, end);
+            count = start + 1;
+            var tr;
+
+            $("#exp_tbl tr:not(:first)").remove();
+            //count = (page * pageSize) - (pageSize - 1);
+            //end = start + pageSize;
+            //var tblRows_per_page = totalRows.slice(start, end);
+            //count = start + 1;
+            count = start + 1;
+            $.each(tblRows_per_page, function (i, value) {
+
+                //var status;
+                //if (value.Reason == "" || value.Reason == null) {
+                //    status = "New";
+                //}
+                //else {
+                //    status = "Pending";
+                //}
+                debugger
+                var tr = $("<tr id='" + value.Req_Id + "'  class='detail_bk_tr' reqid='" + value.Req_Id + "' sno='" + value.Srno + "'></tr>");
+                tr.append($("<td>" + count + ". </td><td  style  ='text-align:left'>" + value.From_City + "</td><td style  ='text-align:left'>" + value.To_City + "</td><td>" + value.Create_Date + " "+ value.Create_Time + "</td> <td>" + value.Modify_Date + "</td><td style='text-align:left'>" + value.Reason + "</td>" +
+                                       "<td  style='text-decoration:none;cursor:pointer; text-align: left'> <a  style='text-decoration:none;display:none;margin-left:2px; cursor:pointer;' id='post_tp' data-toggle='tooltip' data-placement='top' title='Post' class='glyphicon glyphicon-ok post_tp_" + value.Req_Id + "' reqid='" + value.Req_Id + "' to_ctid='" + value.Req_ToCity + "' from_ctid='" + value.Req_FromCity + "' ><a/> " +
+                                       " <a  style='text-decoration:none;display:none;margin-left:2px; cursor:pointer;' id='pending_tp' data-toggle='tooltip' data-placement='top' title='Pending' class='glyphicon glyphicon-time pending_tp_" + value.Req_Id + "' reqid='" + value.Req_Id + "' to_ctid='" + value.Req_ToCity + "' from_ctid='" + value.Req_FromCity + "' status='" + value.Status + "' ><a/> " +
+                                       " <a id='edit_tp' style='text-decoration:none;display:none; cursor:pointer;' data-toggle='tooltip' data-placement='top' title='Edit' class='glyphicon glyphicon-pencil edit_tp_" + value.Req_Id + "' reqid='" + value.Req_Id + "' to_ctid='" + value.Req_ToCity + "' from_ctid='" + value.Req_FromCity + "' ><a/> " +
+                                       " <a style='text-decoration:none;display:none;margin-left:2px; cursor:pointer;' id='delete_tp' data-toggle='tooltip' data-placement='top' title='Delete' class='glyphicon glyphicon-trash delete_tp_" + value.Req_Id + "' reqid='" + value.Req_Id + "' to_ctid='" + value.Req_ToCity + "' from_ctid='" + value.Req_FromCity + "' ><a/> " +
+                                       " <a style='text-decoration:none;display:none;margin-left:2px; cursor:pointer;' id='email_tp' data-toggle='tooltip' data-placement='top' title='Resend Email' class='glyphicon glyphicon-envelope email_tp_" + value.Req_Id + "' reqid='" + value.Req_Id + "' to_ctid='" + value.Req_ToCity + "' from_ctid='" + value.Req_FromCity + "' ><a/></td>"));
+
+                tbl_data.append(tr);
+                count++;
+
+                debugger
+                var ctid = $("#s_cityid").val();
+
+                ////Admin
+                //if (roleid == 9 || roleid == 14) {
+                //    $("a.edit_tp_" + value.Req_Id).show();
+                //    $("a.post_tp_" + value.Req_Id).show();
+                //    $("a.delete_tp_" + value.Req_Id).show();
+                //    $("a.pending_tp_" + value.Req_Id).show();
+                //    $("a.email_tp_" + value.Req_Id).show();
+                //}
+                //    // Zonal Manager and Clients
+                //else if (roleid == 10 || roleid == 12) {
+                //    if (ctid == value.Req_ToCity && value.Req_FromCity == value.Req_ToCity) {      // loginCt = dest && station == dest
+                //        $("a.edit_tp_" + value.Req_Id).show();
+                //        $("a.post_tp_" + value.Req_Id).show();
+                //        $("a.delete_tp_" + value.Req_Id).show();
+                //        $("a.pending_tp_" + value.Req_Id).show();
+                //        $("a.email_tp_" + value.Req_Id).hide();
+                //    }
+                //    else if (ctid == value.Req_ToCity && value.Req_FromCity != value.Req_ToCity) {      // loginCt = dest && station != dest
+                //        $("a.edit_tp_" + value.Req_Id).hide();
+                //        $("a.post_tp_" + value.Req_Id).show();
+                //        $("a.delete_tp_" + value.Req_Id).hide();
+                //        $("a.pending_tp_" + value.Req_Id).show();
+                //        $("a.email_tp_" + value.Req_Id).hide();
+                //    }
+                //    else if (ctid == value.Req_FromCity && ctid != value.Req_ToCity) {      // loginCt = dest && station != dest
+                //        $("a.edit_tp_" + value.Req_Id).show();
+                //        $("a.post_tp_" + value.Req_Id).hide();
+                //        $("a.delete_tp_" + value.Req_Id).show();
+                //        $("a.pending_tp_" + value.Req_Id).show();
+                //        $("a.email_tp_" + value.Req_Id).show();
+                //    }
+                //    else if (ctid != value.Req_FromCity) {
+                //        debugger;
+                //        $("a.edit_tp_" + value.Req_Id).hide();
+                //        $("a.post_tp_" + value.Req_Id).hide();
+                //        $("a.delete_tp_" + value.Req_Id).hide();
+                //        $("a.pending_tp_" + value.Req_Id).show();
+                //        $("a.email_tp_" + value.Req_Id).hide();
+                //    }
+                //}
+                //    //Managers and Others
+                //else {
+                //    $("a.edit_tp_" + value.Req_Id).hide();
+                //    $("a.post_tp_" + value.Req_Id).hide();
+                //    $("a.delete_tp_" + value.Req_Id).hide();
+                //    $("a.pending_tp_" + value.Req_Id).hide();
+                //}
+
+
+                $('.loading').hide();
+                $('#Export').show();
+            });
+
+
+
+            $('.loading').hide();
+            $('#Export').show();
+        }
+
+        function FilterSearchResults() {
+            ft = $("#filterby option:selected").val();
+            if (ft == "Station") {
+                filtr = "req_fromcity";
+                filterby = $(".ct option:selected").val();
+            }
+            else if (ft == "Destination") {
+                filtr = "req_tocity";
+                filterby = $(".ct option:selected").val();
+            }
+            else {
+                filtr = ""
+                filterby = "";
+            }
+
+            //// Search
+            //sh = $("#searchby option:selected").val();
+            //if (sh == "CN") {
+            //    srch = "CN_NUMBER";
+            //    srchBy = $("#srch_input").val();
+            //}
+            //else if (sh == "BookDate") {
+            //    srch = "Book_date";
+            //    srchBy = $("#srch_input").val();
+            //}
+            //else if (sh == "BookType") {
+            //    srch = "book_type_code";
+            //    srchBy = $(".bktyp option:selected").val();
+            //}
+            //else {
+            //    srch = "";
+            //    srchBy = "";
+            //}
+        }
+
+
+        /*********   Filter By   **************/
+        $('#filterby').change(function () {
+            $("#filter").prop("disabled", false);
+            debugger;
+            ft = $('#filterby option:selected').val();
+            if (ft == "") {
+                $(".filterbyct  option:selected").val("");
+                $("#srch_input").val("");
+                $(".srch_ct").hide();
+                window.location.href = window.location.href
+            }
+            else if (ft == "Station") {
+                $(".filterbyct  option:selected").val("");
+                $("#srch_input").val("");
+                $(".srch_ct").hide();
+                getCts();
+            }
+            else if (ft == "Destination") {                //for non-admin
+                debugger;
+                $(".filterbyct  option:selected").val("");
+                $("#srch_input").val("");
+                $(".srch_ct").hide();
+                getCts();
+            }
+        });
+
+
+
+        /**** Filter By City Button ****/
+        $("#filterbyct").change(function () {
+
+            loadData();
+
+        });
+
+
+
+
+        /**** Search ****/
+        $(".sch_input").change(function () {
+            //$("#search_ct").click(function () {
+            var ctid = $(".ct option:selected").val();
+            var srch_input = $(".sch_input").val().trim();
+            FilterSearchResults();
+
+            loadData();
+
+        });
+
+
+
+
+        /**** Edit Topay ****/
+        $('#exp_tbl').on('click', "#edit_tp", function () {
+            debugger;
+            var tp = $(this).attr('reqid');
+            var from_ct = $(this).attr('from_ctid');
+            var to_ct = $(this).attr('to_ctid');
+
+            $('#maindiv').hide();
+            $('.loading').show();
+
+            $.ajax({
+                type: 'Get',
+                url: 'http://leopardscourier.pk:8080/api/ToPayrequest',
+                data: {
+                    ReqId: tp
+                },
+                success: function (result) {
+                    debugger;
+                    callEditView(result);
+                },
+                error: function (objerr) {
+                    var err = objerr.responseText;
+                    $("#processing").modal("hide");
+                    error_modal("Unable to connect to the remote server..!\n " + err + " \n " + objerr.status);
+                }
+            });
+
+        });
+
+
+        function callEditView(result) {
+
+            debugger;
+            $.ajax({
+                type: 'Post',
+                contentType: 'application/json; charset=utf-8',
+                url: '@Url.Action("EditRequest", "ToPay")',
+                data: JSON.stringify({
+                    topay: result
+                }),
+                success: function (msg) {
+                    debugger;
+
+                    if (msg == "UnAuthorized") {
+                        $("#processing").modal("hide");
+                        $('.loading').hide();
+
+                        $("#Export").hide();
+                        $("#search-btn").hide();
+                        $("#mul-btn").hide();
+                        $('#maindiv').hide();
+                        $('#editDiv').html('');
+                        $('#editDiv').html("<div style='text-align:center;'> " +
+                                                         "<h4 style='background-color: #cacaca;color: #3d3d3d;margin:10px 10px 0px 10px;padding:5px;font-weight:600'>Access Denied</h4> " +
+                                                         "<h4 style ='height:350px;background-color: rgba(255, 255, 255, 0.69);margin:0px 10px 0px 10px;padding:40px;'>You are not authorized to access this page..!</h3> </div>");
+                        $('#editDiv').show();
+                    }
+                    else {
+                        $("#processing").modal("hide");
+                        $('.loading').hide();
+
+                        $("#Export").hide();
+                        $("#search-btn").hide();
+                        $("#mul-btn").hide();
+                        $('#maindiv').hide();
+                        $('#editDiv').html('');
+                        $('#editDiv').html(msg);
+                        $('#editDiv').show();
+                    }
+
+                },
+                error: function (objerr) {
+                    var err = objerr.responseText;
+                    $("#processing").modal("hide");
+                    error_modal(err + "..!");
+                }
+            });
+        }
+
+
+
+        /**** Post Topay ****/
+        $('#exp_tbl').on('click', "#post_tp", function () {
+            debugger;
+            var tp = $(this).attr('reqid');
+            var from_ct = $(this).attr('from_ctid');
+            var to_ct = $(this).attr('to_ctid');
+
+            $('#maindiv').hide();
+            $('.loading').show();
+            $.ajax({
+                type: 'Get',
+                url: 'http://leopardscourier.pk:8080/api/ToPayrequest',
+                data: {
+                    ReqId: tp
+                },
+                success: function (result) {
+                    debugger;
+                    callPostView(result)
+                },
+                error: function (objerr) {
+                    var err = objerr.responseText;
+                    //$('#msgModal .modal-body').html("<img src='/Content/Images/error.png' class = 'icon_img' /><span class = 'error_img'>An error occured...!</span>");
+                    //$('#msgModal').modal();
+                    $("#processing").modal("hide");
+                    error_modal("Unable to connect to the remote server..!\n " + err + " \n " + objerr.status);
+                }
+            });
+
+        });
+
+        function callPostView(result) {
+            debugger;
+            $.ajax({
+                type: 'Post',
+                contentType: 'application/json; charset=utf-8',
+                url: "@Url.Action("TopayResponse", "ToPay")",
+                data: JSON.stringify({
+                    topay: result
+                }),
+                success: function (msg) {
+                    debugger;
+
+                    if (msg == "UnAuthorized") {
+                        $("#processing").modal("hide");
+                        $('.loading').hide();
+
+                        $("#Export").hide();
+                        $("#search-btn").hide();
+                        $("#mul-btn").hide();
+                        $('#maindiv').hide();
+                        $('#editDiv').html('');
+                        $('#editDiv').html("<div style='text-align:center;'> " +
+                                                         "<h4 style='background-color: #cacaca;color: #3d3d3d;margin:10px 10px 0px 10px;padding:5px;font-weight:600'>Access Denied</h4> " +
+                                                         "<h4 style ='height:350px;background-color: rgba(255, 255, 255, 0.69);margin:0px 10px 0px 10px;padding:40px;'>You are not authorized to access this page..!</h3> </div>");
+                        $('#editDiv').show();
+                    }
+                    else {
+                        $("#processing").modal("hide");
+                        $('.loading').hide();
+
+                        $("#Export").hide();
+                        $("#search-btn").hide();
+                        $("#mul-btn").hide();
+                        $('#maindiv').hide();
+                        $('#editDiv').html('');
+                        $('#editDiv').html(msg);
+                        $('#editDiv').show();
+                    }
+
+                },
+                error: function (objerr) {
+                    var err = objerr.responseText;
+                    error_modal(err + "..!");
+                }
+            });
+        }
+
+
+
+
+        /**** Resend Email ****/
+        $('#exp_tbl').on('click', "#email_tp", function () {
+            debugger;
+            var reqid = $(this).attr('reqid');
+            var from_ct = $(this).attr('from_ctid');
+            var to_ct = $(this).attr('to_ctid');
+            debugger
+            $("#processing").modal("show");
+            $.ajax({
+                type: 'Get',
+                url: '@Url.Action("GetTopayRequest","Topay")',
+                data: {
+                    ReqId: reqid
+                },
+                success: function (result) {
+                    debugger;
+                    ResendEmail(result);
+                },
+                error: function (objerr) {
+                    var err = objerr.responseText;
+                    //$('#msgModal .modal-body').html("<img src='/Content/Images/error.png' class = 'icon_img' /><span class = 'error_img'>An error occured...!</span>");
+                    //$('#msgModal').modal();
+                    $("#processing").modal("hide");
+                    error_modal("An error occured..!\n " + err + " \n " + objerr.status);
+                }
+            });
+
+        });
+
+
+        /**** Delete Topay ****/
+        $('#exp_tbl').on('click', "#delete_tp", function () {
+            debugger;
+            var tp = $(this).attr('reqid');
+            var from_ct = $(this).attr('from_ctid');
+            var to_ct = $(this).attr('to_ctid');
+
+            deleteTopayRequest(tp);
+        });
+
+        function deleteTopayRequest(tp) {
+            debugger;
+            $('#cnfm_modal').modal({ backdrop: 'static', keyboard: false }).one('click', '#ok_btn', function (e) {
+                debugger;
+                $("#cnfm_modal").modal('hide');
+                $("#processing").modal("show");
+                var location = "/Topay/DeleteRequest";
+                //show loading
+                $("#Export").hide();
+                $.ajax({
+                    type: 'Get',
+                    url: "@Url.Action("DeleteRequest", "ToPay")",
+                    data: {
+                        reqid: tp
+                    },
+                    success: function (result) {
+                        debugger
+                        if (result == "UnAuthorized") {
+                            $("#processing").modal("hide");
+                            $('.loading').hide();
+
+                            $("#Export").hide();
+                            $("#search-btn").hide();
+                            $("#mul-btn").hide();
+                            $('#maindiv').hide();
+                            $('#editDiv').html('');
+                            $('#editDiv').html("<div style='text-align:center;'> " +
+                                                             "<h4 style='background-color: #cacaca;color: #3d3d3d;margin:10px 10px 0px 10px;padding:5px;font-weight:600'>Access Denied</h4> " +
+                                                             "<h4 style ='height:350px;background-color: rgba(255, 255, 255, 0.69);margin:0px 10px 0px 10px;padding:40px;'>You are not authorized to access this page..!</h3> </div>");
+                            $('#editDiv').show();
+                        }
+                        else if (result == true) {
+                            $("#processing").modal("hide");
+                            success_modal("Successfully deleted..!");
+                        }
+                        else {
+                            $("#processing").modal("hide");
+                            error_modal("Deletion failed..");
+                        }
+                        $('#exp_tbl tr#' + tp).hide();
+                    },
+                    error: function (objerr) {
+                        debugger
+                        $("#cnfm_modal").modal('hide');
+                        $("#processing").modal("hide");
+                        var err = objerr.responseText;
+                        error_modal("An error occured..!\n\n Url: " + location + "\n Status: " + status + "\n Message: " + msg);
+                    }
+                });
+            });
+        }
+
+
+        /**** Post Topay ****/
+        $('#exp_tbl').on('click', "#pending_tp", function () {
+            debugger;
+            var tp = $(this).attr('reqid');
+            var from_ct = $(this).attr('from_ctid');
+            var to_ct = $(this).attr('to_ctid');
+
+            $('#maindiv').hide();
+            $('.loading').show();
+            $.ajax({
+                type: 'Get',
+                url: 'http://leopardscourier.pk:8080/api/ToPayrequest',
+                data: {
+                    ReqId: tp
+                },
+                success: function (result) {
+                    debugger;
+                    callPendingView(result)
+                },
+                error: function (objerr) {
+                    var err = objerr.responseText;
+                    //$('#msgModal .modal-body').html("<img src='/Content/Images/error.png' class = 'icon_img' /><span class = 'error_img'>An error occured...!</span>");
+                    //$('#msgModal').modal();
+                    $("#processing").modal("hide");
+                    error_modal("An error occured..!");
+                }
+            });
+
+        });
+
+
+        function callPendingView(result) {
+
+            debugger;
+            $.ajax({
+                type: 'Post',
+                contentType: 'application/json; charset=utf-8',
+                url: "@Url.Action("PendingRequest", "ToPay")",
+                data: JSON.stringify({
+                    topay: result
+                }),
+                success: function (msg) {
+                    debugger;
+
+                    if (msg == "UnAuthorized") {
+                        $("#processing").modal("hide");
+                        $('.loading').hide();
+
+                        $("#Export").hide();
+                        $("#search-btn").hide();
+                        $("#mul-btn").hide();
+                        $('#maindiv').hide();
+                        $('#editDiv').html('');
+                        $('#editDiv').html("<div style='text-align:center;'> " +
+                                                         "<h4 style='background-color: #cacaca;color: #3d3d3d;margin:10px 10px 0px 10px;padding:5px;font-weight:600'>Access Denied</h4> " +
+                                                         "<h4 style ='height:350px;background-color: rgba(255, 255, 255, 0.69);margin:0px 10px 0px 10px;padding:40px;'>You are not authorized to access this page..!</h3> </div>");
+                        $('#editDiv').show();
+                    }
+                    else {
+                        $("#processing").modal("hide");
+                        $('.loading').hide();
+
+                        $("#Export").hide();
+                        $("#search-btn").hide();
+                        $("#mul-btn").hide();
+                        $('#maindiv').hide();
+                        $('#editDiv').html('');
+                        $('#editDiv').html(msg);
+                        $('#editDiv').show();
+                    }
+
+                },
+                error: function (objerr) {
+                    var err = objerr.responseText;
+                    $("#processing").modal("hide");
+                    error_modal(err + "..!");
+                }
+            });
+        }
+
+
+        $("#Export").click(function () {
+            debugger;
+            //$("#exportModal").modal('show');
+            //$("#exportModal").modal('hide');
+            $('#processing').modal();
+            FilterSearchResults();
+            var search = $("#srch_input").val().trim();
+            var dt_from = $("#date_from").val();
+            var dt_to = $("#date_to").val();
+
+            debugger;
+            @*var url = "@Url.Action("TopayRequest", "Export")" + "?filter=" + filtr + "&filterby=" + filterby + "&search=" + search + "&date_from=" + dt_from + "&date_to=" + dt_to + "";
+            window.location.href = url;*@
+            //$('#processing').modal("hide");
+
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("PendingTopayRequest", "Export")",
+                data: {
+                filter: filtr,
+                filter_by: filterby,
+                search: search
+            },
+            success: function (data) {
+                debugger;
+                if (data != "NoData") {
+                    var url = "@Url.Action("PendingTopayRequest", "Export")" + "?filter=" + filtr + "&filter_by=" + filterby + "&search=" + search + " ";
+                    window.location.href = url;
+                    $('#processing').modal("hide");
+                }
+                else {
+                    $('#processing').modal("hide");
+                    info_modal("No data found..!");
+                }
+            },
+            error: function (err) {
+                $('#processing').modal("hide");
+                info_modal("An error occured..!" + err.responseText);
+            }
+        });
+
+        });
+
+        $("#export_ok_btn").click(function () {
+
+
+
+        });
+
+
+        function ResendEmail(data) {
+            var from_ct = data.From_City;
+            var to_ct = data.To_City;
+            var srvc = data.Shipment_Type;
+            var clnt = data.Client_Name;
+            var frm_add = data.PickUp_Address;
+            var to_add = data.Delivery_Address;
+            var usr_email = data.User_Email;
+
+            var result = JSON.stringify({ 'topay': data });
+            debugger
+            $.ajax({
+                type: 'POST',
+                url: "@Url.Action("ResendEmail", "ToPay")",
+                contentType: 'application/json; charset=utf-8',
+                dataType: 'json',
+                data: result,
+                success: function (data) {
+                    debugger
+                    $("#processing").modal("hide");
+                    if (data == "success") {
+                        success_modal("Email sent successfully..! ");
+                    }
+                    else {
+                        error_modal("An error occured..! \n <br />" + data);
+                    }
+                },
+                error: function (err) {
+                    debugger
+                    $("#processing").modal("hide");
+                    var err = err.responseText;
+                    info_modal("Email sending failed..! \n <br />" + err);
+                }
+            });
+        }
+
+
+        //for searchby CT
+        function getCts() {
+            debugger;
+            var ct_Id = $(".ct option:selected").val();
+            $(".dropdown_loader").show();
+            debugger;
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("Cities","Topay")",
+                dataType: 'json',
+                success: function (data) {
+                    debugger;
+                    $('.ct').empty();
+                    var mySelect = $('.ct');
+
+                    mySelect.append($("<option  style='padding: 5px 10px'>")
+                         .attr("value", "")
+                        .text("- Select City -"));
+
+                    $.each(data, function (i, value) {
+                        mySelect.append($("<option  style='padding: 5px 10px'>")
+                                       .attr("value", value.CityId)
+                                       .text(value.City_Name));
+                    });
+
+                    $(".dropdown_loader").hide();
+                    $(".srch_ct").show();
+                },
+                error: function () {
+                    debugger
+                    $(".dropdown_loader").hide();
+                    info_modal("No city found..!");
+                }
+            });
+        }
+
+
+
+        $("#back_btn").click(function () {
+            debugger;
+            window.location.href = window.location.href
+
+        });
+
+
+
+    });
+
+</script>

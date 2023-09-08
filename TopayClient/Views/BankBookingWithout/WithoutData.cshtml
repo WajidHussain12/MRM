@@ -1,0 +1,2990 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout_mrm.cshtml";
+    ViewBag.Title = "WithOut Data";
+}
+
+
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Bank Booking</title>
+
+    <script src="~/Scripts/bootstrap-multiselect.js"></script>
+    <link href="~/Content/bootstrap-multiselect.css" rel="stylesheet" />
+
+</head>
+
+<input id="s_userid" type="text" hidden value="@Session["userId"].ToString()" />
+<input id="s_username" type="text" hidden value="@Session["userName"].ToString()" />
+<input id="s_cityid" type="text" hidden value="@Session["ctid"].ToString()" />
+<input id="s_empno" type="text" hidden value="@Session["userEmpNo"].ToString()" />
+<input id="s_barcode" type="text" hidden value="@Session["barcode"].ToString()" />
+
+
+<style>
+    .bk_detail {
+        /*color: #fff;*/
+        background-color: #f9f9f9;
+        padding: 2px 5px;
+        border-radius: 2px;
+        /*display: block;*/
+        overflow: auto;
+        /*width: 215px;*/
+        min-height: 25px;
+        font-size: 12px;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+
+
+
+
+
+    label.error {
+        color: #f96262;
+        font-size: small;
+        border: none;
+        padding-top: 3px;
+        padding-bottom: 3px;
+    }
+
+    .no_margin_padding {
+        margin-left: 0px;
+        margin-right: 0px;
+        padding-left: 0px;
+        padding-right: 0px;
+    }
+
+
+    .highlight {
+        background: red;
+    }
+
+
+
+
+    .tblStatus tbody {
+        display: block;
+        height: 210px;
+        overflow: auto;
+    }
+
+    .tblStatus thead {
+        display: table;
+        table-layout: fixed;
+        background-color: orange;
+    }
+
+    .tblStatus tbody > tr {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .tblStatus thead > tr {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .tblStatus thead {
+        width: calc( 100% - 1.2em );
+    }
+
+
+
+    .tblStatusfull thead {
+        width: 100%;
+    }
+
+    .tblStatusfull thead {
+        display: table;
+        table-layout: fixed;
+        background-color: orange;
+    }
+
+    .tblStatusfull tbody > tr {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .tblStatusfull tbody {
+        display: block;
+        height: 210px;
+        overflow: auto;
+    }
+
+    .tblStatusfull thead > tr {
+        display: table;
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    /*.btn span.glyphicon {
+        opacity: 0.25;
+
+    }
+
+    .btn.active span.glyphicon {
+        opacity: 1;
+    }*/
+    #iscosignee {
+        position: absolute !important;
+        left: 108px;
+    }
+
+    label.col-sm-6.col-md-4.control-label {
+        position: relative !important;
+        top: 4px !important;
+    }
+
+    button.btn.export_btn.dropdown-toggle {
+        position: absolute;
+        left: 12em;
+        top: -2.7em;
+    }
+
+    ul.dropdown-menu {
+        position: absolute !important;
+        left: 12em !important;
+        top: 0em !important;
+    }
+
+    button#testing {
+        position: relative;
+        top: -2.5em !important;
+        height: 28px;
+        left: 79px;
+    }
+
+    legend.edit_legend {
+        width: auto;
+        white-space: normal;
+        padding: 2px 10px;
+        margin-left: 10px;
+        height: 24px;
+        font-size: larger;
+        font-weight: bold;
+        background-color: #e8e8e8;
+        border-bottom: none;
+        position: relative;
+        left: -10px;
+        border-radius: 2px;
+        border: 1px solid #575859;
+    }
+
+    button#shippervendor {
+        position: relative !important;
+        left: 56px !important;
+        top: -31px !important;
+    }
+
+    .shiper.row {
+        position: relative;
+        left: 16px;
+    }
+
+    #shipvendorsection {
+        background-color: #e8e8e8;
+        height: 40px;
+        text-align: left;
+        font-weight: bold;
+        width: auto;
+        color: dimgrey;
+        border: 1px solid #575859;
+        box-sizing: border-box;
+    }
+
+
+    #testing {
+        position: relative !important;
+        height: 28px !important;
+        left: 90px !important;
+    }
+
+    #Conignetesting {
+        position: relative !important;
+        height: 37px !important;
+        left: 90px !important;
+        top: -48px !important;
+    }
+
+    input#shipperaddress {
+        margin-bottom: -2px !important;
+        right: 12px !important;
+        position: relative !important;
+        left: 0px !important;
+        width: 299px !important;
+    }
+
+    input#shipperaddresss {
+        position: relative;
+        right: -162px;
+    }
+
+    /*.col-md-9 {
+        left: -6px;
+    }*/
+    /*.col-sm-6.col-md-8 {
+        right: -11px;
+    }*/
+</style>
+
+
+
+
+
+
+@if (TempData["Msg"] != null)
+{
+    <div class="alert alert-dismissible alert-warning">
+        <button type="button" class="close" data-dismiss="alert">x</button>
+        <p style="color:#242323;padding:5px">@TempData["Msg"].ToString()</p>
+    </div>
+}
+
+
+
+
+
+<div class="ed_header">
+    <h3 class="heading_text">General Consignment Booking</h3>
+</div>
+
+<div class="col-md-12">
+
+    <form id="fileform">
+        <div class="row" style="margin-top: 10px; margin-bottom: 0px;">
+            <div class="col-sm-12 col-md-6" style="float:left">
+                <div class="col-sm-12 col-md-9" style="padding:0px;">
+                    <input type="file" id="excelFile" name="excelFile" class="form-control" placeholder="" accept=".xlsx" />
+                </div>
+                <div class="col-sm-12 col-md-3" style="padding: 0px;">
+                    <button id="upload_btn" type="button" style="width:150px;min-width:40px;" class="btn btn-primary btn-block" disabled> Load Branch Data</button>
+
+                    <div class="dropdown">
+                        <button class="btn export_btn dropdown-toggle" type="button" data-toggle="dropdown">
+                            Download Sample Files
+                            <span class="caret"></span>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a href="@Url.Action("DownloadSampleFile","BankBookingWithout")">Sample Data File</a></li>
+
+                        </ul>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+
+    </form>
+</div>
+
+<div class="col-md-11 left_side">
+
+    <form id="with_data_from" class="ed_body">
+
+        <div class="row">
+            <div class="col-sm-4 col-md-4">
+                <div class="form-group pull-right" style="margin-bottom:0px;">
+                </div>
+            </div>
+            <div class="col-sm-4 col-md-4">
+                <div class="form-group pull-right" style="margin-bottom:0px;">
+                    <label id="counter" style="text-align:center;left: -138px;position: relative;">Counter : 0</label>
+                </div>
+            </div>
+
+
+            <div class="col-sm-4 col-md-4">
+                <div class="form-group pull-right" style="margin-bottom:0px;">
+                    <label class="col-sm-7 col-md-7 control-label" for="search" style="padding-left: 0px; margin-top: 5px; text-align: right">Search By CN / Reference</label>
+                    <div class="col-sm-5 col-md-5" style="margin-left:0;margin-bottom:0px; padding:0px;">
+                        <input id="search" name="search" type="text" maxlength="25" class="form-control input-sm bk_detail" />
+
+                    </div>
+                    @*<div class="col-md-12" style="margin-left:0; padding:0px;text-align:center; color: red; font-size: larger;">
+                        <label id="counter">Counter : 0</label>
+                    </div>*@
+                    <span></span>
+                </div>
+            </div>
+
+
+
+
+
+        </div>
+        <!---Shipper  Info-->
+        <fieldset style="padding: 0px 10px;margin-top:0px;">
+            <legend class="edit_legend" style="height: 30px;"> 1- Shipper Information</legend>
+            <div class="edt_form">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="col-md-5 control-label" for="bankdate" style="padding-left: 0px; margin-top: 5px;  text-align: right">ODate</label>
+                            <div class="col-sm-8 col-md-7" style="margin-left:0; padding:0px;">
+                                <input type="text" class="form-control input-sm bk_detail" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="bankdate" name="bankdate" required readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="col-md-5 control-label" for="bookingtype" style="padding-left:0px; margin-top: 5px; text-align: right">Booking Type</label>
+                            <div class="col-md-7" style="margin-left:0; padding:0px;">
+                                <select id="bookingtype" name="bookingtype" class="form-control input-sm bk_detail">
+                                    <option>GENERAL</option>
+                                    <option>POUCH</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6" style="position: relative;right:-74px!important">
+                        <div class="form-group">
+                            <label class="col-md-3 control-label" for="acnt_no" style="padding-left: 0px; margin-top: 5px; text-align: right">Client ID</label>
+                            <div class="col-md-2" style="margin-left:0;padding:0px;width: 70px;">
+                                <input id="acnt_no" name="acnt_no" type="text" class="form-control input-sm bk_detail" maxlength="6" />
+                            </div>
+                            <div class="col-md-3" style="margin-left:0; padding:0px;width: 260px">
+                                <input id="acnt_name" name="acnt_name" type="text" class="form-control input-sm bk_detail" disabled />
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <br />
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="form-group">
+
+                        <label class="col-md-5 control-label" for="brname" style="padding-left: 0px; margin-top: 0px; text-align: right;height: 31px;">Shipper</label>
+                        <div class="col-md-7" style="margin-left:0; padding:0px;">
+                            <input id="shippername" name="shippername" type="text" maxlength="50" class="form-control input-sm bk_detail">
+                        </div>
+                        <span></span>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="col-md-4 control-label" for="bradd" style="padding-left: 0px;margin-top: 0px;text-align: right;position: relative;right: -23px;">Phone</label>
+                        <div class="col-md-8" style="margin-left:0;padding:0px;position: relative;right: -22px;">
+                            <input id="shipperphone" name="shipperphone" type="text" maxlength="11" class="form-control input-sm bk_detail" required onchange="shipper" />
+                            <label id="shippervalidate" style="color:red"></label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label class="col-md-4 control-label" for="bradd" style="padding-left:0px;margin-top: 5px;text-align: right;position: relative;right: -123px;">Address</label>
+
+                        <div class="col-md-8" style="margin-left:0;padding:0px;position: relative;right: -126px;">
+                            <input id="shipperaddress" name="shipperaddress" type="text" maxlength="150" class="form-control input-sm bk_detail" />
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+
+
+        <br />
+
+
+        <fieldset style="padding: 0px 10px; margin-top:0px;">
+            <legend class="edit_legend" style="height: 31px;"> 2) Shipper Vendor Information</legend>
+            <div class="edt_form">
+                <div class="row">
+                    <div class="col-md-2" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="col-md-8 control-label" for="brcode" style="padding-left: 0px; margin-top: 5px; text-align: right">Shp Vendor#</label>
+                            <div class="col-md-4" style="margin-left:0; padding:0px;">
+                                <input id="shippervno" name="shippervno" type="text" maxlength="15" class="form-control input-sm bk_detail" />
+                            </div>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="col-md-5 control-label" for="brname" style="padding-left: 0px; margin-top: 5px; text-align: right">S.V Name</label>
+                            <div class="col-md-7" style="margin-left:0; padding:0px;">
+                                <input id="shippervname" name="shippervname" type="text" maxlength="50" class="form-control input-sm bk_detail" />
+                            </div>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-2" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="col-md-5 control-label" for="bradd" style="padding-left: 0px; margin-top: 5px; text-align: right">S.V Ph</label>
+                            <div class="col-md-6" style="margin-left:7px; padding:0px;">
+                                <input id="shippervphone" name="shippervphone" type="text" maxlength="11" class="form-control input-sm bk_detail" required onchange="shipervandorphone" />
+                                <label id="shippervendorvalidate" style="color:red"></label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="col-md-3 control-label" for="bradd" style="padding-left: 0px; margin-top: 5px; text-align: right">S.V Address</label>
+                            <div class="col-md-8" style="margin-left:0; padding:0px;">
+                                <input id="shippervaddress" name="shippervaddress" type="text" maxlength="150" class="form-control input-sm bk_detail" />
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+            </div>
+        </fieldset>
+
+
+
+        <!---Shipment Info-->
+        <fieldset style="padding: 0px 10px;margin-top:0px;">
+            <legend class="edit_legend" style="height: 30px;"> 3) Shipment Info</legend>
+
+            <div class="edt_form">
+
+                <div class="row">
+                    <div class="col-md-3" style="margin-bottom:10px;">
+
+                        <div class="form-group">
+                            <label class="col-md-5 control-label" for="cour_code" style="padding-left: 0px; margin-top: 5px; text-align: right">Rider Code</label>
+                            <div class="col-md-7" style="margin-left:0; padding:0px;">
+                                <input id="cour_code" name="cour_code" type="number" class="form-control input-sm bk_detail" min="0" maxlength="5" pattern="/^-?\d+\.?\d*$/" onKeyPress="if(this.value.length==5) return false;" />
+                                @*<input id="cour_code" name="cour_code" type="number" class="form-control input-sm bk_detail" maxlength="5" pattern="/^-?\d+\.?\d*$/" onKeyPress="if(this.value.length==5) return false;" />*@
+                            </div>
+                            <span></span>
+                        </div>
+
+                    </div>
+                    <div class="col-md-3" style="margin-bottom:10px;">
+
+                        <div class="form-group">
+                            <label class="col-md-5 control-label" for="date" style="padding-left: 0px; margin-top: 5px; text-align: right">Booking Date</label>
+                            <div class="col-md-7" style="margin-left:0; padding:0px;">
+                                <input type="text" class="form-control input-sm bk_detail" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date" name="date" required readonly>
+                            </div>
+                            <span></span>
+                        </div>
+                    </div>
+                    <div class="col-md-3" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="col-md-4 control-label" for="ship_type" style="padding-left: 0px; margin-top: 5px; text-align: right">Service</label>
+                            <div class="col-md-8" style="margin-left:0; padding:0px;">
+                                @Html.DropDownList("ship_type", (IEnumerable<SelectListItem>)ViewBag.ShipmentType, new { @class = "form-control input-sm bk_detail ship_type", @id = "ship_type" })
+                            </div>
+                            <span></span>
+                        </div>
+                    </div>
+                    <div class="col-md-3" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="col-md-5 control-label" for="costcenter" style="padding-left: 0px; margin-top: 5px; text-align: right">Declared Value</label>
+                            <div class="col-md-7" style="margin-left:0; padding:0px;">
+                                <input id="insurance" name="insurance" type="text" maxlength="9" value="0" class="form-control input-sm bk_detail" />
+                            </div>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+
+                    
+                    <div class="col-md-3" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="col-md-5 control-label" for="costcenter" style="padding-left: 0px; margin-top: 5px; text-align: right">Cost Center</label>
+                            <div class="col-md-7" style="margin-left:0; padding:0px;">
+
+                                <input id="costcenter" name="costcenter" type="text" class="form-control input-sm bk_detail" />
+                            </div>
+
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="col-md-4 control-label" for="menifest_no" style="padding-left: 0px; margin-top: 5px; text-align: right">Bag #</label>
+                            <div class="col-md-8" style="margin-left:0; padding:0px;">
+                                <input id="menifest_no" name="menifest_no" class="form-control input-sm bk_detail" maxlength="11" />
+                            </div>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+        <div class="row" style="margin-top:10px;">
+            <div class="col-md-4">
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label class="col-md-4 control-label" for="cn" style="padding-left: 0px; margin-top: 5px; text-align: right;font-size:large">CN #</label>
+                    <div class="col-md-8" style="margin-left:0; padding:0px 10px;">
+                        <input id="cn" name="cn" type="text" maxlength="11" class="form-control input-sm bk_detail" style="font-size: large" />
+                        <label id="cnvalidate" style="color:red"></label>
+                    </div>
+                    <span></span>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label class="col-md-6 control-label" for="chkauto" style="margin-left:0;margin-top:5px; padding:0px;text-align:right">Auto CN#</label>
+                    <div class="col-md-3" style="margin-left:5px; padding:0px;">
+                        <input type="checkbox" id="chkauto" checked />
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <fieldset style="padding: 0px 10px;margin-top:10px;">
+
+            <legend class="edit_legend" style="height: 30px;"> 4) Consignee Additional Info</legend>
+            <div class="row">
+                <div class="col-sm-12 col-md-3" style="margin-bottom:10px;">
+                    <div class="form-group">
+                        <label class="col-sm-4 col-md-4 control-label" for="brcode" style="padding-left: 0px; margin-top: 5px; text-align: right">BrCode</label>
+                        <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                            <input id="brcode" name="brcode" type="text" maxlength="12" class="form-control input-sm bk_detail" disabled />
+                        </div>
+                        <span></span>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-4" style="margin-bottom:10px;">
+                    <div class="form-group">
+                        <label class="col-sm-4 col-md-3 control-label" for="brname" style="padding-left: 0px; margin-top: 5px; text-align: right">BrName</label>
+                        <div class="col-sm-8 col-md-9" style="margin-left:0; padding:0px;">
+                            <input id="brname" name="brname" type="text" maxlength="100" class="form-control input-sm bk_detail" disabled />
+                        </div>
+                        <span></span>
+                    </div>
+                </div>
+                <div class="col-sm-12 col-md-4" style="margin-bottom:10px;">
+                    <div class="form-group">
+                        <label class="col-sm-4 col-md-3 control-label" for="brname" style="padding-left: 0px; margin-top: 5px; text-align: right">BrContact</label>
+                        <div class="col-sm-8 col-md-9" style="margin-left:0; padding:0px;">
+                            <input id="brcontact" name="brcontact" type="text" maxlength="100" class="form-control input-sm bk_detail" disabled required />
+                        </div>
+                        <span></span>
+                    </div>
+                </div>
+
+
+                <div class="col-sm-12 col-md-5" style="margin-bottom:10px; right:-13px!important">
+
+                    <div class="form-group">
+                        <label class="col-sm-4 col-md-2 control-label" for="bradd" style="padding-left: 0px;margin-top: 5px;text-align: right;position: relative;left: -9px;">BrAdd</label>
+                        <div class="col-sm-6 col-md-8" style="margin-left:0; padding:0px;">
+                            <input id="bradd" name="bradd" type="text" maxlength="250" class="form-control input-sm bk_detail" disabled />
+                        </div>
+                        @*<div class="col-sm-6 col-md-2" style="margin-left:0; padding:0px;">
+                            <label class=" btn btn-success active" id="testing">
+                                <span class="checkinfo glyphicon glyphicon-remove"></span>
+                            </label>
+
+                        </div>*@
+
+
+
+
+                        <span></span>
+                    </div>
+                </div>
+                <div class="col-sm-12 col-md-5" style="margin-bottom:10px;">
+
+                    <div class="form-group">
+                        <label class="col-sm-6 col-md-4 control-label" for="isconsigne">
+                            Is Consignee
+                            <input type="checkbox" id="iscosignee" />
+                        </label>
+
+                        @*<div class="col-sm-6 col-md-8">
+                            <input type="checkbox" id="iscosignee"  />
+                        </div>*@
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+        <fieldset style="padding: 0px 10px;margin-top:10px;">
+            <legend class="edit_legend" style="height: 30px" ;> 5) Consignee Info</legend>
+            <div class="row">
+
+                <div class="col-md-3" style="margin-bottom:10px;">
+                    <div class="form-group">
+                        <label class="col-md-5 control-label" for="ref_no" style="padding-left: 0px; margin-top: 5px; text-align: right">Reference#</label>
+                        <div class="col-md-7" style="margin-left:0; padding:0px;">
+                            <input id="ref_no" name="ref_no" type="text" maxlength="30" class="form-control input-sm bk_detail" />
+                        </div>
+                        <span></span>
+                    </div>
+                </div>
+                <div class="col-md-3" style="margin-bottom:10px;">
+                    <div class="form-group">
+                        <label class="col-md-5 control-label" for="consignee" style="padding-left: 0px; margin-top: 5px; text-align: right">Consignee</label>
+                        <div class="col-md-7" style="margin-left:0; padding:0px;">
+                            <input id="consignee" name="consignee" type="text" class="form-control input-sm bk_detail" />
+                        </div>
+                        <span></span>
+                    </div>
+                </div>
+                <div class="col-md-6" style="margin-bottom: 10px; padding-left: 9px;">
+
+                    <div class="form-group">
+                        <label class="col-md-2 control-label" for="addrs" style="padding-left: 0px; margin-top: 5px; text-align: right; ">Address</label>
+                        <div class="col-md-10" style="margin-left: 0px; margin-right: 0px; padding: 0px;">
+                            <input id="addrs" name="addrs" type="text" class="form-control input-sm bk_detail" />
+                        </div>
+                        <span></span>
+                    </div>
+
+
+                </div>
+                <div class="col-md-3" style="margin-bottom: 10px; padding-left: 10px;">
+                    <div class="form-group">
+                        <label class="col-md-5 control-label" for="addrs" style="padding-left: 0px; margin-top: 5px; text-align: right; ">Contact</label>
+                        <div class="col-md-7" style="margin-left: 0px; margin-right: 0px; padding: 0px;">
+                            <input id="contact" name="contact" type="text" maxlength="100" class="form-control input-sm bk_detail" required />
+
+                        </div>
+                        <span></span>
+                    </div>
+                </div>
+                <div class="col-md-3" style="margin-bottom:10px;">
+
+                    <div class="form-group">
+                        <label class="col-md-5 control-label" for="dest" style="padding-left:0px; margin-top: 5px; text-align: right">Destination</label>
+                        <div class="col-md-7" style="margin-left:0; padding:0px;">
+                            <select id="dest" name="dest" class="form-control input-sm bk_detail dest"></select>
+                        </div>
+                        <span></span>
+                    </div>
+
+
+                </div>
+                <div class="col-md-2" style="margin-bottom:10px;">
+                    <div class="form-group">
+                        <label class="col-md-4 control-label" for="pcs" style="padding-left: 0px; margin-top: 5px; text-align: right">Pcs</label>
+                        <div class="col-md-8" style="margin-left:0; padding:0px;">
+                            <input id="pcs" name="pcs" type="text" class="form-control input-sm bk_detail" value="1" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2" style="margin-bottom:10px;">
+                    <div class="form-group">
+                        <label class="col-md-6 control-label" for="wght" style="padding-left: 0px; margin-top: 5px; text-align: right">Weight(gms)</label>
+                        <div class="col-md-6" style="margin-left:0; padding:0px;">
+                            <input id="wght" name="wght" type="text" class="form-control input-sm bk_detail" value="250" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2" style="margin-bottom:15px;">
+                    <div class="form-group">
+                        <div class="col-md-4" style="margin-left:5px; padding:0px;">
+                            <button id="pouch_btn" name="pouch_btn" style="width: 70px; height: 30px; padding-top: 5px;" type="button" class="btn btn-primary" disabled>Pouch</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <br />
+
+            <div class="row">
+
+                <div class="col-md-12" style="text-align:right; float:right">
+                    <div class="form-group">
+                        <div class="col-sm-12 col-md-12" style="margin-left:0; padding:0px;">
+                            <button id="track1_btn" style="width:75px;height:30px;padding-top:5px;" type="button" class="btn btn-primary" disabled> Track</button>
+                            <button id="clear_btn" style="width: 75px; height: 30px; padding-top: 5px;" type="button" class="btn btn-primary"> Clear</button>
+                            <button id="export_btn" style="width: 75px; height: 30px; padding-top: 5px;" type="button" class="btn btn-primary"> Export</button>
+                            <button id="print_btn" style="width: 75px; height: 30px; padding-top: 5px;" type="button" class="btn btn-primary"> Print</button>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+            <br />
+        </fieldset>
+    </form>
+
+
+
+
+    <div id="bankdiv">
+
+        @*<div class="tbl_title">
+                <h3 class="heading_text">Bank Book</h3>
+            </div>*@
+        <div class="table-responsive">
+            @*<div class="col-md-4 col-sm-4 table-responsive" style="border: solid thin #d8d8d8; background-color: rgba(218, 218, 218, 0.34); border-radius: 5px; text-align: center; float: right">*@
+
+            <table id="bank_tbl" style="color:black; text-align:center" class="table tblStatusfull table-hover table-striped">
+                <thead>
+                    <tr id="tr_label">
+                        @*<th style="text-align: center; min-width:80px">Ser No.</th>*@
+                        <th style="text-align: left; min-width: 120px; width: 120px;">Consignment #</th>
+                        <th style="text-align: left; min-width: 180px; width: 180px;">Reference #</th>
+                        <th style="text-align: left; min-width: 70px; width: 70px;">Client</th>
+                        <th style="text-align: left; min-width: 100px; width: 100px;">UserName</th>
+                        <th style="text-align: left; min-width: 100px; width: 100px; ">Date</th>
+                        <th style="text-align: left; min-width: 100px; width: 100px;">Destination</th>
+                        <th style="text-align: left;min-width:230px;width:230px ">Consignee</th>
+                        @*<th style="text-align: center;min-width:50px">Action</th>*@
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+    </div>
+
+    @*background-color: rgba(171, 171, 171, 0.568627);*@
+</div>
+<div class="col-md-1 righ_side" style="padding: 0px; margin: 0px; background-color: rgba(171, 171, 171, 0.568627);">
+    <div id="shipvendorsection" style="height: 30px !important;">
+        <p class="edit_legend1">1) Shipper</p>
+        <div class="row">
+            <div class="form-group" style="margin-left:5px;">
+                <label class="col-md-9 control-label" for="chkodate"> O.Date </label>
+                <div class="col-md-3" style="margin-left:0; padding:0px;">
+                    <input type="checkbox" id="chkodate" onclick="$('#bankdate').prop('disabled', function (i, v) { return !v; });" />
+                </div>
+            </div>
+            <div class="form-group" style="margin-left:5px;">
+                <label class="col-md-9 control-label" for="chktype"> Bkg Type </label>
+                <div class="col-md-3" style="margin-left:0; padding:0px;">
+                    <input type="checkbox" id="chktype" onclick="$('#bookingtype').prop('disabled', function (i, v) { return !v; });" />
+                </div>
+            </div>
+            <div class="form-group" style="margin-left:5px;">
+                <label class="col-md-9 control-label" for="chkclient"> Client Id </label>
+                <div class="col-md-3" style="margin-left:0; padding:0px;">
+                    <input type="checkbox" id="chkclient" />
+                </div>
+                @*<hr style="padding: 0px; margin: 2px 0px; background-color: red; color: green">*@
+            </div>
+            <div class="form-group" style="margin-left:5px;">
+                <label class="col-md-9 control-label" for="chktype"> Shipper </label>
+                <div class="col-md-3" style="margin-left:0; padding:0px;">
+                    <input type="checkbox" id="shippername" onclick="$('#shippername').prop('disabled', function (i, v) { return !v; });" />
+                </div>
+            </div>
+            <div class="form-group" style="margin-left:5px; position:relative">
+                <label class="col-md-9 control-label" for="chktype"> Address </label>
+                <div class="col-md-3" style="margin-left:0;padding:0px;right: 162px;">
+                    <input type="checkbox" id="shipperaddresss" onclick="$('#shipperaddress').prop('disabled', function (i, v) { return !v; });" />
+                </div>
+            </div>
+            <div class="form-group" style="margin-left:5px;">
+                <label class="col-md-9 control-label" for="chktype"> Phone </label>
+                <div class="col-md-3" style="margin-left:0; padding:0px;">
+                    <input type="checkbox" id="shipperphone" onclick="$('#shipperphone').prop('disabled', function (i, v) { return !v; });" />
+                </div>
+            </div>
+            @*<div class="form-group" style="margin-left:5px;">
+                    <label class="col-md-9 control-label" for="chktype"> Origin </label>
+                    <div class="col-md-3" style="margin-left:0; padding:0px;">
+                        <input type="checkbox" id="shipperorigin" onclick="$('#shipperorigin').prop('disabled', function (i, v) { return !v; });" />
+                    </div>
+                </div>*@
+
+
+
+
+        </div>
+    </div>
+
+</div>
+
+
+<div class="col-md-1 righ_side" style="padding: 0px; margin: 0px; background-color: rgba(171, 171, 171, 0.568627); position:relative; top:0.0em;">
+
+
+    <div id="shipvendorsection" style="height: 30px !important;">
+        <p class="edit_legend1">2) Vendor</p>
+        <button class=" btn btn-success active btn-sm" id="testing">
+            <span class="checkvendor glyphicon glyphicon-remove"></span>
+        </button>
+    </div>
+    <div class="row">
+        <div class="form-group" style="margin-left:5px;">
+            <label class="col-md-9 control-label" for="chkodate">Vendor#</label>
+            <div class="col-md-3" style="margin-left:0; padding:0px;">
+                <input type="checkbox" id="chkbr" onclick="if ($('.checkvendor')) { $('#shippervno').prop('disabled', function (i, v) { return !v; }); }" />
+            </div>
+        </div>
+        <div class="form-group" style="margin-left:5px;">
+            <label class="col-md-9 control-label" for="chkbr" style="position:relative;"> S.V Name </label>
+            <div class="col-md-3" style="margin-left:0; padding:0px;">
+                <input type="checkbox" id="chkbr" onclick="if ($('.checkvendor')) { $('#shippervname').prop('disabled', function (i, v) { return !v; }); }" />
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-left:5px;">
+            <label class="col-md-9 control-label" for="chkbr" style="position:relative;">S.V Ph </label>
+
+            <div class="col-md-3" style="margin-left:0; padding:0px;">
+                <input type="checkbox" id="chkbr" onclick="if ($('.checkvendor')) { $('#shippervphone').prop('disabled', function (i, v) { return !v; }); }" />
+            </div>
+
+        </div>
+
+        <div class="form-group" style="margin-left:5px;">
+            <label class="col-md-9 control-label" for="chkbr" style="position:relative;"> S.V Address </label>
+            <div class="col-md-3" style="margin-left:0; padding:0px;">
+                <input type="checkbox" id="chkbr" onclick="if ($('.checkvendor')) { $('#shippervaddress').prop('disabled', function (i, v) { return !v; }); }" />
+            </div>
+        </div>
+
+
+    </div>
+
+</div>
+<div class="col-md-1 righ_side" style="padding: 0px; margin: 0px; background-color: rgba(171, 171, 171, 0.568627); position:relative; top:0.0em;">
+    <div id="shipvendorsection" style="height: 18px !important;">
+        <p class="edit_legend1">3) Shipment</p>
+    </div>
+    <div class="row">
+        <div class="form-group" style="margin-left:5px;">
+            <label class="col-md-9 control-label" for="chkservice"> Rider Code </label>
+            <div class="col-md-3" style="margin-left:0; padding:0px;">
+                <input type="checkbox" id="cour_code" onclick="$('#cour_code').prop('disabled', function (i, v) { return !v; });" />
+            </div>
+        </div>
+        <div class="form-group" style="margin-left:5px;">
+            <label class="col-md-9 control-label" for="chkservice"> Booking Date </label>
+            <div class="col-md-3" style="margin-left:0; padding:0px;">
+                <input type="checkbox" id="date" onclick="$('#date').prop('disabled', function (i, v) { return !v; });" />
+            </div>
+        </div>
+        <div class="form-group" style="margin-left:5px;">
+            <label class="col-md-9 control-label" for="chkservice"> Declared Value </label>
+            <div class="col-md-3" style="margin-left:0; padding:0px;">
+                <input type="checkbox" id="insurance" onclick="$('#insurance').prop('disabled', function (i, v) { return !v; });" />
+            </div>
+        </div>
+        <div class="form-group" style="margin-left:5px;">
+            <label class="col-md-9 control-label" for="chkservice"> Service </label>
+            <div class="col-md-3" style="margin-left:0; padding:0px;">
+                <input type="checkbox" id="chkservice" onclick="$('#ship_type').prop('disabled', function (i, v) { return !v; });" />
+            </div>
+        </div>
+        <div class="form-group" style="margin-left:5px;">
+            <label class="col-md-9 control-label" for="chkcost"> Cost Center </label>
+            <div class="col-md-3" style="margin-left:0; padding:0px;">
+                <input type="checkbox" id="chkcost" onclick="$('#costcenter').prop('disabled', function (i, v) { return !v; });" />
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-left:5px;">
+            <label class="col-md-9 control-label" for="chkbag"> Bag# </label>
+            <div class="col-md-3" style="margin-left:0; padding:0px;">
+                <input type="checkbox" id="chkbag" onclick="$('#menifest_no').prop('disabled', function (i, v) { return !v; });" />
+            </div>
+        </div>
+        <div class="form-group" style="margin-left:5px;">
+            <label class="col-md-9 control-label" for="chkpcs"> Pcs </label>
+            <div class="col-md-3" style="margin-left:0; padding:0px;">
+                <input type="checkbox" id="chkpcs" />
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<div class="col-md-1 righ_side" style="padding: 0px; margin: 0px; background-color: rgba(171, 171, 171, 0.568627); position:relative; top:0.0em !important;">
+
+
+    <div id="shipvendorsection" style="height: 40px !important;">
+        <p class="edit_legend1"> 4) Consignee Additional</p>
+        <button class=" btn btn-success active btn-sm" id="Conignetesting">
+            <span class="checkinfo glyphicon glyphicon-remove"></span>
+        </button>
+    </div>
+
+
+    <div class="row">
+        <div class="form-group" style="margin-left:5px;">
+            <label class="col-md-9 control-label" for="chkodate"> Br Code </label>
+            <div class="col-md-3" style="margin-left:0; padding:0px;">
+                <input type="checkbox" id="chkbr" onclick="if ($('.checkinfo')) { $('#brcode').prop('disabled', function (i, v) { return !v; }); }" />
+            </div>
+        </div>
+        <div class="form-group" style="margin-left:5px;">
+            <label class="col-md-9 control-label" for="chkbr" style="position:relative;"> Br Name </label>
+            <div class="col-md-3" style="margin-left:0; padding:0px;">
+                <input type="checkbox" id="chkbr" onclick="if ($('.checkinfo')) { $('#brname').prop('disabled', function (i, v) { return !v; }); }" />
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-left:5px;">
+            <label class="col-md-9 control-label" for="chkbr" style="position:relative;">Br Contact </label>
+
+            <div class="col-md-3" style="margin-left:0; padding:0px;">
+                <input type="checkbox" id="chkbr" onclick="if ($('.checkinfo')) { $('#brcontact').prop('disabled', function (i, v) { return !v; }); }" />
+            </div>
+
+        </div>
+
+        <div class="form-group" style="margin-left:5px;">
+            <label class="col-md-9 control-label" for="chkbr" style="position:relative;"> Br Address </label>
+            <div class="col-md-3" style="margin-left:0; padding:0px;">
+                <input type="checkbox" id="chkbr" onclick="if ($('.checkinfo')) { $('#bradd').prop('disabled', function (i, v) { return !v; }); }" />
+            </div>
+        </div>
+
+
+    </div>
+</div>
+<div class="col-md-1 righ_side" style="padding: 0px; margin: 0px; background-color: rgba(171, 171, 171, 0.568627); position:relative; top:0.0em !important;">
+
+
+    <div id="shipvendorsection" style="height: 20px !important;">
+        <p class="edit_legend1">5) Consignee</p>
+
+    </div>
+    <div class="row">
+        <div class="form-group" style="margin-left:5px;">
+            <label class="col-md-9 control-label" for="chkref"> Ref# </label>
+            <div class="col-md-3" style="margin-left:0; padding:0px;">
+                <input type="checkbox" id="chkref" onclick="$('#ref_no').prop('disabled', function (i, v) { return !v; });" />
+            </div>
+        </div>
+        <div class="form-group" style="margin-left:5px;">
+            <label class="col-md-9 control-label" for="chkname"> Consignee </label>
+            <div class="col-md-3" style="margin-left:0; padding:0px;">
+                <input type="checkbox" id="chkname" onclick="$('#consignee').prop('disabled', function (i, v) { return !v; });" />
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-left:5px;">
+            <label class="col-md-9 control-label" for="chkbr" style="position:relative;"> Contact </label>
+
+            <div class="col-md-3" style="margin-left:0; padding:0px;">
+                <input type="checkbox" id="contact" onclick="if ($('#contact')) { $('#contact').prop('disabled', function (i, v) { return !v; }); }" />
+            </div>
+
+        </div>
+
+        <div class="form-group" style="margin-left:5px;">
+            <label class="col-md-9 control-label" for="chkaddress"> Address </label>
+            <div class="col-md-3" style="margin-left:0; padding:0px;">
+                <input type="checkbox" id="chkaddress" onclick="$('#addrs').prop('disabled', function (i, v) { return !v; });" />
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-left:5px;">
+            <label class="col-md-9 control-label" for="chkdest"> Destination </label>
+            <div class="col-md-3" style="margin-left:0; padding:0px;">
+                <input type="checkbox" id="chkdest" onclick="$('#dest').prop('disabled', function (i, v) { return !v; });" />
+            </div>
+        </div>
+        <div class="form-group" style="margin-left:5px;">
+            <label class="col-md-9 control-label" for="chkweight"> Weight </label>
+            <div class="col-md-3" style="margin-left:0; padding:0px;">
+                <input type="checkbox" id="chkweight" />
+            </div>
+        </div>
+    </div>
+
+    @*<legend class="edit_legend">Vendor</legend>
+        <div class="col-sm-6 col-md-2" style="margin-left:0; padding:0px;">
+            <button class=" btn btn-success active btn-sm" id="testing">
+                <span class="checkinfo glyphicon glyphicon-remove"></span>
+            </button>
+
+        </div>
+        <div class="row">
+
+            <div class="form-group" style="margin-left:5px;">
+                <label for="chkbr" style="position:relative; right:12px;"> Br Code </label>
+                <input type="checkbox" id="chkbr" onclick="if ($('.checkinfo').hasClass('glyphicon-ok')) { $('#brcode').prop('disabled', function (i, v) { return !v; }); }" />
+            </div>
+            <div class="form-group" style="margin-left:5px;">
+                <label for="chkbr" style="position:relative; right:-16px;"> Br Name </label>
+                <input type="checkbox" id="chkbr" style="position:relative;left:28px" onclick="if ($('.checkinfo').hasClass('glyphicon-ok')) { $('#brname').prop('disabled', function (i, v) { return !v; }); }" />
+            </div>
+            <div class="form-group" style="margin-left:5px;">
+                <label for="chkbr" style="position:relative; right:-16px;"> Br Contact </label>
+                <input type="checkbox" id="chkbr" style="position:relative;left:28px" onclick="if ($('.checkinfo').hasClass('glyphicon-ok')) { $('#brcontact').prop('disabled', function (i, v) { return !v; }); }" />
+            </div>
+            <div class="form-group" style="margin-left:5px;">
+                <label for="chkbr" style="position:relative; right:-16px;"> Br Address </label>
+                <input type="checkbox" id="chkbr" style="position:relative;left:28px" onclick="if ($('.checkinfo').hasClass('glyphicon-ok')) { $('#bradd').prop('disabled', function (i, v) { return !v; }); }" />
+            </div>
+        </div>*@
+
+</div>
+<div class="modal fade" id="dataexportModal">
+    <div class="modal-dialog" style="width:400px">
+        <div class="modal-content" style="border-radius:0px">
+            <div class="modal-header" style="background-color: #F5BC4A; padding: 6px; ">
+                <button type="button" style="margin:4px" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                <h4 class="modal-title" style="text-align: center; font-size: x-large; color: #636262">Export to Excel</h4>
+            </div>
+            <div class="modal-body" style="padding:10px 17px">
+                <p style="color: #ff757a; font-size: 14px; font-weight: 600; ">Please select columns to export data.</p>
+                <select class="form-control" id="cmbColumn" style="font-size: medium; text-transform: uppercase" multiple></select>
+            </div>
+
+            <div class="modal-footer" style="padding:11px 17px">
+                <button id="okexport_btn" type="button" class="btn" style="color: #636262; background-color: #F5BC4A; border: 1px solid #5b5743; width: 100px; ">View Report</button>
+                <button type="button" class="btn" data-dismiss="modal" style="width:65px; color:#242323">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@*pouch modal*@
+<div class="modal fade" id="modalpouchform" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content" style="background-color: lightgray; ">
+            <div class="modal-header text-center" style="background-color: #F5BC4A">
+                <h4 class=" modal-title w-100 font-weight-bold">Pouch Details</h4>
+                @*<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>*@
+            </div>
+
+
+            <fieldset style="padding: 10px; margin:10px;">
+                <legend class="edit_legend"> Pouch Info</legend>
+                <div class="edt_form">
+
+                    <div class="row">
+                        <div class="col-sm-12 col-md-4" style="margin-bottom:10px;">
+                            <div class="form-group">
+                                <label class="col-sm-4 col-md-4 control-label" for="cn_number" style="padding-left: 0px; margin-top: 5px; text-align: right">CN Number</label>
+                                <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                                    <input id="cn_number" name="cn_number" type="text" maxlength="12" class="form-control input-sm" style="text-transform: uppercase;" disabled />
+                                </div>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row" style="text-align:center">
+
+                        <div class="col-sm-12 col-md-4" style="margin-bottom:10px;">
+                            <div class="form-group">
+                                <label class="col-sm-4 col-md-4 control-label" for="consigneename" style="padding-left: 0px; margin-top: 5px; text-align: right">Consignee</label>
+                                <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                                    <input id="consigneename" name="consigneename" type="text" maxlength="50" class="form-control input-sm" style="text-transform: uppercase;" />
+                                </div>
+                                <span></span>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-4" style="margin-bottom:10px;">
+                            <div class="form-group">
+                                <label class="col-sm-4 col-md-3 control-label" for="depart" style="padding-left: 0px; margin-top: 5px; text-align: right">Sender</label>
+                                <div class="col-sm-8 col-md-9" style="margin-left:0; padding:0px;">
+                                    <input id="depart" name="depart" type="text" maxlength="100" class="form-control input-sm" style="text-transform: uppercase;" />
+                                </div>
+                                <span></span>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-4" style="margin-bottom:10px;">
+
+                            <div class="form-group">
+                                <label class="col-sm-4 col-md-2 control-label" for="ref" style="padding-left: 0px; margin-top: 5px; text-align: right">Ref#</label>
+                                <div class="col-sm-6 col-md-8" style="margin-left:0; padding:0px;">
+                                    <input id="ref" name="ref" type="text" maxlength="25" class="form-control input-sm " style="text-transform: uppercase;" />
+
+                                </div>
+                                <input id="pouchsr" name="pouchsr" type="text" maxlength="25" hidden="hidden" />
+
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </fieldset>
+
+            <div id="pouchdiv" style="margin:10px;">
+
+
+                <div class="table-responsive">
+
+
+                    <table id="pouch_tbl" style="color:black; text-align:center" class="table tblStatusfull table-hover table-striped">
+                        <thead>
+                            <tr id="tr_label">
+                                @*<th style="text-align: center; min-width:80px">Ser No.</th>*@
+                                <th style="text-align: left; min-width: 250px; width: 250px; ">Consignee</th>
+                                <th style="text-align: left; min-width: 250px; width: 250px; ">Sender</th>
+                                <th style="text-align: left; min-width: 250px; width: 250px; ">Reference #</th>
+                                <th style="text-align: center;min-width:120px">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer d-flex justify-content-center">
+                @*<button class="btn btn-default" id="close_btn">Closed</button>*@
+                @*<button type="button" data-toggle="modal" data-target="#modalpouchform">Launch modal</button>*@
+
+
+                <button type="button" class="btn btn-primary" style="width: 75px; height: 30px; padding-top: 5px;" data-dismiss="modal" id="close_btn">Close</button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="col-xs-12">
+    <div class="modal fade-scale" id="processing" data-keyboard="false" data-backdrop="static">
+        <div style="width:125px" class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <p class="text-warning" style="text-align:center">
+                        @*<img src="~/Content/Images/lcs3.gif" width="45" height="45"  />*@
+                        <img src="~/Content/Images/navigator_50.gif" width="45" height="45" />
+                    </p>
+                    <p class="load_msg" style="color: #222121; font-size: small; font-weight: bold; text-align: center;">Please Wait...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    var citybyexcel = "";
+    $(document).ready(function () {
+
+        $("#processing").modal();
+
+        $(document).on('keypress', 'input,select', function (e) {
+            if (e.which == 13) {
+                e.preventDefault();
+                // Get all focusable elements on the page
+                var $canfocus = $(':focusable');
+                var index = $canfocus.index(this) + 1;
+                if (index >= $canfocus.length) index = 0;
+                $canfocus.eq(index).focus();
+            }
+        });
+
+        $('#acnt_no').focus();
+        $('#iscosignee').focus();
+
+
+        $('#wght').keypress(function (e) {
+
+            if (e.which == 13) {
+                e.preventDefault();
+
+                if ($('#bookingtype option:selected').val() == 'POUCH') {
+
+                    if ($("#pouch_tbl tbody tr").length <= 0) {
+
+                        alert("Please enter pouch records before saving data.");
+
+                        $('#pouch_btn').focus();
+
+                        return;
+
+                    }
+                }
+
+                save();
+                return false;
+            }
+        })
+
+        $('#menifest_no').keypress(function (e) {
+            if (e.which == 13) {
+                e.preventDefault();
+                if (!validatebag()) {
+                    alert('Please enter valid bag');
+                    $('#menifest_no');
+                    return false;
+                }
+
+            }
+        });
+
+
+
+
+        $('#chkclient').click(function (e) {
+            var id = $('#acnt_no').val();
+            if (id != '') {
+                $('#acnt_no').prop('readonly', function (i, v) { return !v; });
+            }
+            else {
+                alert('Please enter client');
+                $('#acnt_no').focus();
+            }
+        });
+
+        $('#chkpcs').click(function (e) {
+            var id = $('#pcs').val();
+            if (id != '') {
+                $('#pcs').prop('readonly', function (i, v) { return !v; });
+            }
+            else {
+                alert('Please enter pcs');
+                $('#pcs').focus();
+            }
+        });
+        $('#chkweight').click(function (e) {
+            var id = $('#wght').val();
+            if (id != '') {
+                $('#wght').prop('readonly', function (i, v) { return !v; });
+            }
+            else {
+                alert('Please enter weight');
+                $('#wght').focus();
+            }
+        });
+
+
+        $('#pouch_btn').click(function (e) {
+            if ($('#cn').val() != '') {
+                //pouchcounter = 1;
+                //pouchrowid = 0;
+                spedit = false;
+                $('#cn_number').val($('#cn').val().toUpperCase());
+                $('#modalpouchform').modal().show();
+            }
+            else {
+                alert("Please enter CN number.");
+                $('#cn_number').focus();
+                return;
+            }
+        })
+
+        $('#close_btn').click(function (e) {
+            $('#ref_no').focus();
+        });
+
+
+        $("#msgModal").on('show.bs.modal', function (event) {
+            $(this).find('[autofocus]').focus();
+        });
+
+
+
+
+        $('#cmbColumn').multiselect({
+            selectAllValue: 'multiselect-all',
+            enableFiltering: true,
+            includeSelectAllOption: true,
+            enableCollapsibleOptGroups: true,
+            collapseOptGroupsByDefault: true,
+            maxHeight: 300,
+            buttonWidth: '100%',
+            enableCaseInsensitiveFiltering: true,
+
+        });
+
+
+        getCities();
+        var counter = 1;
+        var rowid = 0;
+        var isedit = false;
+
+
+        $('#bookingtype').change(function (e) {
+            if ($('#bookingtype').val() != 'GENERAL') {
+                $('#pouch_btn').prop("disabled", false);
+            }
+            else {
+                $('#pouch_btn').prop("disabled", true);
+            }
+        });
+
+        $("#search").keypress(function (e) {
+            if (e.which == 13) {
+                debugger;
+                // searchTableByCn();
+                edit($("#search").val().trim());
+                return false;
+            }
+        });
+
+
+        $("#acnt_no").keypress(function (e) {
+            if (e.which == 13) {
+
+                if ($('#acnt_no').val() == '') {
+                    // alert('Please enter valid Client Id');
+                    return false;
+                }
+                getByClientId();
+                debugger
+                if ($('#cn').val().trim() == '') {
+                    LoadDataByDate();
+                }
+                else {
+                    $("#processing").modal("hide");
+                }
+                // $("#cour_code").focus();
+            }
+        });
+
+        $("#consignee").keypress(function (e) {
+            if (e.which == 13) {
+                if ($("#consignee").val().trim() == '') {
+                    alert('Please enter Consignee Name');
+                    $("#consignee").focus();
+                    return false;
+                }
+
+                $("#addrs").focus();
+            }
+        });
+
+
+        $("#brcode").keypress(function (e) {
+            if (e.which == 13) {
+                getByBranchCode();
+            }
+        });
+
+        $('#cn').keyup(function () {
+            var empty = false;
+            if ($(this).val().length == 0) {
+                empty = true;
+            }
+            if (empty) {
+                $('#track1_btn').prop('disabled', empty);
+            }
+        });
+
+        //$("#cn").focusout(function (e) {
+
+        //    debugger;
+            
+        //        e.preventDefault();
+        //        var cn = $(this).val();
+        //        if (cn != "" && cn.length == 11) {
+        //            if (getByCn(isedit) != true) {
+        //                $("#cn").focus();
+        //            }
+        //            else {
+        //                debugger
+
+        //                if ($("#cour_code").val() == "") {//if rider code is empty
+        //                    $("#cour_code").focus();
+        //                }
+        //                else {
+        //                    if ($('#ref_no').attr('disabled')) {
+        //                        $("#consignee").focus();
+        //                    }
+        //                    else {
+        //                        $("#ref_no").focus();
+        //                    }
+
+        //                }
+        //            }
+        //        }
+        //        else {
+        //            alert('Please enter 11 digit Cn number!');
+        //            $("#cn").focus();
+        //            return false;
+        //        }
+                
+
+        //});
+
+        $("#cn").keydown(function (e) {
+
+            debugger;
+
+            if (e.which == 9 || e.which == 13) {
+                e.preventDefault();
+                var cn = $(this).val();
+                if (cn != "" && cn.length == 11) {
+                    if (getByCn(isedit) != true) {
+                        $("#cn").focus();
+                    }
+                    else {
+                        debugger
+
+                        if ($("#cour_code").val() == "") {//if rider code is empty
+                            $("#cour_code").focus();
+                        }
+                        else {
+                            if ($('#ref_no').attr('disabled')) {
+                                $("#consignee").focus();
+                            }
+                            else {
+                                $("#ref_no").focus();
+                            }
+
+                        }
+                    }
+                }
+                else {
+                    alert('Please enter 11 digit Cn number!');
+                    $("#cn").focus();
+                }
+                return false;
+            }
+
+        });
+
+
+        $('#ref_no').on('focus click', function (e) {
+            $("#ref_no").select();
+        });
+
+
+        $('#date').datepicker({
+            format: "yyyy-mm-dd",
+            autoclose: true,
+            todayHighlight: true,
+        });
+
+        $('#bankdate').datepicker({
+            format: "yyyy-mm-dd",
+            autoclose: true,
+            todayHighlight: true,
+        });
+
+
+
+        $('#print_btn').click(function () {
+
+            var BDate = $('#date').val();
+            var ClientId = ('000000' + $('#acnt_no').val()).slice(-6);
+            var Pbag = $('#menifest_no').val();
+
+
+            //var url = "/topay/BankBookingWithout/PrintReport?BookingDate=" + BDate + "&ClientId=" + ClientId + "&Pbag=" + Pbag;
+            var url = "/BankBookingWithout/PrintBookingSlips?Client_Id=" + ClientId + "&CNs=" + Pbag;
+
+            var win = window.open("", "_blank")
+            win.location = url;
+
+
+        });
+
+
+        $('.checkinfo').click(function () {
+            debugger;
+            $(this).toggleClass('glyphicon-remove').toggleClass('glyphicon-ok');
+            $('#brcode').prop('disabled', function (i, r) {
+                return !r;
+            });
+            $('#brname').prop('disabled', function (i, r) {
+                return !r;
+            });
+            $('#bradd').prop('disabled', function (i, r) {
+                return !r;
+            });
+            $('#brcontact').prop('disabled', function (i, r) {
+                return !r;
+            });
+
+            $('#testing').blur();
+            if ($(this).hasClass('glyphicon-remove')) {
+
+                $('#cn').focus();
+
+            }
+            else {
+
+                $('#brcode').focus();
+            }
+            $('#Conignetesting').blur();
+            if ($(this).hasClass('glyphicon-remove')) {
+
+                $('#cn').focus();
+
+            }
+            else {
+
+                $('#brcode').focus();
+            }
+
+        });
+
+        $('.checkvendor').click(function () {
+            debugger;
+            $(this).toggleClass('glyphicon-remove').toggleClass('glyphicon-ok');
+            $('#shippervno').prop('disabled', function (i, r) {
+                return !r;
+            });
+            $('#shippervname').prop('disabled', function (i, r) {
+                return !r;
+            });
+            $('#shippervphone').prop('disabled', function (i, r) {
+                return !r;
+            });
+            $('#shippervaddress').prop('disabled', function (i, r) {
+                return !r;
+            });
+
+            $('#shippervendor').blur();
+            if ($(this).hasClass('glyphicon-remove')) {
+
+                $('#cn').focus();
+
+            }
+            else {
+
+                $('#shippervno').focus();
+            }
+
+        });
+
+
+        function validatebag() {
+
+            var validbag = false;
+            var bag = $('#menifest_no').val().trim();
+
+            if (bag != '') {
+                if (bag.length < 11) {
+                    validbag = false;
+                    return validbag;
+                }
+                if ((bag.substr(2, 1).toUpperCase() == 'P' || bag.substr(2, 1).toUpperCase() == 'M') && bag.substr(0, 2).toUpperCase() == $('#s_barcode').val().toUpperCase()) {
+
+                    validbag = true;
+                }
+                else {
+                    validbag = false;
+                }
+            }
+            else {
+                validbag = true;
+            }
+
+            return validbag;
+        }
+
+
+
+        $('#clear_btn').click(function () {
+            clearControls();
+
+            //if (!$('#chkclient').prop('checked')) {
+            $('#acnt_no').val('');
+            $('#acnt_name').val('');
+            $('#cn').val('');
+
+            //$('#ref_no').val('');
+            //}
+
+            $('#cour_code').val('');
+            $('#brcontact').val('');
+            $('#contact').val('');
+            $('#dest').val('');
+            $('#cn').prop('disabled', false);
+            $("#bank_tbl > tbody:last").children().remove();
+            if (!$('#brcode').prop('disabled')) {
+                //$('#brcode').focus();
+                $('#acnt_no').focus();
+            }
+            else {
+                $('#acnt_no').focus();
+                // $('#cn').focus();
+                // $('#consignee').focus();
+            }
+
+            counter = 1;
+            $('#counter').text('Counter : 0');
+
+            //clear pouch
+            $("#pouch_tbl tr:not(:first)").remove();
+            pouchcounter = 0;
+            ClearAllPouch();
+
+        });
+
+        $('#excelFile').change(function () {
+            if ($(this).val()) {
+                $('#upload_btn').attr('disabled', false);
+                // or, as has been pointed out elsewhere:
+                // $('input:submit').removeAttr('disabled');
+            }
+            else {
+                $('#upload_btn').attr('disabled', true);
+            }
+        });
+
+
+
+        $("#upload_btn").click(function () {
+            debugger;
+            $("#processing").modal();
+            var fileData = new FormData();
+            var fileUpload = $("#excelFile").get(0).files;
+            for (var i = 0; i < fileUpload.length; i++) {
+                fileData.append(fileUpload[i].name, fileUpload[i]);
+            }
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("BranchesUpload", "BankBookingWithout")',
+                data: fileData,
+                datatype: 'JSON',
+                contentType: false,
+                processData: false,
+                success: function (result) {
+                    $("#processing").modal("hide");
+
+                    debugger;
+                    if (result == "File Uploaded") {
+
+                        success_modal("Successfully added");
+
+                    }
+                    else {
+                        $("#processing").modal("hide");
+                        error_modal("An error occured..! \n" + result);
+                    }
+
+                },
+                error: function (objerr) {
+                    $("#processing").modal("hide");
+                    var err = objerr.responseText;
+                    error_modal(err + "..!");
+                }
+            });
+        });
+
+
+        $('#okexport_btn').click(function () {
+            debugger;
+            var bdate = $('#bankdate').val();
+            //  var columns = $('#cmbColumn option:selected').val();
+            var columns = $('#cmbColumn').val();
+
+            $("#processing").modal();
+
+            debugger;
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("ExportToExcel", "BankBookingWithout")' + "?BookingDate=" + bdate + "&UserId=" + $("#s_userid").val() + "&Columnlist=" + columns,
+                success: function (data) {
+                    debugger;
+                    if (data != "NoRecord") {
+                        window.location.href = '@Url.Action("ExportToExcel", "BankBookingWithout")' + "?BookingDate=" + bdate + "&UserId=" + $("#s_userid").val() + "&Columnlist=" + columns;
+                        $('#processing').modal("hide");
+                    }
+                    else {
+                        $('#processing').modal("hide");
+                        // info_modal("No data found..!");
+                        alert('No data found..!');
+                    }
+                },
+                error: function () {
+                    debugger
+                    $(".dropdown_loader").hide();
+                    $("#processing").modal("hide");
+                    // info_modal("No data found..!");
+                    alert('No data found..!');
+                }
+            });
+        });
+
+
+        function searchTableByCn() {
+            debugger;
+
+            $('#bank_tbl tbody>tr').show();
+            if ($("#search").val().trim() == '') {
+                return false;
+            }
+            debugger;
+            //var value = $("#search").val().toUpperCase();
+            //$("#bank_tbl tr").filter(function() {
+            //    $(this).toggle($(this).text().toUpperCase().indexOf(value) > -1)
+            //});
+
+            edit($("#search").val().trim());
+
+            //$('#bank_tbl tbody>tr').each(function () {
+
+
+            //    debugger;
+
+            //    if ($(this).find('td').eq(0).text().search(new RegExp($("#search").val().toUpperCase(), "i")) > -1 || $(this).find('td').eq(1).text().search(new RegExp($("#search").val().toUpperCase(), "i")) > -1) {
+
+            //        debugger;
+
+            //    }
+            //    else {
+            //        debugger;
+            //        ($(this)).hide();
+            //    }
+
+            //});
+
+
+            return false;
+        }
+
+
+
+        function save() {
+
+            $("#processing").modal();
+            debugger
+            var cn = $("#cn").val();
+            if (cn != "" && cn.length == 11) {
+                if (getByCn(isedit) != true) {
+
+                    $("#processing").modal("hide");
+                    $("#cn").focus();
+                    return false;
+                }
+                else {
+                    $("#cour_code").focus();
+                }
+            }
+            else {
+                alert('Please enter 11 digit Cn number!');
+                $("#processing").modal("hide");
+                $("#cn").focus();
+                return false;
+            }
+
+
+            if (validate() == false) {
+                alert('Please check mandatory fileds');
+                $("#processing").modal("hide");
+                $('#wght').focus();
+                return false;
+            }
+
+            if (!validatebag()) {
+                alert('Please enter valid bag');
+                $("#processing").modal("hide");
+                $('#menifest_no');
+                return false;
+            }
+
+
+            if ($("#with_data_from").valid()) {
+                debugger;
+                $("#processing").modal();
+
+                var obj = {
+                    Destination_Id: $('#dest option:selected').val(),
+                    Destination: $('#dest option:selected').text().toUpperCase(),
+                    Shipment_Type_Id: $('#ship_type option:selected').val(),
+                    Shipment: $('#ship_type option:selected').text().toUpperCase(),
+                    BookingType: $('#bookingtype option:selected').val().toUpperCase(),
+                    Booking_Date: $('#date').val(),
+                    Client_Id: ('000000' + $('#acnt_no').val()).slice(-6),
+                    Cour_Id: ('00000' + $('#cour_code').val()).slice(-5),
+                    Weight: $('#wght').val(),
+                    Pbag: $('#menifest_no').val().toUpperCase(),
+                    Cn_Number: $('#cn').val().toUpperCase(),
+                    Ref_No: $('#ref_no').val().toUpperCase(),
+                    Customer_Name: $('#consignee').val().toUpperCase(),
+                    Address: $("#addrs").val().toUpperCase(),
+                    Br_Code: $("#brcode").val().toUpperCase(),
+                    Br_Name: $("#brname").val().toUpperCase(),
+                    Br_Address: $("#bradd").val().toUpperCase(),
+                    User_Id: $("#s_userid").val(),
+                    Bank_Date: $('#bankdate').val(),
+                    ODate: $('#bankdate').val(),
+                    UserName: $("#s_username").val().toUpperCase(),
+                    Insurance: $("#insurance").val(),
+                    CostCenter: $("#costcenter").val().toUpperCase(),
+                    Pcs: $("#pcs").val(),
+                    Shipper_Vendor_Id: $("#shippervno").val().toUpperCase(),
+                    Shipper_Vendor_Name: $("#shippervname").val().toUpperCase(),
+                    Shipper_Vendor_Address: $("#shippervaddress").val().toUpperCase(),
+                    Shipper_Vendor_Phone: $("#shippervphone").val().toUpperCase(),
+                    Shipper_Name: $("#shippername").val().toUpperCase(),
+                    Shipper_Address: $("#shipperaddress").val().toUpperCase(),
+                    Shipper_Phone: $("#shipperphone").val(),
+                    //Shipper_Origin: $("#shipperorigin").val().toUpperCase(),
+                    Shipper_Cell1: $("#shippercell1").val(),
+                    Shipper_Cell2: $("#shippercell2").val(),
+                    Shipper_Email: $("#shipperemail").val(),
+                    Remarks: $("#remarks").val(),
+                    Station_Id: $("#s_cityid").val(),
+                    Contact_No: $("#contact").val()
+                }
+
+                $.ajax({
+                    type: 'POST',
+                    contentType: 'application/json; charset=utf-8',
+                    url: '@Url.Action("SaveBankData", "BankBookingWithout")',
+                    data: JSON.stringify(obj),
+                    success: function (data) {
+                        debugger;
+
+                        if (data == true) {
+                            if (isedit) {
+                                $("#bank_tbl tbody>tr:eq(" + rowid + ")").remove();
+                                counter = counter - 1;
+                            }
+
+                            var cnno = $('#cn').val().toString();
+                            filltable(obj);
+                            clearControls();
+
+                            $('#cn').prop('disabled', false);
+
+                            debugger
+                            var check = $('#chkauto').prop('checked');
+
+                            if (isedit == false && check == true) {
+
+                                var bar = cnno.substr(0, 2);
+                                var next_cn = parseInt(cnno.substr(2, 11)) + 1;
+
+                                //Pad Left cn number
+                                var str = "" + next_cn
+                                var pad = "000000000"
+                                var new_next_cn = pad.substring(0, pad.length - str.length) + str
+
+
+                                $('#cn').val(bar + new_next_cn);
+                            }
+
+
+                            //success_modal("Successfully added");
+                            $("#processing").modal("hide");
+
+                            if ($('#brcode').prop('disabled')) {
+                                if (isedit) {
+
+                                    //$('#cour_code').val('');
+                                    $('#acnt_no').val('');
+                                    $('#acnt_name').val('');
+                                    //$('#ref_no').val('');
+                                    var ctid = $("#s_cityid").val();
+                                    $('#dest option').filter(function () {
+                                        return ($(this).val() == ctid);
+                                    }).prop('selected', true);
+                                    alert('Update Successfully!');
+                                    $('#ref_no').select();
+                                    $('#ref_no').focus();
+                                }
+                                else {
+                                    //$('#consignee').focus();
+                                    $('#ref_no').focus();
+                                }
+                            }
+                            else {
+                                $('#brcode').focus();
+                            }
+
+                            $("#processing").modal("hide");
+                            isedit = false;
+
+                        }
+                        else {
+                            $("#processing").modal("hide");
+                            error_modal("An error occured..! \n" + data);
+                        }
+
+                    },
+                    error: function (objerr) {
+                        $("#processing").modal("hide");
+                        var err = objerr.responseText;
+                        error_modal(err + "..!");
+                    }
+                });
+            }
+
+
+        }
+
+
+        $("#export_btn").click(function () {
+
+            getColumns();
+            $("#dataexportModal").modal();
+
+
+
+        });
+
+
+        $("#update_btn").click(function () {
+            if (validate() == false) {
+                return false;
+            }
+
+
+            if ($("#with_data_from").valid()) {
+                debugger;
+                $("#processing").modal();
+
+
+
+                var obj = {
+                    Destination_Id: $('#dest option:selected').val(),
+                    Destination: $('#dest option:selected').text(),
+                    Shipment_Type_Id: $('#ship_type option:selected').val(),
+                    Shipment: $('#ship_type option:selected').text(),
+                    BookingType: $('#bookingtype option:selected').val().toUpperCase(),
+                    Booking_Date: $('#date').val(),
+                    Client_Id: ('000000' + $('#acnt_no').val()).slice(-6),
+                    Cour_Id: ('00000' + $('#cour_code').val()).slice(-5),
+                    Weight: $('#wght').val(),
+                    Pbag: $('#menifest_no').val().toUpperCase(),
+                    Cn_Number: $('#cn').val().toUpperCase(),
+                    Ref_No: $('#ref_no').val().toUpperCase(),
+                    Customer_Name: $('#consignee').val(),
+                    Address: $("#addrs").val().toUpperCase(),
+                    User_Id: $("#s_userid").val(),
+                    UserName: $("#s_username").val().toUpperCase(),
+                    Insurance: $("#insurance").val(),
+                    CostCenter: $("#costcenter").val().toUpperCase(),
+                    Pcs: $("#pcs").val(),
+                    Shipper_Vendor_Id: $("#shippervno").val().toUpperCase(),
+                    Shipper_Vendor_Name: $("#shippervname").val().toUpperCase(),
+                    Shipper_Vendor_Address: $("#shippervaddress").val().toUpperCase(),
+                    Shipper_Vendor_Phone: $("#shippervphone").val().toUpperCase(),
+                    Shipper_Name: $("#shippername").val().toUpperCase(),
+                    Shipper_Address: $("#shipperaddress").val().toUpperCase(),
+                    Shipper_Phone: $("#shipperphone").val().toUpperCase(),
+                    //Shipper_Origin: $("#shipperorigin").val().toUpperCase(),
+                    Shipper_Cell1: $("#shippercell1").val(),
+                    Shipper_Cell2: $("#shippercell2").val(),
+                    Shipper_Email: $("#shipperemail").val(),
+                    Remarks: $("#remarks").val()
+                }
+
+                $.ajax({
+                    type: 'POST',
+                    contentType: 'application/json; charset=utf-8',
+                    url: '@Url.Action("SaveBankData", "BankBookingWithout")',
+                    data: JSON.stringify(obj),
+                    success: function (data) {
+                        debugger;
+                        $("#processing").modal("hide");
+                        if (data == true) {
+
+                            filltable(obj);
+                            clearControls();
+                            //$('#save_btn').show();
+                            $('#update_btn').hide();
+
+                            //success_modal("Successfully added");
+                            $('#ref_no').focus();
+
+                        }
+                        else {
+                            $("#processing").modal("hide");
+                            error_modal("An error occured..! \n" + data);
+                        }
+
+                    },
+                    error: function (objerr) {
+                        $("#processing").modal("hide");
+                        var err = objerr.responseText;
+                        error_modal(err + "..!");
+                    }
+                });
+            }
+
+        });
+
+        function filltable(value) {
+            var tbl_data = $('#bank_tbl');
+
+            var tr = $("<tr rid=" + counter + "; style='font-size:smaller'></tr>");
+            $("#counter").text('Counter : ' + counter);
+            tr.append($("<td  style  ='text-align:left;min-width: 120px; width: 120px;'><a id='edit_tp' style='cursor:pointer;' data-toggle='tooltip' data-placement='top' title='Edit' eid='" + value.Cn_Number + "'>" + value.Cn_Number + "<a/></td><td style  ='text-align:left; min-width: 180px; width: 180px'>" + value.Ref_No + "</td>" +
+                      "<td  style='text-align:left; min-width: 70px; width: 70px;'>" + value.Client_Id + "</td><td style='text-align:left; min-width: 100px; width: 100px;'>" + value.UserName + "</td>" +
+                      "<td style='text-align:left; min-width: 100px; width: 100px;'>" + value.Booking_Date + "</td><td style='text-align:left;min-width: 100px; width: 100px;'>" + value.Destination + "</td>" +
+                      "<td style='text-align:left;min-width:230px;width:230px;'>" + value.Customer_Name + "</td>" +
+                      "<td style='display:none'>" + value.Destination_Id + "</td><td style='display:none'>" + value.Shipment_Type_Id + "</td><td style='display:none'>" + value.Address + "</td><td style='display:none'>" + value.Cour_Id + "</td>" +
+                      "<td style='display:none'>" + value.Pbag + "</td><td style='display:none'>" + value.Br_Code + "</td><td style='display:none'>" + value.Br_Name + "</td><td style='display:none'>" + value.Br_Address + "</td><td style='display:none'>" + value.BookingType + "</td><td style='display:none'>" + value.Pcs + "</td>" +
+                      "<td style='display:none'>" + value.Shipper_Vendor_Id + "</td><td style='display:none'>" + value.Shipper_Vendor_Name + "</td><td style='display:none'>" + value.Shipper_Vendor_Address + "</td><td style='display:none'>" + value.Shipper_Vendor_Phone + "</td><td style='display:none'>" + value.Shipper_Name + "</td><td style='display:none'>" + value.Shipper_Address + "</td>" +
+                      "<td style='display:none'>" + value.Shipper_Phone + "</td><td style='display:none'>" + value.Shipper_Origin));
+            tbl_data.prepend(tr);
+            counter++;
+
+
+            if (counter <= 7) {
+                $('#bank_tbl').removeClass("tblStatus");
+                $('#bank_tbl').addClass("tblStatusfull");
+            }
+            else {
+                $('#bank_tbl').removeClass("tblStatusfull");
+                $('#bank_tbl').addClass("tblStatus");
+            }
+
+        }
+
+
+
+        //for City
+        function getCities() {
+            var ctid = $("#s_cityid").val();
+            $("#processing").modal();
+
+            debugger;
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("getCities", "BankBookingWithout")",
+                dataType: 'json',
+                success: function (data) {
+                    debugger;
+
+                    $('.dest').empty();
+                    var Destination = $('.dest');
+
+                    Destination.append($("<option  style='padding: 5px 10px'>")
+                        .attr("value", "")
+                       .text("- Select -"));
+
+                    $.each(data, function (i, value) {
+                        Destination.append($("<option  style='padding: 5px 10px'>")
+                                      .attr("value", value.CityId)
+                                      .text(value.City_Name));
+                    });
+                    debugger
+                    $('.dest').val(ctid);
+                    $("#processing").modal("hide");
+                },
+                error: function () {
+                    debugger
+                    $(".dropdown_loader").hide();
+                    $("#processing").modal("hide");
+                    // info_modal("No city found..!");
+                    alert('No city found..!');
+                }
+            });
+        }
+
+        function getColumns() {
+            $("#cmbColumn").empty();
+            $("#processing").modal();
+
+            debugger;
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("getColumns", "BankBookingWithout")",
+                dataType: 'json',
+                success: function (data) {
+                    debugger;
+
+
+                    $.each(data, function (i, value) {
+                        $("#cmbColumn").append('<option value="' + value + '">' +
+                        value + '</option>');
+                    });
+
+                    $("#cmbColumn").multiselect('rebuild');
+                    $("#processing").modal("hide");
+                },
+                error: function () {
+                    debugger
+                    $(".dropdown_loader").hide();
+                    $("#processing").modal("hide");
+                    // info_modal("No city found..!");
+                    alert('No column found..!');
+                }
+            });
+        }
+
+
+
+
+
+        $('#bank_tbl').on('click', "#edit_tp", function () {
+            var cn_number = $(this).attr('eid');
+            rowid = $(this).parent().parent().index();
+
+            edit(cn_number);
+
+            debugger;
+            //if (isedit) {
+            //    $(this).parent().parent().remove();
+            //}
+        });
+
+
+
+
+
+
+        $('#bank_tbl').on('click', "#delete_tp", function () {
+            var reference = $(this).attr('did');
+            if (confirm('Do you want to delete this record?')) {
+
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("DeleteBankData", "BankBookingWithout")',
+                    data: { Reference: reference },
+                    datatype: 'JSON',
+                    success: function (result) {
+                        debugger;
+                        if (result == true) {
+
+                            // $(this).parent().parent().remove();
+
+                            //$('#save_btn').focus();
+                        }
+                        else {
+                            // info_modal("No Reference no in file loaded..!");
+                            alert('No Reference no in file loaded..!');
+                            return false;
+                        }
+
+                    },
+                    error: function () {
+                        debugger
+
+                        $("#processing").modal("hide");
+                        // info_modal("No file loaded..!");
+                        alert('No file loaded..!');
+                        return false;
+                    }
+                });
+
+                $(this).closest("tr").remove();
+                pouchcounter = 1;
+            }
+        });
+
+        $("#cancel_btn").click(function () {
+            debugger
+            clearControls()
+        });
+
+
+        function edit(txtedit) {
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("getEditByCN", "BankBookingWithout")' + '?Cn=' + txtedit,
+                datatype: 'JSON',
+                async: false,
+                success: function (result) {
+                    debugger;
+                    if (result != "") {
+
+                        if (result.Destination_Id != "") {
+                            $('#dest').val(result.Destination_Id).trigger("change");
+                        }
+                        else {
+                            $('#dest').val("").trigger("change");
+                        }
+                        //$('#dest option').filter(function () {
+                        //    return ($(this).val() == result.Destination_Id);
+                        //}).prop('selected', true);
+
+                        $('#bookingtype option').filter(function () {
+                            return ($(this).text() == result.BookingType);
+                        }).prop('selected', true);
+
+
+
+                        $('#ship_type option').filter(function () {
+                            return ($(this).val() == result.Shipment_Type_Id);
+                        }).prop('selected', true);
+
+                        var date = new Date(result.Booking_Date);
+                        bdate = date;
+                        $('#date').datepicker('setDate', date);
+                        $('#acnt_no').val(result.Client_Id);
+                        $('#cour_code').val(result.Cour_Id);
+                        $('#wght').val(result.Weight);
+                        $('#menifest_no').val(result.Pbag);
+                        $('#cn').val(result.Cn_Number);
+                        $('#ref_no').val(result.Ref_No);
+
+                        $('#consignee').val(result.Customer_Name);
+                        $('#addrs').val(result.Address);
+                        $('#brcode').val(result.Br_Code);
+                        $('#brname').val(result.Br_Name);
+                        $('#bradd').val(result.Br_Address);
+                        $("#insurance").val(result.Insurance);
+                        $("#costcenter").val(result.CostCenter);
+                        $("#pcs").val(result.Pcs);
+                        $("#shippervno").val(result.Shipper_Vendor_Id);
+                        $("#shippervname").val(result.Shipper_Vendor_Name);
+                        $("#shippervaddress").val(result.Shipper_Vendor_Address);
+                        $("#shippervphone").val(result.Shipper_Vendor_Phone);
+                        $("#shippername").val(result.Shipper_Name);
+                        $("#shipperaddress").val(result.Shipper_Address);
+                        $("#shipperphone").val(result.Shipper_Phone);
+                        //$("#shipperorigin").val(result.Shipper_Origin);
+
+                        $("#shippercell1").val(result.Shipper_Cell1);
+                        $("#shippercell2").val(result.Shipper_Cell2);
+                        $("#shipperemail").val(result.Shipper_Email);
+                        $("#remarks").val(result.Remarks);
+                        //$('#save_btn').hide();
+                        // $('#update_btn').show();
+
+                        if ($('#bookingtype option:selected').val() == 'POUCH') {
+                            $('#pouch_btn').prop('disabled', false);
+                        }
+
+                        else {
+                            $('#pouch_btn').prop('disabled', true);
+                        }
+
+                        $("#pouch_tbl > tbody:last").children().remove();
+
+                        $.each(result.PouchList, function (i, value) {
+                            filltablepouch(value);
+                        });
+
+                        $('#track1_btn').prop('disabled', false);
+
+                        $('#cn').prop('disabled', true);
+
+                        $('#consignee').focus();
+                        isedit = true;
+
+
+                        //$('#save_btn').focus();
+                    }
+                    else {
+                        //info_modal("No Reference no in file loaded..!");
+                        alert('No Reference no in file loaded..!');
+                        $('#ref_no').focus();
+
+                    }
+
+                },
+                error: function () {
+                    debugger
+
+                    $("#processing").modal("hide");
+                    //info_modal("No file loaded..!");
+                    alert('No file loaded..!');
+                }
+            });
+        }
+
+
+
+        function getByCn(IsEdit) {
+            debugger
+            var isvalid = true;
+            $("#processing").modal();
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("getByCn", "BankBookingWithout")' + '?CN=' + $('#cn').val() + "&IsEdit=" + IsEdit,
+                // contentType: 'application/json; charset=utf-8',
+                datatype: 'JSON',
+                async: false,
+                success: function (result) {
+                    debugger;
+                    $("#processing").modal("hide");
+                    if (result == false) {
+                        // info_modal("Cn not found ..!");
+                        alert('Cn not found ..!');
+                        $('#track1_btn').prop('disabled', true);
+                        isvalid = false;
+                        //$('#cn').focus();
+                        return isvalid;
+                    }
+                    if (result == "AS") {
+                        // info_modal("Cn Already Saved..!");
+                        alert('Cn Already Saved');
+                        $('#track1_btn').prop('disabled', false);
+                        isvalid = false;
+                        return isvalid;
+                        // $('#cn').focus();
+                    }
+
+                    $('#track1_btn').prop('disabled', false);
+
+                },
+                error: function () {
+                    debugger
+
+                    $("#processing").modal("hide");
+                    // info_modal("No file loaded..!");
+                    // Cn not found ..!
+                    return false;
+                }
+            });
+
+            return isvalid;
+        }
+
+        function getByRef() {
+
+
+
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("getByReference", "BankBookingWithout")' + '?Reference=' + $('#ref_no').val(),
+                // contentType: 'application/json; charset=utf-8',
+                datatype: 'JSON',
+                success: function (result) {
+                    debugger;
+                    $('#consignee').val('');
+                    $('#addrs').val('');
+
+                    if (result != "") {
+
+                        if (result.IsUsed == true) {
+
+                            //error_modal(result.Reference_No + " Already Booked");
+                            alert(result.Reference_No + ' Already Booked');
+                            $('#ref_no').focus();
+                            return false;
+                        }
+
+                        $('#consignee').val(result.Customer_Name);
+                        $('#addrs').val(result.Address);
+                        $('#cn').focus();
+                        return true
+                    }
+                    else {
+                        //  info_modal("No Reference no in file loaded..!");
+
+                        alert('No Reference no found');
+                        $('#ref_no').focus();
+                        return false;
+
+                    }
+
+                },
+                error: function () {
+                    debugger
+
+                    $("#processing").modal("hide");
+                    //  info_modal("No file loaded..!");
+                    return false;
+                }
+            });
+
+            return true;
+        }
+
+
+        function getByBranchCode() {
+
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("getByBranchCode", "BankBookingWithout")' + '?Branchcode=' + $('#brcode').val(),
+                // contentType: 'application/json; charset=utf-8',
+                datatype: 'JSON',
+                success: function (result) {
+                    debugger;
+                    $('#brname').val('');
+                    $('#bradd').val('');
+
+                    if (result != "") {
+                        debugger;
+
+                        $('#brname').val(result.Branch_Name);
+                        $('#bradd').val(result.Branch_Address);
+                        $('#brcontact').val(result.Contact);
+                        debugger;
+                        citybyexcel = result.City_Id;
+                        if ($("#iscosignee[type=checkbox]").is(
+                            ":checked"))  {
+
+                            $('#consignee').val(result.Branch_Name);
+
+                            $('#contact').val(result.Contact);
+
+                            $('#addrs').val(result.Branch_Address);
+                            var str = "" + citybyexcel
+                            var pad = "00000"
+                            var ans = pad.substring(0, pad.length - citybyexcel.length) + citybyexcel
+                            var city = ans;
+                            $('#dest').val(city).trigger("change");
+                        }
+                        $('#dest option').filter(function () {
+                            return ($(this).val() == result.City_Id);
+                        }).prop('selected', true);
+                        $('#ref_no').focus();
+                    }
+                    else {
+                        // info_modal("No Branch found..!");
+                        alert('No Branch found..!');
+                        $('#brcode').focus();
+
+                    }
+
+                },
+                error: function () {
+                    debugger
+
+                    $("#processing").modal("hide");
+                    // info_modal("No file loaded..!");
+                }
+            });
+        }
+
+
+
+        function getByClientId() {
+
+
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("getClient", "BankBookingWithout")' + '?ClientId=' + ('000000' + $('#acnt_no').val()).slice(-6),
+                // contentType: 'application/json; charset=utf-8',
+                datatype: 'JSON',
+                success: function (result) {
+                    debugger;
+                    $('#shippername').val(result.Clnt_Name);
+                    $('#shipperaddress').val(result.Address);
+                    $('#shipperphone').val(result.Cell1);
+                    if (result != "") {
+
+                        $('#acnt_name').val(result.Clnt_Name);
+                        //$('#cour_code').focus();
+
+                    }
+                    else {
+                        // info_modal("No Client found..!");
+                        alert('No Client found..!');
+                        $('#acnt_name').val('');
+                        $('#acnt_no').focus();
+
+                    }
+
+                },
+                error: function () {
+                    debugger
+
+                    $("#processing").modal("hide");
+                    //info_modal("No file loaded..!");
+                }
+            });
+        }
+
+
+        function LoadDataByDate() {
+            var odate = $('#bankdate').val();
+            $("#processing").modal();
+
+            debugger;
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("getBookingDataByDate", "BankBookingWithout")' + "?Date=" + odate + "&ClientId=" + ('000000' + $('#acnt_no').val()).slice(-6),
+                dataType: 'json',
+                timeout: 0,
+                success: function (data) {
+                    debugger;
+
+                    $("#bank_tbl > tbody:last").children().remove();
+                    counter = 1;
+                    $.each(data, function (i, value) {
+                        debugger;
+                        filltable(value);
+                    });
+
+                    //success_modal("Successfully Load Data");
+
+                    $("#processing").modal("hide");
+                },
+                error: function (errormessage) {
+                    debugger
+                    $(".dropdown_loader").hide();
+                    $("#processing").modal("hide");
+                    //  info_modal("No File found..!");
+                }
+            });
+        }
+
+
+        function clearControls() {
+            debugger;
+            $('#cn').val('');
+            $('#costcenter').val('');
+          
+            $('#contact').val('');
+          
+            $('#brcontact').val('');
+            $('#brcode').val('');
+            $('#brname').val('');
+            $('#bradd').val('');
+            $('#cn').val('');
+            //$('#ref_no').val('');
+
+            if (!$('#chkname').prop('checked')) {
+                $('#consignee').val('');
+            }
+            if (!$('#chkaddress').prop('checked')) {
+                $('#addrs').val('');
+            }
+            if (!$('#chkweight').prop('checked')) {
+                $('#weight').val('250');
+            }
+            if (!$('#chkpcs').prop('checked')) {
+                $('#pcs').val('1');
+            }
+            if (!$('#chkbr').prop('checked')) {
+                $('#brcode').val('');
+            }
+            if (!$('#chkref').prop('checked')) {
+                //$('#ref_no').val("");
+                $('#ref_no').select();
+                $('#ref_no').attr("disabled", false);
+            }
+            else {
+                $('#ref_no').attr("disabled", true);
+            }
+
+
+            $('#insurance').val('0');
+
+            $("#shippervno").val('');
+            $("#shippervname").val('');
+            $("#shippervaddress").val('');
+            $("#shippervphone").val('');
+            $("#shippername").val('');
+            $("#shipperaddress").val('');
+            $("#shipperphone").val('');
+            //$("#shipperorigin").val('');
+
+            $("#shippercell1").val("");
+            $("#shippercell2").val("");
+            $("#shipperemail").val("");
+            $("#remarks").val("");
+
+            $(".form-control").removeClass("errorClass");
+            $(".form-control").removeClass("validClass");
+            $("#with_data_from label.error").remove();
+            $("#pouch_tbl > tbody:last").children().remove();
+        }
+
+
+
+
+        function validate() {
+
+            var isValid = true;
+
+
+            if ($('#bankdate').val() == "") {
+                $('#bankdate').css('background-color', 'lightpink');
+                isValid = false;
+                return isValid;
+            }
+            else {
+                $('#bankdate').css('background-color', 'white');
+            }
+
+            if ($('#date').val() == "") {
+                $('#date').css('background-color', 'lightpink');
+                isValid = false;
+                return isValid;
+            }
+            else {
+                $('#date').css('background-color', 'white');
+            }
+
+            if ($('#dest option:selected').val() == "0" || $('#dest option:selected').val() == "") {
+                $('#dest').css('background-color', 'lightpink');
+                isValid = false;
+                return isValid;
+            }
+            else {
+                $('#dest').css('background-color', 'white');
+            }
+            if ($('#ship_type option:selected').val() == "0") {
+                $('#ship_type').css('border-color', 'lightpink');
+                isValid = false;
+                return isValid;
+            }
+            else {
+                $('#ship_type').css('background-color', 'white');
+            }
+
+
+            if ($('#acnt_no').val() == "") {
+                $('#acnt_no').css('background-color', 'lightpink');
+                isValid = false;
+                return isValid;
+            }
+            else {
+                $('#acnt_no').css('background-color', 'white');
+            }
+
+            if ($('#cour_code').val() == "") {
+                $('#cour_code').css('background-color', 'lightpink');
+                isValid = false;
+                return isValid;
+            }
+            else {
+                $('#cour_code').css('background-color', 'white');
+            }
+
+            if ($('#consignee').val().trim() == "") {
+                $('#consignee').css('background-color', 'lightpink');
+                isValid = false;
+                return isValid;
+            }
+            else {
+                $('#consignee').css('background-color', 'white');
+            }
+
+            var cn = $('#cn').val();
+            if ($('#cn').val() == "" || cn.length < 11) {
+                $('#cn').css('background-color', 'lightpink');
+                isValid = false;
+                return isValid;
+            }
+            else {
+                $('#cn').css('background-color', 'white');
+            }
+
+
+
+            //if ($('#menifest_no').val() == "" || bag.length < 11) {
+            //    $('#cn').css('background-color', 'lightpink');
+            //    isValid = false;
+            //}
+            //else {
+            //    $('#cn').css('background-color', 'white');
+            //}
+
+            //if ($('#ref_no').val() == "") {
+            //    $('#ref_no').css('border-color', 'Red');
+            //    isValid = false;
+            //}
+            //else {
+            //    $('#ref_no').css('border-color', 'lightgrey');
+            //}
+
+            return isValid;
+        }
+
+
+        $('#consigneename').focus();
+
+        $("#consigneename").keypress(function (e) {
+            if (e.which == 13) {
+                debugger;
+                $('#depart').focus();
+            }
+        });
+        $("#depart").keypress(function (e) {
+            if (e.which == 13) {
+                debugger;
+                $('#ref').focus();
+            }
+        });
+
+        $("#ref").keypress(function (e) {
+            if (e.which == 13) {
+                debugger;
+                if ($("#consigneename").val().trim() == "") {
+                    alert('Please enter Consginee Name');
+                    $("#consigneename").focus();
+                    return false;
+                }
+
+                savepuch();
+            }
+        });
+
+
+        var pouchcounter = 1;
+        var pouchrowid = 0;
+        var ispedit = false;
+
+
+        //Save pouch
+        function savepuch() {
+            debugger;
+            var sr = 0;
+            if (ispedit) {
+                sr = $('#pouchsr').val();
+            }
+            else {
+                sr = pouchcounter;
+            }
+
+            var obj = {
+
+                Cn_Number: $('#cn_number').val().toUpperCase(),
+                Consignee: $('#consigneename').val().toUpperCase(),
+                Department: $("#depart").val().toUpperCase(),
+                Reference: $("#ref").val().toUpperCase(),
+                Sr: sr,
+
+            }
+
+            $.ajax({
+                type: 'POST',
+                contentType: 'application/json; charset=utf-8',
+                url: '@Url.Action("SavePouch", "BankBookingWithout")',
+                data: JSON.stringify(obj),
+                success: function (data) {
+                    debugger;
+
+                    if (data == true) {
+
+                        if (ispedit) {
+                            $("#pouch_tbl tbody>tr:eq(" + pouchrowid + ")").remove();
+                            pouchcounter = pouchcounter - 1;
+                        }
+
+                        filltablepouch(obj);
+                        clearControlsPouch();
+
+                        ispedit = false;
+                    }
+                    else {
+                        $("#processing").modal("hide");
+                        error_modal("An error occured..! \n" + data);
+                    }
+
+                },
+                error: function (objerr) {
+                    $("#processing").modal("hide");
+                    var err = objerr.responseText;
+                    error_modal(err + "..!");
+                }
+            });
+        }
+
+        $('#pouch_tbl').on('click', "#pedit_tp", function () {
+
+            debugger;
+            var sr = $(this).attr('peid');
+            pouchrowid = $(this).parent().parent().index();
+
+
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("getPouchbySr", "BankBookingWithout")' + '?Sr=' + sr,
+                datatype: 'JSON',
+                async: false,
+                success: function (result) {
+                    debugger;
+                    if (result != "") {
+
+                        debugger;
+                        $('#consigneename').val(result.Consignee);
+                        $('#depart').val(result.Department);
+                        $("#ref").val(result.Reference);
+                        $("#pouchsr").val(sr);
+
+                        ispedit = true;
+                    }
+                    else {
+                        alert('Not found');
+                        $('#consigneename').focus();
+
+                    }
+
+                },
+                error: function () {
+                    debugger
+
+                    alert('Not found');
+                }
+            });
+            debugger;
+
+            // $(this).closest("tr").remove();
+
+        });
+
+
+        function ClearAllPouch() {
+            debugger;
+            var cn = $(this).attr('cn');
+            //rowid = $(this).parent().parent().index();
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("DelAllPouch", "BankBookingWithout")',
+                datatype: 'JSON',
+                async: false,
+                success: function (result) {
+                    debugger;
+
+                    if (result == "ok") {
+
+                        //no pouch record to clear;
+
+                    }
+                    else if (result == true) {
+
+                        alert('Pouch cleared..!');
+
+                    }
+                    else {
+
+                        alert('Not pouch found');
+                        $('#consigneename').focus();
+
+                    }
+
+                },
+                error: function () {
+                    debugger
+
+                    alert('Not pouch found');
+                }
+            });
+            debugger;
+
+            $(this).closest("tr").remove();
+        }
+
+
+
+
+
+        $('#pouch_tbl').on('click', "#del_tp", function () {
+
+            debugger;
+            var sr = $(this).attr('did');
+            //rowid = $(this).parent().parent().index();
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("DelPouchbySr", "BankBookingWithout")' + '?Sr=' + sr,
+                datatype: 'JSON',
+                async: false,
+                success: function (result) {
+                    debugger;
+                    if (result != null) {
+
+                    }
+                    else {
+                        alert('Not found');
+                        $('#consigneename').focus();
+
+                    }
+
+                },
+                error: function () {
+                    debugger
+
+                    alert('Not found');
+                }
+            });
+            debugger;
+
+            $(this).closest("tr").remove();
+
+        });
+
+
+
+        function filltablepouch(value) {
+            var tbl_data = $('#pouch_tbl');
+
+            //var tr = $("<tr style='font-size:small'></tr>");
+            var tr = $("<tr prid=" + value.Sr + "; style='font-size:small'></tr>");
+            //tr.append($("<td  style  ='text-align:left;'><a id='edit_tp' style='cursor:pointer;' data-toggle='tooltip' data-placement='top' title='Edit' eid='" + value.Sr + "' min-width: 290px; width: 290px; >" + value.Consignee + "<a/></td><td style  ='text-align:left;min-width: 290px; width: 290px;'>" + value.Department + "</td>" +
+            //"</td><td style='text-align:left;min-width: 290px; width: 290px;'>" + value.Reference + "</td>"));
+
+            tr.append($("<td  style  ='text-align:left;min-width: 250px; width: 250px;'>" + value.Consignee + "</td><td style  ='text-align:left;min-width: 250px; width: 250px;'>" + value.Department + "</td>" +
+            "</td><td style='text-align:left;min-width: 250px; width: 250px;'>" + value.Reference + "</td><td><a id='pedit_tp' style='cursor:pointer;' data-toggle='tooltip' data-placement='top' title='Edit' peid='" + value.Sr + "' min-width: 60px; width: 60px; >Edit</a> | <a id='del_tp' style='cursor:pointer;' data-toggle='tooltip' data-placement='top' title='Delete' did='" + value.Sr + "' min-width: 60px; width: 60px; >Del</a></td>"));
+            tbl_data.prepend(tr);
+            pouchcounter++;
+
+
+            if (pouchcounter <= 7) {
+                $('#pouch_tbl').removeClass("tblStatus");
+                $('#pouch_tbl').addClass("tblStatusfull");
+            }
+            else {
+                $('#pouch_tbl').removeClass("tblStatusfull");
+                $('#pouch_tbl').addClass("tblStatus");
+            }
+
+        }
+
+
+        function clearControlsPouch() {
+
+            $('#consigneename').val('');
+            $('#depart').val('');
+            $('#ref').val('');
+            $('#consigneename').focus();
+
+
+        }
+
+        $('#track1_btn').click(function (e) {
+            var url = '@Url.Action("CnTracking", "BankBookingWithout")?Cn=' + $('#cn').val();
+            var win = window.open("", "_blank")
+            win.location = url;
+        })
+
+
+    });
+
+    $("#iscosignee").change(function () {
+        debugger;
+        if (this.checked) {
+           var brname = $('#brname').val();
+            $('#consignee').val(brname);
+            var brcontact = $('#brcontact').val();
+            $('#contact').val(brcontact);
+            var bradd = $('#bradd').val();
+            $('#addrs').val(bradd);
+            var str = "" + citybyexcel
+            var pad = "00000"
+            var ans = pad.substring(0, pad.length - citybyexcel.length) + citybyexcel
+            var city = ans;
+            if (brname == '') {
+                $('#dest').val('').trigger("change");
+            }
+            else {
+                $('#dest').val(city).trigger("change");
+            }
+
+
+        }
+        });
+    $("#shipperphone").change(function () {
+        debugger;
+        var v = $('#shipperphone').val();
+        if (!v.match(/^\d\d\d\d\d\d\d\d\d\d\d/)) {
+            document.getElementById('shippervalidate').innerHTML = 'Please insert correct phone number ';
+            return false;
+        }
+        else if (v=="") {
+            document.getElementById('shippervalidate').innerHTML = 'Please insert correct phone number';
+        }
+        else {
+            document.getElementById('shippervalidate').innerHTML = ' ';
+            return true;
+        }
+    });
+    $("#shippervphone").change(function () {
+        debugger;
+        var v = $('#shippervphone').val();
+        if (!v.match(/^\d\d\d\d\d\d\d\d\d\d\d/)) {
+            document.getElementById('shippervendorvalidate').innerHTML = 'Please insert correct phone number ';
+            return false;
+        }
+        else if (v == "") {
+            document.getElementById('shippervendorvalidate').innerHTML = 'Please insert correct phone number';
+        }
+        else {
+            document.getElementById('shippervendorvalidate').innerHTML = ' ';
+            return true;
+        }
+    });
+
+</script>

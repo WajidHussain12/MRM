@@ -1,0 +1,910 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout_mrm.cshtml";
+}
+
+
+<script src="~/Scripts/bootstrap-multiselect.js"></script>
+<link href="~/Content/bootstrap-multiselect.css" rel="stylesheet" />
+<script src="~/Content/select2/select2.min.js"></script>
+<link href="~/Content/select2/select2.min.css" rel="stylesheet" />
+
+<style>
+</style>
+<input id="s_cityid" type="text" hidden value="@Session["ctid"].ToString()" />
+
+
+<div class="col-xs-12">
+    <div id="maindiv">
+        <div class="bg_header">
+            <h3 class="heading_text">MRM EShip Booking</h3>
+        </div>
+
+        <form id="report_form" class="bg_body  form-signin">
+
+            <div class="col-sm-12 col-md-10 col-md-offset-1">
+                <fieldset style="margin:0px 15% 5% 15%">
+
+                    <legend class="edit_legend" style="font-size: small;width:auto">Print</legend>
+                    <label id="printvalidate" style="color:red"></label>
+
+
+                    @*<ul class="nav nav-tabs">
+                         <li class="active"><a href="#">Home</a></li>
+                        <li><a href="#">Menu 1</a></li>
+                        <li><a href="#">Menu 2</a></li>
+                        </ul>*@
+                    <div class="input-group">
+
+
+                        <div class="input-group-btn btn-lg" data-toggle="buttons">
+                            <label class="btn active" id="lblbooking" style="width:50%">
+                                <input type="radio" name="options" id="Booking" autocomplete="off" checked style="width:50%"> Booking
+                            </label>
+                            <label class="btn" id="lblbookingdelivery" style="width:50%">
+                                <input type="radio" name="options" id="Booking_Delivery" autocomplete="off" style="width:50%"> Booking & Delivery
+                            </label>
+                        </div>
+
+                    </div>
+                    <script>
+                        $('#Booking').select(function () {
+                            
+                            $('#lblbooking').css("background-color", "#F5BC4A");
+                            $('#lblbookingdelivery').css("background-color", "#178acc");
+                        });
+                    </script>
+
+                    <br />
+                    <div class="col-xs-12" style="margin-bottom:10px">
+                        <label class="col-xs-3" style="padding-top: 5px;">Filter By: </label>
+                        <div class="col-xs-9">
+                            @*<select id="filter_by" class="form-control">
+                                    <option value="">-Select-</option>
+                                    <option value="1">CN Range</option>
+                                    <option value="2">Client Id and Booking Date</option>
+                                </select>*@
+                            <input id="rdoCentralId" class="rdo" name="rdo" style="transform: scale(1.8);" type="radio" /><label for="rdoCentralId" style="padding-left:5px;  font-weight: bold; font-size: 14px; color: #4e4b3c"> Central ID</label>
+                            <input id="rdoAccntNo" class="rdo" name="rdo" style="transform: scale(1.8); margin-left:10px" type="radio" /> <label for="rdoAccntNo" style="padding-left: 5px; font-weight: bold; font-size: 14px; color: #4e4b3c; ">Account No.</label>
+                        </div>
+                    </div>
+
+                    <div id="byClientAndDate" style="display:none">
+                        <div class="col-xs-12" style="margin-bottom:10px">
+                            <label class="col-xs-3" style="padding-top: 7px;">Central Id: </label>
+                            <div class="col-xs-9">
+                                <div class="row">
+                                    <div class="col-xs-4 col-md-3" style="padding-right:0px">
+                                        <input id="central_id" type="text" maxlength="6" class="form-control" value="" />
+                                    </div>
+                                    <div class="col-xs-8 col-md-9" style="padding-left:0px">
+                                        <input id="central_name" type="text" class="form-control" value="" disabled />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="byAccountNo" style="display:none">
+
+                        @*<div class="col-xs-12" style="margin-bottom:10px">
+                                <label class="col-xs-3" style="padding-top: 7px;">Station: </label>
+                                <div class="col-xs-9">
+                                    <select id="cmbStation" class="form-control" multiple></select>
+                                </div>
+                            </div>*@
+
+                        <div class="col-xs-12" style="margin-bottom:10px">
+                            <label class="col-xs-3" style="padding-top: 7px;">Station: </label>
+                            <div class="col-xs-9">
+                                <select id="cmbStation" class="form-control"></select>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-12" style="margin-bottom:10px">
+                            <label class="col-xs-3" style="padding-top: 7px;">Account No: </label>
+                            <div class="col-xs-9">
+
+                                @*<input id="accnt_no" type="text" maxlength="6" class="form-control" value="" />*@
+                                <select id="accnt_select" class="form-control" style="width:100%"></select>
+                                @*<select id="accnt_select" class="form-control input-sm cmbClient" style="width:100%"></select>*@
+                                @*<div class="row">
+            <div class="col-xs-4 col-md-3" style="padding-right:0px">
+                <input id="accnt_no" type="text" class="form-control" value="" />
+            </div>
+            <div class="col-xs-8 col-md-9" style="padding-left:0px">
+                <input id="accnt_name" type="text" class="form-control" value="" disabled />
+            </div>
+        </div>*@
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-xs-12" style="margin-bottom:10px">
+                        <label class="col-xs-3" style="padding-top: 7px;">Booking Date: </label>
+                        <div class="col-xs-9">
+                            <div class="input-daterange input-group" id="datepicker" data-provide="datepicker" data-date-format="yyyy-mm-dd">
+                                <input type="text" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date_from" name="start" />
+                                <span class="input-group-addon" style="border:none">to</span>
+                                <input type="text" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date_to" name="end" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-xs-12" style="margin-bottom:10px" id="columnSelector">
+                        <label class="col-xs-3" style="padding-top: 7px;">Select Columns: </label>
+                        <div class="col-xs-9">
+                            <select id="cmbColumn" class="form-control" multiple></select>
+                        </div>
+                    </div>
+
+                    <div id="btns" class="col-xs-12" style="margin-bottom:20px; display:none">
+                        <label class="col-xs-3"></label>
+                        <div class="col-xs-9">
+                            <button style="width:100px" id="btnPrint" type="button" class="btn btn-primary">Print</button>
+                            <button style="width: 100px;" id="cancel_btn" type="button" class="btn">Cancel</button>
+                            <button style="width:100px" id="btnView" type="button" class="btn btn-default">View</button>
+                        </div>
+                    </div>
+
+
+                    <div style="clear:both"></div>
+
+                </fieldset>
+            </div>
+            <div style="clear:both"></div>
+
+        </form>
+    </div>
+    <div class="container" id="datagrid">
+        <div class="row">
+            <br />
+            <table id="mytable" class="table table-bordered" cellspacing="0" style="font-size:11px !important;width:100% !important;">
+                <thead class="table thead-dark">
+                    <tr>
+                        <th>S.No</th>
+                        <th>Account No.</th>
+                        <th>CN</th>
+                        <th>Reference No.</th>
+                        <th>Booking Date</th>
+                        <th>Account Name</th>
+                        <th>Origin</th>
+                        <th>Destination</th>
+                        <th>Consignee Name</th>
+                        <th>Consignee Address</th>
+                        <th>Consignee Contact</th>
+                        <th>Delivery Date</th>
+                        <th>Delivery Status</th>
+
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+    <div id="editDiv">
+
+    </div>
+
+</div>
+
+
+<script>
+
+    $(document).ready(function () {
+
+        var client_id = "";
+        var cln_lst = [];
+        var city_lst = [];
+        $('#lblbooking').css("background-color", "#F5BC4A");
+        $('#lblbookingdelivery').css("background-color", "#178acc");
+        //$('#cmbStation').multiselect({
+        //    selectAllValue: 'multiselect-all',
+        //    enableFiltering: true,
+        //    includeSelectAllOption: true,
+        //    enableCollapsibleOptGroups: true,
+        //    collapseOptGroupsByDefault: true,
+        //    maxHeight: 300,
+        //    buttonWidth: '100%',
+        //    enableCaseInsensitiveFiltering: true,
+
+        //});
+
+
+        $('#cmbColumn').multiselect({
+            selectAllValue: 'multiselect-all',
+            enableFiltering: true,
+            includeSelectAllOption: true,
+            enableCollapsibleOptGroups: true,
+            collapseOptGroupsByDefault: true,
+            maxHeight: 300,
+            buttonWidth: '100%',
+            enableCaseInsensitiveFiltering: true,
+
+        });
+
+        getUserAssignStation();
+        getUserAssignClient();
+
+
+        // -- Code for hide/show of Columns Dropdown
+
+        if ($('#Booking').is(':checked')) { $("#columnSelector").hide(); }
+
+
+        $('input:radio[id="Booking"]').change(
+            function () {
+
+                if (this.checked && this.value == 'on') {
+                    //  $("#cmbColumn").attr('display', 'none');
+                    $("#columnSelector").hide();
+                    $('#lblbooking').css("background-color", "#F5BC4A");
+                    $('#lblbookingdelivery').css("background-color", "#178acc");
+                }
+
+            });
+
+        $('input:radio[id="Booking_Delivery"]').change(
+            function () {
+
+                if (this.checked && this.value == 'on') {
+                    //  $("#cmbColumn").attr('display', 'none');
+                    $("#columnSelector").show();
+                    $('#lblbooking').css("background-color", "#178acc");
+                    $('#lblbookingdelivery').css("background-color", "#F5BC4A");
+
+                }
+
+            });
+
+        // -- Code for hide/show of Columns Dropdown
+
+
+
+        $("#rdoCentralId").on("change", function () {
+
+            if ($("#rdoCentralId").is(":checked")) {
+                $("#byAccountNo").hide();
+                $("#byClientAndDate").show();
+                $("#btns").show();
+            }
+            else if ($("#rdoCentralId").is(":checked")) {
+                $("#byClientAndDate").hide();
+                $("#byAccountNo").show();
+                $("#btns").show();
+            }
+            else {
+                $("#byClientAndDate").hide();
+                $("#byAccountNo").hide();
+                $("#btns").hide();
+            }
+
+        });
+
+        $("#rdoAccntNo").on("change", function () {
+
+            if ($("#rdoCentralId").is(":checked")) {
+                $("#byAccountNo").hide();
+                $("#byClientAndDate").show();
+                $("#btns").show();
+            }
+            else if ($("#rdoAccntNo").is(":checked")) {
+                $("#byClientAndDate").hide();
+                $("#byAccountNo").show();
+                $("#btns").show();
+            }
+            else {
+                $("#byClientAndDate").hide();
+                $("#byAccountNo").hide();
+                $("#btns").hide();
+            }
+
+        });
+
+        $('#datepicker1').datepicker({
+            //format: 'dd/mm/yyyy',
+            //todayHighlight: 'TRUE',
+            dateFormat: "yyyy-mm-dd",
+            autoclose: true,
+            //startDate: "dateToday"
+            endDate: "dateToday",
+        });
+
+        //for date range
+        $('#datepicker').datepicker({
+            //format: 'dd/mm/yyyy',
+            //todayHighlight: 'TRUE',
+            dateFormat: "yyyy-mm-dd",
+            autoclose: true,
+            //startDate: "dateToday"
+            endDate: "dateToday",
+        });
+
+        $('#accnt_no').keypress(function (e) {
+
+            if (e.which == 13) {
+
+                if ($(this).val() != "") {
+
+                    clnid = $(this).val();
+                    ctid = $("#cmbStation option:selected").val();
+
+                    getByAccountNo(clnid, ctid)
+                }
+
+            }
+
+        });
+
+
+        //not using
+        function getByAccountNo(clnid, ctid) {
+
+            $("#processing").modal();
+
+
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("getClientById", "BankBooking")",
+                data: {
+                    ClientId: clnid,
+                    CityId: ctid
+                },
+                dataType: 'json',
+                success: function (data) {
+
+                    $("#processing").modal("hide");
+                    $("#accnt_name").val("");
+
+                    if (data != "undefined" && data != "" && data != null) {
+                        $("#accnt_name").val(data.Clnt_Name);
+                        $("#accnt_no").css("border-color", "lightgrey")
+                        $('#date_from').focus();
+                    }
+                    else {
+
+                        $("#accnt_no").css("border-color", "Red")
+                        alert("No client found");
+                        $("#accnt_no").focus();
+
+                    }
+
+                },
+                error: function () {
+
+                    $("#accnt_name").val("");
+                    $("#processing").modal("hide");
+                    info_modal("No client found..!");
+                }
+            });
+        }
+
+
+
+        $('#central_id').keypress(function (e) {
+
+            if (e.which == 13) {
+
+                if ($(this).val() != "") {
+                    getClientsByCentralId($(this).val())
+                }
+
+            }
+
+        });
+
+
+        //not using
+        function getClientsByCentralId(cid) {
+
+            $("#processing").modal();
+
+
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("getClientsByCentralId", "BankBooking")",
+                data: {
+                    Central_Id: cid
+                },
+                dataType: 'json',
+                success: function (data) {
+
+                    $("#central_name").val("");
+                    if (data.length > 0) {
+                        $("#central_name").val(data[0].Central_Name);
+
+                        //var unique = a.filter(function (data, i, a) {
+                        //    return i == a.indexOf(data);
+                        //});
+
+
+                        for (var i = 0; i < data.length; i++) {
+
+                            var clnt = "'" + data[i].Clnt_Id + "'";
+
+                            cln_lst.push(clnt);
+                            //city_lst.push(data[i].City_Id);
+                        }
+
+
+                    }
+                    else {
+                        $("#processing").modal("hide");
+                        $("#central_id").focus();
+                        info_modal("Central Id not exist..!");
+                        return false;
+                    }
+
+                    $('#date_from').focus();
+
+                    $("#processing").modal("hide");
+                },
+                error: function () {
+
+                    $("#central_name").val("");
+                    $("#processing").modal("hide");
+                    info_modal("No central client found..!");
+                }
+            });
+        }
+
+
+        $('#date_from').keypress(function (e) {
+
+            if (e.which == 13) {
+
+                $('#date_to').focus();
+
+            }
+
+        });
+
+        $('#date_to').keypress(function (e) {
+
+            if (e.which == 13) {
+
+                $('#cmbColumn').focus();
+
+            }
+
+        });
+
+
+        $('#btnPrint').click(function () {
+
+
+            var isCentral = $("#rdoCentralId").is(":checked");
+            var isAccount = $("#rdoAccntNo").is(":checked");
+
+            var central_id = $("#central_id").val();
+            var cln_id = $("#accnt_select option:selected").val();
+            var station = $('#cmbStation option:selected').val();
+            var columns = $('#cmbColumn').val();
+            var dt_from = $("#date_from").val();
+            var dt_to = $("#date_to").val();
+
+            var dt = new Date(dt_to);
+            var df = new Date(dt_from);
+            var diff = dt.getTime() - df.getTime();
+            var Difference_In_Days = diff / (1000 * 3600 * 24);
+            var report_type_Booking = $("#Booking:checked").val();
+            var report_type_Booking_Delivery = $("#Booking_Delivery:checked").val();
+
+
+            if (Difference_In_Days <= 10) {
+
+                if (isCentral == true && (central_id == "")) {
+                    $("#central_id").focus();
+                    $('#central_id').css('border-color', 'Red');
+                    return false
+                }
+                else {
+                    $('#central_id').css('border-color', 'lightgrey');
+                }
+
+                if (isAccount == true && cln_id == "") {
+                    $("#accnt_no").focus();
+                    $('#accnt_no').css('border-color', 'Red');
+                    return false
+                }
+                else {
+                    $('#accnt_no').css('border-color', 'lightgrey');
+                }
+
+
+                if (isCentral) {
+
+                    var url = "@Url.Action("MRMBookingReport", "BankBooking")" + "?ReportType=1&C_Id=" + central_id + "&StationList=" + city_lst + "&ColumnList=" + columns + "&DateFrom=" + dt_from + "&DateTo=" + dt_to + "&report_type_Booking=" + report_type_Booking + "&report_type_Booking_Delivery=" + report_type_Booking_Delivery+ " ";
+                    window.open(url, '_blank');
+
+
+                }
+
+                if (isAccount) {
+
+                    var url = "@Url.Action("MRMBookingReport", "BankBooking")" + "?ReportType=2&C_Id=" + cln_id + "&StationList=" + station + "&ColumnList=" + columns + "&DateFrom=" + dt_from + "&DateTo=" + dt_to + "&report_type_Booking=" + report_type_Booking + "&report_type_Booking_Delivery=" + report_type_Booking_Delivery + " ";
+                    window.open(url, '_blank');
+                }
+
+                document.getElementById('printvalidate').innerHTML = '';
+            }
+            else {
+                document.getElementById('printvalidate').innerHTML = 'Date Diffrence Should be less then 10';
+            }
+
+
+        });
+
+
+
+
+        function getUserAssignStation() {
+            $("#cmbStation").empty();
+            $("#processing").modal();
+
+
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("GetUserAssignStations", "BankBooking")",
+                dataType: 'json',
+                success: function (data) {
+
+
+                    $.each(data, function (i, value) {
+                        $("#cmbStation").append('<option value="' + value.CityId + '">' +
+                        value.City_Name + '</option>');
+                    });
+
+                    //$("#cmbStation").multiselect('rebuild');
+
+                    var d_ct = $("#s_cityid").val();
+
+                    $("#cmbStation").val(d_ct);
+                    $("#cmbStation").trigger("change");
+
+                    getColumns();
+
+                    $("#processing").modal("hide");
+                },
+                error: function () {
+
+                    $(".dropdown_loader").hide();
+                    $("#processing").modal("hide");
+                    info_modal("No city found..!");
+                }
+            });
+        }
+
+
+
+
+
+        $("#cancel_btn").click(function () {
+
+            //$('#reason').val("");
+        });
+
+
+
+    });
+
+    $('#btnView').click(function () {
+           // $("#processing").modal();
+            getBookAndDelData();
+           // $("#processing").modal('hide');
+          //  window.location.hash = '#datagrid';
+
+         //   document.getElementById('datagrid').scrollIntoView();
+        });
+
+    function getBookAndDelData()
+        {
+          //  $("#processing").modal('toggle');
+
+            var isCentral = $("#rdoCentralId").is(":checked");
+            var isAccount = $("#rdoAccntNo").is(":checked");
+
+            var central_id = $("#central_id").val();
+            var cln_id = $("#accnt_select option:selected").val();
+            var station = $('#cmbStation option:selected').val();
+            var columns = $('#cmbColumn').val();
+            var dt_from = $("#date_from").val();
+            var dt_to = $("#date_to").val();
+
+            var dt = new Date(dt_to);
+            var df = new Date(dt_from);
+            var diff = dt.getTime() - df.getTime();
+            var Difference_In_Days = diff / (1000 * 3600 * 24);
+            var report_type_Booking = $("#Booking:checked").val();
+            var report_type_Booking_Delivery = $("#Booking_Delivery:checked").val();
+
+            if (Difference_In_Days <= 10)
+            {
+
+                if (isCentral == true && (central_id == "")) {
+                    $("#central_id").focus();
+                    $('#central_id').css('border-color', 'Red');
+                    return false
+                }
+                else {
+                    $('#central_id').css('border-color', 'lightgrey');
+                }
+
+                if (isAccount == true && cln_id == "") {
+                    $("#accnt_no").focus();
+                    $('#accnt_no').css('border-color', 'Red');
+                    return false
+                }
+                else {
+                    $('#accnt_no').css('border-color', 'lightgrey');
+                }
+
+                var urlString = "";
+                if (isCentral) {
+
+                    urlString = "@Url.Action("getBookingAndDeliveryData", "BankBooking")" + "?ReportType=1&C_Id=" + central_id + "&StationList=" + city_lst + "&ColumnList=" + columns + "&DateFrom=" + dt_from + "&DateTo=" + dt_to + "&report_type_Booking=" + report_type_Booking + "&report_type_Booking_Delivery=" + report_type_Booking_Delivery+ " ";
+
+
+
+                }
+
+                if (isAccount) {
+
+                    urlString = "@Url.Action("getBookingAndDeliveryData", "BankBooking")" + "?ReportType=2&C_Id=" + cln_id + "&StationList=" + station + "&ColumnList=" + columns + "&DateFrom=" + dt_from + "&DateTo=" + dt_to + "&report_type_Booking=" + report_type_Booking + "&report_type_Booking_Delivery=" + report_type_Booking_Delivery + " ";
+
+                }
+
+                var count = 0;
+                // -- ajax start
+
+               // $("#processing").modal('toggle');
+                    $.ajax({
+                    url: urlString,
+                        type: 'GET',
+                        dataType: 'json',
+                      //  async: true,
+                        success: function (data)
+                        {
+
+                            if (data != "No Data" && data != undefined && data != "No Data / Client Not Assigned") {
+                                // alert(data.Result);
+                                $('#mytable').dataTable({
+                                    "aaData": data,
+                                    ordering: false,
+                                    paging: true,
+                                    searching: true,
+                                    fnClearTable: true,
+                                    info: false,
+                                    destroy: true,
+                                    columnDefs: [
+                                        { targets: [11], width: 300 }
+                                        //   { targets: [12], width: 15 }
+                                    ],
+                                    "columns": [
+                                        {
+                                            "render": function (data, type, item, meta) {
+                                                count = count + 1;
+                                                return count;
+
+                                            }
+                                        },
+                                        {
+                                            "data": "Client_Id"
+                                        },
+                                        {
+                                            "data": "Cn_Number"
+                                        },
+                                        {
+                                            "data": "Reference_No"
+                                        },
+                                        {
+                                            "data": "Booking_Date"
+                                        },
+                                        {
+                                            "data": "Shipper_Name"
+                                        },
+                                        {
+                                            "data": "Origin"
+                                        },
+                                        {
+                                            "data": "Destination"
+                                        },
+                                        {
+                                            "data": "Customer_Name"
+                                        },
+                                        {
+                                            "data": "Address"
+                                        },
+                                        {
+                                            "data": "Contact_No"
+                                        },
+                                        {
+                                            "data": "ActivityDate"
+                                        },
+                                        {
+                                            "data": "Status"
+                                        }
+                                    ]
+
+                                });
+                            }
+                            else
+                            {
+                                var table = $('#mytable').DataTable();
+                                table.clear().draw();
+                                alert(data);
+                            }
+                        },
+                        complete: function (data) {
+                            $('html, body').animate({
+                                scrollTop: $("#datagrid").offset().top
+                            }, 2000);
+                        }
+                    });
+
+                // -- ajax end
+              //  $("#processing").modal('show');
+
+              //  $("#processing").modal('hide');
+
+                document.getElementById('printvalidate').innerHTML = '';
+            }
+            else {
+                document.getElementById('printvalidate').innerHTML = 'Date Diffrence Should be less then 10';
+            }
+
+    }
+    $('#cmbStation').change(function () {
+        debugger;
+        getUserAssignClient();
+    });
+
+    var clientsList;
+    function LoadPayeeDataAndApplyVirtulization(PayeeList) {
+
+        var data2 = $.map(PayeeList, function (obj) {
+            obj.id = obj.Clnt_Id; // replace pk with your identifier
+            obj.text = obj.Clnt_Id + " - " +obj.Clnt_Name;
+            return obj;
+        });
+        clientsList = data2;
+        /*Virtulization Start*/
+        $("#accnt_select").html('').select2();
+        $('#accnt_select').select2('destroy');
+        var pageValid = 1;
+
+        var load100Data = function (actualData, previousResult, page, query) {
+
+            var result = [];
+            var pageCount = Math.ceil(actualData.length / 100);
+
+            var resultToLoad = page * 100;
+
+            if (query.term != undefined && query.term.trim() != '') {
+                result = $.grep(actualData, function (e) {
+                    return e.text.toString().toUpperCase().includes(query.term.toUpperCase());
+                });
+            }
+            else {
+
+                for (var i = previousResult; i < resultToLoad; i++) {
+                    if (i >= actualData.length) {
+                        break;
+                    }
+
+                    result.push(actualData[i])
+                }
+            }
+
+            return result;
+        };
+
+        var dataAlreadyLoaded = 0;
+
+        $("#accnt_select").select2({
+            placeholder: { id: '0', text: '-- Please Select --' },
+            allowClear: true,
+            minimumInputLength: 0,
+            ajax: {
+                fakeCall: true,
+                ReturnData: data2,
+                delay: 1000,
+                allowClear: true,
+                data: function (params) {
+                    var query = {
+                        search: params.term,
+                        type: 'public'
+                    }
+                    return query;
+                },
+                processResults: function (data, query) {
+                    data = clientsList;
+
+                    var preselected = $('#accnt_select').val();
+                    if (query.term == undefined || query.term.trim() == '') {
+                        if (query._type != undefined && query._type == 'query:append') {
+                            //
+                            //pageValid++;
+                        } else {
+                            dataAlreadyLoaded = 0;
+                        }
+
+                        tempData = load100Data(data, dataAlreadyLoaded, query.page == undefined ? 1 : query.page, query);//load100Data(data, dataAlreadyLoaded, pageValid, query);
+                        dataAlreadyLoaded += tempData.length;
+                        more = dataAlreadyLoaded != data.length;
+
+                    } else {
+                        more = false;
+
+                        tempData = load100Data(data, dataAlreadyLoaded, pageValid, query);
+                        pageValid = 1;
+                    }
+
+                    return {
+                        results: tempData,
+                        pagination: { more: more }
+                    };
+                }
+            }
+        });
+
+
+        /*Virtulization END*/
+    }
+    function getUserAssignClient() {
+        $("#processing").modal();
+        var d_ct = $('#cmbStation option:selected').val();
+        $.ajax({
+            type: 'GET',
+            url: "@Url.Action("GetUserAssignClients", "BankBooking")?CityId=" + d_ct,
+            dataType: 'json',
+            success: function (data) {
+                debugger;
+                LoadPayeeDataAndApplyVirtulization(data);
+                getColumns();
+                var id = data[0].id;
+                var text = data[0].text;
+                $('#accnt_select').append('<option value="' + id + '">' + text + '</option>');
+                $("#processing").modal("hide");
+            },
+            error: function (data) {
+
+                $(".dropdown_loader").hide();
+                $("#processing").modal("hide");
+                info_modal("No client found..!");
+            }
+        });
+    }
+    function getColumns() {
+            $("#cmbColumn").empty();
+            $("#processing").modal();
+
+
+            $.ajax({
+                type: 'GET',
+                url: "@Url.Action("getMRMReportColumns", "BankReports")",
+                dataType: 'json',
+                success: function (data) {
+
+
+
+                    $.each(data, function (i, value) {
+
+
+                        var text = (value == 'COUR_ID') ? 'LEOPARDS_ID' : (value == 'COUR_NAME') ? 'LEOPARDS_NAME' : (value == 'CUSTOMER_NAME') ? 'CONSIGNEE_NAME' : (value == 'COSTCENTER') ? 'COST_CENTER' : value;
+
+                        $("#cmbColumn").append("<option value='" + value + "'>" + text + "</option>");
+                    });
+
+                    $("#cmbColumn").multiselect('rebuild');
+                    $("#processing").modal("hide");
+                },
+                error: function () {
+
+                    $(".dropdown_loader").hide();
+                    $("#processing").modal("hide");
+                    info_modal("No city found..!");
+                }
+            });
+        }
+</script>

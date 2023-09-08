@@ -1,0 +1,237 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout_mrm.cshtml";
+}
+
+
+<div class="col-xs-12">
+    <div id="maindiv">
+        <div class="bg_header">
+            <h3 class="heading_text">Bank Booking</h3>
+        </div>
+
+        <form id="report_form" class="bg_body  form-signin">
+
+            <div class="col-sm-12 col-md-10 col-md-offset-1">
+                <fieldset style="margin:0px 15% 5% 15%">
+
+                    <legend class="edit_legend" style="font-size: small;width:auto">Print</legend>
+
+                    <div class="col-xs-12" style="margin-bottom:10px">
+                        <label class="col-xs-3" style="padding-top: 5px;">Report Type: </label>
+                        <div class="col-xs-9">
+                            <select id="report_type" class="form-control">
+                                <option value="">-Select-</option>
+                                <option value="1">Booking Slip</option>
+                                <option value="2">Stickers</option>
+                            </select>
+                            @*<input type="text" id="reason" name="reason" style="border-radius: 3px; text-transform: uppercase" class="form-control  input-sm" placeholder="" required />*@
+                        </div>
+                    </div>
+
+
+                    <div class="col-xs-12" style="margin-bottom:10px">
+                        <label class="col-xs-3" style="padding-top: 5px;">Filter By: </label>
+                        <div class="col-xs-9">
+                            <select id="filter_by" class="form-control">
+                                <option value="">-Select-</option>
+                                <option value="1">CN Range</option>
+                                <option value="2">Client Id and Booking Date</option>
+                            </select>
+                            @*<input type="text" id="reason" name="reason" style="border-radius: 3px; text-transform: uppercase" class="form-control  input-sm" placeholder="" required />*@
+                        </div>
+                    </div>
+
+                    <div id="byClientAndDate" style="display:none">
+                        <div class="col-xs-12" style="margin-bottom:10px">
+                            <label class="col-xs-3">Client Id: </label>
+                            <div class="col-xs-9">
+                                <input type="text" class="form-control" value="" id="clnt_id" />
+                            </div>
+                        </div>
+
+
+                        <div class="col-xs-12" style="margin-bottom:10px">
+                            <label class="col-xs-3" style="padding-top: 5px;">Booking Date: </label>
+                            <div class="col-xs-9">
+                                <span class="input-group date" style="padding-right: 0px; " id="datepicker1" data-provide="datepicker" data-date-format="yyyy-mm-dd">
+                                    <input type="text" class="form-control input-sm" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="booking_date" name="start" required>
+                                    <span class="input-group-addon input-sm"><i class="glyphicon glyphicon-th"></i></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    @*<div id="byDateRange" style="display:none">
+                            <div class="col-xs-12" style="margin-bottom:10px">
+                                <label class="col-xs-3">Select Date Range: </label>
+                                <div class="col-xs-9">
+                                    <div class="input-daterange input-group" id="datepicker" data-provide="datepicker" data-date-format="yyyy-mm-dd">
+                                        <input type="text" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date_from" name="start" />
+                                        <span class="input-group-addon" style="border:none">to</span>
+                                        <input type="text" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date_to" name="end" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>*@
+
+
+                    <div id="byCnRange" class="col-xs-12" style="margin-bottom: 10px; display: none">
+                        <label class="col-xs-3" style="padding-top: 5px;">CN Range: </label>
+                        <div class="col-xs-9">
+                            <input type="text" class="form-control" maxlength="11" value="" id="cn_from" style="width: 50%;float: left;text-transform:uppercase" />
+                            <input type="text" class="form-control" maxlength="11" value="" id="cn_to" style="width: 50%; text-transform: uppercase" />
+                        </div>
+                    </div>
+
+
+                    <div id="btns" class="col-xs-12" style="margin-bottom:20px; display:none">
+                        <label class="col-xs-3"></label>
+                        <div class="col-xs-9">
+                            <button style="width:100px" id="btnPrint" type="button" class="btn btn-primary">Print</button>
+                            <button style="width: 100px;" id="cancel_btn" type="button" class="btn">Cancel</button>
+                        </div>
+                    </div>
+
+                    <div style="clear:both"></div>
+
+                </fieldset>
+            </div>
+            <div style="clear:both"></div>
+
+        </form>
+    </div>
+
+    <div id="editDiv">
+
+    </div>
+
+</div>
+
+
+<script>
+
+    $(document).ready(function () {
+
+        //$("#report_form").validate({
+        //    rules: {
+        //        report_type: {
+        //            required: true
+        //        },
+        //        date_from: {
+        //            required: true
+        //        },
+        //        date_to: {
+        //            required: true
+        //        }
+        //    },
+
+        //    highlight: function (element, error) {
+
+        //        $(element).addClass("errorClass");
+        //        $(element).removeClass("validClass");
+        //        $(element.form).find("label[for=" + element.id + "]")
+        //                       .addClass(error);
+        //    },
+        //    unhighlight: function (element, errorClass) {
+
+        //        $(element).removeClass("errorClass");
+        //        $(element).addClass("validClass");
+        //        $(element.form).find("label[for=" + element.id + "-error]")
+        //                       .removeClass(errorClass);
+        //    }
+
+        //});
+
+
+        $("#filter_by").change(function () {
+
+            if ($("#filter_by option:selected").val() == "1") {
+                $("#byClientAndDate").hide();
+                $("#byCnRange").show();
+                $("#btns").show();
+            }
+            else if ($("#filter_by option:selected").val() == "2") {
+                $("#byCnRange").hide();
+                $("#byClientAndDate").show();
+                $("#btns").show();
+            }
+
+        });
+
+
+        $('#datepicker1').datepicker({
+            //format: 'dd/mm/yyyy',
+            //todayHighlight: 'TRUE',
+            dateFormat: "yyyy-mm-dd",
+            autoclose: true,
+            //startDate: "dateToday"
+            endDate: "dateToday",
+        });
+
+        //for date range
+        $('#datepicker').datepicker({
+            //format: 'dd/mm/yyyy',
+            //todayHighlight: 'TRUE',
+            dateFormat: "yyyy-mm-dd",
+            autoclose: true,
+            //startDate: "dateToday"
+            endDate: "dateToday",
+        });
+
+
+
+        $('#btnPrint').click(function () {
+            debugger;
+
+            var rptType = $("#report_type option:selected").val();
+            var filterby = $("#filter_by  option:selected").val();
+            var cln_id = $("#clnt_id").val();
+            var bk_date = $("#booking_date").val();
+            var cn_from = $("#cn_from").val();
+            var cn_to = $("#cn_to").val();
+
+            //$('#processing').modal();
+            if (rptType == "1") {
+
+                if (filterby == "1") {//filter by date range
+                    var url = "@Url.Action("BookingSlips", "BankReports")" + "?FilterBy=" + filterby + "&CnFrom=" + cn_from + "&CnTo=" + cn_to + " ";
+                    //window.open(url, '_blank');
+                    var win = window.open("", "_blank")
+                    win.location = url;
+                }
+                else {//filter by client id and booking date
+                    var url = "@Url.Action("BookingSlips", "BankReports")" + "?FilterBy=" + filterby + "&BookingDate=" + bk_date + "&ClientId=" + cln_id + " ";
+                    //window.open(url, '_blank');
+                    var win = window.open("", "_blank")
+                    win.location = url;
+                }
+
+            }
+            else if (rptType == "2") {
+                     if (filterby == "1") {//filter by date range
+                         var url = "@Url.Action("BankStickers", "BankReports")" + "?FilterBy=" + filterby + "&CnFrom=" + cn_from + "&CnTo=" + cn_to + " ";
+                         //window.open(url, '_blank');
+                         var win = window.open("", "_blank")
+                         win.location = url;
+                }
+                else {//filter by client id and booking date
+                         var url = "@Url.Action("BankStickers", "BankReports")" + "?FilterBy=" + filterby + "&BookingDate=" + bk_date + "&ClientId=" + cln_id + " ";
+                         //window.open(url, '_blank');
+                         var win = window.open("", "_blank")
+                         win.location = url;
+                }
+            }
+
+        });
+
+
+        $("#cancel_btn").click(function () {
+            debugger;
+            //$('#reason').val("");
+        });
+
+
+
+    });
+
+</script>
