@@ -5,6 +5,8 @@ using System.Web;
 using MySql.Data.MySqlClient;
 using System.Data;
 using Dapper;
+using System.Threading.Tasks;
+using Newtonsoft.Json;
 
 namespace DAL
 {
@@ -981,7 +983,7 @@ namespace DAL
                     usr.cityShortCode = dr["barcode"].ToString();
                     usr.other_city_ids = dr["Other_cities"].ToString();
                     usr.assign_client_ids = dr["Assign_Clients"].ToString();
-                    usr.assign_central_ids = dr["Assign_Central_Ids"].ToString();
+                    usr.assign_central_ids = dr["Assign_Central_Ids"].ToString();                   
                     usr.first_name = dr["first_name"].ToString();
                     usr.last_name = dr["last_name"].ToString();
                     usr.user_level = dr["user_level"].ToString();
@@ -1458,10 +1460,9 @@ namespace DAL
 
         }
 
-
         public List<DropDownDynamic> getNature()
         {
-            MySqlConnection conn = new MySqlConnection(globalVariables.connnnString);
+            MySqlConnection conn = new MySqlConnection(globalVariables.CentralOperation);
             try
             {
                 var NatureQuery = @"CALL lcs_cms.sp_GetAllNature()";
@@ -1480,7 +1481,7 @@ namespace DAL
 
         public List<DropDownDynamic> getTicketType(string natureId)
         {
-            MySqlConnection conn = new MySqlConnection(globalVariables.connnnString);
+            MySqlConnection conn = new MySqlConnection(globalVariables.CentralOperation);
             try
             {
                 var getTicketType = "call lcs_cms.sp_GetIssueTypeByID(" + natureId + ")";
@@ -1495,6 +1496,23 @@ namespace DAL
             }
 
         }
+
+
+        //public ComplaintModels sendDataToMetech(ComplaintModels model)
+        //{
+        //    List<ComplaintModels> res = new List<ComplaintModels>();
+        //    var client = new RestClient("http://172.16.1.84/CODTicketAPI/api/CODTicket/InsertTicket");
+        //    client.Timeout = -1;
+        //    var request = new RestRequest(Method.POST);
+        //    request.AddHeader("Authorization", "Basic bGVvcGFyZHM6V2luZG9AMTIz");
+        //    request.AddHeader("Content-Type", "application/json");
+        //    var JsonData = JsonConvert.SerializeObject(model);
+        //    var body = JsonConvert.DeserializeObject(JsonData);
+        //    request.AddParameter("application/json", body, ParameterType.RequestBody);
+        //    var response = client.Execute(request);
+        //    //Console.WriteLine(response.Content);            
+        //    return (ComplaintModels)response;
+        //}
 
         //public RegisterUser getLastUser()
         //{

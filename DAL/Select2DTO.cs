@@ -12,9 +12,12 @@ namespace DAL
         public string text { get; set; }
     }
 
+
+
     public class DropDownDynamic
     {
         public string Value { get; set; }
         public string Text { get; set; }
     }
+
 }

@@ -1,4 +1,4 @@
-﻿
+
 @{
     ViewBag.Title = "ReportDashboardUser";
     Layout = "~/Views/Shared/_Layout_mrm.cshtml";
@@ -67,7 +67,7 @@
 
                 <div class="col-lg-3">
                     <label class="label-rd">Account #</label>
-                    <select class="form-control form-control-rd" id="ddlAccounts">
+                    <select class="form-control form-control-rd" id="ddlAccounts" >
                         @*<option>select A/C</option>
                             <option>123456</option>
                             <option>321987</option>
@@ -293,7 +293,7 @@
               {
                   $('#ddlbankbranch').val(selectedColumn).trigger('change');
               }
-          }
+          }         
           else
           {
               $('#ddlbankbranch').select2({ placeholder: { id: '0', text: '-- Please Select --' }, allowClear: true }).val("0").trigger("change");

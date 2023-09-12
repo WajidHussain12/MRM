@@ -587,9 +587,9 @@
 
 
                                                     @*if (menu.Url.Contains("/CardConsignment/FileUpload"))
-                                {
-                                   <li id="crd_upload"><a href="@Url.Action("FileUpload", "BankBooking")">File Upload</a></li>
-                                }*@
+            {
+               <li id="crd_upload"><a href="@Url.Action("FileUpload", "BankBooking")">File Upload</a></li>
+            }*@
 
                                                     if (menu.Url.Equals("/CardConsignment/WithData"))
                                                     {
@@ -613,11 +613,17 @@
                                                     {
                                                         <li id="crd_withoutData"><a href="@Url.Action("Index", "BankBulkEdit")">Bulk Editing with Range</a></li>
                                                     }
+
+                                                    if (menu.Url.Equals("/CardConsignment/ReportDashboard"))
+                                                    {
+                                                        <li id="crd_withoutData"><a href="@Url.Action("ReportDashboard", "BankBooking")">ReportDashboard</a></li>
+                                                    }
+
                                                     @*// new screen
-                                if (menu.Url.Contains("MRM/Complaint/Index"))
-                                {
-                                    <li id="reg_rol"><a href="@Url.Action("Index", "Complaint")"> Complaint Form</a></li>
-                                }*@
+            if (menu.Url.Contains("MRM/Complaint/Index"))
+            {
+                <li id="reg_rol"><a href="@Url.Action("Index", "Complaint")"> Complaint Form</a></li>
+            }*@
 
 
 
@@ -641,9 +647,9 @@
                                                                         <li id=""><a href="@Url.Action("BookingPrints", "BankReports")">Stickers &amp; Booking Slips</a></li>
                                                                     }
                                                                     @*if (menu.Url.Contains("/BankReports/BulkPod"))
-            {
-                <li id=""><a href="@Url.Action("BulkPod", "BankReports")"> Bulk POD</a></li>
-            }*@
+                            {
+                                <li id=""><a href="@Url.Action("BulkPod", "BankReports")"> Bulk POD</a></li>
+                            }*@
                                                                     if (menu.Url.Contains("/BankReports/ReturnReason"))
                                                                     {
                                                                         <li id=""><a href="@Url.Action("ReturnReason", "BankReports")">Return Reason</a></li>

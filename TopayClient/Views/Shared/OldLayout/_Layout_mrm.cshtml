@@ -1,0 +1,917 @@
+﻿
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+
+    <style>
+        body {
+            padding-right: 0 !important;
+        }
+
+
+        .navbar li a {
+            -webkit-transition: all ease .1s;
+            -moz-transition: all ease .1s;
+            -o-transition: all ease .1s;
+            transition: all ease .1s;
+            padding: 8px 20px !important;
+            text-decoration: none;
+            font-weight: normal;
+            line-height: 1.42857143;
+        }
+
+        .sub_menu > li > a {
+            -webkit-transition: all ease .1s;
+            -moz-transition: all ease .1s;
+            -o-transition: all ease .1s;
+            transition: all ease .1s;
+            padding: 8px 20px !important;
+            text-decoration: none;
+            font-weight: normal;
+            line-height: 1.42857143;
+            color: #3c3c3c;
+            display: block;
+        }
+
+
+        .dropdown {
+            position: relative;
+        }
+
+            .dropdown:hover .dropdown-menu {
+                visibility: visible; /* shows sub-menu */
+                opacity: 1;
+                z-index: 10000;
+                transform: translateY(0%);
+                transition-delay: 0s, 0s, 0.1s; /* this removes the transition delay so the menu will be visible while the other styles transition */
+            }
+
+        .navbar-toggle:hover .icon-bar {
+            background-color: #4d4d4d;
+        }
+
+        ul.dropdown-menu {
+            border-radius: 2px !important;
+        }
+
+            /*sub-menu*/
+            ul.dropdown-menu li:hover {
+                background-color: #968e6a;
+                z-index: 1000;
+                color: #fff;
+            }
+
+            ul.dropdown-menu li a:hover {
+                background-color: #6b654a;
+                z-index: 1000;
+                color: #fff;
+                font-weight: normal;
+                line-height: 1.42857143;
+            }
+
+        .sub_menu > li > a:hover {
+            -webkit-transition: all ease .1s;
+            -moz-transition: all ease .1s;
+            -o-transition: all ease .1s;
+            transition: all ease .1s;
+            /*color: #3c3c3c;
+            background-color: #fff;*/
+            display: block;
+        }
+
+        .dropdown-menu > li > a:hover {
+            background-color: #6b654a;
+            z-index: 1000;
+            color: #fff;
+        }
+
+        .dropdown-submenu {
+            position: relative;
+        }
+
+            .dropdown-submenu .sub_menu {
+                top: -4;
+                left: 100%;
+                /*border: 1px solid #ccb981;*/
+            }
+
+        .sub_menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            z-index: 1000;
+            display: none;
+            float: left;
+            min-width: 160px;
+            padding: 0px 0;
+            margin: 0px 0px;
+            color: #292b2c;
+            text-align: left;
+            list-style: none;
+            background-color: #F5BC4A;
+            -webkit-background-clip: padding-box;
+            background-clip: padding-box;
+            border: 1px solid rgba(0,0,0,.15);
+            border-radius: .25rem;
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0%);
+            transition-delay: 0s, 0s, 0.1s;
+            box-shadow: 0 2px 5px 0 rgba(0,0,0,.16), 0 2px 10px 0 rgba(0,0,0,.12);
+        }
+
+        .modal-open {
+            padding-right: 0 !important;
+            padding-left: 0 !important;
+        }
+
+        /*html {
+            overflow-y: scroll !important;
+        }*/
+
+        * {
+            border-radius: 0 !important;
+        }
+
+
+        body.modal-open {
+            padding-right: 0px !important;
+            overflow-y: auto;
+        }
+
+        .fade-scale {
+            transform: scale(0.9);
+            opacity: 0;
+            -webkit-transition: all .2s linear;
+            -o-transition: all .2s linear;
+            transition: all .2s linear;
+        }
+
+            .fade-scale.in {
+                opacity: 1;
+                transform: scale(1);
+            }
+    </style>
+
+
+    <!-- Font Awesome -->
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/select2/select2.min.css" rel="stylesheet" />
+    <link href="~/Content/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap-datepicker.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap-datepicker3.min.css" rel="stylesheet" />
+    <link href="~/Content/css/bootstrap-timepicker.min.css" rel="stylesheet" />
+    <link href="~/Content/jquery.tree-multiselect.css" rel="stylesheet" />
+    <link href="~/Content/DataTable_1.10.16/datatables.min.css" rel="stylesheet" />
+    <link href="~/Content/CustomStyle.css" rel="stylesheet" />
+
+    <script src="~/Scripts/jquery-1.12.4.min.js"></script>
+    <script src="~/Content/select2/select2.full.min.js"></script>
+    <script src="~/Scripts/jquery-ui.min.js"></script>
+    <script src="~/Scripts/jquery.validate.min.js"></script>
+    <script src="~/Content/js/jquery.table2excel.js"></script>
+    @*<script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>*@
+    <script src="~/Scripts/jquery.twbsPagination.js"></script>
+    <script src="~/Scripts/bootstrap.js"></script>
+    <script src="~/Scripts/bootstrap-datepicker.min.js"></script>
+    <script src="~/Content/js/bootstrap-timepicker.min.js"></script>
+    <script src="~/Scripts/jquery.tree-multiselect.min.js"></script>
+    <script src="~/Content/DataTable_1.10.16/datatables.min.js"></script>
+    <script src="~/Content/js/jquery.tabletojson.js"></script>
+
+
+
+
+</head>
+<body>
+
+    @{
+        List<DAL.Role> urlList = new List<DAL.Role>();
+        urlList = (List<DAL.Role>)Session["Urls"];
+    }
+
+    @if (Session["userId"] != null)
+    {
+        <div id="wrap_logo_content" style="background-color: #3d3d3d;">
+            <div class="container-fluid">
+                <div style="width: 50%; float:left;padding-left:10px">
+                    @if (Session["roleid"].ToString() == "15")
+                    {
+                        <a href="@Url.Action("OrderList","LoveLine")">
+                            <img src="~/Content/Images/newlogo.png" width="130" height="80" />
+                        </a>
+                    }
+                    else if (Session["roleid"].ToString() == "13")
+                    {
+                        <a href="@Url.Action("Index","COD")">
+                            <img src="~/Content/Images/newlogo.png" width="130" height="80" />
+                        </a>
+                    }
+                    else if (Session["roleid"].ToString() == "16")
+                    {
+                        <a href="@Url.Action("AirportArrival", "International")">
+                            <img src="~/Content/Images/newlogo.png" width="130" height="80" />
+                        </a>
+                    }
+
+                    else if (Session["usertype"].ToString() == "7")
+                    {
+                        <a href="@Url.Action("Index", "Home")">
+                            <img src="~/Content/Images/newlogo.png" width="130" height="80" />
+                        </a>
+                    }
+
+                    
+
+                    else
+                    {
+                        <a href="@Url.Action("Index","Topay")">
+                            <img src="~/Content/Images/newlogo.png" width="130" height="80" />
+                        </a>
+                    }
+                </div>
+                <div style="width: 50%; float: right;">
+                    <div style="padding-top: 5%; padding-left: 50%;">
+                        @if (Session["app"].ToString() == "MRM")
+                        {
+                            <a id="user_info" style="color: #fff; font-family: sans-serif; margin: auto 5px;"><span style="text-decoration:none">Welcome..</span>  <span style="color: #ffd800; font-weight: bold; font-family: sans-serif;">@Session["userName"].ToString() </span></a> <span style="color:#fff">|</span>
+                        }
+                        else
+                        {
+                            <a id="user_info" href="@Url.Action("UserProfile", "Users")" style="color: #fff; font-family: sans-serif; margin: auto 5px;"><span style="text-decoration:none">Welcome..</span>  <span style="color: #ffd800; font-weight: bold; font-family: sans-serif;">@Session["userName"].ToString() </span></a> <span style="color:#fff">|</span>
+                        }                        <a href="@Url.Action("Logout", "Users")" style="color: #fff; margin: auto 5px; width: 100px"><span style="color: #ffd800; padding-right: 5px;" class="glyphicon glyphicon-log-out"></span>Logout</a>
+                    </div>
+                </div>
+                <div style="clear:both"></div>
+
+            </div>
+        </div>
+    }
+
+
+    <div class="navbar_wrapper" style="margin-bottom: 5px;">
+        @if (Session["userId"] != null)
+        {
+            <nav class="navbar navbar-default">
+                <div class="container-fluid">
+                    <div class="navbar-header">
+                        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                            <span class="sr-only">Toggle navigation</span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </button>
+                        @*<div><a class="navbar-brand" href="/Home/Index">Home</a></div>*@
+                    </div>
+
+                    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                        <ul id="nav_menu" class="nav navbar-nav">
+
+                            @if (urlList.Count > 0)
+                            {
+                                foreach (DAL.Role role in urlList)
+                                {
+                                    if (role.MainMenu.Contains("Home"))
+                                    {
+                                        <li id="home"><a href="@Url.Action("Index", "Home")"> <span class="glyphicon glyphicon-home"></span> Home</a></li>
+                                        @*<li id="exp_center" class="dropdown menu-parent">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"> <span class="glyphicon glyphicon-menu-hamburger"></span> Express Centre <span class="caret"></span></a>
+                    </li>*@
+                                    }
+
+                                    if (role.MainMenu.Contains("Users"))
+                                    {
+                                        <li id="usr" class="dropdown menu-parent">
+                                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"> <span class="glyphicon glyphicon-user"></span> Users <span class="caret"></span></a>
+                                            <ul class="dropdown-menu sub-menu" role="menu">
+                                                @foreach (DAL.Urls menu in role.MenuUrls)
+                                                {
+                                                    if (menu.Url.Contains("/Users/LeopardUsers"))
+                                                    {
+                                                        <li id="usr_lprd"><a href="@Url.Action("LeopardUsers", "Users")">Topay Users List</a></li>
+                                                    }
+                                                    if (menu.Url.Contains("/Users/MrmUsers"))
+                                                    {
+                                                        <li id="usr_mrm"><a href="@Url.Action("MrmUsers", "Users")">Mrm Users List</a></li>
+                                                    }
+                                                    if (menu.Url.Contains("/Users/RegisterMrmUser"))
+                                                    {
+                                                        <li id="reg_mrm"><a href="@Url.Action("RegisterMrmUser", "Users")">Register Mrm User</a></li>
+                                                    }
+                                                    if (menu.Url.Contains("/Users/UserRoles"))
+                                                    {
+                                                        <li id="reg_rol"><a href="@Url.Action("UserRoles", "Users")"> User Roles</a></li>
+                                                    }
+
+                                                }
+                                            </ul>
+                                        </li>
+                                    }
+
+                                    if (role.MainMenu.Contains("Customer Facilitation"))
+                                    {
+                                        <li id="usr" class="dropdown menu-parent">
+                                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">  Leopards Facilitation <span class="caret"></span> </a>
+                                            <ul class="dropdown-menu sub-menu" role="menu">
+                                                @foreach (DAL.Urls menu in role.MenuUrls)
+                                                {
+                                                    // new screen
+                                                    if (menu.Url.Contains("MRM/Complaint/Index"))
+                                                    {
+                                                        <li id="reg_rol"><a href="@Url.Action("Index", "Complaint")"> Open Ticket</a></li>
+                                                    }
+                                                    if (menu.Url.Contains("MRM/Complaint/Index"))
+                                                    {
+                                                        <li id="reg_rol"><a href="@Url.Action("updateandview", "Complaint")"> Ticket Log</a></li>
+                                                    }
+                                                    if (menu.Url.Contains("MRM/Complaint/Index"))
+                                                    {
+                                                        <li id="reg_rol"><a href="@Url.Action("Pickup", "Complaint")"> Pickup Request</a></li>
+                                                    }
+                                                    if (menu.Url.Contains("/MRM/ShipperAdvice/Index"))
+                                                    {
+                                                        <li id="reg_rol"><a href="@Url.Action("Index", "ShipperAdvice")"> Shipper Advice</a></li>
+                                                    }
+                                                    if (menu.Url.Contains("/MRM/BookingReportByReference/Index"))
+                                                    {
+                                                        <li id=""><a href="@Url.Action("Index", "BookingReportByReference")">Booking Tracking By Reference</a></li>
+                                                    }
+                                                    if (menu.Url.Contains("/MRM/Reports/SMSLog"))
+                                                    {
+                                                        <li id=""><a href="@Url.Action("SMSLog", "Reports")">SMS Log Report</a></li>
+                                                    }
+                                                }
+                                            </ul>
+                                        </li>
+                                    }
+
+
+
+
+                                    if (role.MainMenu.Contains("Card"))
+                                    {
+                                        <li id="crd" class="dropdown menu-parent">
+                                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false" menu="card"> <span class="glyphicon glyphicon-credit-card"></span> mRm - Mail Room Management<span class="caret"></span></a>
+                                            <ul class="dropdown-menu sub-menu" role="menu">
+                                                @foreach (DAL.Urls menu in role.MenuUrls)
+                                                {
+
+
+                                                    @*if (menu.Url.Contains("/CardConsignment/FileUpload"))
+            {
+               <li id="crd_upload"><a href="@Url.Action("FileUpload", "BankBooking")">File Upload</a></li>
+            }*@
+
+                                                    if (menu.Url.Equals("/CardConsignment/WithData"))
+                                                    {
+                                                        <li id="crd_withData"><a href="@Url.Action("WithData", "BankBooking")">Booking With Data File</a></li>
+                                                    }
+
+                                                    if (menu.Url.Equals("/CardConsignment/WithDataExcelFile"))
+                                                    {
+                                                        <li id="crd_withData"><a href="@Url.Action("WithDataExcelFile", "BankBooking")">Booking With Data Excel File</a></li>
+                                                    }
+
+                                                    if (menu.Url.Equals("/CardConsignment/ReportDashboard"))
+                                                    {
+                                                        <li id="crd_withoutData"><a href="@Url.Action("ReportDashboard", "BankBooking")">ReportDashboard</a></li>
+                                                    }
+
+                                                    if (menu.Url.Equals("/CardConsignment/WithoutData"))
+                                                    {
+                                                        <li id="crd_withoutData"><a href="@Url.Action("WithoutData", "BankBookingWithout")">Booking</a></li>
+                                                    }
+                                                    if (menu.Url.Equals("/CardConsignment/BankReason"))
+                                                    {
+                                                        <li id="crd_withoutData"><a href="@Url.Action("Index", "BankReason")">Return Reason Update - Client Wise</a></li>
+                                                    }
+                                                    if (menu.Url.Equals("/CardConsignment/BankReasonDate"))
+                                                    {
+                                                        <li id="crd_withoutData"><a href="@Url.Action("Index", "BankReason2")">Return Reason Update - Booking Date</a></li>
+                                                    }
+
+                                                    if (menu.Url.Equals("/CardConsignment/BankBulkEdit"))
+                                                    {
+                                                        <li id="crd_withoutData"><a href="@Url.Action("Index", "BankBulkEdit")">Bulk Editing with Range</a></li>
+                                                    }
+
+
+
+
+
+
+
+                                                }
+
+
+                                                <li id="crd_withoutData"><a href="@Url.Action("Inward", "BankBookingWithout")">Inward mail</a></li>
+                                                @foreach (var sub in role.SubMenusOne)
+                                                {
+                                                    if (sub.SubMenu.Contains("BankReports"))
+                                                    {
+                                                        <li id="bnkReports" class="dropdown-submenu">
+                                                            <a class="dropdown-toggle" id="dropdownMenu2" data-toggle="dropdown-submenu" aria-haspopup="false" aria-expanded="false"> Reports<span class="caret_right"></span></a>
+                                                            <ul class="dropdown-menu dropdown-submenu sub_menu" aria-labelledby="dropdownMenu2" style="display:none">
+                                                                @foreach (DAL.Urls menu in role.MenuUrls)
+                                                                {
+                                                                    if (menu.Url.Contains("/BankReports/MRMBooking"))
+                                                                    {
+                                                                        <li id=""><a href="@Url.Action("MRMBooking", "BankReports")">MRM Booking</a></li>
+                                                                    }
+                                                                    if (menu.Url.Contains("/BankReports/MRMClientBooking"))
+                                                                    {
+                                                                        <li id=""><a href="@Url.Action("MRMClientBooking", "BankReports")">Client Booking</a></li>
+                                                                    }
+                                                                    if (menu.Url.Contains("/BankReports/BookingPrints"))
+                                                                    {
+                                                                        <li id=""><a href="@Url.Action("BookingPrints", "BankReports")">Stickers &amp; Booking Slips</a></li>
+                                                                    }
+                                                                    @*if (menu.Url.Contains("/BankReports/BulkPod"))
+                            {
+                                <li id=""><a href="@Url.Action("BulkPod", "BankReports")"> Bulk POD</a></li>
+                            }*@
+                                                                    if (menu.Url.Contains("/BankReports/ReturnReason"))
+                                                                    {
+                                                                        <li id=""><a href="@Url.Action("ReturnReason", "BankReports")">Return Reason</a></li>
+                                                                    }
+                                                                    if (menu.Url.Contains("/BankReports/PouchReport"))
+                                                                    {
+                                                                        <li id=""><a href="@Url.Action("PouchReport", "BankReports")">Pouch Report</a></li>
+                                                                    }
+                                                                    if (menu.Url.Contains("/PBagReport/Index"))
+                                                                    {
+                                                                        <li id=""><a href="@Url.Action("Index", "PBagReport")">Pbag Report</a></li>
+                                                                    }
+                                                                    if (menu.Url.Contains("/MRM/Reports/SMSLog"))
+                                                                    {
+                                                                        <li id=""><a href="@Url.Action("SMSLog", "Reports")">SMS Log Report</a></li>
+                                                                    }
+                                                                }
+                                                            </ul>
+                                                        </li>
+                                                    }
+                                                }
+
+                                            </ul>
+                                        </li>
+                                    }
+
+                                    if (role.MainMenu.Contains("EShip"))
+                                    {
+                                        <li id="usr" class="dropdown menu-parent">
+                                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false">  E Shipment <span class="caret"></span> </a>
+                                            <ul class="dropdown-menu sub-menu" role="menu">
+                                                @foreach (DAL.Urls menu in role.MenuUrls)
+                                                {
+                                                    // new screen
+                                                    if (menu.Url.Contains("/BankReports/MRMBooking"))
+                                                    {
+                                                        <li id=""><a href="@Url.Action("MRMBooking", "BankReports")">EShip Booking</a></li>
+                                                    }
+                                                    if (menu.Url.Contains("/BankReports/BookingPrints"))
+                                                    {
+                                                        <li id=""><a href="@Url.Action("BookingPrints", "BankReports")">EShip Stickers &amp; Booking Slips</a></li>
+                                                    }
+                                                    if (menu.Url.Contains("/BankReports/EShipBookingPrints"))
+                                                    {
+                                                        <li id=""><a href="@Url.Action("EShipBookingPrints", "BankReports")">EShip Booking Prints</a></li>
+                                                    }
+                                                    if (menu.Url.Contains("/BankReports/MRMEShipBooking"))
+                                                    {
+                                                        <li id=""><a href="@Url.Action("MRMEShipBooking", "BankReports")">EShip Booking</a></li>
+                                                    }
+                                                }
+                                            </ul>
+                                        </li>
+                                    }
+
+
+                                }
+                            }
+
+                        </ul>
+
+                    </div>
+                </div>
+            </nav>
+        }
+       
+    </div>
+
+
+    <div class="container-fluid">
+        <div class="body_wrapper">
+            <div class="body-content">
+
+                @*<div class="col-xs-12">
+                        @if (TempData["Msg"] != null)
+                        {
+                            <div class="alert alert-dismissible alert-warning">
+                                <button type="button" class="close" data-dismiss="alert">x</button>
+                                <p style="color:#242323;padding:5px">@TempData["Msg"].ToString()</p>
+                            </div>
+                        }
+                    </div>*@
+
+                @RenderBody()
+
+                <!-- Pop up alert message-->
+                <div id="alert_msg" class="alert_msg" style="display:none">
+                    <div style="padding: 5px;">
+                        <div id="inner-message">
+                            <span style="color:#000" class="close alert_close">&times;</span>
+                            <div style="text-align:center">
+                                <span id="alert_icn" class="alert_icon"></span>
+                                <span class="alert_msg_body" style="text-align: center; font-size: 14px; font-weight: bold;"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Message Modal Start-->
+                <div class="modal  fade" id="msgModal" role="dialog">
+                    <div style="width:420px" class="modal-dialog">
+                        <div class="modal-content" style="background-color: #f3f3f3;opacity: 0.95;">
+                            <div class="modal-header" style="padding: 10px 15px;">
+                                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                                <h3 class="modal-title" style="color:#fff;text-align:center"></h3>
+                            </div>
+                            <div style="text-align: center; font-size: initial; padding: 20px 25px 5px 25px;" class="modal-body">
+                                <p></p>
+                            </div>
+                            <div class="modal-footer" style="padding:5px 15px 12px 10px">
+                                <button style="width: 65px;color:#fff;" type="button" class="btn modal_btn" data-dismiss="modal" autofocus>Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Modal End-->
+                <!-- Modal Processing-->
+                
+
+                <div class="modal fade-scale"  id="processing" data-keyboard="false" data-backdrop="static">
+                    <div style="width:125px" class="modal-dialog">
+
+                        <div class="modal-content">
+                            <div class="modal-body">
+                                <p class="text-warning" style="text-align:center">
+                                    @*<img src="~/Content/Images/lcs3.gif" width="45" height="45"  />*@
+                                    <img src="~/Content/Images/navigator_50.gif" width="45" height="45" />
+                                </p>
+                                <p class="load_msg" style="color: #222121; font-size: small; font-weight: bold; text-align: center;">Please Wait...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                @*<div class="modal fade-scale" id="processing" data-keyboard="false" data-backdrop="static">
+                    <div style="width:125px" class="modal-dialog">
+                       
+                        <div class="modal-content">
+                            <div class="modal-body">
+                                <p class="text-warning">
+                                    
+                                    <img src="~/Content/Images/lcs3.gif" width="90" height="45" />
+                                    <div class="loader">
+                                        <img src="~/Content/Images/Navigator.png" width="90" height="45" class="loader-image" />
+                                    </div>
+                                </p>
+                                <p style="color: #222121; font-size: small; font-weight: bold; text-align: center;">Please Wait...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>*@
+                <!-- Modal Processing End-->
+                <!--Modal Export to Excel-->
+                <div class="modal fade" id="exportModal">
+                    <div class="modal-dialog" style="width:400px">
+                        <div class="modal-content" style="border-radius:0px">
+                            <div class="modal-header" style="background-color: #F5BC4A; padding: 6px; ">
+                                <button type="button" style="margin:4px" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                                <h4 class="modal-title" style="text-align: center; font-size: x-large; color: #636262">Export to Excel</h4>
+                            </div>
+                            <div class="modal-body" style="padding:10px 17px">
+                                <p style="color: #ff757a; font-size: 14px; font-weight: 600; ">Please select date range or leave the inputs blank to export all record.</p>
+                                <div class="input-daterange input-group" id="datepicker" data-provide="datepicker" data-date-format="yyyy-mm-dd">
+                                    <input type="text" class="form-control input-sm" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date_from" name="start" />
+                                    <span class="input-group-addon" style="border:none">to</span>
+                                    <input type="text" class="form-control input-sm" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date_to" name="end" />
+                                </div>
+                            </div>
+                            <div class="modal-footer" style="padding:11px 17px">
+                                <button id="export_ok_btn" type="button" class="btn" style="color: #636262; background-color: #F5BC4A; border: 1px solid #5b5743; width: 65px; ">Ok</button>
+                                <button type="button" class="btn" data-dismiss="modal" style="width:65px; color:#242323">No</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--Modal Export ends-->
+                @*<!--Popup modal - Tracking start-->
+                    <div id="modal-window" style="display:none;" title="Tracking" class="modal fade">
+                        <div class="modal-dialog" style="width: 50%;">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                                    <h4 class="modal-title">Tracking</h4>
+                                </div>
+                                <div class="modal-body">
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" id="btn-close" class="btn btn-default">Close</button>
+                                </div>
+                            </div><!-- /.modal-content -->
+                        </div><!-- /.modal-dialog -->
+                    </div>
+                    <!--Popup modal - Tracking ends-->*@
+
+            </div>
+        </div>
+    </div>
+
+    <div style="clear:both"></div>
+
+    <div class="footer_wrapper">
+
+        <footer style="text-align:center">
+            <div class="footer">
+                <div class="container">
+                    @if (Session["usertype"].ToString() == "7")
+                    {
+                        <p style="padding-top:15px">  <strong>MRM</strong> - Leopards Courier Service (Pvt.) Ltd. &copy; 2018</p>
+                    }
+                    else
+                    {
+                        <p style="padding-top:15px">  <strong>ToPay Client</strong> - Leopards Courier Service (Pvt.) Ltd. &copy; 2017</p>
+                    }
+                </div>
+            </div>
+        </footer>
+
+    </div>
+</body>
+
+</html>
+
+
+
+
+
+
+<script>
+    $(document).ready(function () {
+
+        var pathname = window.location.pathname;
+        var url = window.location.href;
+
+        $("#nav_menu li a").click(function () {
+            debugger
+            //$("#menu li").removeClass('selected');
+            //$(this).parent().addClass('selected');
+            var id = $(this).attr("menu");
+            $("#"+id).addClass("active");
+        });
+
+
+        //if ((url.indexOf("/Users/RegisterPortal") > -1)) {
+        //    $("#crd,#crd_withData,#crd_withoutData,#intl_scnCN,#intl,#intl_shpArrv,#sub_ord,#sub_prd,#sub_catg,#lvn_orddlv,#lvn_catglst,#lvn_catg,#lvn_ordlst,#lvn_ord,#lvn_prd,#lvn_prdlst,#cod_sts,#cod_pend,#cod_lst,#resn,#topy_pend,#topy_rqst,#post_edit,#topy_lst,  #user_info, #login, #home, #usr_prt,#reg_rol,#usr_lprd").removeClass("active");
+        //    $("#usr, #reg_prt").addClass("active");
+        //}
+        //else if ((url.indexOf("/Users/UserRoles") > -1)) {
+        //    $("#crd,#crd_withData,#crd_withoutData,#intl_scnCN,#intl,#intl_shpArrv,#sub_ord,#sub_prd,#sub_catg,#lvn_orddlv,#lvn_catglst,#lvn_catg,#lvn_ordlst,#lvn_ord,#lvn_prd,#lvn_prdlst,#cod_sts,#cod_lst,#cod_pend,#resn,#topy_pend,#topy_rqst,#post_edit,#topy_lst,  #user_info, #login, #home, #usr_prt,#reg_prt,#usr_lprd").removeClass("active");
+        //    $("#usr, #reg_rol").addClass("active");
+        //}
+        //else if ((url.indexOf("/Users/LeopardUsers") > -1)) {
+        //    $("#crd,#crd_withData,#crd_withoutData,#intl_scnCN,#intl,#intl_shpArrv,#sub_ord,#sub_prd,#sub_catg,#lvn_orddlv,#lvn_catglst,#lvn_catg,#lvn_ordlst,#lvn_ord,#lvn_prd,#lvn_prdlst,#cod_sts,#cod_lst,#cod_pend,#reg_rol,#resn,#topy_pend,#topy_rqst,#post_edit,#topy_lst,  #user_info, #login, #home, #usr_prt,#reg_prt").removeClass("active");
+        //    $("#usr, #usr_lprd").addClass("active");
+        //}
+        //else if ((url.indexOf("/Users/Login") > -1)) {
+        //    $("#crd,#crd_withData,#crd_withoutData,#intl_scnCN,#intl,#intl_shpArrv,#sub_ord,#sub_prd,#sub_catg,#lvn_orddlv,#lvn_catglst,#lvn_catg,#lvn_ordlst,#lvn_ord,#lvn_prd,#lvn_prdlst,#cod_sts,#cod_lst,#cod_pend,#resn,#topy_pend,#topy_rqst,#post_edit,#topy_lst,  #usr, #user_info, #reg_prt,#reg_rol, #home, #usr_prt,#usr_lprd").removeClass("active");
+        //    $("#login").addClass("active");
+        //}
+        //else if ((url.indexOf("/Users/UserProfile") > -1)) {
+        //    $("#crd,#crd_withData,#crd_withoutData,#intl_scnCN,#intl,#intl_shpArrv,#sub_ord,#sub_prd,#sub_catg,#lvn_orddlv,#lvn_catglst,#lvn_catg,#lvn_ordlst,#lvn_ord,#lvn_prd,#lvn_prdlst,#cod_sts,#cod_lst,#cod_pend,#resn,#topy_pend,#topy_rqst,#post_edit,#topy_lst,  #usr, #reg_prt,#reg_rol, #login,  #home, #usr_prt,#usr_lprd").removeClass("active");
+        //    $("#user_info").addClass("active");
+        //}
+
+        //if ((url.indexOf("/ToPay/TopayRequest") > -1)) {
+        //    $("#crd,#crd_withData,#crd_withoutData,#intl_scnCN,#intl,#intl_shpArrv,#sub_ord,#sub_prd,#sub_catg,#lvn_orddlv,#lvn_catglst,#lvn_catg,#lvn_ordlst,#lvn_ord,#lvn_prd,#lvn_prdlst,#cod_sts,#cod_lst,#cod_pend,#resn,#post_edit,#topy_pend,#topy_lst, #user_info, #login, #usr, #reg_prt, #usr_prt,#home,#usr_lprd").removeClass("active");
+        //    $("#topy,#topy_rqst").addClass("active");
+        //}
+        //if ((url.indexOf("/ToPay/PendingList") > -1)) {
+        //    $("#crd,#crd_withData,#crd_withoutData,#intl_scnCN,#intl,#intl_shpArrv,#sub_ord,#sub_prd,#sub_catg,#lvn_orddlv,#lvn_catglst,#lvn_catg,#lvn_ordlst,#lvn_ord,#lvn_prd,#lvn_prdlst,#cod_sts,#cod_pend,#cod_lst,#resn,#post_edit,#topy_rqst,#topy_lst, #user_info, #login, #usr, #reg_prt, #usr_prt,#home,#usr_lprd").removeClass("active");
+        //    $("#topy,#topy_pend").addClass("active");
+        //}
+        //else if ((url.indexOf("/ToPay/TopayPost") > -1)) {
+        //    $("#crd,#crd_withData,#crd_withoutData,#intl_scnCN,#intl,#intl_shpArrv,#sub_ord,#sub_prd,#sub_catg,#lvn_orddlv,#lvn_catglst,#lvn_catg,#lvn_ordlst,#lvn_ord,#lvn_prd,#lvn_prdlst,#cod_sts,#cod_pend,#cod_lst,#resn,#topy_pend,#topy_rqst,#topy_lst, #user_info, #login, #usr, #reg_prt, #usr_prt,#home,#usr_lprd").removeClass("active");
+        //    $("#topy,#post_edit").addClass("active");
+        //}
+        //else if ((url.indexOf("/ToPay/AddReason") > -1)) {
+        //    $("#crd,#crd_withData,#crd_withoutData,#intl_scnCN,#intl,#intl_shpArrv,#sub_ord,#sub_prd,#sub_catg,#lvn_orddlv,#lvn_catglst,#lvn_catg,#lvn_ordlst,#lvn_ord,#lvn_prd,#lvn_prdlst,#cod_sts,#cod_pend,#cod_lst,#post_edit,#topy_pend,#topy_rqst,#topy_lst, #user_info, #login, #usr, #reg_prt, #usr_prt,#home,#usr_lprd").removeClass("active");
+        //    $("#topy,#resn").addClass("active");
+        //}
+        //else if ((url.indexOf("/ToPay/Index") > -1) || (url.indexOf("/ToPay") > -1)) {
+        //    $("#crd,#crd_withData,#crd_withoutData,#intl_scnCN,#intl,#intl_shpArrv,#sub_ord,#sub_prd,#sub_catg,#lvn_orddlv,#lvn_catglst,#lvn_catg,#lvn_ordlst,#lvn_ord,#lvn_prd,#lvn_prdlst,#cod_sts,#cod_pend,#cod_lst,#resn,#topy_pend,#topy_rqst,#post_edit, #user_info, #login, #usr, #reg_prt, #usr_prt,#home,#usr_lprd").removeClass("active");
+        //    $("#topy,#topy_lst").addClass("active");
+        //}
+
+        //if ((url.indexOf("/COD/CodStatus") > -1)) {
+        //    $("#crd,#crd_withData,#crd_withoutData,#intl,#intl_shpArrv,#sub_ord,#sub_prd,#sub_catg,#lvn_orddlv,#lvn_catglst,#lvn_catg,#lvn_ordlst,#lvn_ord,#lvn_prd,#lvn_prdlst,#cod_pend,#cod_lst,#topy,#resn,#post_edit,#topy_pend,#topy_rqst,#topy_lst, #user_info, #login, #usr, #reg_prt, #usr_prt,#home,#usr_lprd").removeClass("active");
+        //    $("#cod,#cod_sts").addClass("active");
+        //}
+        //else if ((url.indexOf("/COD/PendingCod") > -1)) {
+        //    $("#crd,#crd_withData,#crd_withoutData,#cod_sts,#intl,#intl_shpArrv,#sub_ord,#sub_prd,#sub_catg,#lvn_orddlv,#lvn_catglst,#lvn_catg,#lvn_ordlst,#lvn_ord,#lvn_prd,#lvn_prdlst,#cod_lst,#topy,#resn,#post_edit,#topy_pend,#topy_rqst,#topy_lst, #user_info, #login, #usr, #reg_prt, #usr_prt,#home,#usr_lprd").removeClass("active");
+        //    $("#cod,#cod_pend").addClass("active");
+        //}
+        //else if ((url.indexOf("/COD/Index") > -1) || (url.indexOf("/COD") > -1)) {
+        //    $("#crd,#crd_withData,#crd_withoutData,#intl_scnCN,#intl,#intl_shpArrv,#sub_ord,#sub_prd,#sub_catg,#lvn_orddlv,#lvn_catglst,#lvn_catg,#lvn_ordlst,#lvn_ord,#lvn_prd,#lvn_prdlst,#cod_sts,#cod_pend,#topy,#resn,#post_edit,#topy_pend,#topy_rqst,#topy_lst, #user_info, #login, #usr, #reg_prt, #usr_prt,#home,#usr_lprd").removeClass("active");
+        //    $("#cod,#cod_lst").addClass("active");
+        //}
+
+        //if ((url.indexOf("/LoveLine/LovelineOrder") > -1)) {
+        //    $("#crd,#crd_withData,#crd_withoutData,#intl_scnCN,#intl,#intl_shpArrv,#lvn_orddlv,#lvn_catglst,#lvn_catg,#lvn_ordlst,#lvn_prd,#lvn_prdlst,#cod,#cod_sts,#cod_pend,#cod_lst,#topy,#resn,#post_edit,#topy_pend,#topy_rqst,#topy_lst, #user_info, #login, #usr, #reg_prt, #usr_prt,#home,#usr_lprd").removeClass("active");
+        //    $("#lvn,#sub_ord,#lvn_ord").addClass("active");
+        //}
+        //else if ((url.indexOf("/LoveLine/OrderList") > -1)) {
+        //    $("#crd,#crd_withData,#crd_withoutData,#intl_scnCN,#intl,#intl_shpArrv,#lvn_orddlv,#lvn_catglst,#lvn_catg,#lvn_ord,#lvn_prd,#lvn_prdlst,#cod,#cod_sts,#cod_sts,#cod_pend,#topy,#resn,#post_edit,#topy_pend,#topy_rqst,#topy_lst, #user_info, #login, #usr, #reg_prt, #usr_prt,#home,#usr_lprd").removeClass("active");
+        //    $("#lvn,#sub_ord,#lvn_ordlst").addClass("active");
+        //}
+        //else if ((url.indexOf("/LoveLine/AddProduct") > -1)) {
+        //    $("#crd,#intl_scnCN,#intl,#intl_shpArrv,#lvn_orddlv,#lvn_catglst,#lvn_catg,#lvn_ordlst,#lvn_ord,#lvn_prdlst,#cod,#cod_sts,#cod_pend,#cod_lst,#topy,#resn,#post_edit,#topy_pend,#topy_rqst,#topy_lst, #user_info, #login, #usr, #reg_prt, #usr_prt,#home,#usr_lprd").removeClass("active");
+        //    $("#lvn,#sub_prd,#lvn_prd").addClass("active");
+        //}
+        //else if ((url.indexOf("/LoveLine/ProductList") > -1)) {
+        //    $("#crd,#crd_withData,#crd_withoutData,#intl_scnCN,#intl,#intl_shpArrv,#lvn_orddlv,#lvn_catglst,#lvn_catg,#lvn_ordlst,#lvn_ord,#lvn_prd,#cod,#cod_sts,#cod_pend,#cod_lst,#topy,#resn,#post_edit,#topy_pend,#topy_rqst,#topy_lst, #user_info, #login, #usr, #reg_prt, #usr_prt,#home,#usr_lprd").removeClass("active");
+        //    $("#lvn,#sub_prd,#lvn_prdlst").addClass("active");
+        //}
+        //else if ((url.indexOf("/LoveLine/CategoryList") > -1)) {
+        //    $("#crd,#crd_withData,#crd_withoutData,#intl_scnCN,#intl,#intl_shpArrv,#lvn_orddlv,#lvn_prdlst,#lvn_catg,#lvn_ordlst,#lvn_ord,#lvn_prd,#cod,#cod_sts,#cod_pend,#cod_lst,#topy,#resn,#post_edit,#topy_pend,#topy_rqst,#topy_lst, #user_info, #login, #usr, #reg_prt, #usr_prt,#home,#usr_lprd").removeClass("active");
+        //    $("#lvn,#sub_catg,#lvn_catglst").addClass("active");
+        //}
+        //else if ((url.indexOf("/LoveLine/AddCategory") > -1)) {
+        //    $("#crd,#crd_withData,#crd_withoutData,#intl_scnCN,#intl,#intl_shpArrv,#lvn_orddlv,#lvn_prdlst,#lvn_catglst,#lvn_ordlst,#lvn_ord,#lvn_prd,#cod,#cod_sts,#cod_pend,#cod_lst,#topy,#resn,#post_edit,#topy_pend,#topy_rqst,#topy_lst, #user_info, #login, #usr, #reg_prt, #usr_prt,#home,#usr_lprd").removeClass("active");
+        //    $("#lvn,#sub_catg,#lvn_catg").addClass("active");
+        //}
+        //else if ((url.indexOf("/LoveLine/OrderDelivered") > -1)) {
+        //    $("#crd,#intl_scnCN,#intl,#intl_shpArrv,#lvn_catg,#lvn_prdlst,#lvn_catglst,#lvn_ordlst,#lvn_ord,#lvn_prd,#cod,#cod_sts,#cod_pend,#cod_lst,#topy,#resn,#post_edit,#topy_pend,#topy_rqst,#topy_lst, #user_info, #login, #usr, #reg_prt, #usr_prt,#home,#usr_lprd").removeClass("active");
+        //    $("#lvn,#sub_ord,#lvn_orddlv").addClass("active");
+        //}
+        //else if ((url.indexOf("/International/ShipmentArrival") > -1)) {
+        //    $("#crd,#crd_withData,#crd_withoutData,#intl_scnCN,#lvn,#lvn_orddlv,#sub_ord,#sub_prd,#sub_catg,#lvn_catg,#lvn_prdlst,#lvn_catglst,#lvn_ordlst,#lvn_ord,#lvn_prd,#cod,#cod_sts,#cod_pend,#cod_lst,#topy,#resn,#post_edit,#topy_pend,#topy_rqst,#topy_lst, #user_info, #login, #usr, #reg_prt, #usr_prt,#home,#usr_lprd").removeClass("active");
+        //    $("#intl,#intl_shpArrv").addClass("active");
+        //}
+        //else if ((url.indexOf("/International/ScannedCN") > -1)) {
+        //    $("#crd,#crd_withData,#crd_withoutData,#intl_shpArrv,#intl_scnCN,#lvn,#lvn_orddlv,#sub_ord,#sub_prd,#sub_catg,#lvn_catg,#lvn_prdlst,#lvn_catglst,#lvn_ordlst,#lvn_ord,#lvn_prd,#cod,#cod_sts,#cod_pend,#cod_lst,#topy,#resn,#post_edit,#topy_pend,#topy_rqst,#topy_lst, #user_info, #login, #usr, #reg_prt, #usr_prt,#home,#usr_lprd").removeClass("active");
+        //    $("#intl,#intl_scnCN").addClass("active");
+        //}
+        //else if ((url.indexOf("/CardConsignment/WithData") > -1)) {
+        //    $("#crd_withoutData,#intl,#intl_scnCN,#intl_shpArrv,#intl_scnCN,#lvn,#lvn_orddlv,#sub_ord,#sub_prd,#sub_catg,#lvn_catg,#lvn_prdlst,#lvn_catglst,#lvn_ordlst,#lvn_ord,#lvn_prd,#cod,#cod_sts,#cod_pend,#cod_lst,#topy,#resn,#post_edit,#topy_pend,#topy_rqst,#topy_lst, #user_info, #login, #usr, #reg_prt, #usr_prt,#home,#usr_lprd").removeClass("active");
+        //    $("#crd,#crd_withData").addClass("active");
+        //}
+        //else if ((url.indexOf("/CardConsignment/WithoutData") > -1)) {
+        //    $("#crd_withData,#intl,#intl_scnCN#intl_shpArrv,#intl_scnCN,#lvn,#lvn_orddlv,#sub_ord,#sub_prd,#sub_catg,#lvn_catg,#lvn_prdlst,#lvn_catglst,#lvn_ordlst,#lvn_ord,#lvn_prd,#cod,#cod_sts,#cod_pend,#cod_lst,#topy,#resn,#post_edit,#topy_pend,#topy_rqst,#topy_lst, #user_info, #login, #usr, #reg_prt, #usr_prt,#home,#usr_lprd").removeClass("active");
+        //    $("#crd,#crd_withoutData").addClass("active");
+        //}
+
+
+        ////Menu hover
+        //$('li.menu-parent').hover(function () {
+        //    debugger
+        //    $(this).find(' ul.dropdown-menu li:hover').css({ "background-color": "#6b654a", "color": "#fff" });
+        //    $(this).find('.dropdown').stop(true, true).delay(30).fadeIn(100);
+        //}, function () {
+        //    $(this).find('ul.dropdown-menu li:hover').css({ "background-color": "#6b654a", "color": "#fff" });
+        //    $(this).find('.dropdown').stop(true, true).delay(30).fadeOut(100);
+        //});
+
+
+        //submenu hover
+        $('li.dropdown-submenu').hover(function () {
+            $(this).find(' ul.dropdown-menu li:hover').css({ "background-color": "#6b654a", "color": "#fff" });
+            $(this).find('.dropdown-submenu').stop(true, true).delay(30).fadeIn(100);
+        }, function () {
+            $(this).find('ul.dropdown-menu li:hover').css({ "background-color": "#6b654a", "color": "#fff" });
+            $(this).find('.dropdown-submenu').stop(true, true).delay(30).fadeOut(100);
+        });
+
+        //stop toggle from submenu click
+        $(".dropdown-submenu a").on("click", function (e) {
+            debugger;
+            e.stopPropagation();
+        });
+
+    });
+
+
+    /**** Tracking - Side bar starts ****/
+    function openNav() {
+        document.getElementById("mySidenav").style.width = "250px";
+    }
+
+    function closeNav() {
+        document.getElementById("mySidenav").style.width = "0";
+    }
+    $("#track_btn").click(function () {
+
+        var tck = $("#trck_input").val();
+        debugger
+        @*var location = "@Url.Action("Index","Tracking")" + "?cn=" + tck + " ";
+
+        var pop_win = window.open("", "popupWindow", "width=600, height=400, scrollbars=yes");
+        var pop_win_html = $(win.document.body);
+        $pop_win_html.html("<textarea></textarea>");*@
+
+
+        var left = (screen.width / 2) - (1024 / 2);
+        var top = (screen.height / 2) - (786 / 2);
+
+        var popup = window.open("@Url.Action("Index", "Tracking")" + "?cn=" + tck + "", "popupWindow", "width=1024, height=786, scrollbars=yes,top=" + top + ", left=" + left + " ");
+
+        @*$.ajax({
+            type: 'POST',
+            url: '@Url.Action("Index", "Tracking")',
+            data: {
+                cn: tck,
+            },
+            success: function (data) {
+                debugger;
+                //$("#processing").modal("hide");
+                var left = (screen.width / 2) - (1024 / 2);
+                var top = (screen.height / 2) - (786 / 2);
+
+                var popup = window.open("", "popupWindow", "width=1024, height=786, scrollbars=yes,top=" + top + ", left=" + left + " ");
+                //var popup_head = $(popup.document.head);
+                //popup_head.html("<title>Testt!</title><link href='/Content/bootstrap.min.css' rel='stylesheet' /> <link href='/Content/CustomStyle.css' rel='stylesheet' /> <link href='/Scripts/jquery-1.12.4.min.js' />  <link href='/Scripts/jquery-ui.min.js' /> <link href='/Scripts/bootstrap.min.js' />");
+                ////var result = $('<html><head><title>Testt!</title><link rel="stylesheet" type="text/css" href="styles.css"></head>');
+
+                var popup_win = $(popup.document.body);
+
+                popup_win.html(data);
+
+            },
+            error: function (objerr) {
+                $("#processing").modal("hide");
+                var err = objerr.responseText;
+                error_modal(err + "..!");
+            }
+        });*@
+
+
+        //$('ul.nav li.dropdown').hover(function () {
+        //    $(this).css("background-color", "#4B515D");
+        //    $(this).find('.dropdown-menu').stop(true, true).delay(30).fadeIn(100);
+        //}, function () {
+        //    $(this).css("background-color", "#2BBBAD ");
+        //    $(this).find('.dropdown-menu').stop(true, true).delay(30).fadeOut(100);
+        //});
+
+
+
+    });
+
+    /**** Tracking - Side bar ends ****/
+
+
+    function alert_msg(alert_class, glyph_icon, msg) {
+        $("#inner-message").removeClass();
+        $("#inner-message").addClass(alert_class);
+        $("#alert_icn").removeClass();
+        $("#alert_icn").addClass(glyph_icon);
+        $('.alert_msg_body').html(msg);
+        $('.alert_msg').fadeIn('fast');
+    }
+
+
+    function info_modal(msg) {
+        $('#msgModal .modal-header').css({ "background-color": "#3c94c7", "border-bottom": "none" });
+        $('#msgModal .modal-footer').css({ "border-top": "none" });
+        $('#msgModal .modal_btn').css({ "background-color": "#3c94c7" });
+        $('#msgModal .modal-title').html("Info..!");
+        $('#msgModal .modal-body').html("<img src='/Content/Images/info.png' class = 'icon_img' /><span style='margin-left:15px;white-space: normal; font-size:1em;font-weight: bold;' class='info'>" + msg + "</span>").css({ "color": "#346b8c" });
+        $('#msgModal').modal();
+    }
+
+    function success_modal(msg) {
+        $('#msgModal .modal-header').css({ "background-color": "#17B186", "border-bottom": "none" });
+        $('#msgModal .modal-footer').css({ "border-top": "none" });
+        $('#msgModal .modal_btn').css({ "background-color": "#17B186" });
+        $('#msgModal .modal-title').html("Done..!");
+        $('#msgModal .modal-body').html("<img src='/Content/Images/success.png' class = 'icon_img' /><span style='margin-left:15px;white-space: normal' class='success'>" + msg + "</span>").css({ "color": "#17B186" });
+        $('#msgModal').modal();
+    }
+
+
+    function error_modal(msg) {
+        $('#msgModal .modal-header').css({ "background-color": "#ff6b6b", "border-bottom": "none" });
+        $('#msgModal .modal-footer').css({ "border-top": "none" });
+        $('#msgModal .modal_btn').css({ "background-color": "#ff6b6b" });
+        $('#msgModal .modal-title').html("Error..!");
+        $('#msgModal .modal-body').html("<img src='/Content/Images/error.png' class = 'icon_img' /><span class='error_img'  style='white-space: normal'>" + msg + "</span>");
+
+        $('#msgModal').modal();
+    }
+
+
+</script>
+

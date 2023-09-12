@@ -56,6 +56,10 @@ namespace DAL
         public string Client_Name { get; set; }
         public string Client_Address { get; set; }
         public string Origin { get; set; }
+
+        
+
+        //public string Shipper_Vendor_Id { get; set; }
         public string Shipper_Vendor_Id { get; set; }
         public string Shipper_Vendor_Name { get; set; }
         public string Shipper_Vendor_Address { get; set; }
@@ -86,12 +90,10 @@ namespace DAL
         public string cnic_no { get; set; }
         public string ActivityDate { get; set; }
 
+        public int filelength { get; set; }
         public string file_name { get; set; }
 
         public string Id { get; set; }
-        public int filelength { get; set; }
 
-        public string shipper_vendor_no { get; set; }
-        
     }
 }

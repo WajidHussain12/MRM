@@ -17,8 +17,8 @@ namespace DAL
         public string Shipper_Name { get; set; }
         public string Shipper_Address { get; set; }
         public string Shipper_Phone { get; set; }
-
         public string Shipper_Vendor_Id { get; set; }
+
         public string Shipper_Vendor_Name { get; set; }
         public string Shipper_Vendor_Address { get; set; }
         public string Shipper_Vendor_Phone { get; set; }

@@ -7,7 +7,7 @@ using System.Web;
 
 namespace DAL
 {
-    public class CRMTicket
+   public class CRMTicket
     {
         public string CN { get; set; }
         public int LastStatus { get; set; }

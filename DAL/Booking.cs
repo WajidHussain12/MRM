@@ -71,7 +71,7 @@ namespace DAL
         public int Total_Rows { get; set; }
         public string Count_CN { get; set; }
         public int Pending_CN { get; set; }
-
         public string Issue_Date { get; set; }
     }
+
 }

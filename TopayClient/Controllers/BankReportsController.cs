@@ -418,7 +418,7 @@ namespace TopayClient.Controllers
         {
             CardHelper ch = new CardHelper();
             ReportDocument Rd = new ReportDocument();
-            var result = ch.getBookingByClientIdOrCNRange(FilterBy, BookingDate, ClientId, CnFrom, CnTo).OrderBy(z => z.Cn_Number);
+            var result = ch.getBookingByClientIdOrCNRange(FilterBy, BookingDate, ClientId, CnFrom, CnTo).OrderBy(z => z.Cn_Number); ;
 
             //foreach (var item in result)
             //{
@@ -483,9 +483,10 @@ namespace TopayClient.Controllers
                            Br_Name=p.Br_Name,
                            Br_Code=p.Br_Code,
                            Br_Address=p.Br_Address,
-                           Product_Name = p.Product_Name,
+                           Product_Name=p.Product_Name,
                            //Barcode = "*"+p.Cn_Number+"*",
-                           p.QrCode
+                           p.QrCode,
+                           
                        }).ToList();
             try
             {
@@ -524,10 +525,17 @@ namespace TopayClient.Controllers
             CardHelper ch = new CardHelper();
             ReportDocument Rd = new ReportDocument();
 
-            var result = ch.getBookingByClientIdOrCNRange(FilterBy, BookingDate, ClientId, CnFrom, CnTo).OrderBy(z => z.Cn_Number);
+            var result = ch.getBookingByClientIdOrCNRange(FilterBy, BookingDate, ClientId, CnFrom, CnTo).OrderBy(z=> z.Cn_Number);
 
+
+            //var studentsInAscOrder = result.OrderBy(s => s.Cn_Number);
+
+            //var orderByResults = from s in result
+            //                     orderby s.Cn_Number, s.Short_CN
+            //                    select new { s.Customer_Name,s.Cn_Number, s.Short_CN,s.Destination,s.Pcs,s.Multiple_Pcs,s.Weight,s.Br_Address,s.Br_Code,s.Br_Name };
 
             //test start
+
             List<BankBooking> lst = new List<BankBooking>();
             foreach (BankBooking item in result)
             {
@@ -601,6 +609,10 @@ namespace TopayClient.Controllers
             //               Weight = p.Weight + "Grm"
             //           }).ToList();
 
+
+            //var orderByDescendingResult = from s in studentList
+            //       orderby s.StudentName descending
+            //       select s;
             try
             {
                 if (lst.Count > 0)

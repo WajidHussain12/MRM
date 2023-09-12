@@ -298,8 +298,7 @@
                                     Rider Code
                                 </label>
                                 <div class="col-sm-2 col-md-2" style="margin-left:0; padding:0px;">
-                                    <input id="cour_code" name="cour_code" type="text" class="form-control input-sm bk_detail" min="0" maxlength="5" pattern="/^-?\d+\.?\d*$/" onKeyPress="if(this.value.length==5) return false;" />
-                                    @*<input id="cour_code" name="cour_code" type="number" class="form-control input-sm bk_detail" min="0" maxlength="5" pattern="/^-?\d+\.?\d*$/" onKeyPress="if(this.value.length==5) return false;" />*@
+                                    <input id="cour_code" name="cour_code" type="text" class="form-control input-sm bk_detail" maxlength="5" />
                                 </div>
                                 <div class="col-sm-6 col-md-6" style="margin-left:0; padding:0px;">
                                     <input id="cour_name" name="cour_name" type="text" class="form-control input-sm bk_detail" readonly />
@@ -757,7 +756,6 @@
         });
 
         $("#cn").keypress(function (e) {
-
             debugger;
             if (e.which == 13) {
 
@@ -814,7 +812,7 @@
         //        }
         //    }
         //    else {
-              
+
         //    }
 
         //});
@@ -1027,7 +1025,7 @@
                                     destroy: true,
                                     "columns": [
                                         {
-                                            "data":"Cn_Number"
+                                            "data": "Cn_Number"
                                         },
                                         {
                                             "data": "Reference_No"
@@ -1048,7 +1046,9 @@
                                             "data": "Customer_Name"
                                         },
                                         {
-                                            "render": function (data, type, item, meta) {
+                                            "render": function (data, type, item, meta)
+                                            {
+
                                                 return "<a id='edit_tp' style='text-decoration:none; cursor:pointer;' data-toggle='tooltip' data-placement='top' title='Edit' class='glyphicon glyphicon-pencil' eid='" + item.Reference_No + "' cn='" + item.Cn_Number + "'><a/>";
 
                                             },
@@ -1093,6 +1093,8 @@
         });
 
 
+
+
         @*$('#load_btn').click(function () {
             var fileid = $('#file_uploaded option:selected').val();
 
@@ -1131,7 +1133,7 @@
 
 
 
-        function save(isedit) {
+        @*function save(isedit) {
             debugger;
 
             if (!validatebag()) {
@@ -1274,20 +1276,20 @@
                     error_modal(err + "..!");
                 }
             });
-        }
+        }*@
 
 
 
 
 
-        $("#export_btn").click(function () {
+        //$("#export_btn").click(function () {
 
-            getColumns();
-            $("#dataexportModal").modal();
+        //    getColumns();
+        //    $("#dataexportModal").modal();
 
 
 
-        });
+        //});
 
 
         $("#update_btn").click(function () {
@@ -1358,40 +1360,40 @@
 
         });
 
-        function filltable(value) {
-            var tbl_data = $('#bank_tbl');
+        //function filltable(value) {
+        //    var tbl_data = $('#bank_tbl');
 
-            //var tr = $("<tr rid=" + counter + "></tr>");
-            //tr.append($("<td  style  ='text-align:left'>" + value.Cn_Number + "</td><td style  ='text-align:left'>" + value.Ref_No + "</td><td  style='text-align:left'>" + value.Client_Id + "</td><td style='text-align:left'>" + value.Shipment + "</td><td>" + value.Booking_Date + "</td><td style='text-align:left'>" + value.Destination + "</td><td style='text-align:left;min-width:250px;width:250px;'>" + value.Customer_Name + "</td>" +
-            //                       "<td  style='text-decoration:none;cursor:pointer; text-align: center'> <a id='edit_tp' style='text-decoration:none; cursor:pointer;' data-toggle='tooltip' data-placement='top' title='Edit' class='glyphicon glyphicon-pencil' eid='" + value.Ref_No + "'><a/> " +
-            //                       "<a style='text-decoration:none;margin-left:2px; cursor:pointer;' id='delete_tp' data-toggle='tooltip' data-placement='top' title='Delete' class='glyphicon glyphicon-trash' did='" + value.Ref_No + "'><a/></td><td style='display:none'>" + value.Destination_Id + "</td><td style='display:none'>" + value.Shipment_Type_Id + "</td>"));
-            //tbl_data.prepend(tr);
-            $("#counter").text('Counter : ' + counter);
-            var tr = $("<tr rid=" + counter + "; style='font-size:smaller'></tr>");
-            tr.append($("<td  style  ='text-align:left;min-width: 120px; width: 120px;'>" + value.Cn_Number + "</td><td style  ='text-align:left; min-width: 180px; width: 180px'>" + value.Reference_No + "</td>" +
-                        "<td  style='text-align:left; min-width: 70px; width: 70px;'>" + value.Client_Id + "</td><td style='text-align:left; min-width: 100px; width: 100px;'>" + value.UserName + "</td>" +
-                        "<td style='text-align:left; min-width: 100px; width: 100px;'>" + value.Booking_Date + "</td><td style='text-align:left;min-width: 100px; width: 100px;'>" + value.Destination + "</td>" +
-                        "<td style='text-align:left;min-width:180px;width:180px;'>" + value.Customer_Name + "</td>" +
-                        "<td  style='text-decoration:none;cursor:pointer; text-align: center'> <a id='edit_tp' style='text-decoration:none; cursor:pointer;' data-toggle='tooltip' data-placement='top' title='Edit' class='glyphicon glyphicon-pencil' eid='" + value.Reference_No + "' cn='" + value.Cn_Number + "'><a/></td>" +
-                        "<td style='display:none'>" + value.Destination_Id + "</td><td style='display:none'>" + value.Shipment_Type_Id + "</td><td style='display:none'>" + value.Address + "</td><td style='display:none'>" + value.Cour_Id + "</td><td style='display:none'>" + value.Pbag + "</td>"));
-            tbl_data.prepend(tr);
-            counter++;
-
-
+        //    //var tr = $("<tr rid=" + counter + "></tr>");
+        //    //tr.append($("<td  style  ='text-align:left'>" + value.Cn_Number + "</td><td style  ='text-align:left'>" + value.Ref_No + "</td><td  style='text-align:left'>" + value.Client_Id + "</td><td style='text-align:left'>" + value.Shipment + "</td><td>" + value.Booking_Date + "</td><td style='text-align:left'>" + value.Destination + "</td><td style='text-align:left;min-width:250px;width:250px;'>" + value.Customer_Name + "</td>" +
+        //    //                       "<td  style='text-decoration:none;cursor:pointer; text-align: center'> <a id='edit_tp' style='text-decoration:none; cursor:pointer;' data-toggle='tooltip' data-placement='top' title='Edit' class='glyphicon glyphicon-pencil' eid='" + value.Ref_No + "'><a/> " +
+        //    //                       "<a style='text-decoration:none;margin-left:2px; cursor:pointer;' id='delete_tp' data-toggle='tooltip' data-placement='top' title='Delete' class='glyphicon glyphicon-trash' did='" + value.Ref_No + "'><a/></td><td style='display:none'>" + value.Destination_Id + "</td><td style='display:none'>" + value.Shipment_Type_Id + "</td>"));
+        //    //tbl_data.prepend(tr);
+        //    $("#counter").text('Counter : ' + counter);
+        //    var tr = $("<tr rid=" + counter + "; style='font-size:smaller'></tr>");
+        //    tr.append($("<td  style  ='text-align:left;min-width: 120px; width: 120px;'>" + value.Cn_Number + "</td><td style  ='text-align:left; min-width: 180px; width: 180px'>" + value.Reference_No + "</td>" +
+        //                "<td  style='text-align:left; min-width: 70px; width: 70px;'>" + value.Client_Id + "</td><td style='text-align:left; min-width: 100px; width: 100px;'>" + value.UserName + "</td>" +
+        //                "<td style='text-align:left; min-width: 100px; width: 100px;'>" + value.Booking_Date + "</td><td style='text-align:left;min-width: 100px; width: 100px;'>" + value.Destination + "</td>" +
+        //                "<td style='text-align:left;min-width:180px;width:180px;'>" + value.Customer_Name + "</td>" +
+        //                "<td  style='text-decoration:none;cursor:pointer; text-align: center'> <a id='edit_tp' style='text-decoration:none; cursor:pointer;' data-toggle='tooltip' data-placement='top' title='Edit' class='glyphicon glyphicon-pencil' eid='" + value.Reference_No + "' cn='" + value.Cn_Number + "'><a/></td>" +
+        //                "<td style='display:none'>" + value.Destination_Id + "</td><td style='display:none'>" + value.Shipment_Type_Id + "</td><td style='display:none'>" + value.Address + "</td><td style='display:none'>" + value.Cour_Id + "</td><td style='display:none'>" + value.Pbag + "</td>"));
+        //    tbl_data.prepend(tr);
+        //    counter++;
 
 
-            if (counter <= 7) {
-                $('#bank_tbl').removeClass("tblStatus");
-                $('#bank_tbl').addClass("tblStatusfull");
-            }
-            else {
-                $('#bank_tbl').removeClass("tblStatusfull");
-                $('#bank_tbl').addClass("tblStatus");
-            }
 
-            $("#processing").modal("hide");
 
-        }
+        //    if (counter <= 7) {
+        //        $('#bank_tbl').removeClass("tblStatus");
+        //        $('#bank_tbl').addClass("tblStatusfull");
+        //    }
+        //    else {
+        //        $('#bank_tbl').removeClass("tblStatusfull");
+        //        $('#bank_tbl').addClass("tblStatus");
+        //    }
+
+        //    $("#processing").modal("hide");
+
+        //}
 
 
 
@@ -1433,7 +1435,7 @@
             });
         }
 
-        function getColumns() {
+        @*function getColumns() {
             $("#cmbColumn").empty();
             $("#processing").modal();
 
@@ -1461,10 +1463,19 @@
                     info_modal("No city found..!");
                 }
             });
-        }
+        }*@
 
 
 
+
+        //function ExcelFileUpdateedit(data) {
+        //    debugger
+        //    $("#shippername").val(data.ShipperName);
+        //    $("#consignee").val(data.Consignee);
+        //    $("#message").val(data.Message);
+        //    $("#cnnumber").val(data.CN_Number);
+        //    $("#myModal").modal("show");
+        //}
 
 
         $('#bank_tbl').on('click', "#edit_tp", function () {
@@ -1504,7 +1515,7 @@
                         $('#date').datepicker('setDate', date);
                         $('#acnt_no').val(result.Client_Id);
                         $('#acnt_name').val(result.Shipper_Name);
-                        $('#cour_code').val(result.Cour_Id);
+                       /* $('#cour_code').val(result.Cour_Id);*/
                         $('#wght').val(result.Weight);
                         $('#menifest_no').val(result.Pbag);
                         $('#cn').val(result.Cn_Number);
@@ -1702,7 +1713,7 @@
                         if (result.Pcs != "" && result.Pcs != null && result.Pcs != undefined && result.Pcs != "0" && result.Pcs != 0) {
                                 $('#pcs').attr("disabled", false);
                                 $('#pcs').val(result.Pcs);
-                          
+
                         }
                         else {
                             $('#pcs').val(1);
@@ -1960,7 +1971,7 @@
             $('#txtCn').select();
             $('#txtCn').focus();
         }
-       
+
 
     });
 

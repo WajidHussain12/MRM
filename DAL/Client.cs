@@ -17,7 +17,6 @@ namespace DAL
         public string City_Name { get; set; }
         public string Central_Id { get; set; }
         public string Central_Name { get; set; }
-
-        public string BankBranch { get; set; }
+        public string BankBranch { get; set;}
     }
 }

@@ -197,6 +197,7 @@ namespace TopayClient.Controllers
             Session["userEmail"] = "";
             Session["userEmpNo"] = 0;
             Session["appid"] = appId;
+            
             Session["app"] = "MRM";
             Session["roleid"] = roleid;
             Session["d_barcode"] = city_shortCode;

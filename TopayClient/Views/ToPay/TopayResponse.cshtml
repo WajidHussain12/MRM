@@ -118,8 +118,8 @@
                     <div class="col-xs-12 no_margin_padding" style="margin-bottom:5px">
                         <label class="col-xs-3">Destination City</label>
                         <div class="col-xs-9">
-                            @Html.DropDownList("dest_city", (IEnumerable<SelectListItem>)ViewBag.Cities, new { @class = "form-control", @id = "dest_city" })
-                            @*<select id="dest_city" name="dest_city" class="form-control"></select>*@
+                            @*@Html.DropDownList("dest_city", (IEnumerable<SelectListItem>)ViewBag.Cities, new { @class = "form-control", @id = "dest_city" })*@
+                            <select id="dest_city" name="dest_city" class="form-control"></select>
                             <span></span>
                         </div>
                     </div>
@@ -243,8 +243,8 @@
 
 
         setTimeout(function () {
-            //$("#processing").modal();
-            //getCities();
+            $("#processing").modal();
+            getCities();
         }, 100); //0.5sec
 
 
@@ -782,7 +782,7 @@
             var Pcs = $('#pcs').val();
             var extra = $('#extra').val();
             var userid = $('#s_userid').val();
-            debugger;
+
             var obj = {
                 No_of_Consgmnt: consgs,
                 CN_Number: cn_num,
@@ -819,7 +819,7 @@
                         $("#rspns_tbl").prepend(tr);
                         //tbl_data.append(tr);
                         count++;
-                        $('#cn').attr("disabled", false);
+                        $('#cn').attr("disabled", false);                     
                         $('#email').val("");
                         $('#weight').val("");
                         $('#pcs').val("");
@@ -912,7 +912,7 @@
                             var req_id = $("#rspns_tbl a").attr("req_id");
 
                             DeleteAllTemp(req_id);
-
+                       
                         }
                         else {
                             debugger

@@ -490,7 +490,7 @@
             var report_type_Booking_Delivery = $("#Booking_Delivery:checked").val();
 
 
-            if (Difference_In_Days <= 30) {
+            if (Difference_In_Days <= 10) {
 
                 if (isCentral == true && (central_id == "")) {
                     $("#central_id").focus();
@@ -528,7 +528,7 @@
                 document.getElementById('printvalidate').innerHTML = '';
             }
             else {
-                document.getElementById('printvalidate').innerHTML = 'Date Diffrence Should be less then 30';
+                document.getElementById('printvalidate').innerHTML = 'Date Diffrence Should be less then 10';
             }
 
 
@@ -650,7 +650,7 @@ function getBookAndDelData()
             var report_type_Booking = $("#Booking:checked").val();
             var report_type_Booking_Delivery = $("#Booking_Delivery:checked").val();
 
-            if (Difference_In_Days <= 30)
+            if (Difference_In_Days <= 10)
             {
 
                 if (isCentral == true && (central_id == "")) {
@@ -675,8 +675,6 @@ function getBookAndDelData()
                 if (isCentral) {
 
                     urlString = "@Url.Action("getBookingAndDeliveryData", "BankBooking")" + "?ReportType=1&C_Id=" + central_id + "&StationList=" + city_lst + "&ColumnList=" + columns + "&DateFrom=" + dt_from + "&DateTo=" + dt_to + "&report_type_Booking=" + report_type_Booking + "&report_type_Booking_Delivery=" + report_type_Booking_Delivery+ " ";
-
-
 
                 }
 
@@ -782,7 +780,7 @@ function getBookAndDelData()
                 document.getElementById('printvalidate').innerHTML = '';
             }
             else {
-                document.getElementById('printvalidate').innerHTML = 'Date Diffrence Should be less then 30';
+                document.getElementById('printvalidate').innerHTML = 'Date Diffrence Should be less then 10';
             }
 
         }

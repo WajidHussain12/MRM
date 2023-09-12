@@ -13,7 +13,6 @@ namespace DAL
         public string Srno { get; set; }
         public string Req_Id { get; set; }
         public string Req_FromCity { get; set; }
-        public string Req_Client_Id { get; set; }
         public string Req_Client { get; set; }
         public string Req_ToCity { get; set; }
         public string PickUp_Address { get; set; }
@@ -30,7 +29,6 @@ namespace DAL
         public string No_Of_Pieces { get; set; }
         public string Remarks { get; set; }
         public string User_Id { get; set; }
-        public string Zone { get; set; }
         public string From_Cityid { get; set; }
         public string To_Cityid { get; set; }
         public string Station_Id { get; set; }
@@ -43,14 +41,9 @@ namespace DAL
         public string Client_Name { get; set; }
         public string User_Type { get; set; }
         public string User_Name { get; set; }
-        public string Billing_Pcs { get; set; }
-        public string Billing_Wgt { get; set; }
-        public string Billing_City { get; set; }
         public string Billing_Type { get; set; }
         public string Billing_Date { get; set; }
         public string Billing_Time { get; set; }
-        public string Billed_Shipment_Type { get; set; }
-        public string Billed_Amount { get; set; }
         public string Pickup_Cityid { get; set; }
         public string Pickup_City { get; set; }
         public string Extra_Charges { get; set; }

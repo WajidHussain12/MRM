@@ -2,6 +2,7 @@
 using CrystalDecisions.Shared;
 using DAL;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Serialization;
 using OfficeOpenXml;
 using RestSharp;
 using System;
@@ -382,7 +383,7 @@ namespace TopayClient.Controllers
                 var data = Clients.Where(a => a.Clnt_Id == ClientId).FirstOrDefault();
                 if (data != null)
                 {
-
+                    Session["client_id_check"] = data.Clnt_Id;
                     return Json(data, JsonRequestBehavior.AllowGet);
                 }
                 else
@@ -397,13 +398,84 @@ namespace TopayClient.Controllers
         }
 
 
+        
+
+
+        [HttpPost]
+        public ActionResult CreateComplaintTicket(CRMTicket bb)
+        {
+            try
+            {
+
+                CardHelper ch = new CardHelper();
+              
+                if (bb.DocFile.ContentLength > 0)
+                {
+                    byte[] fileInBytes = new byte[bb.DocFile.ContentLength];
+                    using (BinaryReader theReader = new BinaryReader(bb.DocFile.InputStream))
+                    {
+                        fileInBytes = theReader.ReadBytes(bb.DocFile.ContentLength);
+                    }
+                    string fileAsString = Convert.ToBase64String(fileInBytes);
+                    bb.Base64Attachment = fileAsString.Split(',').ToList();
+                }
+                
+                CRMTicket AccountDetailInforamation = ch.GetAccountNumber(bb.CN);
+
+                if (AccountDetailInforamation!=null)
+                {
+                    bb.AccountName = (AccountDetailInforamation.AccountName);
+                    bb.AccountCode = (AccountDetailInforamation.AccountCode);
+                    bb.AccountCityID = (AccountDetailInforamation.AccountCityID);
+                    bb.AccountCity = (AccountDetailInforamation.AccountCity);
+
+                }
+                bb.Via = 1;
+                
+                List<CRMTicket> list = new List<CRMTicket>();
+                list.Add(bb);
+                bb.DocFile = null;
+                var client = new RestClient("http://172.16.1.84/MRMTicketAPI/api/CODTicket/InsertTicket");
+                // var client = new RestClient("http://172.16.1.84/CODTicketAPI/api/CODTicket/InsertTicket");
+                //var client = new RestClient("https://leopardsweb.com/CODTicketAPI/api/CODTicket/InsertTicket");
+                client.Timeout = -1;
+                var request = new RestRequest(Method.POST);
+                request.AddHeader("Authorization", "Basic Y29kX2FwaV9zaGlwcGVyOlBAayEkdEBuNDYwMSQkKy0j");
+                request.AddHeader("Content-Type", "application/json");
+                var json = new JavaScriptSerializer().Serialize(list);
+                var data = JsonConvert.DeserializeObject(json);
+                request.AddParameter("application/json", data, RestSharp.ParameterType.RequestBody);
+                var response = client.Execute(request);                
+                var content = response.Content;
+                var jsonResult = JsonConvert.DeserializeObject(content).ToString();
+                var result = JsonConvert.DeserializeObject<Root>(jsonResult);
+                Root myDeserializedClass = JsonConvert.DeserializeObject<Root>(jsonResult);
+                return Json(myDeserializedClass, JsonRequestBehavior.AllowGet);
+               
+
+            }
+            catch (Exception ex)
+            {
+                return Json(ex.Message, JsonRequestBehavior.AllowGet);
+                //return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, ex);
+            }
+
+        }
 
         [HttpPost]
         public ActionResult SaveBankData(BankBooking bb)
         {
-            //List<Role> lstPerms = ViewBag.lstPerms;
-            //string currentUrl = "/ToPay/AddReason";
-
+            
+            CardHelper cardHelper = new CardHelper();
+            CurrentBillingDateInforamation CurrentBillingDateInforamation = new CurrentBillingDateInforamation();
+            CurrentBillingDateInforamation = cardHelper.BillingCurrrentMonthStatus();
+           
+            var fdate_string = Convert.ToDateTime(bb.Booking_Date).ToString("yyyy-MM");
+            
+            if (CurrentBillingDateInforamation.Currentyearandmonth!= fdate_string)
+            {
+                return Json("Billing is Running right now", JsonRequestBehavior.AllowGet);
+            }
             if (Session["userId"] == null)
             {
                 return RedirectToAction("Login", "Users");
@@ -429,6 +501,11 @@ namespace TopayClient.Controllers
                         bb.Station_Id = CityId;
                     }
 
+                    string client_idcheck = Session["client_id_check"].ToString();
+                    if (client_idcheck != bb.Client_Id)
+                    {
+                        return Json("Client Data Should not be change", JsonRequestBehavior.AllowGet);
+                    }
                     var result = cd.SaveBankBookingWithOutData(bb);
 
                     if (result == true)
@@ -1238,71 +1315,6 @@ namespace TopayClient.Controllers
             }
             //put a breakpoint here and check datatable
             return dataTable;
-        }
-
-
-
-
-
-        [HttpPost]
-        public ActionResult CreateComplaintTicket(CRMTicket bb)
-        {
-            try
-            {
-
-                CardHelper ch = new CardHelper();
-
-                if (bb.DocFile.ContentLength > 0)
-                {
-                    byte[] fileInBytes = new byte[bb.DocFile.ContentLength];
-                    using (BinaryReader theReader = new BinaryReader(bb.DocFile.InputStream))
-                    {
-                        fileInBytes = theReader.ReadBytes(bb.DocFile.ContentLength);
-                    }
-                    string fileAsString = Convert.ToBase64String(fileInBytes);
-                    bb.Base64Attachment = fileAsString.Split(',').ToList();
-                }
-
-                CRMTicket AccountDetailInforamation = ch.GetAccountNumber(bb.CN);
-
-                if (AccountDetailInforamation != null)
-                {
-                    bb.AccountName = (AccountDetailInforamation.AccountName);
-                    bb.AccountCode = (AccountDetailInforamation.AccountCode);
-                    bb.AccountCityID = (AccountDetailInforamation.AccountCityID);
-                    bb.AccountCity = (AccountDetailInforamation.AccountCity);
-
-                }
-                bb.Via = 1;
-
-                List<CRMTicket> list = new List<CRMTicket>();
-                list.Add(bb);
-                bb.DocFile = null;
-                // var client = new RestClient("http://172.16.1.84/CODTicketAPI/api/CODTicket/InsertTicket");
-                //var client = new RestClient("http://172.16.1.84/MRMTicketAPI/api/CODTicket/InsertTicket");
-                var client = new RestClient("https://172.16.0.13/MRM_Ticket_API/api/CODTicket/InsertTicket");
-                client.Timeout = -1;
-                var request = new RestRequest(Method.POST);
-                request.AddHeader("Authorization", "Basic Y29kX2FwaV9zaGlwcGVyOlBAayEkdEBuNDYwMSQkKy0j");
-                request.AddHeader("Content-Type", "application/json");
-                var json = new JavaScriptSerializer().Serialize(list);
-                var data = JsonConvert.DeserializeObject(json);
-                request.AddParameter("application/json", data, RestSharp.ParameterType.RequestBody);
-                var response = client.Execute(request);
-                var content = response.Content;
-                var jsonResult = JsonConvert.DeserializeObject(content).ToString();
-                var result = JsonConvert.DeserializeObject<Root>(jsonResult);
-                Root myDeserializedClass = JsonConvert.DeserializeObject<Root>(jsonResult);
-                return Json(myDeserializedClass, JsonRequestBehavior.AllowGet);
-
-
-            }
-            catch (Exception ex)
-            {
-                return Json(ex.Message, JsonRequestBehavior.AllowGet);
-                //return Request.CreateErrorResponse(HttpStatusCode.InternalServerError, ex);
-            }
-
         }
 
     }

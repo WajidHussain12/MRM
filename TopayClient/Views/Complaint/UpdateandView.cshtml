@@ -316,11 +316,11 @@
             var date = moment(now).format("YYYY-MM-DD");
             //$('#processing').modal();
             $.ajax({
-                    url: uriLCSAPI + "Ticket/GetTicket?UserID=" + userid + "&TicketId=0&TicketStatus=1&from=null&to=null",
-                    type: "GET",
-                    headers: { 'ApiKey': 'Nr088oU9FRpaB1mshH0LWw==' },
-                    async: false,
-                    contentType: "application/json; charset=utf-8",
+                 url: StagingUrl + "Ticket/GetTicket?UserID=" + userid + "&TicketId=0&TicketStatus=1&from=null&to=null",
+                 type: "GET",
+                 headers: { 'ApiKey': 'Nr088oU9FRpaB1mshH0LWw==' },
+                 async: false,
+                 contentType: "application/json; charset=utf-8",
                 'contentType': 'application/json'
 
             }).done(function (data) {

@@ -202,7 +202,7 @@
 
     });
     $('#txtComplaintContact').change(function () {
-        debugger;
+        ;
         complaincontact();
 
     });
@@ -295,10 +295,7 @@
             contentType: "application/json; charset=utf-8",
             dataType: 'json',
             success: function (returnValue) {
-                debugger;
-
-                Getcities();
-
+                ;
 
                 //returnValue.unshift({ CategoryId: '0', CategoryName: 'All' })
                 var len = returnValue.length;
@@ -311,6 +308,9 @@
                     $("#Service").append("<option value='" + id + "'>" + name + "</option>");
 
                 }
+
+
+                Getcities();
             }
 
 
@@ -326,7 +326,7 @@
             contentType: "application/json; charset=utf-8",
             dataType: 'json',
             success: function (returnValue) {
-                debugger;
+                ;
                 $('#processing').modal("hide");
                 //returnValue.unshift({ CategoryId: '0', CategoryName: 'All' })
                 var len = returnValue.length;
@@ -348,7 +348,7 @@
         });
 
         var city = JSON.parse('@Html.Raw(Json.Encode(ViewBag.CityId))');
-        debugger;
+        ;
         //var d_city_id = $("#d_city_id").val();
 
         $('#AccountCity').prop('disabled', true);
@@ -361,10 +361,22 @@
             else {
             $('#AccountCity').val('').trigger('change');
 
-    }
-     var user = JSON.parse('@Html.Raw(Json.Encode(ViewBag.Username))');
+        }
+
+
+        debugger
+
+
+            var user = JSON.parse('@Html.Raw(Json.Encode(ViewBag.Username))');
+            var usermobile = JSON.parse('@Html.Raw(Json.Encode(ViewBag.mobile))');
+            $("#txtComplaintName").val(user);
+            $("#txtComplaintContact").val(usermobile);
+
+        
+        @*var user = JSON.parse('@Html.Raw(Json.Encode(ViewBag.Username))');
+
         $("#txtComplaintName").val("" + user[0].first_name + " " + user[0].last_name + " ");
-        $("#txtComplaintContact").val(user[0].mobile);
+        $("#txtComplaintContact").val(user[0].mobile);*@
 
         GetClients(usercity);
 
@@ -373,6 +385,8 @@
 
 
     function GetClients(usercity) {
+
+
          $.ajax({
             url: '@Url.Action("FillClientsByStationId", "Users")' + '?StationId=' + usercity,
             type: "GET",
@@ -380,17 +394,17 @@
             contentType: "application/json; charset=utf-8",
             dataType: 'json',
             success: function (returnValue) {
-                debugger;
-                var len = returnValue.length;
 
-                $("#AccountCodeAndName").empty();
-                for (var i = 0; i < len; i++) {
-                    var id = returnValue[i]['Clnt_Id'];
-                    var name = returnValue[i]['Clnt_Name'];
+                LoadPayeeDataAndApplyVirtulization(returnValue)
 
-                    $("#AccountCodeAndName").append("<option value='" + id + "'>" + name + "</option>");
 
-                }
+                //for (var i = 0; i < len; i++) {
+                //    var id = returnValue[i]['Clnt_Id'];
+                //    var name = returnValue[i]['Clnt_Name'];
+
+                //    $("#AccountCodeAndName").append("<option value='" + id + "'>" + name + "</option>");
+
+                //}
                 //LoadAccountVirtulization(returnValue);
             }
 
@@ -398,9 +412,102 @@
     }
 
 
+
+    function LoadPayeeDataAndApplyVirtulization(PayeeList) {
+
+        var data2 = $.map(PayeeList, function (obj) {
+            obj.id = obj.Clnt_Id; // replace pk with your identifier
+            obj.text =  obj.Clnt_Name;
+            return obj;
+        });
+        clientsList = data2;
+        /*Virtulization Start*/
+        $("#AccountCodeAndName").html('').select2();
+        $('#AccountCodeAndName').select2('destroy');
+        var pageValid = 1;
+
+        var load100Data = function (actualData, previousResult, page, query) {
+
+            var result = [];
+            var pageCount = Math.ceil(actualData.length / 100);
+
+            var resultToLoad = page * 100;
+
+            if (query.term != undefined && query.term.trim() != '') {
+                result = $.grep(actualData, function (e) {
+                    return e.text.toString().toUpperCase().includes(query.term.toUpperCase());
+                });
+            }
+            else {
+
+                for (var i = previousResult; i < resultToLoad; i++) {
+                    if (i >= actualData.length) {
+                        break;
+                    }
+
+                    result.push(actualData[i])
+                }
+            }
+
+            return result;
+        };
+
+        var dataAlreadyLoaded = 0;
+
+        $("#AccountCodeAndName").select2({
+            placeholder: { id: '0', text: '-- Please Select --' },
+            allowClear: true,
+            minimumInputLength: 0,
+            ajax: {
+                fakeCall: true,
+                ReturnData: data2,
+                delay: 1000,
+                allowClear: true,
+                data: function (params) {
+                    var query = {
+                        search: params.term,
+                        type: 'public'
+                    }
+                    return query;
+                },
+                processResults: function (data, query) {
+                    data = clientsList;
+                    var preselected = $('#AccountCodeAndName').val();
+                    if (query.term == undefined || query.term.trim() == '') {
+                        if (query._type != undefined && query._type == 'query:append') {
+                            //
+                            //pageValid++;
+                        } else {
+                            dataAlreadyLoaded = 0;
+                        }
+
+                        tempData = load100Data(data, dataAlreadyLoaded, query.page == undefined ? 1 : query.page, query);//load100Data(data, dataAlreadyLoaded, pageValid, query);
+                        dataAlreadyLoaded += tempData.length;
+                        more = dataAlreadyLoaded != data.length;
+
+                    } else {
+                        more = false;
+
+                        tempData = load100Data(data, dataAlreadyLoaded, pageValid, query);
+                        pageValid = 1;
+                    }
+
+                    return {
+                        results: tempData,
+                        pagination: { more: more }
+                    };
+                }
+            }
+        });
+
+
+        /*Virtulization END*/
+    }
+
+
     $('#clearfields').click(function () {
 
-        debugger;
+        ;
         $("#txtDestination").val('').trigger("change");
         $("#txtWeight").val('').trigger("change");
         $("#txtPieces").val('').trigger("change");
@@ -415,11 +522,11 @@
 
     });
     $('body').on('click', '#btnReset', function () {
-        debugger;
+        ;
             window.location.href = '@Url.Action("Pickup", "Complaint")';
     });
     $("#btnTicketSave").click(function (Request) {
-        debugger;
+        ;
         if (complain() == true && complaincontact() == true && service() == true && destination() == true && weight() == true && piece() == true) {
 
             $.ajax({
@@ -431,7 +538,7 @@
                 contentType: "application/json; charset=utf-8",
                 dataType: 'json',
                 success: function (sessionKey) {
-                    debugger;
+                    ;
                     var key = sessionKey.SessionAPIID;
 
                     var txtDestination = $('#txtDestination').val();
@@ -463,7 +570,7 @@
                     var usercity = city.substring(2, city.length);
                     //var parm = "CN=null&Origin=null&Destination=" + txtDestination + "&Weight=" + txtWeight + "&Pieces=" + txtPieces + "&ShipperAddress=" + txtShipperAddress + "&Consignee=" + txtConsignee + "&ConsigneeContact=null&ConsigneeAddress=" + txtConsigneeAddress + "&Content=" + txtContent + "&ComplaintName=" + txtComplaintName + "&ComplaintContact=" + txtComplaintContact + "&Service=" + Service + "&Comments=" + txtRemarks + "&CreatedBy=" + userid + "&Username=" + user[0].userName + "&AccountCity=" + usercity + "&Via=1&sessionKey=" + key + "";
                     var parm = "Origin="+user[0].default_city+"&Destination=" + destinationName +"&Weight="+txtWeight +"&Pieces="+txtPieces+"&ShipperAddress="+txtShipperAddress+"&Consignee="+txtConsignee+"&ConsigneeAddress="+txtConsigneeAddress+"&Content="+ txtContent + "&ComplaintName=" + txtComplaintName + "&ComplaintContact=" + txtComplaintContact + "&Service=" + Service + "&RequestType=3&Comments=" + txtRemarks + "&DestinationId=" + txtDestination + "&OriginId=" + usercity + "&CreatedBy=" + userid + "&Username=" + user[0].userName + "&Via=1&AccountId=" + AccountCodeValue + "&AccountName=" + AccountNameValue + "&AccountCity=" + user[0].default_city + "&AccountCityId=" + usercity + "&sessionKey=" + key + "";
-                    debugger;
+                    ;
                     $.ajax({
 
                         url: uriLCSAPI + "Ticket/InsertTicket?" + parm,
@@ -473,7 +580,7 @@
                         contentType: "application/json; charset=utf-8",
                         dataType: 'json',
                         success: function (returnValue) {
-                            debugger;
+                            ;
                             if (returnValue.Status == "200") {
 
 

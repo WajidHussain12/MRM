@@ -147,7 +147,7 @@
     <div class="ed_header">
         @*<h3 class="heading_text">Booking Consignment With Data</h3>*@
         <div class="col-xs-8 col-sm-8 col-md-9 col-lg-10" style="background-color: #f5bc4a;">
-            <h3 class="heading_text" style="padding-left:120px">Booking With Excel (New)</h3>
+            <h3 class="heading_text" style="padding-left:120px">Booking Consignment With Data</h3>
         </div>
         <div class="col-xs-4 col-sm-4 col-md-3 col-lg-2" style="background-color: #f5bc4a;padding: 4px;">
             <input id="search" name="search" type="text" maxlength="25" placeholder="Search CN / Ref" class="form-control input-sm bk_detail">
@@ -166,8 +166,8 @@
                     <input type="file" name="DataFile" class="form-control" placeholder="" accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" />
                 </div>
                 <div class="col-sm-3" style="padding-left: 0px;padding-right:0px">
-                    <input type="submit" value=" Upload File" style="width:100%" class="btn btn-primary btn-block" onclick="showMessage();" />
-                    @*<button id="upload_btn" type="button" style="width:100%" class="btn btn-primary btn-block"> Upload File</button>*@
+                    <input type="submit" value="UploadsFile" style="width:100%" class="btn btn-primary btn-block" onclick="showMessage();" />
+                   
                 </div>
             </div>
 
@@ -182,7 +182,7 @@
                         Download Sample Files
                         <span class="caret"></span>
                     </button>
-                  <ul class="dropdown-menu">
+                    <ul class="dropdown-menu">
                         <li><a href="@Url.Action("DownloadMrmFileUpload","BankBooking")">Sample Data File</a></li>
                         <li><a href="@Url.Action("DownloadShipmentFileUpload","BankBooking")">Shipment Types</a></li>
                         <li><a href="@Url.Action("DownloadCityFile","BankBooking")">City File</a></li>
@@ -264,44 +264,228 @@
 
 
 
-    <form id="with_data_from " class="with_data_from ed_body">
+<form id="with_data_from " class="with_data_from ed_body">
 
-        <input type="hidden" id="ExcelcustId" name="ExcelcustId">
-        @* File Id *@
-        <input id="fileid" type="hidden" />
+    <input type="hidden" id="ExcelcustId" name="ExcelcustId">
+    @* File Id *@
+    <input id="fileid" type="hidden" />
 
-        @*<div class="row">
-                <div class="col-sm-12 col-md-12">
-                    <div class="form-group pull-right" style="margin-bottom:0px;">
-                        <label class="col-sm-6 col-md-6 control-label" for="search" style="padding-left: 0px;padding-right:4px; margin-top: 5px; text-align: right">SearchBy CN/Reference</label>
-                        <div class="col-sm-6 col-md-6" style="margin-left:0;margin-bottom:0px; padding:0px;">
-                            <input id="search" name="search" type="text" maxlength="25" class="form-control input-sm bk_detail" />
+    @*<div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div class="form-group pull-right" style="margin-bottom:0px;">
+                    <label class="col-sm-6 col-md-6 control-label" for="search" style="padding-left: 0px;padding-right:4px; margin-top: 5px; text-align: right">SearchBy CN/Reference</label>
+                    <div class="col-sm-6 col-md-6" style="margin-left:0;margin-bottom:0px; padding:0px;">
+                        <input id="search" name="search" type="text" maxlength="25" class="form-control input-sm bk_detail" />
+                    </div>
+                    <span></span>
+                </div>
+            </div>
+        </div>*@
+
+    <!---Shipment Info-->
+    <fieldset style="padding: 0px 10px; margin-top: 0px; ">
+        <legend class="edit_legend"> Shipment Info</legend>
+
+        <div class="edt_form">
+
+            <div class="row">
+
+                <div class="col-sm-12 col-md-4" style="margin-bottom: 10px; padding-left: 0px">
+                    <div class="form-group">
+                        <label class="col-sm-4 col-md-4 control-label" for="acnt_no" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">
+                            Client ID
+                        </label>
+                        <div class="col-md-3 col-lg-2" style="margin-left:0px; padding:0px;">
+                            <input id="acnt_no" name="acnt_no" type="text" class="form-control input-sm bk_detail" maxlength="6" />
+                        </div>
+                        <div class="col-md-5 col-lg-6" style="margin-left:0; padding:0px;">
+                            <input id="acnt_name" name="acnt_name" type="text" class="form-control input-sm bk_detail" readonly />
+                            <input id="shp_add" name="shp_add" type="hidden" class="form-control input-sm bk_detail" readonly />
+                            <input id="shp_cell" name="shp_cell" type="hidden" class="form-control input-sm bk_detail" readonly />
                         </div>
                         <span></span>
                     </div>
                 </div>
-            </div>*@
 
-        <!---Shipment Info-->
-        <fieldset style="padding: 0px 10px; margin-top: 0px; ">
-            <legend class="edit_legend"> Shipment Info</legend>
+                <div class="col-sm-12 col-md-4" style="margin-bottom: 10px; padding-left: 0px">
+                    <div class="form-group">
+                        <label class="col-sm-4 col-md-4 control-label" for="odate" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">
+                            @*<span class="form-control-feedback glyphicon glyphicon-asterisk" style="width: 15px;height: 30px;line-height: 0px;color: #ef3131;display: contents;"></span>*@
+                            O_Date
+                        </label>
+                        <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                            <input type="text" class="form-control input-sm bk_detail" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="odate" name="odate" required readonly>
+                        </div>
+                        <span></span>
+                    </div>
+                </div>
 
-            <div class="edt_form">
+                <div class="col-sm-12 col-md-4" style="margin: 0px; padding: 0px; padding-left: 0px">
+                    @*<div class="form-group " style="margin: 0px; padding: 0px;">*@
+                    <div class="col-sm-6 col-md-6" style="margin: 0px; padding: 0px;">
+                        <button id="load_btn" style="width:120px;height:30px;padding-top:5px;" type="button" class="btn btn-primary"> Load Client Data</button>
+                    </div>
+                    <div class="col-sm-6 col-md-6" style="margin: 0px; padding: 0px;text-align:left;color:red;font-size:larger;">
+                        <label id="counter">Counter : 0</label>
+                    </div>
+                    @*</div>*@
+                </div>
+
+            </div>
+
+
+            <div class="ship_info" style="display:none">
+
+                <div class="row">
+
+                    <div class="col-sm-12 col-md-4" style="margin-bottom:10px;padding-left:0px">
+                        <div class="form-group">
+                            <label class="col-sm-4 col-md-4 control-label" for="cour_code" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">
+                                <span class="form-control-feedback glyphicon glyphicon-asterisk" style="width: 15px;height: 30px;line-height: 0px;color: #ef3131;display: contents;"></span>
+                                Rider Code
+                            </label>
+                            <div class="col-sm-2 col-md-2" style="margin-left:0; padding:0px;">
+                                <input id="cour_code" name="cour_code" type="text" class="form-control input-sm bk_detail" maxlength="5" />
+                            </div>
+                            <div class="col-sm-6 col-md-6" style="margin-left:0; padding:0px;">
+                                <input id="cour_name" name="cour_name" type="text" class="form-control input-sm bk_detail" readonly />
+                            </div>
+                            <span></span>
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="col-sm-12 col-md-4" style="margin-bottom: 10px; padding-left: 0px">
+                        <div class="form-group">
+                            <label class="col-sm-4 col-md-4 control-label" for="date" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">
+                                <span class="form-control-feedback glyphicon glyphicon-asterisk" style="width: 15px;height: 30px;line-height: 0px;color: #ef3131;display: contents;"></span>
+                                Weight
+                            </label>
+                            <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                                <input id="wght" name="wght" type="text" class="form-control input-sm bk_detail" maxlength="10" value="250" />
+                                @*<input type="text" class="form-control input-sm bk_detail" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date" name="date" required readonly>*@
+                            </div>
+                            <span></span>
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-4" style="margin-bottom: 10px; padding-left: 0px">
+                        <div class="form-group">
+                            <label class="col-sm-4 col-md-4 control-label" for="date" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">
+                                <span class="form-control-feedback glyphicon glyphicon-asterisk" style="width: 15px;height: 30px;line-height: 0px;color: #ef3131;display: contents;"></span>
+                                Date
+                            </label>
+                            <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                                <input type="text" class="form-control input-sm bk_detail" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date" name="date" required readonly>
+                            </div>
+                            <span></span>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!--<div class="row">
+
+                    <div class="col-sm-12 col-md-4" style="margin-bottom: 10px; padding-left: 0px">
+                        <div class="form-group">
+                            <label class="col-sm-4 col-md-4 control-label" for="wght" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">-->
+                @*<span class="form-control-feedback glyphicon glyphicon-asterisk" style="width: 15px;height: 30px;line-height: 0px;color: #ef3131;display: contents;"></span>*@
+                <!--Weight
+                            </label>
+                            <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                                <input id="wght" name="wght" type="text" class="form-control input-sm bk_detail" maxlength="10" value="250" />
+                            </div>
+                            <span></span>
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-4" style="margin-bottom: 10px; padding-left: 0px">
+                        <div class="form-group">
+                            <label class="col-sm-4 col-md-4 control-label" for="menifest_no" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">
+                                Bag #
+                            </label>
+                            <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                                <input id="menifest_no" name="menifest_no" class="form-control input-sm bk_detail" maxlength="11" />
+                            </div>
+                            <span></span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-sm-12 col-md-4" style="margin-bottom: 10px; padding-left: 0px">
+                        <div class="form-group">
+                            <label class="col-sm-4 col-md-4 control-label" for="insurance" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">Insurance</label>
+                            <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                                <input id="insurance" name="insurance" type="text" class="form-control input-sm bk_detail" maxlength="10" value="0" />
+                            </div>
+                            <span></span>
+                        </div>
+
+                    </div>
+                </div>-->
+                @* newly added fields *@
+                <div class="row">
+
+                    <div class="col-sm-12 col-md-4" style="margin-bottom: 10px; padding-left: 0px">
+                        <div class="form-group">
+                            <label class="col-sm-4 col-md-4 control-label" for="pcs" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">
+                                Pieces
+                            </label>
+                            <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                                <input id="pcs" name="pcs" type="text" class="form-control input-sm bk_detail" />
+                            </div>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-4" style="margin-bottom: 10px; padding-left: 0px">
+                        @*<div class="form-group">
+                                <label class="col-sm-4 col-md-4 control-label" for="costcenter" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">Cost Center</label>
+                                <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                                    <input id="costcenter" name="costcenter" type="text" maxlength="30" class="form-control input-sm bk_detail" />
+                                </div>
+                                <span></span>
+                            </div>*@
+                        <div class="form-group">
+                            <label class="col-sm-4 col-md-4 control-label" for="remarks" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">Product</label>
+                            <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                                <input id="remarks" name="remarks" type="text" class="form-control input-sm bk_detail" />
+                            </div>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-4" style="margin-bottom: 10px; padding-left: 0px">
+                        @*<div class="form-group">
+                                <label class="col-sm-4 col-md-4 control-label" for="remarks" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">Remarks</label>
+                                <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                                    <input id="remarks" name="remarks" type="text" class="form-control input-sm bk_detail" />
+                                </div>
+                                <span></span>
+                            </div>*@
+                    </div>
+
+                </div>
+
+                @* end newly added fields *@
+
 
                 <div class="row">
 
                     <div class="col-sm-12 col-md-4" style="margin-bottom: 10px; padding-left: 0px">
                         <div class="form-group">
-                            <label class="col-sm-4 col-md-4 control-label" for="acnt_no" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">
-                                Client ID
+                            <label class="col-sm-4 col-md-4 control-label" for="dest" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">
+                                <span class="form-control-feedback glyphicon glyphicon-asterisk" style="width: 15px;height: 30px;line-height: 0px;color: #ef3131;display: contents;"></span>
+                                Destination
                             </label>
-                            <div class="col-md-3 col-lg-2" style="margin-left:0px; padding:0px;">
-                                <input id="acnt_no" name="acnt_no" type="text" class="form-control input-sm bk_detail" maxlength="6" />
-                            </div>
-                            <div class="col-md-5 col-lg-6" style="margin-left:0; padding:0px;">
-                                <input id="acnt_name" name="acnt_name" type="text" class="form-control input-sm bk_detail" readonly />
-                                <input id="shp_add" name="shp_add" type="hidden" class="form-control input-sm bk_detail" readonly />
-                                <input id="shp_cell" name="shp_cell" type="hidden" class="form-control input-sm bk_detail" readonly />
+                            <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                                <select id="dest" name="dest" class="form-control input-sm bk_detail dest"></select>
                             </div>
                             <span></span>
                         </div>
@@ -309,343 +493,158 @@
 
                     <div class="col-sm-12 col-md-4" style="margin-bottom: 10px; padding-left: 0px">
                         <div class="form-group">
-                            <label class="col-sm-4 col-md-4 control-label" for="odate" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">
-                                @*<span class="form-control-feedback glyphicon glyphicon-asterisk" style="width: 15px;height: 30px;line-height: 0px;color: #ef3131;display: contents;"></span>*@
-                                O_Date
+                            <label class="col-sm-4 col-md-4 control-label" for="ref_no" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">
+                                <span class="form-control-feedback glyphicon glyphicon-asterisk" style="width: 15px;height: 30px;line-height: 0px;color: #ef3131;display: contents;"></span>
+                                Reference#
                             </label>
                             <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
-                                <input type="text" class="form-control input-sm bk_detail" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="odate" name="odate" required readonly>
+                                <input id="ref_no" name="ref_no" type="text" maxlength="30" class="form-control input-sm bk_detail" readonly />
                             </div>
                             <span></span>
                         </div>
                     </div>
 
-                    <div class="col-sm-12 col-md-4" style="margin: 0px; padding: 0px; padding-left: 0px">
-                        @*<div class="form-group " style="margin: 0px; padding: 0px;">*@
-                        <div class="col-sm-6 col-md-6" style="margin: 0px; padding: 0px;">
-                            <button id="load_btn" style="width:120px;height:30px;padding-top:5px;" type="button" class="btn btn-primary"> Load Client Data</button>
+                    <div class="col-sm-12 col-md-4" style="margin-bottom: 10px; padding-left: 0px">
+                        <div class="form-group" style="margin-bottom: 10px;">
+                            <label class="col-sm-4 col-md-4 control-label" for="cn" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">
+                                <span class="form-control-feedback glyphicon glyphicon-asterisk" style="width: 15px;height: 30px;line-height: 0px;color: #ef3131;display: contents;"></span>
+                                CN #
+                            </label>
+                            <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                                <input id="cn" name="cn" type="text" maxlength="11" class="form-control input-sm bk_detail" readonly />
+                            </div>
+                            <span></span>
                         </div>
-                        <div class="col-sm-6 col-md-6" style="margin: 0px; padding: 0px;text-align:left;color:red;font-size:larger;">
-                            <label id="counter">Counter : 0</label>
-                        </div>
-                        @*</div>*@
                     </div>
 
                 </div>
 
 
-                <div class="ship_info" style="display:none">
+                @*<div class="row">
 
-                    <div class="row">
-
-                        <div class="col-sm-12 col-md-4" style="margin-bottom:10px;padding-left:0px">
+                        <div class="col-md-4">
                             <div class="form-group">
-                                <label class="col-sm-4 col-md-4 control-label" for="cour_code" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">
-                                    <span class="form-control-feedback glyphicon glyphicon-asterisk" style="width: 15px;height: 30px;line-height: 0px;color: #ef3131;display: contents;"></span>
-                                    Rider Code
-                                </label>
-                                <div class="col-sm-2 col-md-2" style="margin-left:0; padding:0px;">
-                                    @*<input id="cour_code" name="cour_code" type="number" class="form-control input-sm bk_detail" min="0" maxlength="5" pattern="/^-?\d+\.?\d*$/" onKeyPress="if(this.value.length==5) return false;" />*@
-                                    <input id="cour_code" name="cour_code" type="text" class="form-control input-sm bk_detail" min="0" maxlength="5" pattern="/^-?\d+\.?\d*$/" onKeyPress="if(this.value.length==5) return false;" />
+                                <label class="col-sm-4 col-md-4 control-label" style="padding-left: 0px; margin-top: 0px; text-align: right"></label>
+                                <div class="col-sm-1 col-md-1" style="margin-left:0px;margin-top:-5px; padding:0px 5px;">
+                                    <input type="checkbox" id="chkDest">
                                 </div>
-                                <div class="col-sm-6 col-md-6" style="margin-left:0; padding:0px;">
-                                    <input id="cour_name" name="cour_name" type="text" class="form-control input-sm bk_detail" readonly />
-                                </div>
+                                <label class="col-sm-7 col-md-7 control-label" for="chkDest" style="padding-left: 0px; margin-top: 0px; text-align: left">Lock Destination</label>
                                 <span></span>
                             </div>
-
                         </div>
 
-
-
-                        <div class="col-sm-12 col-md-4" style="margin-bottom: 10px; padding-left: 0px">
+                        <div class="col-md-4">
                             <div class="form-group">
-                                <label class="col-sm-4 col-md-4 control-label" for="date" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">
-                                    <span class="form-control-feedback glyphicon glyphicon-asterisk" style="width: 15px;height: 30px;line-height: 0px;color: #ef3131;display: contents;"></span>
-                                    Weight
-                                </label>
-                                <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
-                                    <input id="wght" name="wght" type="text" class="form-control input-sm bk_detail" maxlength="10" value="250" />
-                                    @*<input type="text" class="form-control input-sm bk_detail" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date" name="date" required readonly>*@
+                                <label class="col-sm-4 col-md-4 control-label" style="padding-left: 0px; margin-top: 0px; text-align: right"></label>
+                                <div class="col-sm-1 col-md-1" style="margin-left:0px;margin-top:-5px; padding:0px 5px;">
+                                    <input type="checkbox" id="chkref" onclick="$('#cn').prop('readonly', function (i, v) { return !v; });">
                                 </div>
+                                <label class="col-sm-7 col-md-7 control-label" for="chkref" style="padding-left: 0px; margin-top: 0px; text-align: left">Clone to CN</label>
                                 <span></span>
                             </div>
-
                         </div>
 
-                        <div class="col-sm-12 col-md-4" style="margin-bottom: 10px; padding-left: 0px">
+                        <div class="col-md-4">
                             <div class="form-group">
-                                <label class="col-sm-4 col-md-4 control-label" for="date" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">
-                                    <span class="form-control-feedback glyphicon glyphicon-asterisk" style="width: 15px;height: 30px;line-height: 0px;color: #ef3131;display: contents;"></span>
-                                    Date
-                                </label>
-                                <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
-                                    <input type="text" class="form-control input-sm bk_detail" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date" name="date" required readonly>
+                                <label class="col-sm-4 col-md-4 control-label" style="padding-left: 0px; margin-top: 0px; text-align: right"></label>
+                                <div class="col-sm-1 col-md-1" style="margin-left:0px;margin-top:-5px; padding:0px 5px;">
+                                    <input type="checkbox" id="chkauto">
                                 </div>
+                                <label class="col-sm-7 col-md-7 control-label" for="chkauto" style="padding-left: 0px; margin-top: 0px; text-align: left">Auto CN#</label>
                                 <span></span>
                             </div>
                         </div>
 
-                    </div>
-
-
-                    <!--<div class="row">
-
-                        <div class="col-sm-12 col-md-4" style="margin-bottom: 10px; padding-left: 0px">
-                            <div class="form-group">
-                                <label class="col-sm-4 col-md-4 control-label" for="wght" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">-->
-                    @*<span class="form-control-feedback glyphicon glyphicon-asterisk" style="width: 15px;height: 30px;line-height: 0px;color: #ef3131;display: contents;"></span>*@
-                    <!--Weight
-                                </label>
-                                <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
-                                    <input id="wght" name="wght" type="text" class="form-control input-sm bk_detail" maxlength="10" value="250" />
-                                </div>
-                                <span></span>
-                            </div>
-
-                        </div>
-
-                        <div class="col-sm-12 col-md-4" style="margin-bottom: 10px; padding-left: 0px">
-                            <div class="form-group">
-                                <label class="col-sm-4 col-md-4 control-label" for="menifest_no" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">
-                                    Bag #
-                                </label>
-                                <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
-                                    <input id="menifest_no" name="menifest_no" class="form-control input-sm bk_detail" maxlength="11" />
-                                </div>
-                                <span></span>
-                            </div>
-
-                        </div>
-
-
-                        <div class="col-sm-12 col-md-4" style="margin-bottom: 10px; padding-left: 0px">
-                            <div class="form-group">
-                                <label class="col-sm-4 col-md-4 control-label" for="insurance" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">Insurance</label>
-                                <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
-                                    <input id="insurance" name="insurance" type="text" class="form-control input-sm bk_detail" maxlength="10" value="0" />
-                                </div>
-                                <span></span>
-                            </div>
-
-                        </div>
-                    </div>-->
-                    @* newly added fields *@
-                    <div class="row">
-
-                        <div class="col-sm-12 col-md-4" style="margin-bottom: 10px; padding-left: 0px">
-                            <div class="form-group">
-                                <label class="col-sm-4 col-md-4 control-label" for="pcs" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">
-                                    Pieces
-                                </label>
-                                <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
-                                    <input id="pcs" name="pcs" type="text" class="form-control input-sm bk_detail" />
-                                </div>
-                                <span></span>
-                            </div>
-                        </div>
-
-                        <div class="col-sm-12 col-md-4" style="margin-bottom: 10px; padding-left: 0px">
-                            @*<div class="form-group">
-                                    <label class="col-sm-4 col-md-4 control-label" for="costcenter" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">Cost Center</label>
-                                    <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
-                                        <input id="costcenter" name="costcenter" type="text" maxlength="30" class="form-control input-sm bk_detail" />
-                                    </div>
-                                    <span></span>
-                                </div>*@
-                            <div class="form-group">
-                                <label class="col-sm-4 col-md-4 control-label" for="remarks" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">Product</label>
-                                <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
-                                    <input id="remarks" name="remarks" type="text" class="form-control input-sm bk_detail" />
-                                </div>
-                                <span></span>
-                            </div>
-                        </div>
-
-                        <div class="col-sm-12 col-md-4" style="margin-bottom: 10px; padding-left: 0px">
-                            @*<div class="form-group">
-                                    <label class="col-sm-4 col-md-4 control-label" for="remarks" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">Remarks</label>
-                                    <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
-                                        <input id="remarks" name="remarks" type="text" class="form-control input-sm bk_detail" />
-                                    </div>
-                                    <span></span>
-                                </div>*@
-                        </div>
-
-                    </div>
-
-                    @* end newly added fields *@
-
-
-                    <div class="row">
-
-                        <div class="col-sm-12 col-md-4" style="margin-bottom: 10px; padding-left: 0px">
-                            <div class="form-group">
-                                <label class="col-sm-4 col-md-4 control-label" for="dest" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">
-                                    <span class="form-control-feedback glyphicon glyphicon-asterisk" style="width: 15px;height: 30px;line-height: 0px;color: #ef3131;display: contents;"></span>
-                                    Destination
-                                </label>
-                                <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
-                                    <select id="dest" name="dest" class="form-control input-sm bk_detail dest"></select>
-                                </div>
-                                <span></span>
-                            </div>
-                        </div>
-
-                        <div class="col-sm-12 col-md-4" style="margin-bottom: 10px; padding-left: 0px">
-                            <div class="form-group">
-                                <label class="col-sm-4 col-md-4 control-label" for="ref_no" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">
-                                    <span class="form-control-feedback glyphicon glyphicon-asterisk" style="width: 15px;height: 30px;line-height: 0px;color: #ef3131;display: contents;"></span>
-                                    Reference#
-                                </label>
-                                <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
-                                    <input id="ref_no" name="ref_no" type="text" maxlength="30" class="form-control input-sm bk_detail" readonly />
-                                </div>
-                                <span></span>
-                            </div>
-                        </div>
-
-                        <div class="col-sm-12 col-md-4" style="margin-bottom: 10px; padding-left: 0px">
-                            <div class="form-group" style="margin-bottom: 10px;">
-                                <label class="col-sm-4 col-md-4 control-label" for="cn" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">
-                                    <span class="form-control-feedback glyphicon glyphicon-asterisk" style="width: 15px;height: 30px;line-height: 0px;color: #ef3131;display: contents;"></span>
-                                    CN #
-                                </label>
-                                <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
-                                    <input id="cn" name="cn" type="text" maxlength="11" class="form-control input-sm bk_detail" readonly />
-                                </div>
-                                <span></span>
-                            </div>
-                        </div>
-
-                    </div>
-
-
-                    @*<div class="row">
-
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label class="col-sm-4 col-md-4 control-label" style="padding-left: 0px; margin-top: 0px; text-align: right"></label>
-                                    <div class="col-sm-1 col-md-1" style="margin-left:0px;margin-top:-5px; padding:0px 5px;">
-                                        <input type="checkbox" id="chkDest">
-                                    </div>
-                                    <label class="col-sm-7 col-md-7 control-label" for="chkDest" style="padding-left: 0px; margin-top: 0px; text-align: left">Lock Destination</label>
-                                    <span></span>
-                                </div>
-                            </div>
-
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label class="col-sm-4 col-md-4 control-label" style="padding-left: 0px; margin-top: 0px; text-align: right"></label>
-                                    <div class="col-sm-1 col-md-1" style="margin-left:0px;margin-top:-5px; padding:0px 5px;">
-                                        <input type="checkbox" id="chkref" onclick="$('#cn').prop('readonly', function (i, v) { return !v; });">
-                                    </div>
-                                    <label class="col-sm-7 col-md-7 control-label" for="chkref" style="padding-left: 0px; margin-top: 0px; text-align: left">Clone to CN</label>
-                                    <span></span>
-                                </div>
-                            </div>
-
-                            <div class="col-md-4">
-                                <div class="form-group">
-                                    <label class="col-sm-4 col-md-4 control-label" style="padding-left: 0px; margin-top: 0px; text-align: right"></label>
-                                    <div class="col-sm-1 col-md-1" style="margin-left:0px;margin-top:-5px; padding:0px 5px;">
-                                        <input type="checkbox" id="chkauto">
-                                    </div>
-                                    <label class="col-sm-7 col-md-7 control-label" for="chkauto" style="padding-left: 0px; margin-top: 0px; text-align: left">Auto CN#</label>
-                                    <span></span>
-                                </div>
-                            </div>
-
-                        </div>*@
-
-
-                </div>
+                    </div>*@
 
 
             </div>
-        </fieldset>
 
 
-        <div class="consignee_info" style="display:none">
-            <!-- Shipper fieldset -->
-            <fieldset style="padding: 0px 10px">
-                <legend class="edit_legend"> Consignee Info</legend>
-                <div class="edt_form">
+        </div>
+    </fieldset>
 
-                    <div class="row" style="text-align:center">
-                        <div class="col-sm-12 col-md-4" style="margin-bottom:10px;">
-                            <div class="form-group">
-                                <label class="col-sm-4 col-md-4 control-label" for="consignee" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">Consignee</label>
-                                <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
-                                    <input id="consignee" name="consignee" type="text" class="form-control input-sm bk_detail" />
-                                </div>
-                                <span></span>
+
+    <div class="consignee_info" style="display:none">
+        <!-- Shipper fieldset -->
+        <fieldset style="padding: 0px 10px">
+            <legend class="edit_legend"> Consignee Info</legend>
+            <div class="edt_form">
+
+                <div class="row" style="text-align:center">
+                    <div class="col-sm-12 col-md-4" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="col-sm-4 col-md-4 control-label" for="consignee" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">Consignee</label>
+                            <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                                <input id="consignee" name="consignee" type="text" class="form-control input-sm bk_detail" />
                             </div>
+                            <span></span>
                         </div>
-
-                        <div class="col-sm-12 col-md-8" style="margin-bottom:10px;">
-                            <div class="form-group">
-                                <label class="col-sm-2 col-md-2 control-label" for="addrs" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">Address</label>
-                                <div class="col-sm-10 col-md-10" style="margin-left:0; padding:0px;">
-                                    <input id="addrs" name="addrs" type="text" class="form-control input-sm bk_detail">
-                                </div>
-                                <span></span>
-                            </div>
-                        </div>
-
                     </div>
 
-                    <div class="row">
-
-                        <div class="col-sm-12 col-md-4" style="margin-bottom:10px;">
-                            <div class="form-group">
-                                <label class="col-sm-4 col-md-4 control-label" for="cell1" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">Cell # 1</label>
-                                <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
-                                    <input id="cell1" name="cell1" type="text" maxlength="30" class="form-control input-sm bk_detail" />
-                                </div>
-                                <span></span>
+                    <div class="col-sm-12 col-md-8" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="col-sm-2 col-md-2 control-label" for="addrs" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">Address</label>
+                            <div class="col-sm-10 col-md-10" style="margin-left:0; padding:0px;">
+                                <input id="addrs" name="addrs" type="text" class="form-control input-sm bk_detail">
                             </div>
+                            <span></span>
                         </div>
-
-
-                        <div class="col-sm-12 col-md-4" style="margin-bottom:10px;">
-                            <div class="form-group">
-                                <label class="col-sm-4 col-md-4 control-label" for="cell2" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">Contact No</label>
-                                <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
-                                    <input id="cell2" name="cell2" type="text" maxlength="30" class="form-control input-sm bk_detail" />
-                                </div>
-                                <span></span>
-                            </div>
-                        </div>
-
-                        <div class="col-sm-12 col-md-4" style="margin-bottom:10px;">
-                            <div class="form-group">
-                                <label class="col-sm-4 col-md-4 control-label" for="email" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">Email</label>
-                                <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
-                                    <input id="email" name="email" type="text" class="form-control input-sm bk_detail" />
-                                </div>
-                                <span></span>
-                            </div>
-                        </div>
-
                     </div>
 
                 </div>
-            </fieldset>
-        </div>
 
-        <div class="update" style="text-align:right;margin-top:5px;display:none">
-            <input id="cancel_btn" style="width:100px;" type="button" class="btn btn-default" value="Cancel">
-            <input id="upd_btn" style="width:100px;" type="button" class="btn btn-primary" value="Update">
-        </div>
+                <div class="row">
+
+                    <div class="col-sm-12 col-md-4" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="col-sm-4 col-md-4 control-label" for="cell1" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">Cell # 1</label>
+                            <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                                <input id="cell1" name="cell1" type="text" maxlength="30" class="form-control input-sm bk_detail" />
+                            </div>
+                            <span></span>
+                        </div>
+                    </div>
 
 
-        <div class="saveBankBookingbtn" style="text-align:right;margin-top:5px;display:none">
-            <input id="save_btn" style="width:100px;" type="button" class="btn btn-primary" value="Save">
-        </div>
+                    <div class="col-sm-12 col-md-4" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="col-sm-4 col-md-4 control-label" for="cell2" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">Contact No</label>
+                            <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                                <input id="cell2" name="cell2" type="text" maxlength="30" class="form-control input-sm bk_detail" />
+                            </div>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-4" style="margin-bottom:10px;">
+                        <div class="form-group">
+                            <label class="col-sm-4 col-md-4 control-label" for="email" style="padding-left: 0px; padding-right: 4px; margin-top: 5px; text-align: right">Email</label>
+                            <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
+                                <input id="email" name="email" type="text" class="form-control input-sm bk_detail" />
+                            </div>
+                            <span></span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </fieldset>
+    </div>
+
+    <div class="update" style="text-align:right;margin-top:5px;display:none">
+        <input id="cancel_btn" style="width:100px;" type="button" class="btn btn-default" value="Cancel">
+        <input id="upd_btn" style="width:100px;" type="button" class="btn btn-primary" value="Update">
+    </div>
 
 
-    </form>
+    <div class="saveBankBookingbtn" style="text-align:right;margin-top:5px;display:none">
+        <input id="save_btn" style="width:100px;" type="button" class="btn btn-primary" value="Save">
+    </div>
+
+
+</form>
 
 
     <div id="bankdiv" class="ship_info" style="display:none">
@@ -673,7 +672,7 @@
 
     </div>
 
-
+    
 </div>
 
 
@@ -1058,7 +1057,7 @@
                 url: '@Url.Action("getFileExcelFileData", "BankBooking")' + "?ClientId=" + ('000000' + $('#acnt_no').val()).slice(-6) + "&ODate=" + $('#odate').val(),
                 dataType: 'json',
                 success: function (data) {
-
+                    debugger
                     $("#bank_tbl > tbody:last").children().remove();
 
                     if (data == "") {
@@ -1364,7 +1363,7 @@
 
         function UpdateValidation() {
             debugger
-            var isValid = true;
+            var isValid = true;           
             if ($("#wght").val() == "" || $("#wght").val() == null) {
                 error_modal("wght Requried");
                 isValid = false;
@@ -1434,7 +1433,7 @@
                 return isValid;
 
             }
-
+            
 
             return isValid;
 
@@ -1443,7 +1442,7 @@
         $("#upd_btn").click(function () {
             debugger
 
-
+           
                 $("#processing").modal();
 
                 //var data = {
@@ -1487,8 +1486,8 @@
                             clearForm();
                             //$('#save_btn').show();
                             $('#update_btn').hide();
-
-
+                            
+                               
                                 debugger;
                                 //$.each(data.Item2, function (i, value) {
                                 //    debugger;
@@ -1540,7 +1539,7 @@
                                     ]
                                 });
 
-
+                           
 
                             $(".update").hide();
                             $(".saveBankBookingbtn").show();
@@ -1577,7 +1576,7 @@
                 isValid = false;
                 $("#processing").modal("hide");
                 return isValid;
-
+               
             }
 
             return isValid;
@@ -1605,6 +1604,7 @@
                         $("#bank_tbl > tbody:last").children().remove();
                         $("#processing").modal("hide");
                         success_modal("Data Save Successfully");
+
                         $("#counter").text("Counter");
                     },
                     error: function (objerr) {
@@ -2105,7 +2105,7 @@
                         $('#shp_add').val(result.Address);
                         $('#shp_cell').val(result.Cell1);
                         $('#odate').focus();
-
+                        
 
                     }
                     else {

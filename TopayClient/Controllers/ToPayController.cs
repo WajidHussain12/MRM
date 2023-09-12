@@ -10,7 +10,6 @@ namespace TopayClient.Controllers
 {
     public class ToPayController : Controller
     {
-
         //public ActionResult Billing(string CN)
         //{
         //    var ctid = Session["ctid"];
@@ -156,12 +155,12 @@ namespace TopayClient.Controllers
             TopayHelper t = new TopayHelper();
             var lst = t.getBarcode();
             var result = lst.Where(x => x.City_Id == ctid).FirstOrDefault();
-            /*
+
             if (ctid == "01171") //raiwind
             {
                 return Json("LE", JsonRequestBehavior.AllowGet);
-            } else   Condition change by Muhammad Uzair beacuse raiwind is station now  */
-            if (result != null)
+            }
+            else if (result != null)
             {
                 return Json(result.Barcode.ToString(), JsonRequestBehavior.AllowGet);
             }
@@ -654,8 +653,7 @@ namespace TopayClient.Controllers
                         clientList = clientList.Where(x => x.Clnt_Id == topay.Req_Client).ToList();
                         ViewBag.Clients = new SelectList(clientList, "Clnt_Id", "Clnt_Name", topay.Req_Client);
 
-                        //var citiesList = t.getToPayCities().ToList();
-                        var citiesList = t.getToPayResponseCities();
+                        var citiesList = t.getToPayCities().ToList();
                         var from_ctid = citiesList.Where(x => x.CityId == topay.Req_FromCity).FirstOrDefault();
                         var pup_ctid = citiesList.Where(x => x.CityId == topay.Req_ToCity).FirstOrDefault();
                         topay.From_City = from_ctid.City_Name.ToString();
@@ -663,7 +661,7 @@ namespace TopayClient.Controllers
                         topay.Pickup_Cityid = topay.Req_ToCity;
                         topay.Pickup_City = pup_ctid.City_Name.ToString();
                         //citiesList = citiesList.Where(x => ct_ids.Contains(x.City_Id)).ToList(); Req_FromCity                     
-                        ViewBag.Cities = new SelectList(citiesList, "CityId", "City_name");
+                        //ViewBag.Cities = new SelectList(citiesList, "CityId", "City_name", topay.Req_ToCity);
 
                         ViewBag.Title = "Topay Response - ToPay";
                         return View(topay);

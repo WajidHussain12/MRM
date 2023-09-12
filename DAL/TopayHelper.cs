@@ -1418,7 +1418,7 @@ where tb.cn_number = '" + cn + "';";
             {
                 conn.Open();
                 //skipping 2nd muzaffarbad city (via gujranwala)
-                command.CommandText = "SELECT city_id, city_name,zone_name FROM lcs.city  where province!='I' and city_id != '01699' and city_status is not null order by city_name";
+                command.CommandText = "SELECT city_id, city_name,zone_name FROM lcs.city  where province!='I' and city_id != '01699' order by City_Name";
 
                 MySqlDataReader dr = command.ExecuteReader();
 
@@ -1502,51 +1502,6 @@ where tb.cn_number = '" + cn + "';";
 
         }
 
-        public List<City> getToPayResponseCities()
-        {
-            MySqlConnection conn = new MySqlConnection(globalVariables.connString);
-            MySqlCommand command = conn.CreateCommand();
-
-            try
-            {
-                conn.Open();
-                //skipping 2nd muzaffarbad city (via gujranwala)
-                command.CommandText = @"select * from lcs.city where city_id not like '04%' and city_id  not in  ('00000','99999') and city_name not REGEXP '[A-Za-z].*[0-9]|[0-9].*[A-Za-z]' and city_name not like '%zone' 
-                and city_status is not null order by city_name;";
-
-                MySqlDataReader dr = command.ExecuteReader();
-
-                List<City> lstCities = new List<City>();
-                while (dr.Read())
-                {
-                    City bk = new City();
-
-                    bk.CityId = dr["City_Id"].ToString();
-                    bk.City_Name = dr["City_Name"].ToString();
-                    bk.Leopards_Zone = dr["Zone_Name"].ToString();
-
-
-                    lstCities.Add(bk);
-
-                }
-
-
-                conn.Close();
-                conn.Dispose();
-                MySqlConnection.ClearPool(conn);
-
-                return lstCities;
-
-            }
-            catch (Exception ex)
-            {
-                conn.Close();
-                conn.Dispose();
-                MySqlConnection.ClearPool(conn);
-                throw ex;
-            }
-
-        }
 
         public List<ShipmentType> getAllShipmentsTypes()
         {
@@ -1672,8 +1627,6 @@ where tb.cn_number = '" + cn + "';";
             }
 
         }
-
-
         //public ToPay getTopayBilling(string cn)
         //{
         //    MySqlConnection conn = new MySqlConnection(globalVariables.connString);
@@ -2408,95 +2361,6 @@ where tb.cn_number = '" + cn + "';";
         //    }
 
         //}
-
-
-
-
-        public List<ToPay> getTopayBillingRetport(string date_from, string date_to)
-        {
-            MySqlConnection conn = new MySqlConnection(globalVariables.connString);
-            MySqlCommand command = conn.CreateCommand();
-
-            try
-            {
-                conn.Open();
-                command.CommandText = @"SELECT a.cn_number,d.zone_name as Requested_Zone,d.city_name as Requested_City,e.city_name as Pickup_City,f.city_name as Destination_City,
-                    a.client_id as Posted_Client_id,g.clnt_name as Posted_ClientName,a.no_of_pieces posted_pieces,a.weight posted_weight,a.billing_date pickup_date,
-                    h.shipment_type,pickup_address,delivery_address,
-                    i.city_name as Billed_city,b.client_id,j.clnt_name,b.no_of_peices as Billed_Pcs,b.weight as billed_weight,k.shipment_type as billed_shipment,amount as billed_amount
-                    FROM lcs_billing.TOPAYBILLING A
-                    left join lcs_billing.billing_details b on (a.cn_number=b.cn_number and a.station_id=b.station_id and b.is_deleted=0 and amount>1)
-                    left join lcs.city i on (b.station_id=i.city_id)
-                    left join lcs_billing.client j on (b.client_id=j.clnt_id and b.station_id=j.city_id)
-                    left join lcs_billing.shipment_codes k on (b.shipment_type_id=k.shipment_code_id),
-                    lcs_billing.topayrequest c,lcs.city d,lcs.city e,lcs.city f,lcs_billing.client g,lcs_billing.shipment_codes h
-                    
-                    where a.req_id=c.req_id and a.billing_date between '" + date_from + "' and '" + date_to + "' and c.req_fromcity=d.city_id and a.pickup_city=e.city_id and a.dest_city_id=f.city_id " +
-                " and a.client_id=g.clnt_id and a.station_id=g.city_id and a.shipment_type_id=h.shipment_code_id ";
-
-                MySqlDataReader dr = command.ExecuteReader();
-                command.CommandTimeout = 0;
-
-                List<ToPay> lstTopay = new List<ToPay>();
-
-                while (dr.Read())
-                {
-                    ToPay tp = new ToPay();
-                    tp.CN_Number = dr["CN_Number"].ToString();
-                    tp.Zone = dr["Requested_Zone"].ToString();
-                    //tp.Req_Id = dr["req_id"].ToString();
-                    tp.From_City = dr["Requested_City"].ToString();
-                    tp.Pickup_City = dr["Pickup_City"].ToString();
-                    tp.Destination = dr["Destination_City"].ToString();
-                    tp.Req_Client_Id = dr["Posted_Client_id"].ToString();
-                    tp.Req_Client = dr["Posted_ClientName"].ToString();
-                    tp.PickUp_Address = dr["pickup_address"].ToString();
-                    tp.Delivery_Address = dr["delivery_address"].ToString();
-                    tp.Shipment_Type = dr["shipment_type"].ToString();
-                    tp.Pieces = Convert.ToInt32(dr["posted_pieces"].ToString());
-                    tp.Weight = Convert.ToInt32(dr["posted_weight"].ToString());
-                    DateTime pickup_date = Convert.ToDateTime(dr["pickup_date"].ToString());
-                    tp.Post_Date = pickup_date.ToString("yyyy-MM-dd");
-                    tp.Billing_City = dr["Billed_city"].ToString();
-                    tp.Client_Id = dr["client_id"].ToString();
-                    tp.Client_Name = dr["clnt_name"].ToString();
-                    tp.Billing_Pcs = dr["Billed_Pcs"].ToString();
-                    tp.Billing_Wgt = dr["billed_weight"].ToString();
-                    tp.Billed_Shipment_Type = dr["billed_shipment"].ToString();
-                    tp.Billed_Amount = dr["billed_amount"].ToString();
-                    //DateTime req_dt = Convert.ToDateTime(dr["activity_date"].ToString());
-                    //tp.Activity_Date = req_dt.ToString("yyyy-MM-dd");
-                    //tp.Activity_Time = dr["activity_time"].ToString();
-                    //tp.Pickup_Email = dr["pickup_email"].ToString();
-                    //tp.Remarks = dr["remarks"].ToString();
-                    //tp.Reason = dr["reason"].ToString();
-                    //tp.Status = dr["status"].ToString();
-                    //tp.User_Id = dr["user_id"].ToString();
-                    ////tp.User_Name = dr["user_name"].ToString();
-                    ////tp.User_Email = dr["user_email"].ToString();
-
-                    lstTopay.Add(tp);
-
-                }
-
-
-                conn.Close();
-                conn.Dispose();
-                MySqlConnection.ClearPool(conn);
-                return lstTopay;
-
-            }
-            catch (Exception ex)
-            {
-                conn.Close();
-                conn.Dispose();
-                MySqlConnection.ClearPool(conn);
-                throw ex;
-            }
-
-        }
-
-
 
 
 

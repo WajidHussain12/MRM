@@ -462,8 +462,7 @@
                         <div class="form-group">
                             <label class="col-md-5 control-label" for="cour_code" style="padding-left: 0px; margin-top: 5px; text-align: right">Rider Code</label>
                             <div class="col-md-7" style="margin-left:0; padding:0px;">
-                                <input id="cour_code" name="cour_code" type="number" class="form-control input-sm bk_detail" min="0" maxlength="5" pattern="/^-?\d+\.?\d*$/" onKeyPress="if(this.value.length==5) return false;" />
-                                @*<input id="cour_code" name="cour_code" type="number" class="form-control input-sm bk_detail" maxlength="5" pattern="/^-?\d+\.?\d*$/" onKeyPress="if(this.value.length==5) return false;" />*@
+                                <input id="cour_code" name="cour_code" type="text" class="form-control input-sm bk_detail" maxlength="5" />
                             </div>
                             <span></span>
                         </div>
@@ -474,7 +473,7 @@
                         <div class="form-group">
                             <label class="col-md-5 control-label" for="date" style="padding-left: 0px; margin-top: 5px; text-align: right">Booking Date</label>
                             <div class="col-md-7" style="margin-left:0; padding:0px;">
-                                <input type="text" class="form-control input-sm bk_detail" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date" name="date" required readonly>
+                                <input type="text" class="form-control input-sm bk_detail" value="@DateTime.Today.ToString("yyyy-MM-dd")" id="date" name="date" required disabled >
                             </div>
                             <span></span>
                         </div>
@@ -1177,6 +1176,8 @@
     var citybyexcel = "";
     $(document).ready(function () {
 
+
+
         $("#processing").modal();
 
         $(document).on('keypress', 'input,select', function (e) {
@@ -1838,6 +1839,10 @@
                     success: function (data) {
                         debugger;
 
+                        //if (data == "Client Data Should not be change")
+                        //{
+                        //    alert("Client Data Should not be change..!");
+                        //}
                         if (data == true) {
                             if (isedit) {
                                 $("#bank_tbl tbody>tr:eq(" + rowid + ")").remove();

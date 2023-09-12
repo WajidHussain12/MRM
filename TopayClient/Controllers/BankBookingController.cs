@@ -1,9 +1,14 @@
-﻿using CrystalDecisions.CrystalReports.Engine;
+﻿using CefSharp.DevTools.Page;
+using CrystalDecisions.CrystalReports.Engine;
 using CrystalDecisions.Shared;
 using DAL;
 using DAL.infrastructure.Interface;
+using DAL.infrastructure.Models;
 using DAL.infrastructure.Repositories;
+using Microsoft.Ajax.Utilities;
 using OfficeOpenXml;
+using OfficeOpenXml.FormulaParsing.Excel.Functions.DateTime;
+using OfficeOpenXml.Style;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -16,8 +21,8 @@ using System.Web;
 using System.Web.Mvc;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using Twilio.TwiML.Voice;
 using ZXing;
-
 
 namespace TopayClient.Controllers
 {
@@ -34,16 +39,15 @@ namespace TopayClient.Controllers
         //static string LoadODate = "";
 
 
-
-
         private readonly IReport _report;
-        public BankBookingController()
+        public BankBookingController() 
         {
             _report = new ReportRepository();
         }
+
         public ActionResult getAllCentralIds()
         {
-            List<Client> cc_lst = null;
+            List<DAL.Client> cc_lst = null;
 
             //if (Session["app"].ToString() == "MRM")
             //{
@@ -68,11 +72,11 @@ namespace TopayClient.Controllers
                 return RedirectToAction("Login", "Users");
             }
 
-            List<Client> cc_lst = null;
+            List<DAL.Client> cc_lst = null;
 
             if (Session["app"].ToString() == "MRM" && Session["user_central_clients"] != null)
             {
-                cc_lst = (List<Client>)Session["user_central_clients"];
+                cc_lst = (List<DAL.Client>)Session["user_central_clients"];
             }
             else
             {
@@ -96,7 +100,7 @@ namespace TopayClient.Controllers
             }
 
 
-            List<Client> usr_cc_lst = null;
+            List<DAL.Client> usr_cc_lst = null;
             List<City> usr_ct_lst = null;
             //List<Client> usr_c_lst = null;
 
@@ -106,9 +110,9 @@ namespace TopayClient.Controllers
 
             if (Session["app"].ToString() == "MRM" && Session["user_central_clients"] != null)
             {
-                usr_cc_lst = (List<Client>)Session["user_central_clients"];
+                usr_cc_lst = (List<DAL.Client>)Session["user_central_clients"];
                 usr_cc_lst = usr_cc_lst.Where(x => Convert.ToInt32(x.Central_Id) == Central_Id).ToList();
-                // return Json(usr_cc_lst, JsonRequestBehavior.AllowGet);
+               var usr_cc_lsts = usr_cc_lst.Where(x => Convert.ToInt32(x.Central_Id) == Central_Id).FirstOrDefault();                
                 var jsonResult = Json(usr_cc_lst, JsonRequestBehavior.AllowGet);
                 jsonResult.MaxJsonLength = int.MaxValue;
                 return jsonResult;
@@ -155,10 +159,10 @@ namespace TopayClient.Controllers
 
         public ActionResult GetUserAssignClients(string CityId,string sch)
         {
-            List<Client> clientList = null;
+            List<DAL.Client> clientList = null;
             if (Session["user_clients"].ToString() != "ALL")
             {
-                clientList = (List<Client>)Session["user_clients"];
+                clientList = (List<DAL.Client>)Session["user_clients"];
             }
             else
             {
@@ -219,6 +223,9 @@ namespace TopayClient.Controllers
             }
             return HttpNotFound();
         }
+
+
+        
 
 
         public ActionResult DownloadCityFile()
@@ -1082,7 +1089,7 @@ namespace TopayClient.Controllers
                     //return Json(bookingList, JsonRequestBehavior.AllowGet);
 
                     string rs1 = (filedataLoad.Count > 0) ? "ok" : "No file record found.";
-                    List<BankBooking> rs2 = (bookingList.Count > 0) ? bookingList.OrderByDescending(x => x.Activity).Take(1000).ToList() : filedataLoad;
+                    List<BankBooking> rs2 = (bookingList.Count > 0) ? bookingList.OrderByDescending(x => x.Activity).Take(100).ToList() : filedataLoad;
                     var tuple = new Tuple<string, List<BankBooking>>(rs1, rs2);
 
                     var jsonResult = Json(tuple, JsonRequestBehavior.AllowGet);
@@ -1189,16 +1196,17 @@ namespace TopayClient.Controllers
 
                 }
 
-                Client data = null;
+                DAL.Client data = null;
                 if (Session["app"].ToString() == "MRM" && Session["user_clients"].ToString() != "ALL")
                 {
-                    var lst = (List<Client>)Session["user_clients"];
+                    var lst = (List<DAL.Client>)Session["user_clients"];
                     data = lst.Where(a => a.Clnt_Id.PadLeft(6, '0') == ClientId.PadLeft(6, '0')).FirstOrDefault();
                 }
                 else
                 {
                     //CityId = Session["ctid"].ToString();
                     data = cd.getClients(CityId).Where(a => a.Clnt_Id.PadLeft(6, '0') == ClientId.PadLeft(6, '0')).FirstOrDefault();
+                    Session["ClientInforamtion"] = data;
                 }
 
 
@@ -1283,6 +1291,7 @@ namespace TopayClient.Controllers
 
                         //LoadedData.Where(a => a.Reference_No.Contains(bb.Reference_No) && a.Client_Id == LoadClientId && a.ODate == LoadODate).FirstOrDefault(b => b.IsUsed == true && b.Cn_Number == bb.Cn_Number);
                         var loaded_data = (List<BankBooking>)Session["loaded_data"];
+                        
                         loaded_data.Where(a => a.Reference_No == bb.Reference_No && a.Client_Id == bb.Client_Id && a.ODate == bb.ODate).
                                                 Select(b =>
                                                 {
@@ -1620,7 +1629,7 @@ namespace TopayClient.Controllers
         //Export MRM Booking - Excel
         public ActionResult MRMBookingReport(int ReportType, string C_Id, string ColumnList, string StationList, string DateFrom, string DateTo,string report_type_Booking, string report_type_Booking_Delivery)
         {
-            List<Client> lst;
+            List<DAL.Client> lst;
             if (Session["userId"] != null)
             {
                 try
@@ -1656,7 +1665,7 @@ namespace TopayClient.Controllers
                     {
                         if (Session["user_clients"].ToString() != "ALL")
                         {
-                            lst = (List<Client>)Session["user_clients"];
+                            lst = (List<DAL.Client>)Session["user_clients"];
                             lst = lst.Where(x => x.Clnt_Id == C_Id.PadLeft(6, '0')).ToList();
                             if (!lst.Any())
                             {
@@ -1672,14 +1681,11 @@ namespace TopayClient.Controllers
                     //////List<int> ct_ids = (List<int>)Session["cityId"];
                     ////bklist = bklist.AsEnumerable().Where(x => user_cities.Select(c => Convert.ToInt32(c.City_Id)).Contains(Convert.ToInt32(x.Field<string>("Station_Id")))).CopyToDataTable();
                     bklist = bklist.Where(x => user_cities.Select(c => Convert.ToInt32(c.City_Id)).Contains(Convert.ToInt32(x.Station_Id))).ToList();
-
-                    // Comment By sahil sagheer akhter
-                    //if (Session["user_clients"].ToString() != "ALL")
-                    //{
-                    //    lst = (List<Client>)Session["user_clients"];
-                    //    bklist = bklist.Where(x => lst.Select(c => Convert.ToInt32(c.Clnt_Id)).Contains(Convert.ToInt32(x.Client_Id))).ToList();
-                    //}
-                    // Comment By sahil sagheer akhter
+                    if (Session["user_clients"].ToString() != "ALL")
+                    {
+                        lst = (List<DAL.Client>)Session["user_clients"];
+                        bklist = bklist.Where(x => lst.Select(c => Convert.ToInt32(c.Clnt_Id)).Contains(Convert.ToInt32(x.Client_Id))).ToList();
+                    }
                     if (bklist.Count > 0)
                     {
                         if (report_type_Booking_Delivery == "on")
@@ -1719,7 +1725,6 @@ namespace TopayClient.Controllers
                                         from b in gj.DefaultIfEmpty()
                                         select new SampleBankBookingModel
                                         {
-
                                             ODate = y.ODate == null ? "" : y.ODate,
                                             Booking_Date = y.Booking_Date == null ? "" : y.Booking_Date,
                                             Cn_Number = y.Cn_Number == null ? "" : y.Cn_Number,
@@ -1759,11 +1764,6 @@ namespace TopayClient.Controllers
                                             receivername = string.IsNullOrEmpty(gj.Select(x => x.receiver_name).FirstOrDefault()) ? y.receivername : gj.Select(x => x.receiver_name).FirstOrDefault(),
                                             cnic_no = string.IsNullOrEmpty(gj.Select(x => x.cnic_no).FirstOrDefault()) ? y.cnic_no : gj.Select(x => x.cnic_no).FirstOrDefault(),
                                             ActivityDate = string.IsNullOrEmpty(gj.Select(x => x.activity_date).FirstOrDefault()) ? y.ActivityDate : gj.Select(x => x.activity_date).FirstOrDefault()
-
-
-
-
-
                                         }).ToList();
                                 
                                 GridView gv = new GridView();
@@ -2044,11 +2044,6 @@ namespace TopayClient.Controllers
                             ///  
                             int colCount = workSheet.Dimension.End.Column;
 
-
-
-
-
-
                             var rptname = "MRMBookingReport.csv";
                             excel.SaveAs(memoryStream);
                             excel.Dispose();
@@ -2084,7 +2079,7 @@ namespace TopayClient.Controllers
 
         public ActionResult getBookingAndDeliveryData(int ReportType, string C_Id, string ColumnList, string StationList, string DateFrom, string DateTo, string report_type_Booking, string report_type_Booking_Delivery)
         {
-            List<Client> lst;
+            List<DAL.Client> lst;
             if (Session["userId"] != null)
             {
                 try
@@ -2099,11 +2094,11 @@ namespace TopayClient.Controllers
 
                         var central_clnt_lst = cd.getClientsByCentralId(Convert.ToInt32(C_Id));
 
-                        List<Client> usr_cc_lst = null;
+                        List<DAL.Client> usr_cc_lst = null;
                         List<City> usr_ct_lst = null;
                         if (Session["app"].ToString() == "MRM" && Session["user_central_clients"] != null)
                         {
-                            usr_cc_lst = (List<Client>)Session["user_central_clients"];
+                            usr_cc_lst = (List<DAL.Client>)Session["user_central_clients"];
                             usr_cc_lst = usr_cc_lst.Where(x => Convert.ToInt32(x.Central_Id) == Convert.ToInt32(C_Id)).ToList();
                         }
 
@@ -2116,7 +2111,7 @@ namespace TopayClient.Controllers
                     {
                         if (Session["user_clients"].ToString() != "ALL")
                         {
-                            lst = (List<Client>)Session["user_clients"];
+                            lst = (List<DAL.Client>)Session["user_clients"];
                             lst = lst.Where(x => x.Clnt_Id == C_Id.PadLeft(6, '0')).ToList();
                             if (!lst.Any())
                             {
@@ -2130,7 +2125,7 @@ namespace TopayClient.Controllers
                     bklist = bklist.Where(x => user_cities.Select(c => Convert.ToInt32(c.City_Id)).Contains(Convert.ToInt32(x.Station_Id))).ToList();
                     if (Session["user_clients"].ToString() != "ALL")
                     {
-                        lst = (List<Client>)Session["user_clients"];
+                        lst = (List<DAL.Client>)Session["user_clients"];
                         bklist = bklist.Where(x => lst.Select(c => Convert.ToInt32(c.Clnt_Id)).Contains(Convert.ToInt32(x.Client_Id))).ToList();
                     }
                     if (bklist.Count > 0)
@@ -2235,11 +2230,9 @@ namespace TopayClient.Controllers
 
 
 
-        //New Work
 
         public ActionResult WithDataExcelFile()
         {
-
             if (Session["userId"] == null)
             {
                 return RedirectToAction("Login", "Users");
@@ -2264,7 +2257,9 @@ namespace TopayClient.Controllers
                 return View();
             }
 
+
         }
+
 
         [HttpPost]
         public ActionResult WithDataExcelUpload(HttpPostedFileBase DataFile)
@@ -2336,10 +2331,10 @@ namespace TopayClient.Controllers
             try
             {
 
-                if ((DateTime.Now - Convert.ToDateTime(ODate)).Days > 3)
-                {
-                    return Json("", JsonRequestBehavior.AllowGet);
-                }
+                //if ((DateTime.Now - Convert.ToDateTime(ODate)).Days > 3)
+                //{
+                //    return Json("", JsonRequestBehavior.AllowGet);
+                //}
 
                 //var filedataLoad = cd.getFileData(ClientId, ODate);
                 var filedataLoad = cd.getFileExcelFileData(ClientId, ODate);
@@ -2355,7 +2350,7 @@ namespace TopayClient.Controllers
                     string Userid = Session["userId"].ToString();
                     var bookingList = filedataLoad.Where(a => !string.IsNullOrEmpty(a.Cn_Number)).ToList();
                     string rs1 = (filedataLoad.Count > 0) ? "ok" : "No file record found.";
-                    List<BankBooking> rs2 = (bookingList.Count > 0) ? bookingList.OrderByDescending(x => x.Activity).Take(1000).ToList() : filedataLoad;
+                    List<BankBooking> rs2 = (bookingList.Count > 0) ? bookingList.OrderByDescending(x => x.Activity).Take(100).ToList() : filedataLoad;
                     var tuple = new Tuple<string, List<BankBooking>>(rs1, rs2);
 
                     var jsonResult = Json(tuple, JsonRequestBehavior.AllowGet);
@@ -2389,15 +2384,15 @@ namespace TopayClient.Controllers
                 {
 
                     var result = cd.UpdateExcelFileBankBooking(bb);
-                    if (result.Length > 0)
+                    if (result.Length > 0 )
                     {
                         var loaded_data = (List<BankBooking>)Session["loaded_data"];
-                        loaded_data.Where(a => a.Reference_No == bb.Ref_No && a.Id == bb.Id && a.ODate == bb.ODate && a.Br_Code == bb.Br_Code).
+                        loaded_data.Where(a => a.Reference_No == bb.Ref_No && a.Id == bb.Id && a.ODate == bb.ODate && a.Br_Code==bb.Br_Code).
                                                 Select(b =>
                                                 {
                                                     b.Customer_Name = bb.Customer_Name;
                                                     b.Reference_No = bb.Ref_No;
-                                                    b.Barcode = bb.Barcode;
+                                                    b.Barcode=bb.Barcode;
                                                     b.Weight = bb.Weight;
                                                     b.Pcs = bb.Pcs;
                                                     b.Address = bb.Address;
@@ -2422,7 +2417,7 @@ namespace TopayClient.Controllers
                                                     b.Cell2 = bb.Contact_No;
                                                     b.Destination_Id = bb.Destination_Id;
                                                     b.Destination = bb.Destination;
-
+                                                    
                                                     return b;
 
                                                 }).ToList();
@@ -2458,20 +2453,20 @@ namespace TopayClient.Controllers
             {
                 return RedirectToAction("Login", "Users");
             }
-            try
-            {
-                // bb.UserName=Session["userName"].ToString ();
+                try
+                {
+                    // bb.UserName=Session["userName"].ToString ();
 
-                bb.Station_Id = Session["ctid"].ToString();
-                string userss = Session["userId"].ToString();
+                    bb.Station_Id = Session["ctid"].ToString();
+                    string userss = Session["userId"].ToString();
 
                 List<BankBooking> Module = new List<BankBooking>();
 
-                if (Session["loaded_data"] != null)
+                if(Session["loaded_data"] != null)
                 {
-                    Module = (List<BankBooking>)Session["loaded_data"];
-
-                }
+                   Module = (List<BankBooking>)Session["loaded_data"];
+                    
+                } 
                 var BankBookings = Module.Where(b => !string.IsNullOrEmpty(bb.Client_Id)).
                                                Select(b =>
                                                {
@@ -2484,34 +2479,125 @@ namespace TopayClient.Controllers
                                                    b.Cour_Id = bb.Cour_Id;
                                                    b.User_Id = userss;
                                                    b.BookingType = "GENERAL";
-                                                   b.Booking_Date = DateTime.Now.ToString("yyyy-MM-dd");
+                                                   b.Booking_Date= DateTime.Now.ToString("yyyy-MM-dd");
                                                    return b;
                                                }).ToList();
 
-                var result = cd.SaveBulkBankBankBooking(BankBookings);
+                    var result = cd.SaveBulkBankBankBooking(BankBookings);
 
 
-                if (result == true)
-                {
+                    if (result == true)
+                    {
                     Session["loaded_data"] = null;
                     return Json(true, JsonRequestBehavior.AllowGet);
+                    }
+                    else
+                    {
+                        return Json(false, JsonRequestBehavior.AllowGet);
+                    }
+
                 }
-                else
+                catch (Exception ex)
                 {
-                    return Json(false, JsonRequestBehavior.AllowGet);
+                    return Json(ex.Message.ToString(), JsonRequestBehavior.AllowGet);
                 }
 
-            }
-            catch (Exception ex)
+            
+
+        }
+
+        public ActionResult PrintBookingSlips(string Client_Id, string CNs)
+        {
+
+            if (Session["booking_lst"] != null)
             {
-                return Json(ex.Message.ToString(), JsonRequestBehavior.AllowGet);
+
+                var bk_lst = (List<BankBooking>)Session["booking_lst"];
+                var cnlst = string.Join(",", bk_lst.Select(s => "'" + s.Cn_Number + "'"));
+
+                CardHelper ch = new CardHelper();
+                ReportDocument Rd = new ReportDocument();
+
+                var result = ch.getBookingByCNs(cnlst, Client_Id);
+
+                foreach (var item in result)
+                {
+
+                    BarcodeWriter writer = new BarcodeWriter { Format = BarcodeFormat.QR_CODE };
+                    //writer.Options = options; 
+
+                    var bc_result = writer.Write(item.Cn_Number);// ERRO OCCURED OCCERED HERE AFE
+                    var barcodeBitmap = new Bitmap(bc_result);
+                    Bitmap qrCodeImage = barcodeBitmap;
+
+                    using (MemoryStream ms = new MemoryStream())
+                    {
+                        qrCodeImage.Save(ms, System.Drawing.Imaging.ImageFormat.Jpeg);
+                        byte[] byteImage = ms.ToArray();
+
+                        //Convert.ToBase64String(byteImage);
+                        //item.QrCode = "data:image/png;base64," + Convert.ToBase64String(byteImage);
+
+                        item.QrCode = byteImage;
+                    }
+
+                }
+
+                var lst = (from p in result
+                           select new
+                           {
+                               Customer_Name = p.Customer_Name,
+                               Consignee_Address = p.Address,
+                               Consignee_Contact = p.Contact_No,
+                               Shipper_Name = p.Client_Id + "/ " + p.Shipper_Name,
+                               Shipper_Address = p.Shipper_Address,
+                               Shipper_Contact = p.Shipper_Phone,
+                               CN_Number = p.Cn_Number.ToString(),
+                               Short_CN = p.Cn_Number.Substring(2, 9).ToString(),
+                               Destination = p.Destination,
+                               Pcs = p.Pcs,
+                               Weight = p.Weight,
+                               Reference_Number = p.Reference_No,
+                               Origin = p.Origin,
+                               Booking_Date = p.Booking_Date,
+                               ShipmentType = p.Shipment_Type,
+                               Remarks = p.Remarks,
+                               Username = p.UserName,
+                               //Barcode = "*"+p.Cn_Number+"*",
+                               p.QrCode
+                           }).ToList();
+                try
+                {
+                    if (lst.Count > 0)
+                    {
+
+                        Rd.Load(Path.Combine(Server.MapPath("~/Report/"), "BookingSlip.rpt"));
+                        Rd.SetDataSource(lst);
+                        Rd.ExportToHttpResponse(ExportFormatType.PortableDocFormat, System.Web.HttpContext.Current.Response, false, "BookingSlips");
+                        Rd.Close();
+                        return Json(true, JsonRequestBehavior.AllowGet);
+                    }
+                    else
+                    {
+                        Rd.Close();
+                        return Json("No data found..!", JsonRequestBehavior.AllowGet);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    //throw ex;
+                    Rd.Close();
+                    return Json(ex.Message, JsonRequestBehavior.AllowGet);
+                }
+            }
+            else
+            {
+                return Json("", JsonRequestBehavior.AllowGet);
             }
 
 
 
         }
-
-
 
         public ActionResult DownloadShipmentFileUpload()
         {
@@ -2535,8 +2621,6 @@ namespace TopayClient.Controllers
             return HttpNotFound();
         }
 
-
-        //Bank Dashboard
         public ActionResult ReportDashboardUser()
         {
             if (Session["userId"] == null)
@@ -2563,7 +2647,7 @@ namespace TopayClient.Controllers
                 usr_cc_lst = (List<DAL.Client>)Session["user_central_clients"];
                 usr_cc_lst = usr_cc_lst.Where(x => Convert.ToInt32(x.Central_Id) == Convert.ToInt32(CentralId)).ToList();
 
-                if (usr_cc_lst.Count == 0)
+                if (usr_cc_lst.Count==0)
                 {
                     return Json("Central Id not found", JsonRequestBehavior.AllowGet);
                 }
@@ -2578,7 +2662,7 @@ namespace TopayClient.Controllers
 
                 var DashboardReportresponse = await _report.GetDashboardReport(fromDate, ToDate, CentralId);
                 DashboardReportresponse = DashboardReportresponse.Distinct().OrderBy(item => item.BookingDate).ToList();
-                var Summarresponse = await _report.GetDashboardReportSummary(fromDate, ToDate, CentralId);
+                var Summarresponse =  await _report.GetDashboardReportSummary(fromDate, ToDate, CentralId);
                 var responseDeliveryStatus = await _report.CentralWiseDeliveryStatus(fromDate, ToDate, CentralId);
 
                 var groupedDatas = responseDeliveryStatus
@@ -2647,7 +2731,7 @@ namespace TopayClient.Controllers
                                     booking.BranchCode,
                                     booking.TotalShipmentBooked,
                                     customer.Deliverd,
-                                    TotalShipmentPending = booking.TotalShipmentBooked - customer.Deliverd
+                                    TotalShipmentPending = booking.TotalShipmentBooked  - customer.Deliverd
                                 };
 
 
@@ -2658,7 +2742,7 @@ namespace TopayClient.Controllers
                 else
                 {
                     groupedDatas = responseDeliveryStatus
-                   .GroupBy(d => new { d.BookingDate })
+                   .GroupBy(d => new { d.BookingDate})
                    .Select(g => new
                    {
                        Date = g.Key.BookingDate,
@@ -2668,18 +2752,18 @@ namespace TopayClient.Controllers
 
 
                     responses = from booking in Summarresponse
-                                join customer in groupedDatas
-                                on booking.BookingDate equals customer.Date
-                                select new
-                                {
-                                    booking.BookingDate,
-                                    booking.ClientName,
-                                    booking.Account,
-                                    booking.BranchCode,
-                                    booking.TotalShipmentBooked,
-                                    customer.Deliverd,
-                                    TotalShipmentPending = booking.TotalShipmentBooked - customer.Deliverd
-                                };
+                                    join customer in groupedDatas
+                                    on booking.BookingDate equals customer.Date
+                                    select new
+                                    {
+                                        booking.BookingDate,
+                                        booking.ClientName,
+                                        booking.Account,
+                                        booking.BranchCode,
+                                        booking.TotalShipmentBooked,
+                                        customer.Deliverd,
+                                        TotalShipmentPending = booking.TotalShipmentBooked - customer.Deliverd
+                                    };
 
                 }
 
@@ -2730,7 +2814,7 @@ namespace TopayClient.Controllers
                     return Json("Data SuccessFully Download!", JsonRequestBehavior.AllowGet);
                 }
             }
-            catch (Exception ex)
+            catch (Exception ex) 
             {
                 return Json("Error found..!", JsonRequestBehavior.AllowGet);
             }
@@ -2791,32 +2875,32 @@ namespace TopayClient.Controllers
                 }
                 else
                 {
-                    groupedDatas = responseDeliveryStatus
-                   .GroupBy(d => new { d.BookingDate, d.STATUS })
-                   .Select(g => new
-                   {
-                       Date = g.Key.BookingDate,
-                       Status = g.Key.STATUS,
-                       Deliverd = g.Count()
-                   })
-                   .OrderBy(g => g.Date)
-                   .ThenBy(g => g.Status);
+                 groupedDatas = responseDeliveryStatus
+                .GroupBy(d => new { d.BookingDate, d.STATUS })
+                .Select(g => new
+                {
+                    Date = g.Key.BookingDate,
+                    Status = g.Key.STATUS,
+                    Deliverd = g.Count()
+                })
+                .OrderBy(g => g.Date)
+                .ThenBy(g => g.Status);
 
 
 
                     responses = from booking in DashboadAccountWiseSummary
-                                join customer in groupedDatas
-                                on booking.BookingDate equals customer.Date
-                                select new
-                                {
-                                    booking.BookingDate,
-                                    booking.ClientName,
-                                    booking.Account,
-                                    booking.BranchCode,
-                                    booking.TotalShipmentBooked,
-                                    customer.Deliverd,
-                                    TotalShipmentPending = booking.TotalShipmentBooked - customer.Deliverd
-                                };
+                                    join customer in groupedDatas
+                                    on booking.BookingDate equals customer.Date
+                                    select new
+                                    {
+                                        booking.BookingDate,
+                                        booking.ClientName,
+                                        booking.Account,
+                                        booking.BranchCode,
+                                        booking.TotalShipmentBooked,
+                                        customer.Deliverd,
+                                        TotalShipmentPending = booking.TotalShipmentBooked - customer.Deliverd
+                                    };
 
                 }
 
@@ -2845,7 +2929,7 @@ namespace TopayClient.Controllers
                 if (DashboardReportAccount.Count == 0)
                 {
                     return Json("No data found..!", JsonRequestBehavior.AllowGet);
-                }
+                }                
                 else
                 {
                     var workSheet1 = excel.Workbook.Worksheets.Add("DashboardReportAccount");
@@ -2888,13 +2972,13 @@ namespace TopayClient.Controllers
             catch (SqlException ex)
             {
 
-                return Json("No data found..!", JsonRequestBehavior.AllowGet);
+                return Json("No data found..!" , JsonRequestBehavior.AllowGet);
             }
 
         }
 
         [HttpPost]
-        public async Task<ActionResult> GetReportDashboardTable(string CentralId, string fromDate, string ToDate)
+        public async  Task<ActionResult> GetReportDashboardTable(string CentralId, string fromDate, string ToDate)
         {
             if (Session["userId"] == null)
             {
@@ -2914,26 +2998,26 @@ namespace TopayClient.Controllers
                         return Json("Central Id not found", JsonRequestBehavior.AllowGet);
                     }
 
-                    var response = await _report.GetDashboardReportSummary(fromDate, ToDate, CentralId);
+                    var response = await _report.GetDashboardReportSummary(fromDate,ToDate,CentralId);
 
                     // Changed
                     var responseCount = await _report.GetDashboardFromDateandTodate(fromDate, ToDate, CentralId);
 
-                    var TotalCount = response.Select(a => a.TotalShipmentBooked).Sum();
+                    var TotalCount = response.Select(a=>a.TotalShipmentBooked).Sum();
                     var responseDeliveryStatus = await _report.CentralWiseDeliveryStatus(fromDate, ToDate, CentralId);
                     int TotalDeliverd = responseDeliveryStatus.Where(item => item.STATUS == "DV" || item.STATUS == "DS").Count();
 
-                    int TotalPending = TotalCount - TotalDeliverd;
-
-                    var groupedDatas = responseDeliveryStatus
-                   .Where(d => d.STATUS.StartsWith("DV") || d.STATUS.StartsWith("DS"))
-                   .GroupBy(d => new { d.BookingDate })
-                   .Select(g => new
-                   {
-                       Date = g.Key.BookingDate,
-                       Deliverd = g.Count()
-                   })
-                   .OrderBy(g => g.Date);
+                    int TotalPending = TotalCount- TotalDeliverd;
+                   
+                   var groupedDatas = responseDeliveryStatus
+                  .Where(d => d.STATUS.StartsWith("DV") || d.STATUS.StartsWith("DS"))
+                  .GroupBy(d => new { d.BookingDate })
+                  .Select(g => new
+                  {
+                      Date = g.Key.BookingDate,
+                      Deliverd = g.Count()
+                  })
+                  .OrderBy(g => g.Date);
 
                     //  int totalSumDv = responseDeliveryStatus.Where(item => item.STATUS == "DV").Sum(item => item.Value); 
                     //var responses = from booking in response
@@ -2975,25 +3059,25 @@ namespace TopayClient.Controllers
                         .GroupBy(d => new { d.BookingDate })
                         .Select(g => new
                         {
-                            Date = g.Key.BookingDate,
-                            Deliverd = g.Count()
+                           Date = g.Key.BookingDate,
+                           Deliverd = g.Count()
                         })
                         .OrderBy(g => g.Date);
 
-                        responses = from booking in response
-                                    join customer in groupedDatas
-                                    on booking.BookingDate equals customer.Date into joinedData
-                                    from customer in joinedData.DefaultIfEmpty() // Left join behavior
-                                    select new
-                                    {
-                                        booking.BookingDate,
-                                        booking.ClientName,
-                                        booking.Account,
-                                        booking.BranchCode,
-                                        booking.TotalShipmentBooked,
-                                        Deliverd = customer?.Deliverd ?? 0, // Use ?. to handle null value
-                                        TotalShipmentPending = booking.TotalShipmentBooked - (customer?.Deliverd ?? 0)
-                                    };
+                         responses = from booking in response
+                                        join customer in groupedDatas
+                                        on booking.BookingDate equals customer.Date into joinedData
+                                        from customer in joinedData.DefaultIfEmpty() // Left join behavior
+                                        select new
+                                        {
+                                            booking.BookingDate,
+                                            booking.ClientName,
+                                            booking.Account,
+                                            booking.BranchCode,
+                                            booking.TotalShipmentBooked,
+                                            Deliverd = customer?.Deliverd ?? 0, // Use ?. to handle null value
+                                            TotalShipmentPending = booking.TotalShipmentBooked - (customer?.Deliverd ?? 0)
+                                        };
 
                     }
                     //var result = groupedDatas.Select(p => new { p.Date, p.Deliverd });
@@ -3039,7 +3123,7 @@ namespace TopayClient.Controllers
                                  .Select(group => new { Province = group.Key, Count = group.Count() })
                                  .ToList();
 
-                    return Json(new { response = responses, monthCount = monthCount, todayCount = todayCount, weekCount = weekCount, tenDaysCount = tenDaysCount, TotalBookingCount = TotalCount, TotalDeliverd = TotalDeliverd, TotalPending = TotalPending, provinceCounts = provinceCounts }, JsonRequestBehavior.AllowGet);
+                     return Json(new { response = responses, monthCount = monthCount, todayCount = todayCount, weekCount = weekCount, tenDaysCount = tenDaysCount, TotalBookingCount = TotalCount, TotalDeliverd = TotalDeliverd, TotalPending = TotalPending, provinceCounts = provinceCounts }, JsonRequestBehavior.AllowGet);
 
                     //return Json(new { response = responses, TotalBookingCount= TotalCount , TotalDeliverd = TotalDeliverd, TotalPending= TotalPending, provinceCounts = provinceCounts }, JsonRequestBehavior.AllowGet);
 
@@ -3064,10 +3148,10 @@ namespace TopayClient.Controllers
             else
             {
                 try
-                {
+                { 
                     var response = await _report.ReportDashboadAccountWiseSummary(fromDate, ToDate, AccountId, CityId);
 
-                    var responseCount = await _report.GetDashboardAccountCount(fromDate, ToDate, AccountId, CityId);
+                    var responseCount = await _report.GetDashboardAccountCount(fromDate, ToDate,AccountId, CityId);
 
                     var responseDeliveryStatus = await _report.AccountWiseDeliveryStatus(fromDate, ToDate, AccountId, CityId);
 
@@ -3139,7 +3223,7 @@ namespace TopayClient.Controllers
                     var provinceCounts = responseGraph.GroupBy(item => item.Province)
                                  .Select(group => new { Province = group.Key, Count = group.Count() })
                                  .ToList();
-                    return Json(new { response = responses, monthCount = monthCount, todayCount = todayCount, weekCount = weekCount, tenDaysCount = tenDaysCount, TotalBookingCount = TotalCount, TotalDeliverd = TotalDeliverd, TotalPending = TotalPending, provinceCounts = provinceCounts }, JsonRequestBehavior.AllowGet);
+                    return Json(new { response = responses, monthCount = monthCount, todayCount = todayCount, weekCount = weekCount, tenDaysCount = tenDaysCount, TotalBookingCount = TotalCount, TotalDeliverd = TotalDeliverd, TotalPending = TotalPending , provinceCounts = provinceCounts }, JsonRequestBehavior.AllowGet);
                     //return Json(new { response = responses,  TotalBookingCount = TotalCount, TotalDeliverd = TotalDeliverd, TotalPending = TotalPending }, JsonRequestBehavior.AllowGet);
                 }
                 catch (Exception ex)
@@ -3177,7 +3261,7 @@ namespace TopayClient.Controllers
 
                 #region TodayDate
 
-
+                
                 var todayCountList = responseCount.Where(b => b.BookingDate == dateTime.Date).ToList();
                 var todayCount = todayCountList.Select(b => b.BookingCount).Sum();
                 #endregion
@@ -3210,7 +3294,7 @@ namespace TopayClient.Controllers
                              .Select(group => new { Province = group.Key, Count = group.Count() })
                              .ToList();
                 #endregion
-                return Json(new { provinceCounts, monthCount = monthCount, todayCount = todayCount, weekCount = weekCount, tenDaysCount = tenDaysCount }, JsonRequestBehavior.AllowGet);
+                return Json( new { provinceCounts, monthCount = monthCount, todayCount = todayCount, weekCount = weekCount, tenDaysCount = tenDaysCount }, JsonRequestBehavior.AllowGet);
             }
             catch (Exception)
             {
@@ -3221,7 +3305,7 @@ namespace TopayClient.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> GetReportDashboardAllAccountWise(string fromDate, string ToDate, string AccountId, string CityId)
+        public async Task<ActionResult> GetReportDashboardAllAccountWise(string fromDate, string ToDate,string AccountId, string CityId)
         {
             if (Session["userId"] == null)
             {
@@ -3241,7 +3325,7 @@ namespace TopayClient.Controllers
                     var responseDeliveryStatus = await _report.AccountWiseDeliveryStatus(fromDate, ToDate, stringList, CityId);
 
                     var TotalCount = response.Select(a => a.TotalShipmentBooked).Sum();
-                    int TotalDeliverd = responseDeliveryStatus.Where(item => item.STATUS == "DV" || item.STATUS == "DS").Count();
+                    int TotalDeliverd = responseDeliveryStatus.Where(item => item.STATUS == "DV" || item.STATUS =="DS").Count();
                     //int TotalPending =  responseDeliveryStatus.Where(item => item.STATUS != "DV" && item.STATUS != "DS").Count();
                     int TotalPending = TotalCount - TotalDeliverd;
 
@@ -3307,7 +3391,7 @@ namespace TopayClient.Controllers
                     var responseGraph = await _report.BookingGraphAccountWise(fromDate, ToDate, stringList, CityId);
                     var provinceCounts = responseGraph.GroupBy(item => item.Province)
                     .Select(group => new { Province = group.Key, Count = group.Count() })
-                        .ToList();
+                    .ToList();
                     //return Json("", JsonRequestBehavior.AllowGet);
                     return Json(new { response = responses, monthCount = monthCount, todayCount = todayCount, weekCount = weekCount, tenDaysCount = tenDaysCount, TotalBookingCount = TotalCount, TotalDeliverd = TotalDeliverd, TotalPending = TotalPending, provinceCounts = provinceCounts }, JsonRequestBehavior.AllowGet);
                 }
@@ -3317,7 +3401,7 @@ namespace TopayClient.Controllers
                 }
 
             }
-        }
+            }
 
         public async Task<ActionResult> GetReportDashboardAccountAll(string fromDate, string ToDate, string AccountId, string CityId)
         {
@@ -3374,7 +3458,7 @@ namespace TopayClient.Controllers
                                                   ccBooking.ToDate
                                               };
 
-
+            
                 var responses = from booking in DashboadAccountWiseSummary
                                 join customer in groupedDatas
                                 on booking.BookingDate equals customer.Date
@@ -3424,7 +3508,7 @@ namespace TopayClient.Controllers
 
                 }
 
-                if (DashboardReportAccount.Count == 0)
+                if (DashboardReportAccount.Count ==0)
                 {
                     return Json("No data found..!", JsonRequestBehavior.AllowGet);
                 }
@@ -3965,7 +4049,8 @@ namespace TopayClient.Controllers
             }
 
         }
-
+    
+    }
 
     }
-}
+

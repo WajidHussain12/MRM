@@ -219,6 +219,24 @@ namespace TopayClient.Controllers
                 }
                 return Json("UnAuthorized", JsonRequestBehavior.AllowGet);
             }
+            //else
+            //{
+            //    foreach (var item in (List<Role>)Session["Permissions"])
+            //    {
+            //        if (item.Url == currentUrl)
+            //        {
+            //            RoleHelper r = new RoleHelper();
+
+            //            var lstMenus = r.getUrlMainMenus().Where(x => x.MainMenu != "Home" || x.MainMenu != "Logout" || x.MainMenu != "Login").ToList();
+            //            lstMenus = lstMenus.Where(x => x.App_Id == appid).ToList();
+            //            ViewBag.Menu = new SelectList(lstMenus, null, "MainMenu");
+
+            //            ViewBag.Title = "Add Permission - Express Center";
+            //            return View();
+            //        }
+            //    }
+            //    return Json("UnAuthorized", JsonRequestBehavior.AllowGet);
+            //}
 
         }
 

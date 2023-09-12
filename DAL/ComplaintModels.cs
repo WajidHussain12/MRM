@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web;
 
 namespace DAL
 {
@@ -31,6 +32,8 @@ namespace DAL
         public string CurrentStatusName { get; set; }
         public string CurrentRemarks { get; set; }
         public string DocPath { get; set; }
+
+        public HttpPostedFileBase DocFile { get; set; }
         //public HttpPostedFileBase DocFile { get; set; }
         public DateTime UpdatedDate { get; set; }
         public string origin { get; set; }
@@ -52,10 +55,14 @@ namespace DAL
          public string AccountId { get; set; }
          public string AccountName { get; set; }
 
-
+        // fields add after pickup
+        public string AccountCity { get; set; }
+        public int AccountCityId { get; set; }
+        public string Origin { get; set; }
         public int RequestType { get; set; }
         public string Comments { get; set; }
         public bool IsSendSMS { get; set; }
+        public int Service { get; set; }
         public bool IsInvalidTicket { get; set; }
         public int AssignedToId { get; set; }
         public bool IsCreditCN { get; set; }
@@ -68,6 +75,11 @@ namespace DAL
         public bool IsApi { get; set; }
         public bool IsNotifyToCustomer { get; set; }
         public int PickupReasonId { get; set; }
+
+        public int Via { get; set; } = 1;
+
+        public string OriginId { get; set; }
+        public string DestinationId { get; set; }
     }
 
 }

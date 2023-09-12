@@ -36,13 +36,10 @@ namespace DAL
                 while (dr.Read())
                 {
                     City bk = new City();
-
                     bk.City_Id = Convert.ToInt32(dr["City_Id"].ToString());
                     bk.CityId = dr["City_Id"].ToString();
                     bk.City_Name = dr["City_Name"].ToString();
                     //bk.City_Short_Code = dr["City_Short_Code"].ToString();
-
-
                     lstBooking.Add(bk);
 
                 }
@@ -126,8 +123,6 @@ namespace DAL
                     bk.File_Name = dr["File_Name"].ToString();
                     bk.FileId = Convert.ToInt32(dr["File_Id"]);
                     //bk.City_Short_Code = dr["City_Short_Code"].ToString();
-
-
                     lstBooking.Add(bk);
 
                 }
@@ -202,6 +197,8 @@ namespace DAL
                 conn.Open();
                 ////command.CommandTimeout = int.MaxValue;
                 command.CommandText = "SELECT clnt_id,concat(clnt_id,'  ',clnt_name) as clnt_name,address,cell1, city_id FROM lcs_billing.client where city_id = '" + cityid + "' ";
+
+               
                 // command.Parameters.AddWithValue("@city_id", cityid);
 
                 MySqlDataReader dr = command.ExecuteReader();
@@ -306,12 +303,12 @@ namespace DAL
                 //command.CommandText = @"SELECT central_id,central_name FROM lcs_billing.client_central_name;";
 
                 command.CommandText = @"SELECT c.city_name,a.* 
-                                        FROM (select cc.city_id, cc.central_id, c.clnt_id, c.clnt_name,c.clnt_branch AS BankBranch
-                                                    from lcs_billing.client_central cc
-                                                    left join lcs_billing.`client` c on c.clnt_id = cc.client_id and c.city_id = cc.city_id and c.clnt_status_code = 'ACTIVE'
-                                                    where c.clnt_status_code = 'ACTIVE' order by cc.central_id)a
-                                        INNER JOIN lcs.city c on a.city_id = c.city_id
-                                        ORDER BY city_name,central_id";
+                                                                    FROM (select cc.city_id, cc.central_id, c.clnt_id, c.clnt_name,c.clnt_branch AS BankBranch
+                                                                                from lcs_billing.client_central cc
+                                                                                left join lcs_billing.`client` c on c.clnt_id = cc.client_id and c.city_id = cc.city_id and c.clnt_status_code = 'ACTIVE'
+                                                                                where c.clnt_status_code = 'ACTIVE' order by cc.central_id)a
+                                                                    INNER JOIN lcs.city c on a.city_id = c.city_id
+                                                                    ORDER BY city_name,central_id";
 
                 //// command.Parameters.AddWithValue("@city_id", cityid);
 
@@ -329,7 +326,8 @@ namespace DAL
                     bk.CityId = dr["city_id"].ToString();
                     bk.City_Name = dr["city_name"].ToString();
                     bk.Clnt_Name = dr["clnt_name"].ToString();
-                    bk.BankBranch = dr["BankBranch"].ToString();
+                    bk.BankBranch = dr["BankBranch"].ToString(); 
+
                     lstClients.Add(bk);
 
                 }
@@ -367,7 +365,7 @@ namespace DAL
                 //                Where n.central_id = '" + centralid + "'";
 
                 command.CommandText = @"SELECT c.city_name,a.* 
-                FROM (select cc.city_id, cc.central_id, c.clnt_id, c.clnt_name
+                FROM (select cc.city_id, cc.central_id, c.clnt_id, c.clnt_name,c.clnt_branch as BankBranch
                              from lcs_billing.client_central cc
                              left join lcs_billing.`client` c on c.clnt_id = cc.client_id and c.city_id = cc.city_id and c.clnt_status_code = 'ACTIVE'
                              where c.clnt_status_code = 'ACTIVE' order by cc.central_id)a
@@ -392,8 +390,10 @@ namespace DAL
                     }
                     bk.City_Name = dr["City_Name"].ToString();
                     bk.CityId = dr["City_Id"].ToString();
-
+                    
                     bk.Central_Id = dr["central_id"].ToString();
+
+                    bk.BankBranch = dr["BankBranch"].ToString();
                     //bk.Central_Name = dr["central_name"].ToString();
 
                     lstClients.Add(bk);
@@ -437,8 +437,6 @@ namespace DAL
                     Result = true;
                     //bk.Client_Id = dr["Client_Id"].ToString();
                     //bk.Cn_Number = dr["Cn_Number"].ToString();
-
-
 
 
                 }
@@ -1190,7 +1188,7 @@ namespace DAL
 
         public bool SaveBankBookingWithOutData(BankBooking bb)
         {
-            MySqlConnection conn = new MySqlConnection(globalVariables.connString);
+            MySqlConnection conn = new MySqlConnection(globalVariables.Localconnectionstring);
             MySqlCommand command = conn.CreateCommand();
             MySqlTransaction tran = null;
 
@@ -1428,7 +1426,7 @@ namespace DAL
 
         public List<BankBooking> getFileData(string ClientId, string ODate)
         {
-            MySqlConnection conn = new MySqlConnection(globalVariables.connString);
+            MySqlConnection conn = new MySqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString);
             MySqlCommand command = conn.CreateCommand();
 
             try
@@ -1487,22 +1485,47 @@ namespace DAL
                 //where a.client_id='888888' and a.odate='2019-10-01' and a.fileid > 0
                 //order by a.fileid desc, a.activity desc, k.activity desc)g";
 
+                //SELECT* FROM
+                //(SELECT fileid FROM lcs_mrm_new.bank_file_detail WHERE client_id= @client AND odate = @Odate AND fileid > 0 ORDER BY fileid DESC LIMIT 1)f,
+                //(SELECT
+                //a.fileid,a.reference_no, a.customer_name, a.address, a.contact_no, a.product_name, k.user_id, a.station_id, a.odate, a.client_id, a.pcs,a.dest_city_id, a.br_code, a.br_name, a.br_address, a.cell1, a.cell2, a.email, a.activity,
+                //k.Cn_Number,k.booking_date,k.Cour_Id,k.weight,k.Insurance,k.shipment_type_id, k.pbag,k.bank_date,k.status, k.costcenter, k.booking_type,k.Shipper_Name,k.Shipper_Address, k.shipper_vendor_no, k.shipper_vendor_name, k.shipper_vendor_phone, k.shipper_vendor_address, k.shipper_phone, k.shipper_origin,IF(k.remarks IS NULL, a.remarks, k.remarks) AS remarks,
+                // b.city_name,c.shipment_type,username
+
+
+
 
                 command.CommandTimeout = int.MaxValue;
-                command.CommandText = @"select * from 
-(select fileid from lcs_billing.bank_file_detail where client_id=@client and odate=@Odate and fileid > 0 order by fileid desc limit 1)f,
-(select
-a.fileid,a.reference_no, a.customer_name, a.address, a.contact_no, a.product_name, k.user_id, a.station_id, a.odate, a.client_id, a.pcs,a.dest_city_id, a.br_code, a.br_name, a.br_address, a.cell1, a.cell2, a.email, a.activity,
-k.Cn_Number,k.booking_date,k.Cour_Id,k.weight,k.Insurance,k.shipment_type_id, k.pbag,k.bank_date,k.status, k.costcenter, k.booking_type,k.Shipper_Name,k.Shipper_Address, k.shipper_vendor_no, k.shipper_vendor_name, k.shipper_vendor_phone, k.shipper_vendor_address, k.shipper_phone, k.shipper_origin,if(k.remarks is null, a.remarks,k.remarks) as remarks,
-b.city_name,c.shipment_type,username
-from  lcs_billing.bank_file_detail a
-left join lcs_billing.bank_booking k on a.reference_no = k.reference_no and a.odate = k.odate and a.client_id = k.client_id
-left join lcs.city b on (a.dest_city_id=b.city_id)
-left join  lcs_billing.shipment_codes c on (k.shipment_type_id=c.shipment_code_id)
-left join leopardsadmin.users_mrm d on (k.user_id=d.user_id)
-where a.client_id=@client and a.odate=@Odate and a.fileid > 0
-order by a.fileid desc, a.activity desc, k.activity desc)g
-where g.fileid = f.fileid;";
+                command.CommandText = @"SELECT* FROM
+                (SELECT fileid FROM lcs_billing.bank_file_detail WHERE client_id= @client AND odate = @Odate AND fileid > 0 ORDER BY fileid DESC LIMIT 1)f,
+                (SELECT
+                a.fileid,a.reference_no, a.customer_name, a.address, a.contact_no, a.product_name, k.user_id, a.station_id, a.odate, a.client_id, a.pcs,a.dest_city_id, a.br_code, a.br_name, a.br_address, a.cell1, a.cell2, a.email, a.activity,
+                k.Cn_Number,k.booking_date,k.Cour_Id,k.weight,k.Insurance,k.shipment_type_id, k.pbag,k.bank_date,k.status, k.costcenter, k.booking_type,k.Shipper_Name,k.Shipper_Address, k.shipper_vendor_no, k.shipper_vendor_name, k.shipper_vendor_phone, k.shipper_vendor_address, k.shipper_phone, k.shipper_origin,IF(k.remarks IS NULL, a.remarks, k.remarks) AS remarks,
+                b.city_name,c.shipment_type,username
+                from  lcs_billing.bank_file_detail a
+                left join lcs_billing.bank_booking k on a.reference_no = k.reference_no and a.odate = k.odate and a.client_id = k.client_id
+                left join lcs.city b on(a.dest_city_id = b.city_id)
+                left join  lcs_billing.shipment_codes c on(k.shipment_type_id = c.shipment_code_id)
+                left join leopardsadmin.users_mrm d on(k.user_id = d.user_id)
+                where a.client_id = @client and a.odate = @Odate and a.fileid > 0
+                order by a.fileid desc, a.activity desc, k.activity desc)g
+                where g.fileid = f.fileid; ";
+
+                //command.CommandTimeout = int.MaxValue;
+                //command.CommandText = @"select * from 
+                //(select fileid from lcs_billing.bank_file_detail where client_id=@client and odate=@Odate and fileid > 0 order by fileid desc limit 1)f,
+                //(select
+                //a.fileid,a.reference_no, a.customer_name, a.address, a.contact_no, a.product_name, k.user_id, a.station_id, a.odate, a.client_id, a.pcs,a.dest_city_id, a.br_code, a.br_name, a.br_address, a.cell1, a.cell2, a.email, a.activity,
+                //k.Cn_Number,k.booking_date,k.Cour_Id,k.weight,k.Insurance,k.shipment_type_id, k.pbag,k.bank_date,k.status, k.costcenter, k.booking_type,k.Shipper_Name,k.Shipper_Address, k.shipper_vendor_no, k.shipper_vendor_name, k.shipper_vendor_phone, k.shipper_vendor_address, k.shipper_phone, k.shipper_origin,if(k.remarks is null, a.remarks,k.remarks) as remarks,
+                //b.city_name,c.shipment_type,username
+                //from  lcs_billing.bank_file_detail a
+                //left join lcs_billing.bank_booking k on a.reference_no = k.reference_no and a.odate = k.odate and a.client_id = k.client_id
+                //left join lcs.city b on (a.dest_city_id=b.city_id)
+                //left join  lcs_billing.shipment_codes c on (k.shipment_type_id=c.shipment_code_id)
+                //left join leopardsadmin.users_mrm d on (k.user_id=d.user_id)
+                //where a.client_id=@client and a.odate=@Odate and a.fileid > 0
+                //order by a.fileid desc, a.activity desc, k.activity desc)g
+                //where g.fileid = f.fileid;";
 
 
                 command.Parameters.AddWithValue("@client", ClientId);
@@ -1515,12 +1538,10 @@ where g.fileid = f.fileid;";
 
                 List<BankBooking> listbb = new List<BankBooking>();
 
-
                 while (dr.Read())
                 {
 
                     BankBooking bb = new BankBooking();
-
 
                     bb.Address = dr["Address"].ToString();
                     bb.Contact_No = dr["Contact_No"].ToString();
@@ -1541,11 +1562,13 @@ where g.fileid = f.fileid;";
                     bb.Br_Code = dr["Br_Code"].ToString();
                     bb.Br_Name = dr["Br_Name"].ToString();
                     bb.Br_Address = dr["Br_Address"].ToString();
-
+                    bb.Destination = dr["city_name"].ToString();
+                    bb.Booking_Date = string.Format("{0:yyyy-MM-dd}", dr["odate"]);
                     bb.IsUsed = false;
 
                     if (dr["cn_number"] != DBNull.Value)
                     {
+
 
                         bb.Booking_Date = string.Format("{0:yyyy-MM-dd}", dr["Booking_Date"]);
                         bb.Client_Id = dr["Client_Id"].ToString();
@@ -1556,7 +1579,7 @@ where g.fileid = f.fileid;";
                         bb.Weight = Convert.ToInt32(dr["Weight"]);
                         bb.Pbag = dr["Pbag"].ToString();
                         bb.Shipment = dr["shipment_type"].ToString();
-                        bb.Destination = dr["city_name"].ToString();
+                        bb.Station_Id = dr["city_name"].ToString();
                         //bb.Destination_Id = dr["dest_city_id"].ToString();
                         bb.UserName = dr["username"].ToString();
                         bb.User_Id = dr["user_id"].ToString();
@@ -1585,6 +1608,76 @@ where g.fileid = f.fileid;";
 
 
                 }
+
+                //while (dr.Read())
+                //{
+
+                //    BankBooking bb = new BankBooking();
+
+
+                //    bb.Address = dr["Address"].ToString();
+                //    bb.Contact_No = dr["Contact_No"].ToString();
+                //    bb.Customer_Name = dr["Customer_Name"].ToString();
+                //    bb.Product_Name = dr["Product_Name"].ToString();
+                //    bb.Reference_No = dr["Reference_No"].ToString();
+                //    bb.Station_Id = dr["Station_Id"].ToString();
+                //    bb.FileId = Convert.ToInt32(dr["FileId"]);
+                //    bb.Client_Id = dr["Client_Id"].ToString();
+                //    bb.ODate = string.Format("{0:yyyy-MM-dd}", dr["ODate"]);
+
+                //    bb.Destination_Id = dr["dest_city_id"].ToString();
+                //    bb.Pcs = dr["Pcs"] != DBNull.Value ? Convert.ToInt32(dr["Pcs"].ToString()) : 0;
+                //    bb.Cell1 = dr["Cell1"].ToString();
+                //    bb.Cell2 = dr["Cell2"].ToString();
+                //    bb.Email = dr["Email"].ToString();
+
+                //    bb.Br_Code = dr["Br_Code"].ToString();
+                //    bb.Br_Name = dr["Br_Name"].ToString();
+                //    bb.Br_Address = dr["Br_Address"].ToString();
+
+                //    bb.IsUsed = false;
+
+                //    if (dr["cn_number"] != DBNull.Value)
+                //    {
+
+                //        bb.Booking_Date = string.Format("{0:yyyy-MM-dd}", dr["Booking_Date"]);
+                //        bb.Client_Id = dr["Client_Id"].ToString();
+                //        bb.Cn_Number = dr["Cn_Number"].ToString();
+                //        bb.Cour_Id = dr["Cour_Id"].ToString();
+                //        bb.Ref_No = dr["Reference_No"].ToString();
+                //        bb.Shipment_Type_Id = dr["Shipment_Type_Id"].ToString();
+                //        bb.Weight = Convert.ToInt32(dr["Weight"]);
+                //        bb.Pbag = dr["Pbag"].ToString();
+                //        bb.Shipment = dr["shipment_type"].ToString();
+                //        bb.Destination = dr["city_name"].ToString();
+                //        //bb.Destination_Id = dr["dest_city_id"].ToString();
+                //        bb.UserName = dr["username"].ToString();
+                //        bb.User_Id = dr["user_id"].ToString();
+                //        bb.Insurance = Convert.ToDecimal(dr["Insurance"]);
+                //        bb.CostCenter = dr["CostCenter"].ToString();
+                //        bb.Shipper_Name = dr["Shipper_Name"].ToString();
+                //        bb.Shipper_Address = dr["Shipper_Address"].ToString();
+                //        bb.Shipper_Phone = dr["Shipper_Phone"].ToString();
+                //        bb.Shipper_Vendor_Id = dr["Shipper_Vendor_no"].ToString();
+                //        bb.Shipper_Vendor_Name = dr["Shipper_Vendor_Name"].ToString();
+                //        bb.Shipper_Vendor_Phone = dr["Shipper_Vendor_Phone"].ToString();
+                //        bb.Shipper_Vendor_Address = dr["Shipper_Vendor_Address"].ToString();
+                //        bb.Shipper_Origin = dr["Shipper_Origin"].ToString();
+
+                //        //bb.Pcs = dr["Pcs"] != DBNull.Value ? Convert.ToInt32(dr["Pcs"].ToString()) : 0;
+                //        //bb.Cell1 = dr["Cell1"].ToString();
+                //        //bb.Cell1 = dr["Cell2"].ToString();
+                //        //bb.Email = dr["Email"].ToString();
+                //        bb.Remarks = dr["Remarks"].ToString();
+
+                //        bb.IsUsed = true;
+
+                //    }
+
+                //    listbb.Add(bb);
+
+
+                //}
 
 
 
@@ -2221,9 +2314,7 @@ where fileid=0 and odate=@date and client_id=@client order by activity";
 
                 command.CommandText = @"SELECT COLUMN_NAME FROM lcs_billing.bank_booking_columns 
                 WHERE isActive = 1 and isView = 1 and COLUMN_NAME NOT IN('STATION','DEST_CODE','DEST_ZONE')    Order by sort_order ;";
-
-                //command.CommandText = @"SELECT COLUMN_NAME FROM lcs_billing.bank_booking_columns 
-                //WHERE isActive = 1 and isView = 1 and COLUMN_NAME NOT IN('SHIPPER_VENDOR_NO','STATION','DEST_CODE','DEST_ZONE')    Order by sort_order ;";
+                //WHERE isActive = 1 and isView = 1 and COLUMN_NAME NOT IN('SHIPPER_VENDOR_NO','STATION','DEST_CODE','DEST_ZONE')    Order by sort_order;
 
                 MySqlDataReader dr = command.ExecuteReader();
 
@@ -2661,12 +2752,6 @@ where fileid=0 and odate=@date and client_id=@client order by activity";
             }
 
         }
-
-
-
-
-
-
 
         public bool SaveBankReason2(BankBooking bb)
         {
@@ -3135,7 +3220,7 @@ where fileid=0 and odate=@date and client_id=@client order by activity";
                                 IF(WEEKDAY(t.activity_date) IS NOT NULL, STR_TO_DATE(t.activity_date, '%Y-%m-%d %H:%i:%s'), NULL) AS activity_date
                                 FROM t";
 
-              //  command.Parameters.AddWithValue("@cn", cns);
+                //  command.Parameters.AddWithValue("@cn", cns);
                 MySqlDataReader dr = command.ExecuteReader();
 
                 List<BankReport> lst = new List<BankReport>();
@@ -3158,7 +3243,7 @@ where fileid=0 and odate=@date and client_id=@client order by activity";
                 CultureInfo culture = new CultureInfo("en-US");
                 List<BankReport> correctlist = new List<BankReport>();
 
-                foreach (var item in lst.OrderBy(b => b.cn_number).OrderByDescending(b => Convert.ToDateTime(b.activity_date,culture) ).GroupBy(b => b.cn_number))
+                foreach (var item in lst.OrderBy(b => b.cn_number).OrderByDescending(b => Convert.ToDateTime(b.activity_date, culture)).GroupBy(b => b.cn_number))
                 {
                     var x = item.FirstOrDefault();
 
@@ -3185,17 +3270,17 @@ where fileid=0 and odate=@date and client_id=@client order by activity";
                     //else
                     //{
 
-                        correctlist.Add(new BankReport
-                        {
-                            cn_number = item.Key,
-                            status = x.status,
-                            action = x.action,
-                            reason = x.reason,
-                            receiver_name = x.receiver_name,
-                            activity_date = x.activity_date,
-                            cnic_no = x.cnic_no
-                        });
-                    
+                    correctlist.Add(new BankReport
+                    {
+                        cn_number = item.Key,
+                        status = x.status,
+                        action = x.action,
+                        reason = x.reason,
+                        receiver_name = x.receiver_name,
+                        activity_date = x.activity_date,
+                        cnic_no = x.cnic_no
+                    });
+
 
                 }
 
@@ -3403,16 +3488,12 @@ where fileid=0 and odate=@date and client_id=@client order by activity";
             try
             {
                 conn.Open();
-
-
-
                 command.CommandText = @"select distinct a.*,b.city_name,c.shipment_type,d.username,e.clnt_name,e.address as clnt_address,f.city_name as Origin 
-from  lcs_billing.bank_booking a 
-left join lcs.city b on (a.dest_city_id=b.city_id) 
-left join  lcs_billing.shipment_codes c on (shipment_type_id=c.shipment_code_id) 
-left join leopardsadmin.users_mrm d on (a.user_id=d.user_id),lcs_billing.client e,lcs.city f  
-where a.client_id=e.clnt_id and a.station_id=e.city_id and a.station_id=f.city_id and cn_number=@cn;";
-
+                from  lcs_billing.bank_booking a 
+                left join lcs.city b on (a.dest_city_id=b.city_id) 
+                left join  lcs_billing.shipment_codes c on (shipment_type_id=c.shipment_code_id) 
+                left join leopardsadmin.users_mrm d on (a.user_id=d.user_id),lcs_billing.client e,lcs.city f  
+                where a.client_id=e.clnt_id and a.station_id=e.city_id and a.station_id=f.city_id and cn_number=@cn;";
                 command.Parameters.AddWithValue("@Cn", Cn);
 
                 MySqlDataReader dr = command.ExecuteReader();
@@ -3484,9 +3565,6 @@ where a.client_id=e.clnt_id and a.station_id=e.city_id and a.station_id=f.city_i
             }
 
         }
-
-
-
 
 
         //For print - booking Slip
@@ -4028,8 +4106,6 @@ where  booking_date=@date and client_id=LPAD(@client,6,'0') order by activity de
         }
 
 
-
-
         public List<string> ValidateCNs(List<string> mod)
         {
             // MySqlConnection conn = new MySqlConnection("server=113.203.251.178;userid=root;password=lcs123*;database=lcs;Max Pool Size=2000;Connect Timeout=120");
@@ -4071,7 +4147,6 @@ where  booking_date=@date and client_id=LPAD(@client,6,'0') order by activity de
             }
 
         }
-
 
 
         public bool SaveBulkBankBooking(int fileid)
@@ -4229,8 +4304,6 @@ where  booking_date=@date and client_id=LPAD(@client,6,'0') order by activity de
             }
 
         }
-
-
 
 
         public List<PerformaInvoice> getPerformaInvoice(string CN) 
@@ -4413,10 +4486,13 @@ WHERE CN = '" + CN+"';";
 
         }
 
+
+
         public string AddBulkBankBooking(HttpPostedFileBase DataFile, string CityId, string userId, string userName)
         {
             string Msg = "";
-            MySqlConnection conn = new MySqlConnection(globalVariables.connString);
+            MySqlConnection conn = new MySqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString);
+            //MySqlConnection conn = new MySqlConnection(globalVariables.connString);
             Stopwatch sc = new Stopwatch();
             sc.Start();
             try
@@ -4444,9 +4520,9 @@ WHERE CN = '" + CN+"';";
 
                         if (worksheet != null)
                         {
+                            
 
-
-                            string _CONSIGNMENTNO, _ReferenceNo, _CUSTOMERNAME, _BookingDate, _DestinationId, _Address, _CONTACT, _Client, _pcs, _Weight, _Shipment_Type_Id, _ProductName;
+                            string _CONSIGNMENTNO, _ReferenceNo, _CUSTOMERNAME,_BookingDate, _DestinationId,_Address, _CONTACT, _Client, _pcs,_Weight, _Shipment_Type_Id,_ProductName;
                             var model = new List<BankBooking>();
                             var rowCount = worksheet.Dimension.Rows;
                             var DBData = GetCitiesss();
@@ -4459,12 +4535,11 @@ WHERE CN = '" + CN+"';";
                             //}
                             for (int row = 2; row <= rowCount; row++)
                             {
-                                if (rowCount > 6003)
+                                if (rowCount > 10003)
                                 {
-                                    Msg = "Excel File Limits is 6003 should not be more then it. Current Rows are :" + rowCount;
+                                    Msg = "Excel File Limits is 10001 should not be more then it. Current Rows are :" + rowCount;
                                     return Msg;
                                 }
-
                                 _CONSIGNMENTNO = (worksheet.Cells[row, 2].Value ?? string.Empty).ToString().Trim();
 
                                 if (_CONSIGNMENTNO == "")
@@ -4479,12 +4554,12 @@ WHERE CN = '" + CN+"';";
                                         Msg = "In Valid CN  at row Number:" + row;
                                         return Msg;
                                     }
-                                    var DBGetCN = GetCN(_CONSIGNMENTNO);
-                                    if (DBGetCN.Count > 0)
-                                    {
-                                        Msg = "Duplicate CN Not allowed at row Number:" + row;
-                                        return Msg;
-                                    }
+                                    //var DBGetCN = GetCN(_CONSIGNMENTNO);
+                                    //if (DBGetCN.Count > 0)
+                                    //{
+                                    //    Msg = "Duplicate CN Not allowed at row Number:" + row;
+                                    //    return Msg;
+                                    //}
 
                                 }
                                 _ReferenceNo = (worksheet.Cells[row, 3].Value ?? string.Empty).ToString().Trim();
@@ -4655,7 +4730,7 @@ WHERE CN = '" + CN+"';";
                                         filelength = DataFile.ContentLength
                                     };
 
-
+                                    
                                     var filesids = conn.ExecuteScalar<int>(InsertFileName, masterDataFile, transaction);
                                     BookingDetailData.Where(c => c.FileId == filesids).ToList();
                                     List<BankBooking> masterDataFiles = new List<BankBooking>();
@@ -4714,7 +4789,8 @@ WHERE CN = '" + CN+"';";
         }
         public List<BankBooking> getFileExcelFileData(string ClientId, string ODate)
         {
-            MySqlConnection conn = new MySqlConnection(globalVariables.connString);
+            //MySqlConnection conn = new MySqlConnection(globalVariables.connString);
+            MySqlConnection conn = new MySqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString);
             MySqlCommand command = conn.CreateCommand();
 
             try
@@ -4734,7 +4810,7 @@ WHERE CN = '" + CN+"';";
                 left join leopardsadmin.users_mrm d on(k.user_id = d.user_id)
                 where a.client_id = @client and a.odate = @Odate and a.fileid > 0 AND a.`status`='N'
                 order by a.fileid desc, a.activity desc, k.activity desc)g
-                where g.fileid = f.fileid;";
+                where g.fileid = f.fileid";
                 command.Parameters.AddWithValue("@client", ClientId);
                 command.Parameters.AddWithValue("@Odate", ODate);
 
@@ -4755,7 +4831,7 @@ WHERE CN = '" + CN+"';";
                     bb.Customer_Name = dr["Customer_Name"].ToString();
                     bb.Product_Name = dr["Product_Name"].ToString();
                     bb.Reference_No = dr["Reference_No"].ToString();
-                    bb.Station_Id = dr["Station_Id"].ToString();
+                    bb.Station_Id = dr["station_id"].ToString();
                     bb.FileId = Convert.ToInt32(dr["FileId"]);
                     bb.Client_Id = dr["Client_Id"].ToString();
                     bb.ODate = string.Format("{0:yyyy-MM-dd}", dr["ODate"]);
@@ -4772,9 +4848,9 @@ WHERE CN = '" + CN+"';";
                     bb.Destination = dr["city_name"].ToString();
                     bb.Booking_Date = string.Format("{0:yyyy-MM-dd}", dr["odate"]);
                     bb.IsUsed = false;
-                    bb.Weight = dr["Weight"] != DBNull.Value ? Convert.ToInt32(dr["Weight"].ToString()) : 0;
+                    bb.Weight = dr["Weight"] != DBNull.Value ? Convert.ToInt32(dr["Weight"].ToString()) : 0; 
                     bb.Id = dr["Id"].ToString();
-                    bb.Shipment_Type_Id = dr["Shipment_Type_Id"].ToString();
+                     bb.Shipment_Type_Id = dr["Shipment_Type_Id"].ToString();
                     if (dr["cn_number"] != DBNull.Value)
                     {
 
@@ -4788,7 +4864,7 @@ WHERE CN = '" + CN+"';";
                         bb.Weight = Convert.ToInt32(dr["Weight"]);
                         bb.Pbag = dr["Pbag"].ToString();
                         bb.Shipment = dr["shipment_type"].ToString();
-                        bb.Station_Id = dr["city_name"].ToString();
+                        //bb.Station_Id = dr["city_name"].ToString();
                         //bb.Destination_Id = dr["dest_city_id"].ToString();
                         bb.UserName = dr["username"].ToString();
                         bb.User_Id = dr["user_id"].ToString();
@@ -4836,32 +4912,32 @@ WHERE CN = '" + CN+"';";
         {
             string Msg = "";
             MySqlConnection conn = new MySqlConnection(globalVariables.connString);
-
+ 
             try
-            {
-                conn.Open();
-                using (var transaction = conn.BeginTransaction())
-                {
-                    try
-                    {
-                        string UpdateDetail = @"UPDATE lcs_billing.bank_file_detail 
+            {                   
+                            conn.Open();
+                            using (var transaction = conn.BeginTransaction())
+                            {
+                                try
+                                {
+                                    string UpdateDetail = @"UPDATE lcs_billing.bank_file_detail 
                                     SET customer_name=@Customer_Name, reference_no=@Ref_No, address=@Address,
                                     contact_no=@Contact_No,product_name=@Product_Name,pcs=@Pcs,dest_city_id=@Destination_Id
                                     ,cell1=@Cell1, cell2=@Cell2,email=@Email,Weight=@Weight WHERE Id=@id";
-                        var check = conn.Execute(UpdateDetail, bankBooking, transaction);
-                        transaction.Commit();
-                        Msg = "Data Has Been Updated";
-                    }
-                    catch (Exception ex)
-                    {
-                        Msg = ex.Message.ToString();
-                        transaction.Rollback();
-                    }
-                    finally
-                    {
-                        conn.Close();
-                    }
-                }
+                                    var check =  conn.Execute(UpdateDetail, bankBooking, transaction);
+                                    transaction.Commit();
+                                    Msg = "Data Has Been Updated";
+                                }
+                                catch (Exception ex)
+                                {
+                                    Msg = ex.Message.ToString();
+                                    transaction.Rollback();
+                                }
+                                finally
+                                {
+                                    conn.Close();
+                                }
+                            }
 
             }
             catch (Exception ex)
@@ -4872,9 +4948,13 @@ WHERE CN = '" + CN+"';";
         }
 
 
+
+
+
         public bool SaveBulkBankBankBooking(List<BankBooking> bankBooking)
         {
-            MySqlConnection conn = new MySqlConnection(globalVariables.connString);
+            MySqlConnection conn = new MySqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString);
+            //MySqlConnection conn = new MySqlConnection(globalVariables.connString);
             bool ischeck;
             try
             {
@@ -4893,6 +4973,8 @@ WHERE CN = '" + CN+"';";
                         @Cn_Number,@bank_date,@BookingType,@product_name,@odate,@Booking_Date,@client_id,@cour_id,@shipper_name,@shipper_phone,@shipper_address,@shipment_type_id,@pbag,@pcs,@weight,@Destination_Id
                         ,@station_Id,@fileid,@br_name,@br_address,@contact_no,@reference_no,@customer_name,@address,@remarks,@user_id);";
                         var check = conn.Execute(InsertQuery, bankBooking, transaction);
+                       
+
                         if (check > 0)
                         {
                             var Referenceids = bankBooking.Select(a => a.Id).ToList();
@@ -4968,7 +5050,8 @@ WHERE CN = '" + CN+"';";
 
         private List<Booking> GetCN(string CN)
         {
-            MySqlConnection conn = new MySqlConnection(globalVariables.connString);
+            MySqlConnection conn = new MySqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString);
+            //MySqlConnection conn = new MySqlConnection(globalVariables.connString);
             conn.Open();
             try
             {
@@ -4985,6 +5068,102 @@ WHERE CN = '" + CN+"';";
                 conn.Close();
             }
         }
+
+
+        
+        //public IssueType IssueName(int? IssueTypeID)
+        //{
+        //    try
+        //    {
+        //        IssueType issue = new IssueType();
+        //        if (IssueTypeID != null)
+        //        {
+
+        //            string JSONString = string.Empty;
+        //            DataSet DbResult = MySqlHelper.ExecuteDataset(Sql_Helper.DBCon, "select Name, CityType, Assignation, UserId from lcs_cms.cms_issuetypes where Id = " + IssueTypeID + " AND IsActive = 1;");
+        //            if (DbResult.Tables[0].Rows.Count > 0)
+        //            {
+        //                issue.IssueName = DbResult.Tables[0].Rows[0]["Name"].ToString();
+        //                issue.CityType = DbResult.Tables[0].Rows[0]["CityType"].ToString();
+        //                issue.Assignation = DbResult.Tables[0].Rows[0]["Assignation"].ToString();
+        //                issue.UserID = Convert.ToInt32(DbResult.Tables[0].Rows[0]["UserId"]);
+        //            }
+
+        //            return issue;
+        //        }
+        //        return issue;
+        //    }
+        //    catch (Exception)
+        //    {
+        //        throw;
+        //    }
+
+        //}
+
+
+        public UserResponse GetUserByCityID(int CityID, int ServiceID)
+        {
+            MySqlConnection StagingConing = new MySqlConnection(globalVariables.CentralOperation);
+            try
+            {
+                UserResponse types = new UserResponse();
+                DataSet DbResult = MySqlHelper.ExecuteDataset(StagingConing, "call lcs_cms.sp_getUserIdByCityId(" + CityID + ", " + ServiceID + ")");
+                foreach (DataRow dr in DbResult.Tables[0].Rows)
+                {
+                    types = new UserResponse { UserId = Convert.ToInt32(dr["user_id"]), Email = Convert.ToString(dr["email"]) };
+                }
+                return types;
+            }
+            catch (Exception)
+            {
+                throw;
+            }
+
+        }
+
+
+        public List<RequiredCity> GetRequiredOrigion(string cn)
+        {
+            MySqlConnection StagingConing = new MySqlConnection(globalVariables.CentralOperation);
+            try
+            {
+                List<RequiredCity> data = new List<RequiredCity>();
+                var query = $@"call sp_RequiredOrigion('" + cn + "')";
+                StagingConing.Open();
+                var rs = StagingConing.Query<RequiredCity>(query, commandTimeout: int.MaxValue);
+                StagingConing.Close();
+
+                foreach (var item in rs.OrderBy(x => x.CN).ThenByDescending(x => x.LastActivityDate).GroupBy(x => x.CN))
+                {
+                    var x = item.FirstOrDefault();
+                    data.Add(new RequiredCity
+                    {
+                        CN = item.Key,
+                        CurrentCityID = x?.CurrentCityID,
+                        CurrentCity = x?.CurrentCity,
+                        OriginID = x?.OriginID,
+                        Origin = x?.Origin,
+                        DestinationID = x?.DestinationID,
+                        Destination = x?.Destination,
+                        CurrentStatus = x?.CurrentStatus,
+                        LastActivityDate = x?.LastActivityDate,
+                        BookingDate = item.Min(y => y.BookingDate)
+                    });
+                }
+                return data;
+            }
+            catch (MySqlException ex)
+            {
+                StagingConing.Close();
+                return null;
+            }
+            catch (Exception ex)
+            {
+                StagingConing.Close();
+                return null;
+            }
+        }
+
 
 
         public CRMTicket GetAccountNumber(string CNNumber)
@@ -5012,11 +5191,271 @@ WHERE CN = '" + CN+"';";
         }
 
 
+
+        public CurrentBillingDateInforamation BillingCurrrentMonthStatus()
+        {
+            MySqlConnection conn = new MySqlConnection(globalVariables.Localconnectionstring);
+            conn.Open();
+            try
+            {
+                var query = @"SELECT
+                    book_month AS MONTH,
+                    book_year AS YEAR,
+                    current_month_date AS DATE,
+                    created_at CreatedDate,
+                    updated_at UpdateDate,
+                    STATUS,
+                    DATE_FORMAT(current_month_date, '%Y-%m') AS Currentyearandmonth
+                    FROM lcs_eshipment.lss_billing_invoice_log;";
+                var result = conn.Query<CurrentBillingDateInforamation>(query).FirstOrDefault();
+                return result;
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+            finally
+            {
+                conn.Close();
+            }
+        }
+
+
+        //public MessageData InsertTicket(CRMTicket model)
+        //{
+        //    MySqlConnection conn = new MySqlConnection(globalVariables.CentralOperation);
+        //    UserResponse user = new UserResponse();
+        //    IssueType issue = IssueName(model.IssueType);
+        //    user.UserId = issue.UserID;
+        //    if (issue.Assignation != null)
+        //    {
+        //        if (issue.Assignation == Assignation.AUTO)
+        //        {
+        //            if (issue.CityType == CityType.ORIGIN)
+        //            {
+        //                user = GetUserByCityID(Convert.ToInt32(model.originId), Convert.ToInt32(model.ServiceType));
+        //            }
+        //            else
+        //            {
+        //                var requiredCities = GetRequiredOrigion(model.CN);
+        //                if (requiredCities != null && requiredCities.Any())
+        //                {
+        //                    var data = requiredCities.Select(x => new
+        //                    {
+        //                        x.CN,
+        //                        x.OriginID,
+        //                        x.Origin,
+        //                        x.DestinationID,
+        //                        x.Destination,
+        //                        BookingDate = x.BookingDate?.ToString("dd-MMM-yyyy HH:mm"),
+        //                        x.CurrentStatus,
+        //                        LastActivityDate = x.LastActivityDate?.ToString("dd-MMM-yyyy HH:mm"),
+        //                        x.CurrentCityID,
+        //                        x.CurrentCity
+        //                    }).FirstOrDefault();
+
+        //                    if (issue.CityType == CityType.CURRENTCITY)
+        //                    {
+        //                        user = GetUserByCityID(Convert.ToInt32(data.CurrentCityID), Convert.ToInt32(model.ServiceType));
+        //                    }
+        //                    else if (issue.CityType == CityType.DELIVERYCITY)
+        //                    {
+        //                        if (data.CurrentStatus == Assignation.DV || data.CurrentStatus == Assignation.AC)
+        //                            user = GetUserByCityID(Convert.ToInt32(data.CurrentCityID), Convert.ToInt32(model.ServiceType));
+        //                    }
+        //                    else if (issue.CityType == CityType.COMPLAINTCITY)
+        //                    {
+        //                        user = GetUserByCityID(592, Convert.ToInt32(model.ServiceType));
+        //                    }
+
+        //                }
+        //            }
+        //            model.CreatedBy = 1850;
+        //        }
+        //        else
+        //        {
+        //            user.UserId = issue.UserID;
+        //            model.CreatedBy = 1850;
+        //        }
+        //    }
+
+
+        //    conn.Open();
+        //    using (var DBTrans = conn.BeginTransaction())
+        //    {
+        //        try
+        //        {
+        //            MessageData data = new MessageData();
+        //            MySqlParameter[] param = new MySqlParameter[]
+        //            {
+        //                new MySqlParameter("@CNNumber", model.CN)
+        //            };
+        //            var ExistingTicket = MySqlHelper.ExecuteReader(Sql_Helper.DBCon, "lcs_cms.sp_TicketCount", CommandType.StoredProcedure, param);
+        //            ExistingTicket.Read();
+        //            if (ExistingTicket.HasRows)
+        //            {
+        //                string Value = ExistingTicket[0].ToString();
+        //                MySqlParameter[] BillingParam = new MySqlParameter[]
+        //                {
+        //                    new MySqlParameter("@CNNumber", model.CN),
+        //                    new MySqlParameter("@clientId", model.AccountCode),
+        //                    new MySqlParameter("@cityID", model.cityid)
+        //                };
+        //                var ExisitingCN = MySqlHelper.ExecuteReader(Sql_Helper.DBCon_Bill, "sp_CheckCN", CommandType.StoredProcedure, BillingParam);
+        //                ExisitingCN.Read();
+        //                if (ExisitingCN.HasRows)
+        //                {
+        //                    ExisitingCN.Close();
+        //                    MySqlParameter[] ViaAPIPara = new MySqlParameter[]
+        //                    {
+        //                        new MySqlParameter("@TicketId", Value),
+        //                        new MySqlParameter("@UserId", model.UserId),
+        //                        new MySqlParameter("@UserName", model.Username),
+        //                        new MySqlParameter("@Via", Convert.ToInt32(TicketViaType.COD_PORTAL)),
+        //                        new MySqlParameter("@AccountCity", model.AccountCity),
+        //                        new MySqlParameter("@AccountCityID", model.AccountCityID),
+        //                        new MySqlParameter("@AccountCode", model.AccountCode),
+        //                        new MySqlParameter("@AccountName", model.AccountName)
+        //                    };
+        //                    var queryStr = @"call lcs_cms.sp_InsertViaTicketAPI(@TicketId,@UserId,@UserName,@Via,@AccountCity,@AccountCityID,@AccountCode,@AccountName);";
+        //                    var ResultVIAAPI = MySqlHelper.ExecuteReader(Sql_Helper.DBCon, queryStr, ViaAPIPara);
+        //                    ResultVIAAPI.Close();
+        //                    data.cnNumber = model.CN;
+        //                    data.message = "Ticket already exist and has now been assigned to you. CN Number - " + model.CN;
+        //                    data.ticketID = Value;
+
+        //                }
+        //                else
+        //                {
+        //                    ExisitingCN.Close();
+        //                    data.cnNumber = model.CN;
+        //                    data.message = "Ticket already exist against this CN - " + model.CN;
+        //                    data.ticketID = Value;
+        //                }
+        //                return data;
+        //            }
+        //            ExistingTicket.Close();
+        //            MySqlParameter[] insertPara = new MySqlParameter[]{
+        //                    new MySqlParameter("@Cn_Number", model.CN),
+        //                    new MySqlParameter("@Shipper", model.Shipper),
+        //                    new MySqlParameter("@ShipperContact", model.ShipperContact),
+        //                    new MySqlParameter("@ShipperAddress", model.ShipperAddress),
+        //                    new MySqlParameter("@Consignee", model.Consignee),
+        //                    new MySqlParameter("@ConsigneeContact", model.ConsigneeContact),
+        //                    new MySqlParameter("@ConsigneeAddress", model.ConsigneeAddress),
+        //                    new MySqlParameter("@ComplaintName", model.ComplaintContact),
+        //                    new MySqlParameter("@ComplaintContact", model.ComplaintContact),
+        //                    new MySqlParameter("@Origin", model.Origin),
+        //                    new MySqlParameter("@Destination", model.Destination),
+        //                    new MySqlParameter("@BookingDate", model.BookingDate),
+        //                    new MySqlParameter("@Weight", model.Weight),
+        //                    new MySqlParameter("@Pieces", model.Pieces),
+        //                    new MySqlParameter("@Content", model.Content),
+        //                    new MySqlParameter("@PriorityType", model.Priority),
+        //                    new MySqlParameter("@RequestType", model.RequestType),
+        //                    new MySqlParameter("@cityid", model.cityid),
+        //                    new MySqlParameter("@ServiceType", model.ServiceType),
+        //                    new MySqlParameter("@IsSendSMS", model.IsSendSMS),
+        //                    new MySqlParameter("@LastStatus", model.LastStatus),
+        //                    new MySqlParameter("@LastUpdatedOn", DateTime.Now),
+        //                    new MySqlParameter("@LastUpdatedBy", model.LastUpdatedBy),
+        //                    new MySqlParameter("@CreatedOn", DateTime.Now),
+        //                    new MySqlParameter("@LastOpenDate", DateTime.Now),
+        //                    new MySqlParameter("@CreatedBy", model.CreatedBy),
+        //                    new MySqlParameter("@UserId", user.UserId),
+        //                    new MySqlParameter("@LastRemarks", model.LastRemarks),
+        //                    new MySqlParameter("@IssueType", model.IssueType),
+        //                    new MySqlParameter("@IsActive", model.IsActive),
+        //                    new MySqlParameter("@IsClosed", model.IsClosed),
+        //                    new MySqlParameter("@BackOffBy", model.BackOffBy),
+        //                    new MySqlParameter("@IsApi", model.IsApi),
+        //                    new MySqlParameter("@OriginId", model.originId),
+        //                    new MySqlParameter("@DestinationId", model.destinationId),
+        //                    new MySqlParameter("@CODAmount", model.CODAmount),
+        //                    new MySqlParameter("@NatureID", model.Nature),
+        //                };
+        //            string query = @"call lcs_cms.sp_CreateTicket(@Cn_Number,@Shipper,@ShipperContact,@ShipperAddress,@Consignee,@ConsigneeContact,@ConsigneeAddress,
+        //                        @ComplaintName,@ComplaintContact,@Origin,@Destination,@BookingDate,@Weight,@Pieces,@Content,@PriorityType,@RequestType,@cityid,@ServiceType,@IsSendSMS,@LastStatus,@LastUpdatedOn,
+        //                        @LastUpdatedBy,@CreatedOn,@LastOpenDate,@CreatedBy,@UserId,@LastRemarks,@IssueType,@IsActive,@IsClosed, @BackOffBy, @IsApi, @OriginId, @DestinationId, @CODAmount, @NatureID)";
+        //            //var DBResult = MySqlHelper.ExecuteReader(DBCon, "lcs_cms.sp_CreateTicket", CommandType.StoredProcedure, insertPara);
+        //            var DBResult = MySqlHelper.ExecuteReader(conn, query, insertPara);
+        //            DBResult.Read();
+        //            long TicketID = Convert.ToInt64(DBResult[0]);
+        //            DBResult.Close();
+        //            MySqlParameter[] insertDetailPara = new MySqlParameter[]{
+        //                    new MySqlParameter("@TicketId", TicketID),
+        //                    new MySqlParameter("@CurrentStatus", model.LastStatus),
+        //                    new MySqlParameter("@CurrentRemarks", model.CurrentRemarks),
+        //                    new MySqlParameter("@UpdatedDate", DateTime.Now),
+        //                    new MySqlParameter("@UserId", user.UserId),
+        //                    new MySqlParameter("@DocPath", model.DocPath),
+        //                    new MySqlParameter("@IsActive", model.IsActive),
+        //                    new MySqlParameter("@CreatedBy", model.CreatedBy),
+        //                    new MySqlParameter("@isLastUpdate", true),
+        //                    new MySqlParameter("@isVisible", model.IsVisible)
+        //                };
+        //            query = @"call lcs_cms.sp_InsertTicketDetail(@TicketId,@CurrentStatus,@CurrentRemarks,@UpdatedDate,@UserId,@DocPath,@IsActive,@CreatedBy,1,@isVisible);";
+        //            var DBResultDetails = MySqlHelper.ExecuteReader(conn, query, insertDetailPara);
+        //            DBResultDetails.Close();
+        //            MySqlParameter[] insertVIAPara = new MySqlParameter[]{
+        //                    new MySqlParameter("@TicketId", TicketID),
+        //                    new MySqlParameter("@UserId", model.UserId),
+        //                    new MySqlParameter("@UserName", model.Username),
+        //                    new MySqlParameter("@Via", Convert.ToInt32(TicketViaType.COD_PORTAL)),
+        //                    new MySqlParameter("@AccountCity", model.AccountCity),
+        //                    new MySqlParameter("@AccountCityID", model.AccountCityID),
+        //                    new MySqlParameter("@AccountCode", model.AccountCode),
+        //                    new MySqlParameter("@AccountName", model.AccountName)
+        //                };
+        //            query = @"call lcs_cms.sp_InsertViaTicketAPI(@TicketId,@UserId,@UserName,@Via,@AccountCity,@AccountCityID,@AccountCode,@AccountName);";
+        //            var DBResultVIAAPI = MySqlHelper.ExecuteReader(conn, query, insertVIAPara);
+        //            DBResultVIAAPI.Close();
+        //            DBTrans.Commit();
+
+        //            data.message = "Ticket against CN - " + model.CN + " has been generated";
+        //            data.ticketID = TicketID.ToString();
+        //            data.cnNumber = model.CN;
+        //            return data;
+
+        //        }
+        //        catch (Exception)
+        //        {
+        //            DBTrans.Rollback();
+        //            throw;
+        //        }
+        //    }
+        //}
+
+
     }
+
 
     //public class BankData {
     //    public List<BankFileUpload> BookingFileData { get; set; }
     //    public List<BankBooking> BankBookedList { get; set; }
     //}
+
+
+    public enum TicketViaType
+    {
+        MRM = 1,
+        COD_PORTAL = 2,
+        CONSUMER_APP = 3,
+        WHATSAPP = 4
+    }
+    static class CityType
+    {
+        public const string ORIGIN = "ORIGIN";
+        public const string CURRENTCITY = "CURRENTCITY";
+        public const string COMPLAINTCITY = "COMPLAINTCITY";
+        public const string DELIVERYCITY = "DELIVERYCITY";
+    }
+    static class Assignation
+    {
+        public const string AUTO = "Auto";
+        public const string DV = "DV";
+        public const string AC = "AC";
+
+    }
 
 }
