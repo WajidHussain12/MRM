@@ -4535,7 +4535,7 @@ WHERE CN = '" + CN+"';";
                             //}
                             for (int row = 2; row <= rowCount; row++)
                             {
-                                if (rowCount > 10003)
+                                if (rowCount > 50003)
                                 {
                                     Msg = "Excel File Limits is 10001 should not be more then it. Current Rows are :" + rowCount;
                                     return Msg;
@@ -4554,12 +4554,12 @@ WHERE CN = '" + CN+"';";
                                         Msg = "In Valid CN  at row Number:" + row;
                                         return Msg;
                                     }
-                                    //var DBGetCN = GetCN(_CONSIGNMENTNO);
-                                    //if (DBGetCN.Count > 0)
-                                    //{
-                                    //    Msg = "Duplicate CN Not allowed at row Number:" + row;
-                                    //    return Msg;
-                                    //}
+                                    var DBGetCN = GetCN(_CONSIGNMENTNO);
+                                    if (DBGetCN.Count > 0)
+                                    {
+                                        Msg = "Duplicate CN Not allowed at row Number:" + row;
+                                        return Msg;
+                                    }
 
                                 }
                                 _ReferenceNo = (worksheet.Cells[row, 3].Value ?? string.Empty).ToString().Trim();
@@ -5055,7 +5055,7 @@ WHERE CN = '" + CN+"';";
             conn.Open();
             try
             {
-                var query = @"SELECT CN_NUMBER FROM lcs_billing.bank_booking where cn_number = '" + CN + "'";
+                var query = @"SELECT CN_NUMBER FROM lcs_billing.bank_booking where cn_number = '" + CN + " and is_deleted=1 '";
                 var result = conn.Query<Booking>(query).ToList();
                 return result;
             }

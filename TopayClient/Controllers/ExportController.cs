@@ -159,17 +159,27 @@ namespace TopayClient.Controllers
 
 
         /*** Export topay billing ***/
-        public ActionResult TopayBilling(string filter, string filter_by, string search, string date_from, string date_to)
+        public ActionResult TopayBilling(string filter, string filter_by, string search, string date_from, string date_to, string type)
         {
             var roleid = Session["roleid"].ToString();
             var cityid = Session["ctid"].ToString();
 
             TopayHelper t = new TopayHelper();
 
-            var lst = t.getTopayBillingList(filter, filter_by, search, date_from, date_to).ToList();
+            List<ToPay> toPay = new List<ToPay>();
 
+            var lst = toPay;
+            if (type=="2")
+            {
+                lst = t.getTopayBillingList(filter, filter_by, search, date_from, date_to).ToList();
+            }
+
+            if (type=="4")
+            {
+                lst = t.getTopayBillingListCnNumberWise(filter_by, search).ToList();
+                
+            }
             List<int> ct_ids = (List<int>)Session["cityId"];
-
             lst = lst.Where(x => ct_ids.Contains(Convert.ToInt32(x.Pickup_Cityid))).ToList();
 
             //if (roleid != "9")
@@ -233,7 +243,6 @@ namespace TopayClient.Controllers
 
 
         }
-
 
 
 

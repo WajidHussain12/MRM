@@ -1221,7 +1221,98 @@ namespace DAL
         }
 
 
+        //cn_NumberWiseDetail
 
+        public List<ToPay> getTopayBillingListCnNumberWise(string filter_by, string search)
+        {
+            MySqlConnection conn = new MySqlConnection(globalVariables.connString);
+            MySqlCommand command = conn.CreateCommand();
+            try
+            {
+                conn.Open();
+                if (!string.IsNullOrEmpty(filter_by) && !string.IsNullOrEmpty(search))
+                {
+                    
+                        command.CommandText = @"SELECT (SELECT COUNT(DISTINCT req_id) FROM lcs_billing.topaybilling)AS totalrows,tb.req_id,cn_number, Station_id AS req_fromcity, st.city_name AS from_city, pickup_city AS pickup_cityid,pup.city_name AS pickup_city, dest_City_id, dest.city_name AS destination,
+                        COUNT(cn_number) AS consignments, SUM(no_of_pieces) AS no_of_pieces, SUM(weight) AS weight, SUM(extra_charges) AS extra_charges,Billing_Type, billing_date, billing_time, client_id,cln.clnt_name, tb.shipment_type_id,
+                        s.shipment_type, tb.activity_date, tb.activity_time, tb.remarks, tb.User_id, tb.lut,tr.pickup_address,tr.delivery_address
+                        FROM lcs_billing.topaybilling tb
+                        INNER JOIN lcs_billing.shipment_codes s ON tb.shipment_type_id = s.shipment_code_id
+                        INNER JOIN lcs.city st ON tb.station_id = st.city_id
+                        INNER JOIN lcs.city dest ON tb.dest_city_id = dest.city_id
+                        INNER JOIN lcs.city pup ON tb.pickup_city = pup.city_id
+                        INNER JOIN lcs_billing.topayrequest tr ON tb.req_id = tr.req_id
+                        LEFT JOIN lcs_billing.client cln ON tb.client_id = cln.clnt_id  AND cln.city_id = tb.station_id                
+                        WHERE (tb." + filter_by + " = '" + search + "')  GROUP BY tb.cn_number ORDER BY TIMESTAMP(tb.activity_date, tb.activity_time) DESC, tb.req_id";
+
+                }
+           
+
+
+                MySqlDataReader dr = command.ExecuteReader();
+                command.CommandTimeout = 0;
+
+                List<ToPay> lstTopay = new List<ToPay>();
+
+                while (dr.Read())
+                {
+                    ToPay tp = new ToPay();
+
+                    //req_fromcity, from_city, login_cityid, login_city, dest_City_id, destination, cn_number, Billing_Type, no_of_pieces, weight, billing_date, billing_time,
+                    //client_id, clnt_name, shipment_type_id, shipment_type, activity_date, activity_time, remarks, req_id, extra_charges, User_id, lut
+
+                    //tp.Srno = dr["srno"].ToString();
+                    tp.Req_Id = dr["req_id"].ToString();
+                    tp.CN_Number = dr["cn_number"].ToString();
+                    tp.Billing_Type = dr["Billing_Type"].ToString();
+                    tp.No_Of_Pieces = dr["no_of_pieces"].ToString();
+                    tp.Weight = Convert.ToInt32(dr["weight"].ToString());
+                    DateTime billing_dt = Convert.ToDateTime(dr["billing_date"].ToString());
+                    tp.Billing_Date = billing_dt.ToString("yyyy-MM-dd");
+                    tp.Billing_Time = dr["billing_time"].ToString();
+                    tp.Client_Id = dr["client_id"].ToString();
+                    tp.Client_Name = dr["clnt_name"].ToString();
+                    tp.Shipment_Type_Id = dr["shipment_type_id"].ToString();
+                    tp.Shipment_Type = dr["shipment_type"].ToString();
+                    tp.Req_FromCity = dr["req_fromcity"].ToString();
+                    tp.From_City = dr["from_city"].ToString();
+                    tp.Pickup_Cityid = dr["pickup_cityid"].ToString();
+                    tp.Station_Id = dr["pickup_cityid"].ToString();
+                    tp.Station = dr["pickup_city"].ToString();
+                    tp.Dest_City_Id = dr["dest_city_id"].ToString();
+                    tp.Destination = dr["destination"].ToString();
+                    tp.Remarks = dr["remarks"].ToString();
+                    tp.Extra_Charges = dr["extra_charges"].ToString();
+                    tp.User_Id = dr["User_id"].ToString();
+                    DateTime actv_dt = Convert.ToDateTime(dr["activity_date"].ToString());
+                    tp.Activity_Date = actv_dt.ToString("yyyy-MM-dd");
+                    tp.Activity_Time = dr["activity_time"].ToString();
+                    ////tp.User_Name = dr["user_name"].ToString();
+                    ////tp.User_Email = dr["user_email"].ToString();
+                    tp.PickUp_Address = dr["pickup_address"].ToString();
+                    tp.Delivery_Address = dr["delivery_address"].ToString();
+
+                    lstTopay.Add(tp);
+
+                }
+
+
+                conn.Close();
+                conn.Dispose();
+                MySqlConnection.ClearPool(conn);
+
+                return lstTopay;
+
+            }
+            catch (Exception ex)
+            {
+                conn.Close();
+                conn.Dispose();
+                MySqlConnection.ClearPool(conn);
+                throw ex;
+            }
+
+        }
 
 
         public ToPay getByCNNumber(string cn)

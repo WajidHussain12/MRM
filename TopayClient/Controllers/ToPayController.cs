@@ -388,6 +388,12 @@ namespace TopayClient.Controllers
                 //only topaybilling request
                 result = tp.getTopayBillingList(filter, filter_by, search, date_from, date_to).ToList();
             }
+            else if (type == "4")
+            {
+                //only topaybilling request
+                result = tp.getTopayBillingListCnNumberWise(filter_by, search).ToList();
+            }
+
             List<int> ct_ids = (List<int>)Session["cityId"];
             result = result.Where(x => ct_ids.Contains(Convert.ToInt32(x.Req_FromCity)) || ct_ids.Contains(Convert.ToInt32(x.Req_ToCity)) || ct_ids.Contains(Convert.ToInt32(x.Pickup_Cityid))).ToList();
 

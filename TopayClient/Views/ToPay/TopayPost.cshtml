@@ -64,16 +64,62 @@
                 </div>
 
                 <button id="btnLoad" style="margin-left: 5px; width: 100px; padding: 0px;" class="form-control input-sm btn btn-primary">Load Data</button>
-            
+
                 <button id="back_btn" style="display: block; height: 30px;margin-left:2px; line-height: 0.1em; width: 78px; float: right;display:none" type="button" class="btn btn-primary">Back</button>
                 <button id="Export" style="float: right; width: 78px; display: block; height: 30px; line-height: 0.1em;display:none" class="btn export_btn" name="Export">Export</button>
-            
+
             </div>
 
-
             <div class="col-xs-12" style="margin-bottom:1px">
+                <label style="margin-right: 3px; padding: 5px 1px; float: left; width: 85px;">Filter By:</label>
+                <div style="padding-left: 0px; width: 220px; float: left;">
+                    <select style="width: 220px; font-weight: bold; box-shadow: none; float: left; " class="form-control input-sm" id="filterby">
+                        <option style="padding:5px 10px" value="">- Select -</option>
+                        <option style="padding: 5px 10px" value="FromCity">From City</option>
+                        <option style="padding: 5px 10px" value="Pickup">Pickup City</option>
+                        <option style="padding: 5px 10px" value="Destination">To City</option>
+                        <option style="padding: 5px 10px" value="CN_Number">CN Number</option>
+                    </select>
+
+                    <img class="dropdown_loader" src="~/Content/Images/load.gif" alt="Loading..." style="display:none; width:25px; height:25px;margin-top:3px;margin-left:3px" />
+
+                </div>
+
+
+                <div style="float:left; display:none" class="srch_cnnumber">
+                    <input type="text" style=" width: 198px;" class="form-control input-sm" id="cn_numberfilter" />
+                    @*<button id="btncnnumber" style="margin-left: 5px; width: 150px; padding: 0px;" class="form-control input-sm btn btn-primary">Load CN Number</button>*@
+                </div>
+                <div style="float:left; display:none" class="srch_ct">
+                    <select style="width: 198px; font-weight: bold; box-shadow: none; margin-left: 1px; float: left;" class="form-control input-sm ct" id="filterbyct"></select>
+                </div>
+                <div style="float:left; display:none" class="srch_cnnumber">
+                    <button id="btncnnumber" style="margin-left: 5px; width: 100px; padding: 0px;" class="form-control input-sm btn btn-primary">Load Data</button>
+                </div>
+                </div>
+                @*<div class="col-xs-12" style="margin-bottom:1px">
             <label style="width: 85px; line-height:2; margin-right:3px; padding-left:2px; float: left" for="filterby">Filter By:</label>
             <select style="width: 127px; font-weight: bold; box-shadow: none; float: left; " class="form-control input-sm" id="filterby">
+                <option style="padding:5px 10px" value="">- Select -</option>
+                <option style="padding: 5px 10px" value="FromCity">From City</option>
+                <option style="padding: 5px 10px" value="Pickup">Pickup City</option>
+                <option style="padding: 5px 10px" value="Destination">To City</option>
+                <option style="padding: 5px 10px" value="CN_Number">CN Number</option>
+            </select>
+            <img class="dropdown_loader" src="~/Content/Images/load.gif" alt="Loading..." style="display:none; width:25px; height:25px;margin-top:3px;margin-left:3px" />
+
+            <div style="float:left; display:none" class="srch_cnnumber">
+                <input type="text" style=" width: 198px;" class="form-control input-sm" id="cn_numberfilter" />
+                <button id="btncnnumber" style="margin-left: 5px; width: 150px; padding: 0px;" class="form-control input-sm btn btn-primary">Load CN Number</button>
+            </div>
+            <div style="float:left; display:none" class="srch_ct">
+                <select style="width: 198px; font-weight: bold; box-shadow: none; margin-left: 1px; float: left;" class="form-control input-sm ct" id="filterbyct"></select>
+            </div>
+        </div>*@
+
+                @*<div class="col-xs-12" style="margin-bottom:1px">
+            <label style="width:70px; line-height:2; margin-right:3px; float:left" for="filterby">Filter By:</label>
+            <select style="width: 145px; font-weight: bold; box-shadow: none; float: left; " class="form-control input-sm" id="filterby">
                 <option style="padding:5px 10px" value="">- Select -</option>
                 <option style="padding: 5px 10px" value="FromCity">From City</option>
                 <option style="padding: 5px 10px" value="Pickup">Pickup City</option>
@@ -83,41 +129,25 @@
             <img class="dropdown_loader" src="~/Content/Images/load.gif" alt="Loading..." style="display:none; width:25px; height:25px;margin-top:3px;margin-left:3px" />
 
             <div style="float:left; display:none" class="srch_ct">
-                <select style="width: 198px; font-weight: bold; box-shadow: none; margin-left: 1px; float: left;" class="form-control input-sm ct" id="filterbyct"></select>
+                <select style="width: 175px; font-weight: bold; box-shadow: none; margin-left: 1px; float: left;" class="form-control input-sm ct" id="filterbyct"></select>
             </div>
         </div>
 
-            @*<div class="col-xs-12" style="margin-bottom:1px">
-                    <label style="width:70px; line-height:2; margin-right:3px; float:left" for="filterby">Filter By:</label>
-                    <select style="width: 145px; font-weight: bold; box-shadow: none; float: left; " class="form-control input-sm" id="filterby">
-                        <option style="padding:5px 10px" value="">- Select -</option>
-                        <option style="padding: 5px 10px" value="FromCity">From City</option>
-                        <option style="padding: 5px 10px" value="Pickup">Pickup City</option>
-                        <option style="padding: 5px 10px" value="Destination">To City</option>
-                    </select>
+        <div class="col-sm-7 col-xs-12" style="margin-bottom:2px">
+            <label style="width:70px; line-height:2; margin-right:3px; float:left" for="srch_input">Search:</label>
+            <div style="float: left;" class="srch_all">
+                <input id="srch_input" style="width: 145px; box-shadow: none; float: left; " type="text" class="form-control input-sm sch_input" placeholder="" />
+            </div>
+        </div>*@
 
-                    <img class="dropdown_loader" src="~/Content/Images/load.gif" alt="Loading..." style="display:none; width:25px; height:25px;margin-top:3px;margin-left:3px" />
+                @*<div class="col-sm-5  col-xs-12">
+            <div style="float:right">
+                <button id="back_btn" style="display: block; height: 30px;margin-left:2px; line-height: 0.1em; width: 78px; float: right;display:none" type="button" class="btn btn-primary">Back</button>
+                <button id="Export" style="float: right; width: 78px; display: block; height: 30px; line-height: 0.1em;display:none" class="btn export_btn" name="Export">Export</button>
+            </div>
+        </div>*@
 
-                    <div style="float:left; display:none" class="srch_ct">
-                        <select style="width: 175px; font-weight: bold; box-shadow: none; margin-left: 1px; float: left;" class="form-control input-sm ct" id="filterbyct"></select>
-                    </div>
-                </div>
-
-                <div class="col-sm-7 col-xs-12" style="margin-bottom:2px">
-                    <label style="width:70px; line-height:2; margin-right:3px; float:left" for="srch_input">Search:</label>
-                    <div style="float: left;" class="srch_all">
-                        <input id="srch_input" style="width: 145px; box-shadow: none; float: left; " type="text" class="form-control input-sm sch_input" placeholder="" />
-                    </div>
-                </div>*@
-
-            @*<div class="col-sm-5  col-xs-12">
-                <div style="float:right">
-                    <button id="back_btn" style="display: block; height: 30px;margin-left:2px; line-height: 0.1em; width: 78px; float: right;display:none" type="button" class="btn btn-primary">Back</button>
-                    <button id="Export" style="float: right; width: 78px; display: block; height: 30px; line-height: 0.1em;display:none" class="btn export_btn" name="Export">Export</button>
-                </div>
-            </div>*@
-
-        </div>
+            </div>
         <div style="clear:both"></div>
     </div>
 
@@ -290,6 +320,175 @@
         });
 
 
+        //$("#cn_numberfilter").keypress(function (e) {
+        //    debugger
+        //    if (e.which == 13) {
+        //        if ($("#cn_numberfilter").val().length == 11) {
+        //            var CNstart = $("#cn_numberfilter").val();
+        //            let apl = CNstart.substring(0, 2)
+        //            var number = CNstart.substring(2, 11);
+        //            const reg = new RegExp('^[0-9]+$');
+        //            var validnum = reg.test(number);
+        //            var regEx = /^[A-Za-z]+$/;
+        //            var validalphabet = regEx.test(apl);
+        //            if (!validalphabet) {
+        //                error_modal("Enter a valid CN");
+        //                $("#processing").modal("hide");
+        //                $("#cn_numberfilter").focus();
+        //                return false;
+        //            }
+
+        //            else if (!validnum) {
+        //                $(".errorcn").empty();
+        //                error_modal("Enter a valid CN");
+        //                $("#cn_numberfilter").focus();
+        //                return false;
+        //            }
+        //        }
+        //    }
+        //    else
+        //    {
+
+        //    }
+        //});
+
+        //$("#cn_numberfilter").focusout(function (e) {
+        //    debugger
+        //    if ($("#cn_numberfilter").val().length == 11) {
+        //        var CNstart = $("#cn_numberfilter").val();
+        //        let apl = CNstart.substring(0, 2)
+        //        var number = CNstart.substring(2, 11);
+        //        const reg = new RegExp('^[0-9]+$');
+        //        var validnum = reg.test(number);
+        //        var regEx = /^[A-Za-z]+$/;
+        //        var validalphabet = regEx.test(apl);
+        //        if (!validalphabet) {                    
+        //            error_modal("Enter a valid CN");
+        //            $("#processing").modal("hide");                   
+        //            $("#cn_numberfilter").focus();
+        //            return false;
+        //        }
+
+        //        else if (!validnum) {
+        //            $(".errorcn").empty();
+        //            error_modal("Enter a valid CN");
+        //            $("#cn_numberfilter").focus();
+        //            return false;
+        //        }
+        //    }
+        //    else {
+
+        //        if ($("#cn_numberfilter") == this.focus)
+        //        {
+
+        //        }
+        //        else {
+        //            error_modal("Enter a valid CN");
+        //            $("#cn_numberfilter").focus();
+        //            return false;
+        //        }
+
+        //    }
+
+        //});
+
+
+        $("#btncnnumber").click(function () {
+            debugger
+                    var CNstart = $("#cn_numberfilter").val();
+                    let apl = CNstart.substring(0, 2)
+                    var number = CNstart.substring(2, 11);
+                    const reg = new RegExp('^[0-9]+$');
+                    var validnum = reg.test(number);
+                    var regEx = /^[A-Za-z]+$/;
+                    var validalphabet = regEx.test(apl);
+                    if (!validalphabet) {
+                        error_modal("Enter a valid CN");
+                        $("#processing").modal("hide");
+                        $("#cn_numberfilter").focus();
+                        return false;
+                    }
+
+                    else if (!validnum) {
+                        $(".errorcn").empty();
+                        error_modal("Enter a valid CN");
+                        $("#cn_numberfilter").focus();
+                        return false;
+                    }
+            FilterSearchResults();
+            var dt_from = $("#date_from").val();
+            var dt_to = $("#date_to").val();
+            var srch_input = $("#cn_numberfilter").val();
+             $.ajax({
+                type: 'Get',
+                url: "@Url.Action("TopayList","ToPay")",
+                 data: {
+
+                    date_from: dt_from,
+                    date_to: dt_to,
+                    filter_by: filterby,
+                    search: srch_input,
+                    type: "4"
+                },
+                success: function (data) {
+                    var roleid = $("#s_roleid").val();
+                    var stationid = $("#s_cityid").val();
+                    debugger
+                    if (data != "undefined" && data.length > 0) {
+                        if ($.fn.DataTable.isDataTable('#exp_tbl')) {
+                            $('#exp_tbl').DataTable().destroy();
+                        }
+
+                        $("#exp_tbl tr:not(:first)").remove();
+
+                        count = 1;
+                        $.each(data, function (i, value) {                           
+                            var tr = $("<tr id='" + value.CN_Number + "'  class='detail_bk_tr' cnnum='" + value.CN_Number + "'></tr>");
+                            tr.append($("<td>" + count + ". </td><td style='text-align: left;'>" + value.CN_Number + " </td><td style  ='text-align:left'>" + value.From_City + "</td><td  style  ='text-align:left'>" + value.Station + "</td><td style  ='text-align:left'>" + value.Destination + "</td><td  style='text-align:left'>" + value.Shipment_Type + "</td><td style='text-align:left'>" + value.Client_Name + "</td><td style  ='min-width:90px'>" + value.Billing_Date + "</td><td>" + value.Weight + "</td><td><a  style='text-decoration:none; cursor:pointer;font-size: 18px;' id='detail_bk' data-toggle='tooltip' data-placement='top' title='Detail' class='glyphicon glyphicon-list-alt glyph_icon detail_bk' cnvalue='" + value.CN_Number + "'><a/></td>"));
+                            tbl_data.append(tr);
+                            count++;
+
+                            debugger
+                            var ctid = $("#s_cityid").val();
+
+                            $('.loading').hide();
+                            $('#Export').show();
+                        });
+
+
+                        $('#exp_tbl').DataTable({
+                            "paging": true,
+                            "pageLength": 50,
+                            "ordering": true,
+                            "bDestroy": true,
+                            'aoColumnDefs': [{//for disabling sort on specific column  - with class name
+                                'bSortable': false,
+                                'aTargets': ['nosort']
+                            }]
+                        });
+
+                        $("#processing").modal("hide");
+
+                        $('.loading').hide();
+                        $('#Export').show();
+                    }
+                    else {
+                        $("#processing").modal("hide");
+                        alert("No record found..!")
+                    }
+
+                },
+                error: function (objerr) {
+                    debugger
+                    var err = objerr.responseText;
+                    $('#processing').modal("hide");
+                    error_modal("Unable to connect to the remote server..!\n " + objerr.status);
+                }
+            });
+
+        });
+
+
         function loadData() {
             debugger
             FilterSearchResults();
@@ -347,8 +546,8 @@
 
                             $('.loading').hide();
                             $('#Export').show();
-                        });                 
-         
+                        });
+
 
                         //$(".tbl_body").html("");
                         //$(".tbl_body").html(data);
@@ -564,6 +763,8 @@
 
 
         function FilterSearchResults() {
+
+            debugger
             ft = $("#filterby option:selected").val();
             if (ft == "FromCity") {
                 filtr = "station_id";
@@ -576,6 +777,11 @@
             else if (ft == "Destination") {
                 filtr = "dest_City_id";
                 filterby = $(".ct option:selected").val();
+            }
+
+            else if (ft == "CN_Number") {
+                filtr = "CN_Number";
+                filterby = "cn_number";
             }
             else {
                 filtr = ""
@@ -593,12 +799,23 @@
                 $(".filterbyct  option:selected").val("");
                 $("#srch_input").val("");
                 $(".srch_ct").hide();
+                $(".srch_cnnumber").hide();
+
                 window.location.href = window.location.href
+            }
+            else if (ft == "CN_Number")
+            {
+                $(".filterbyct  option:selected").val("");
+                $("#srch_input").val("");
+                $(".srch_ct").hide();
+                $(".srch_cnnumber").show();
+
             }
             else {
                 $(".filterbyct  option:selected").val("");
                 $("#srch_input").val("");
                 $(".srch_ct").hide();
+                $(".srch_cnnumber").hide();
                 getCts();
             }
 
@@ -775,11 +992,17 @@
 
             debugger
             FilterSearchResults();
-            //var search = $("#srch_input").val();
+            var search = $("#cn_numberfilter").val();
             var dt_from = $("#date_from").val();
             var dt_to = $("#date_to").val();
+            var types = "2";
+            if (filterby == "cn_number")
+            {
+                types = "4";
+            }
             $("#exportModal").modal('hide');
             $('#processing').modal();
+
             //window.location.href = "/ExportToExcel/ExportData?filter=" + filtr + "&filter_by=" + filterby + "&search=" + search + "&search_by=" + searchBy + "&date_from=" + dt_from + "&date_to=" + dt_to + "&type=Booking&sch=" + sch + " ";
             //$('#processing').modal("hide");
 
@@ -789,15 +1012,15 @@
                 data: {
                 filter: filtr,
                 filter_by: filterby,
-                //search: search,
+                search: search,
                 date_from: dt_from,
                 date_to: dt_to,
-                type: "2",
-                },
+                type: types,
+                }, 
             success: function (data) {
                 debugger;
                 if (data != "NoData") {
-                    var url = "@Url.Action("TopayBilling", "Export")" + "?filter=" + filtr + "&filter_by=" + filterby + "&date_from=" + dt_from + "&date_to=" + dt_to + " ";
+                    var url = "@Url.Action("TopayBilling", "Export")" + "?filter=" + filtr + "&filter_by=" + filterby + "&search=" + search + "&date_from=" + dt_from + "&date_to=" + dt_to + "&type=" + types + " " ;
                     window.location.href = url;
                     $('#processing').modal("hide");
                 }

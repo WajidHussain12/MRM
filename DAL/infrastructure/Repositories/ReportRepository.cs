@@ -449,7 +449,6 @@ namespace DAL.infrastructure.Repositories
                 AND cc.`client_id` IN @accountId
                 -- cc.`client_id`=p_client_id 
                 AND  cc.`city_id`=LPAD(@cityId,5,'0');";
-
                 var rs = await _con.QueryAsync<BookingGraphModel>(_query, new { @fromDate = fromDate, @toDate = toDate, @accountId = accountId, @cityId = cityId }, commandTimeout: int.MaxValue);
                 await _con.CloseAsync();
                 return rs.ToList();
