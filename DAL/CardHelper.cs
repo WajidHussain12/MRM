@@ -1426,7 +1426,8 @@ namespace DAL
 
         public List<BankBooking> getFileData(string ClientId, string ODate)
         {
-            MySqlConnection conn = new MySqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString);
+            //MySqlConnection conn = new MySqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString);
+            MySqlConnection conn = new MySqlConnection(globalVariables.connString);
             MySqlCommand command = conn.CreateCommand();
 
             try
@@ -4491,8 +4492,8 @@ WHERE CN = '" + CN+"';";
         public string AddBulkBankBooking(HttpPostedFileBase DataFile, string CityId, string userId, string userName)
         {
             string Msg = "";
-            MySqlConnection conn = new MySqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString);
-            //MySqlConnection conn = new MySqlConnection(globalVariables.connString);
+            //MySqlConnection conn = new MySqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString);
+            MySqlConnection conn = new MySqlConnection(globalVariables.connString);
             Stopwatch sc = new Stopwatch();
             sc.Start();
             try
@@ -4789,8 +4790,8 @@ WHERE CN = '" + CN+"';";
         }
         public List<BankBooking> getFileExcelFileData(string ClientId, string ODate)
         {
-            //MySqlConnection conn = new MySqlConnection(globalVariables.connString);
-            MySqlConnection conn = new MySqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString);
+            MySqlConnection conn = new MySqlConnection(globalVariables.connString);
+           // MySqlConnection conn = new MySqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString);
             MySqlCommand command = conn.CreateCommand();
 
             try
@@ -4953,8 +4954,8 @@ WHERE CN = '" + CN+"';";
 
         public bool SaveBulkBankBankBooking(List<BankBooking> bankBooking)
         {
-            MySqlConnection conn = new MySqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString);
-            //MySqlConnection conn = new MySqlConnection(globalVariables.connString);
+            //MySqlConnection conn = new MySqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString);
+            MySqlConnection conn = new MySqlConnection(globalVariables.connString);
             bool ischeck;
             try
             {
@@ -5050,8 +5051,8 @@ WHERE CN = '" + CN+"';";
 
         private List<Booking> GetCN(string CN)
         {
-            MySqlConnection conn = new MySqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString);
-            //MySqlConnection conn = new MySqlConnection(globalVariables.connString);
+            //MySqlConnection conn = new MySqlConnection(ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString);
+            MySqlConnection conn = new MySqlConnection(globalVariables.connString);
             conn.Open();
             try
             {
