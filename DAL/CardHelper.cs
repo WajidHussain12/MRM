@@ -1188,7 +1188,7 @@ namespace DAL
 
         public bool SaveBankBookingWithOutData(BankBooking bb)
         {
-            MySqlConnection conn = new MySqlConnection(globalVariables.Localconnectionstring);
+            MySqlConnection conn = new MySqlConnection(globalVariables.connString);
             MySqlCommand command = conn.CreateCommand();
             MySqlTransaction tran = null;
 
@@ -5193,33 +5193,33 @@ WHERE CN = '" + CN+"';";
 
 
 
-        public CurrentBillingDateInforamation BillingCurrrentMonthStatus()
-        {
-            MySqlConnection conn = new MySqlConnection(globalVariables.Localconnectionstring);
-            conn.Open();
-            try
-            {
-                var query = @"SELECT
-                    book_month AS MONTH,
-                    book_year AS YEAR,
-                    current_month_date AS DATE,
-                    created_at CreatedDate,
-                    updated_at UpdateDate,
-                    STATUS,
-                    DATE_FORMAT(current_month_date, '%Y-%m') AS Currentyearandmonth
-                    FROM lcs_eshipment.lss_billing_invoice_log;";
-                var result = conn.Query<CurrentBillingDateInforamation>(query).FirstOrDefault();
-                return result;
-            }
-            catch (Exception ex)
-            {
-                return null;
-            }
-            finally
-            {
-                conn.Close();
-            }
-        }
+        //public CurrentBillingDateInforamation BillingCurrrentMonthStatus()
+        //{
+        //    MySqlConnection conn = new MySqlConnection(globalVariables.Localconnectionstring);
+        //    conn.Open();
+        //    try
+        //    {
+        //        var query = @"SELECT
+        //            book_month AS MONTH,
+        //            book_year AS YEAR,
+        //            current_month_date AS DATE,
+        //            created_at CreatedDate,
+        //            updated_at UpdateDate,
+        //            STATUS,
+        //            DATE_FORMAT(current_month_date, '%Y-%m') AS Currentyearandmonth
+        //            FROM lcs_eshipment.lss_billing_invoice_log;";
+        //        var result = conn.Query<CurrentBillingDateInforamation>(query).FirstOrDefault();
+        //        return result;
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        return null;
+        //    }
+        //    finally
+        //    {
+        //        conn.Close();
+        //    }
+        //}
 
 
         //public MessageData InsertTicket(CRMTicket model)

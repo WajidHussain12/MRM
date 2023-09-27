@@ -467,15 +467,15 @@ namespace TopayClient.Controllers
         {
             
             CardHelper cardHelper = new CardHelper();
-            CurrentBillingDateInforamation CurrentBillingDateInforamation = new CurrentBillingDateInforamation();
-            CurrentBillingDateInforamation = cardHelper.BillingCurrrentMonthStatus();
+            //CurrentBillingDateInforamation CurrentBillingDateInforamation = new CurrentBillingDateInforamation();
+            //CurrentBillingDateInforamation = cardHelper.BillingCurrrentMonthStatus();
            
             var fdate_string = Convert.ToDateTime(bb.Booking_Date).ToString("yyyy-MM");
             
-            if (CurrentBillingDateInforamation.Currentyearandmonth!= fdate_string)
-            {
-                return Json("Billing is Running right now", JsonRequestBehavior.AllowGet);
-            }
+            //if (CurrentBillingDateInforamation.Currentyearandmonth!= fdate_string)
+            //{
+            //    return Json("Billing is Running right now", JsonRequestBehavior.AllowGet);
+            //}
             if (Session["userId"] == null)
             {
                 return RedirectToAction("Login", "Users");
