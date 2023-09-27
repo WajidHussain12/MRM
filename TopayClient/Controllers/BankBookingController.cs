@@ -4051,11 +4051,23 @@ namespace TopayClient.Controllers
             }
 
         }
-    
+
 
 
         // Here we end the code & updated one
 
+
+        //Topay Code started from here
+
+
+        public ActionResult TopayBooking()
+        {
+            if (Session["userId"] == null)
+            {
+                return RedirectToAction("Login", "Users");
+            }
+            return View();
+        }
     }
 
 }
