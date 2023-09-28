@@ -1555,7 +1555,6 @@ where tb.cn_number = '" + cn + "';";
                 conn.Open();
                 command.CommandText = "SELECT clnt_id,concat(clnt_name,'  ',clnt_id) as clnt_name, city_id FROM lcs_billing.client where city_id = '" + cityid + "' and clnt_status_code = 'Active' order by clnt_name ";
                 // command.Parameters.AddWithValue("@city_id", cityid);
-
                 MySqlDataReader dr = command.ExecuteReader();
 
                 List<Client> lstClients = new List<Client>();

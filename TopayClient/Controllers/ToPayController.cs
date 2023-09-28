@@ -47,7 +47,6 @@ namespace TopayClient.Controllers
             return Json(rsnList, JsonRequestBehavior.AllowGet);
         }
 
-
         public ActionResult FillClientsByStationId(string StationId)
         {
             TopayHelper t = new TopayHelper();
