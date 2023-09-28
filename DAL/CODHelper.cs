@@ -1016,223 +1016,223 @@ namespace DAL
 
 
 
-        public async Task<int> CreateNewTicket(ComplaintModels model)
-        {
-            MySqlConnection _con = new MySqlConnection(globalVariables.CentralOperation);
-            await _con.OpenAsync();
-            // int rowsAffected = 0;
-            var trans = _con.BeginTransaction();
-            try
-            {
+//        public async Task<int> CreateNewTicket(ComplaintModels model)
+//        {
+//            MySqlConnection _con = new MySqlConnection(globalVariables.CentralOperation);
+//            await _con.OpenAsync();
+//            // int rowsAffected = 0;
+//            var trans = _con.BeginTransaction();
+//            try
+//            {
 
-                if (!string.IsNullOrEmpty(model.CN))
-                {
-                    var cn = model.CN.Length > 9 ? model.CN.Substring(2) : model.CN;
-                    var rs = await _con.QueryFirstAsync<int>("SELECT COUNT(*) AS `Count` FROM `lcs_cms`.`cms_ticket` WHERE `CN` LIKE CONCAT('%',@CN) ;", new { @CN = cn }, transaction: trans);
-                    if (rs > 0)
-                    {
-                        trans.Commit();
-                        await _con.CloseAsync();
-                        return 0;
-                    }
-                }
+//                if (!string.IsNullOrEmpty(model.CN))
+//                {
+//                    var cn = model.CN.Length > 9 ? model.CN.Substring(2) : model.CN;
+//                    var rs = await _con.QueryFirstAsync<int>("SELECT COUNT(*) AS `Count` FROM `lcs_cms`.`cms_ticket` WHERE `CN` LIKE CONCAT('%',@CN) ;", new { @CN = cn }, transaction: trans);
+//                    if (rs > 0)
+//                    {
+//                        trans.Commit();
+//                        await _con.CloseAsync();
+//                        return 0;
+//                    }
+//                }
 
-                var backOffId = await _con.QueryFirstAsync<int>(@"SELECT t.`BackoffId`
-FROM `lcs_cms`.`cms_viaticket` t
-WHERE t.`Id` = @via;", new { @via = model.Via }, transaction: trans);
-
-
-                string query = @"INSERT INTO `lcs_cms`.`CMS_Ticket` (
-                                `CN`, `Shipper`,  `ShipperContact`,  `ShipperAddress`,  `Consignee`,  `ConsigneeContact`,  `ConsigneeAddress`,  `ComplaintName`,  `ComplaintContact`,  `Origin`,
-                                `Destination`,  `BookingDate`,  `Weight`,  `Pieces`,  `Content`,  `PriorityType`,  `RequestType`, `cityid` ,`ServiceType`, 
-                                `IsSendSMS`, `LastStatus`,  `LastUpdatedOn`,  `LastUpdatedBy`,  `CreatedOn`, `LastOpenDate`, `CreatedBy`,  `UserId`,  `LastRemarks`,  `IssueType`,  `IsActive`,  `IsClosed`,`BackOffBy`,`IsApi`, OriginId, DestinationId)
-                                VALUES  (@Cn_Number,@Shipper,@ShipperContact,@ShipperAddress,@Consignee,@ConsigneeContact,@ConsigneeAddress,
-                                @ComplaintName,@ComplaintContact,@Origin,@Destination,@BookingDate,@Weight,@Pieces,@Content,@PriorityType,@RequestType,@cityid,@ServiceType,@IsSendSMS,@LastStatus,@LastUpdatedOn,
-                                @LastUpdatedBy,@CreatedOn,@LastOpenDate,@CreatedBy,@UserId,@LastRemarks,@IssueType,@IsActive,@IsClosed, @BackOffBy, @IsApi, @OriginId, @DestinationId);
-                                SELECT LAST_INSERT_ID() as 'ticketid';";
-
-                var ticketid = await _con.QueryFirstOrDefaultAsync<int>(query,
-                new
-                {
-                    @Cn_Number = model.CN,
-                    @Shipper = model.Shipper,
-                    @ShipperContact = model.ShipperContact,
-                    @ShipperAddress = model.ShipperAddress,
-                    @Consignee = model.Consignee,
-                    @ConsigneeContact = model.ConsigneeContact,
-                    @ConsigneeAddress = model.ConsigneeAddress,
-                    @ComplaintName = model.ComplaintName,
-                    @ComplaintContact = model.ComplaintContact,
-                    @Origin = model.Origin,
-                    @Destination = model.Destination,
-                    @BookingDate = model.BookingDate,
-                    @Weight = model.Weight,
-                    @Pieces = model.Pieces,
-                    @Content = model.Content,
-                    @PriorityType = model.Priority,
-                    @RequestType = model.RequestType,
-                    @cityid = model.cityid,
-                    @ServiceType = model.Service,
-                    @IsSendSMS = model.IsSendSMS,
-                    @LastStatus = 1,
-                    @LastUpdatedOn = DateTime.Now,
-                    @LastUpdatedBy = 130,
-                    @CreatedOn = DateTime.Now,
-                    @LastOpenDate = DateTime.Now,
-                    @CreatedBy = 130,
-                    @UserId = 0,
-                    @LastRemarks = model.Comments,
-                    @IssueType = model.IssueType,
-                    @IsActive = true,
-                    @IsClosed = false,
-                    @BackOffBy = backOffId,
-                    @IsApi = model.IsApi,
-                    @OriginId = model.OriginId,
-                    @DestinationId = model.DestinationId
-                }, trans);
+//                var backOffId = await _con.QueryFirstAsync<int>(@"SELECT t.`BackoffId`
+//FROM `lcs_cms`.`cms_viaticket` t
+//WHERE t.`Id` = @via;", new { @via = model.Via }, transaction: trans);
 
 
-                query = @"UPDATE lcs_cms.`cms_ticketdetail` SET `isLastUpdate` = 0 WHERE `TicketId` = @TicketId;
-                        INSERT INTO `lcs_cms`.`CMS_TicketDetail` (`TicketId`,`CurrentStatus`,`CurrentRemarks`,`UpdatedDate`,`UserId`,`DocPath`,`IsActive`,CreatedBy,`isLastUpdate`)
-                        VALUES(@TicketId,@CurrentStatus,@CurrentRemarks,@UpdatedDate,@UserId,@DocPath,@IsActive,@CreatedBy,1);";
+//                string query = @"INSERT INTO `lcs_cms`.`CMS_Ticket` (
+//                                `CN`, `Shipper`,  `ShipperContact`,  `ShipperAddress`,  `Consignee`,  `ConsigneeContact`,  `ConsigneeAddress`,  `ComplaintName`,  `ComplaintContact`,  `Origin`,
+//                                `Destination`,  `BookingDate`,  `Weight`,  `Pieces`,  `Content`,  `PriorityType`,  `RequestType`, `cityid` ,`ServiceType`, 
+//                                `IsSendSMS`, `LastStatus`,  `LastUpdatedOn`,  `LastUpdatedBy`,  `CreatedOn`, `LastOpenDate`, `CreatedBy`,  `UserId`,  `LastRemarks`,  `IssueType`,  `IsActive`,  `IsClosed`,`BackOffBy`,`IsApi`, OriginId, DestinationId)
+//                                VALUES  (@Cn_Number,@Shipper,@ShipperContact,@ShipperAddress,@Consignee,@ConsigneeContact,@ConsigneeAddress,
+//                                @ComplaintName,@ComplaintContact,@Origin,@Destination,@BookingDate,@Weight,@Pieces,@Content,@PriorityType,@RequestType,@cityid,@ServiceType,@IsSendSMS,@LastStatus,@LastUpdatedOn,
+//                                @LastUpdatedBy,@CreatedOn,@LastOpenDate,@CreatedBy,@UserId,@LastRemarks,@IssueType,@IsActive,@IsClosed, @BackOffBy, @IsApi, @OriginId, @DestinationId);
+//                                SELECT LAST_INSERT_ID() as 'ticketid';";
 
-                int rows = await _con.ExecuteAsync(query,
-                    new
-                    {
-                        @TicketId = ticketid,
-                        @CurrentStatus = 1,
-                        @CurrentRemarks = model.Comments,
-                        @UpdatedDate = DateTime.Now,
-                        @UserId = 0,
-                        @CreatedBy = 130,
-                        @DocPath = model.DocPath,
-                        @IsActive = true
-                    }, trans);
-
-
-                if (model.BackOffBy > 0)
-                {
-                    rows = await _con.ExecuteAsync(query,
-                    new
-                    {
-                        @TicketId = ticketid,
-                        @CurrentStatus = 1,
-                        @CurrentRemarks = "Auto Assign to BO By System",
-                        @UpdatedDate = DateTime.Now.AddSeconds(1),
-                        @UserId = 0,
-                        @CreatedBy = 130,
-                        @DocPath = model.DocPath,
-                        @IsActive = true
-                    }, trans);
-                }
-
-                if (model.UserId > 0)
-                {
-                    rows = await _con.ExecuteAsync(query,
-                    new
-                    {
-                        @TicketId = ticketid,
-                        @CurrentStatus = 1,
-                        @CurrentRemarks = "Auto Assign to OPS By System",
-                        @UpdatedDate = DateTime.Now.AddSeconds(1),
-                        @UserId = 0,
-                        @CreatedBy = 130,
-                        @DocPath = model.DocPath,
-                        @IsActive = true
-                    }, trans);
-                }
-
-                trans.Commit();
-                await _con.CloseAsync();
-                return ticketid;
-            }
-            catch (MySqlException ex)
-            {
-                trans.Rollback();
-                _con.Close();
-                throw ex;
-            }
-            catch (Exception ex)
-            {
-                trans.Rollback();
-                _con.Close();
-                throw ex;
-            }
-        }
+//                var ticketid = await _con.QueryFirstOrDefaultAsync<int>(query,
+//                new
+//                {
+//                    @Cn_Number = model.CN,
+//                    @Shipper = model.Shipper,
+//                    @ShipperContact = model.ShipperContact,
+//                    @ShipperAddress = model.ShipperAddress,
+//                    @Consignee = model.Consignee,
+//                    @ConsigneeContact = model.ConsigneeContact,
+//                    @ConsigneeAddress = model.ConsigneeAddress,
+//                    @ComplaintName = model.ComplaintName,
+//                    @ComplaintContact = model.ComplaintContact,
+//                    @Origin = model.Origin,
+//                    @Destination = model.Destination,
+//                    @BookingDate = model.BookingDate,
+//                    @Weight = model.Weight,
+//                    @Pieces = model.Pieces,
+//                    @Content = model.Content,
+//                    @PriorityType = model.Priority,
+//                    @RequestType = model.RequestType,
+//                    @cityid = model.cityid,
+//                    @ServiceType = model.Service,
+//                    @IsSendSMS = model.IsSendSMS,
+//                    @LastStatus = 1,
+//                    @LastUpdatedOn = DateTime.Now,
+//                    @LastUpdatedBy = 130,
+//                    @CreatedOn = DateTime.Now,
+//                    @LastOpenDate = DateTime.Now,
+//                    @CreatedBy = 130,
+//                    @UserId = 0,
+//                    @LastRemarks = model.Comments,
+//                    @IssueType = model.IssueType,
+//                    @IsActive = true,
+//                    @IsClosed = false,
+//                    @BackOffBy = backOffId,
+//                    @IsApi = model.IsApi,
+//                    @OriginId = model.OriginId,
+//                    @DestinationId = model.DestinationId
+//                }, trans);
 
 
-        public async Task<int> CreateComplainTicket(ComplaintModels ticket)
-        {
-            MySqlConnection _con = new MySqlConnection(globalVariables.CentralOperation);
-            await _con.OpenAsync();
-            var trans = _con.BeginTransaction();
-            int ticketID;
-            try
-            {
-                var ticketquery = @"SELECT MAX(`Id`) AS TicketId FROM `lcs_cms`.`cms_ticket`";
-                ticketID = await _con.ExecuteScalarAsync<int>(ticketquery);
-                var query = "";
-                int rows;
-                if (ticket.RequestType == 3)
-                {
-                    query = @"INSERT INTO `lcs_cms`.`cms_viaapiticket`
-                        (`TicketId`,`UserId`,`Username`,`Via`,`AccountCity`,`AccountCityId`,`AccountCode`,`AccountName`)
-                        VALUES (@TicketId,@UserId,@Username,@Via,@AccountCity,@AccountCityId,@AccountCode,@AccountName);";
-                    rows = await _con.QueryFirstOrDefaultAsync<int>(query,
-                    new
-                    {
-                        @TicketId = ticketID,
-                        @UserId = ticket.CreatedBy,
-                        @Username = ticket.Username,
-                        @Via = ticket.Via,
-                        @AccountCity = ticket.AccountCity,
-                        @AccountCityId = ticket.AccountCityId,
-                        @AccountCode = ticket.AccountId,
-                        @AccountName = ticket.AccountName
-                    }, trans);
-                    trans.Commit();
-                }
-                else
-                {
-                    query = @"INSERT INTO `lcs_cms`.`cms_viaapiticket`
-                        (`TicketId`,`UserId`,`Username`,`Via`,`AccountCity`,`AccountCityId`,`AccountCode`,`AccountName`)
-                        VALUES (@TicketId,@UserId,@Username,@Via,@AccountCity,@AccountCityId,@AccountCode,@AccountName);";
-                    rows = await _con.QueryFirstOrDefaultAsync<int>(query,
-                    new
-                    {
-                        @TicketId = ticketID,
-                        @UserId = ticket.CreatedBy,
-                        @Username = ticket.Username,
-                        @Via = ticket.Via,
-                        @AccountCity = "",
-                        @AccountCityId = 0,
-                        @AccountCode = 0,
-                        @AccountName = ""
-                    }, trans);
-                    trans.Commit();
-                }
+//                query = @"UPDATE lcs_cms.`cms_ticketdetail` SET `isLastUpdate` = 0 WHERE `TicketId` = @TicketId;
+//                        INSERT INTO `lcs_cms`.`CMS_TicketDetail` (`TicketId`,`CurrentStatus`,`CurrentRemarks`,`UpdatedDate`,`UserId`,`DocPath`,`IsActive`,CreatedBy,`isLastUpdate`)
+//                        VALUES(@TicketId,@CurrentStatus,@CurrentRemarks,@UpdatedDate,@UserId,@DocPath,@IsActive,@CreatedBy,1);";
+
+//                int rows = await _con.ExecuteAsync(query,
+//                    new
+//                    {
+//                        @TicketId = ticketid,
+//                        @CurrentStatus = 1,
+//                        @CurrentRemarks = model.Comments,
+//                        @UpdatedDate = DateTime.Now,
+//                        @UserId = 0,
+//                        @CreatedBy = 130,
+//                        @DocPath = model.DocPath,
+//                        @IsActive = true
+//                    }, trans);
+
+
+//                if (model.BackOffBy > 0)
+//                {
+//                    rows = await _con.ExecuteAsync(query,
+//                    new
+//                    {
+//                        @TicketId = ticketid,
+//                        @CurrentStatus = 1,
+//                        @CurrentRemarks = "Auto Assign to BO By System",
+//                        @UpdatedDate = DateTime.Now.AddSeconds(1),
+//                        @UserId = 0,
+//                        @CreatedBy = 130,
+//                        @DocPath = model.DocPath,
+//                        @IsActive = true
+//                    }, trans);
+//                }
+
+//                if (model.UserId > 0)
+//                {
+//                    rows = await _con.ExecuteAsync(query,
+//                    new
+//                    {
+//                        @TicketId = ticketid,
+//                        @CurrentStatus = 1,
+//                        @CurrentRemarks = "Auto Assign to OPS By System",
+//                        @UpdatedDate = DateTime.Now.AddSeconds(1),
+//                        @UserId = 0,
+//                        @CreatedBy = 130,
+//                        @DocPath = model.DocPath,
+//                        @IsActive = true
+//                    }, trans);
+//                }
+
+//                trans.Commit();
+//                await _con.CloseAsync();
+//                return ticketid;
+//            }
+//            catch (MySqlException ex)
+//            {
+//                trans.Rollback();
+//                _con.Close();
+//                throw ex;
+//            }
+//            catch (Exception ex)
+//            {
+//                trans.Rollback();
+//                _con.Close();
+//                throw ex;
+//            }
+//        }
+
+
+//        public async Task<int> CreateComplainTicket(ComplaintModels ticket)
+//        {
+//            MySqlConnection _con = new MySqlConnection(globalVariables.CentralOperation);
+//            await _con.OpenAsync();
+//            var trans = _con.BeginTransaction();
+//            int ticketID;
+//            try
+//            {
+//                var ticketquery = @"SELECT MAX(`Id`) AS TicketId FROM `lcs_cms`.`cms_ticket`";
+//                ticketID = await _con.ExecuteScalarAsync<int>(ticketquery);
+//                var query = "";
+//                int rows;
+//                if (ticket.RequestType == 3)
+//                {
+//                    query = @"INSERT INTO `lcs_cms`.`cms_viaapiticket`
+//                        (`TicketId`,`UserId`,`Username`,`Via`,`AccountCity`,`AccountCityId`,`AccountCode`,`AccountName`)
+//                        VALUES (@TicketId,@UserId,@Username,@Via,@AccountCity,@AccountCityId,@AccountCode,@AccountName);";
+//                    rows = await _con.QueryFirstOrDefaultAsync<int>(query,
+//                    new
+//                    {
+//                        @TicketId = ticketID,
+//                        @UserId = ticket.CreatedBy,
+//                        @Username = ticket.Username,
+//                        @Via = ticket.Via,
+//                        @AccountCity = ticket.AccountCity,
+//                        @AccountCityId = ticket.AccountCityId,
+//                        @AccountCode = ticket.AccountId,
+//                        @AccountName = ticket.AccountName
+//                    }, trans);
+//                    trans.Commit();
+//                }
+//                else
+//                {
+//                    query = @"INSERT INTO `lcs_cms`.`cms_viaapiticket`
+//                        (`TicketId`,`UserId`,`Username`,`Via`,`AccountCity`,`AccountCityId`,`AccountCode`,`AccountName`)
+//                        VALUES (@TicketId,@UserId,@Username,@Via,@AccountCity,@AccountCityId,@AccountCode,@AccountName);";
+//                    rows = await _con.QueryFirstOrDefaultAsync<int>(query,
+//                    new
+//                    {
+//                        @TicketId = ticketID,
+//                        @UserId = ticket.CreatedBy,
+//                        @Username = ticket.Username,
+//                        @Via = ticket.Via,
+//                        @AccountCity = "",
+//                        @AccountCityId = 0,
+//                        @AccountCode = 0,
+//                        @AccountName = ""
+//                    }, trans);
+//                    trans.Commit();
+//                }
 
 
 
 
-                await _con.CloseAsync();
+//                await _con.CloseAsync();
 
 
-                return ticketID;
-            }
-            catch (MySqlException ex)
-            {
-                trans.Rollback();
-                _con.Close();
-                throw ex;
-            }
-            catch (Exception ex)
-            {
-                trans.Rollback();
-                _con.Close();
-                throw ex;
-            }
-        }
+//                return ticketID;
+//            }
+//            catch (MySqlException ex)
+//            {
+//                trans.Rollback();
+//                _con.Close();
+//                throw ex;
+//            }
+//            catch (Exception ex)
+//            {
+//                trans.Rollback();
+//                _con.Close();
+//                throw ex;
+//            }
+//        }
         //        public async Task<List<dynamic>> GetTicketsByAPI(int UserID, int TicketId, string from, string to, int TicketStatus)
         //        {
         //            MySqlConnection _con = new MySqlConnection(globalVariables.CentralOperation);

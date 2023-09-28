@@ -1509,7 +1509,7 @@ where tb.cn_number = '" + cn + "';";
             {
                 conn.Open();
                 //skipping 2nd muzaffarbad city (via gujranwala)
-                command.CommandText = "SELECT city_id, city_name,zone_name FROM lcs.city  where province!='I' and city_id != '01699' order by City_Name";
+                command.CommandText = "SELECT city_id, city_name,zone_name FROM lcs.city  where province!='I' and city_id != '01699' and city_status is not null order by city_name";
 
                 MySqlDataReader dr = command.ExecuteReader();
 
