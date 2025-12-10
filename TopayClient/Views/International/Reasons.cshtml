@@ -228,7 +228,7 @@
 
 
         $(".alert_close").click(function (e) {
-            debugger;
+            ;
             $(".alert_msg").fadeOut("slow");
         });
 
@@ -243,7 +243,7 @@
                         reason: rsn
                     },
                     success: function (data) {
-                        debugger
+                        
                         if (data == "success") {
                             $("#reason").val("");
                             loadData(srch);
@@ -259,7 +259,7 @@
                         }
                     },
                     error: function (objerr) {
-                        debugger;
+                        ;
                         var err = objerr.responseText;
                         error_modal(err + " ..!");
                     }
@@ -282,7 +282,7 @@
         var roleid = $("#s_roleid").val();
 
         $('.loading').show();
-        debugger;
+        ;
         var count;
         var totalRows;
         var rowlength;
@@ -298,9 +298,9 @@
         srch = $("sch_input").val();
         loadData(srch);
 
-        debugger
+        
         function loadData(srch) {
-            debugger
+            
             $("#update_btn").hide();
             $("#save_btn").show();
 
@@ -313,7 +313,7 @@
                     search: srch
                 },
                 success: function (data) {
-                    debugger
+                    
                     rowlength = data.length;
                     totalRows = data;
                     if (rowlength > 0) {               //rows greater than 15 (pagination)
@@ -328,7 +328,7 @@
                             visiblePages: visible,
                             startPage: 1,
                             onPageClick: function (event, page) {
-                                debugger
+                                
                                 showData(page, totalRows);
                             }
                         });
@@ -368,7 +368,7 @@
 
 
         function showData(page, totalRows) {
-            debugger
+            
             //if (filterby != "" || searchby != "") {
             //    $("#back_btn").show();
             //}
@@ -395,7 +395,7 @@
 
         /**** Search ****/
         $("#srch_input").change(function () {
-            debugger
+            
             srch = $(this).val().trim();
             if (srch != "") {
                 loadData(srch);
@@ -410,7 +410,7 @@
 
         /**** Edit Topay ****/
         $('#exp_tbl').on('click', "#edit", function () {
-            debugger;
+            ;
             $("#save_btn").hide();
             $("#update_btn").show();
 
@@ -440,7 +440,7 @@
                     reason: rsn
                     },
                 success: function (data) {
-                    debugger
+                    
                     if (data == "success") {
                         $("#reason").val("");
                         loadData(srch);
@@ -456,7 +456,7 @@
                     }
                 },
                 error: function (objerr) {
-                    debugger;
+                    ;
                     var err = objerr.responseText;
                     error_modal(err + " ..!");
                 }
@@ -467,14 +467,14 @@
 
 
         $("#back_btn").click(function () {
-            debugger;
+            ;
             //window.location.href = window.location.href
             loadData();
         });
 
 
         $("#cancel_btn").click(function () {
-            debugger;
+            ;
             $('#rid').val(""); //hidden field
             $('#reason').val("");
 

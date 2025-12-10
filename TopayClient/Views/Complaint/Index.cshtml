@@ -57,7 +57,7 @@
                                     <div class="col-md-3">
                                         <div class="form-group">
                                             <label class="control-label">Consignment Number</label><br>
-                                            @Html.TextBoxFor(x => x.CN, new { @class = "form-control", @maxlength = "11", @id = "txtCn_Number" })
+                                            @Html.TextBoxFor(x => x.CN, new { @class = "form-control", @maxlength = "12", @id = "txtCn_Number" })
                                             @Html.ValidationMessageFor(x => x.CN, "", new { @id = "validateCn_Number", @class = "validate" })
                                             <label id="cnvalidate" style="color:red"></label>
                                         </div>
@@ -337,7 +337,7 @@
     $("#txtCn_Number").change(function () {
        
         var cn_number = $('#txtCn_Number').val();
-        debugger
+        
         $('#processing').modal();
         $.ajax({
                 type: 'get',
@@ -349,7 +349,7 @@
                 contentType: "application/json; charset=utf-8",
                 dataType: 'json',
                 success: function (rs) {
-                debugger
+                
                 $('#processing').modal("hide");
 
                     if (rs.Status == "Warning") {
@@ -431,7 +431,7 @@
                         $("#txtShipperAddress").val(rs.Data.ShipperAddress);
                         /*$('#txtShipperAddress').prop('disabled', true);*/
                         document.getElementById('cnvalidate').innerHTML = "";
-                        debugger
+                        
 
 
                         var ServiceType = rs.Data.ServiceType;
@@ -512,7 +512,7 @@
 
 
     $('#txtConsigneeContact').keypress(function (e) {
-        debugger
+        
         var charCode = (e.which) ? e.which : event.keyCode
         if (String.fromCharCode(charCode).match(/[^0-9]/g))
             return false;
@@ -520,7 +520,7 @@
     });
 
     $('#txtShipperContact').keypress(function (e) {
-        debugger
+        
         var charCode = (e.which) ? e.which : event.keyCode
         if (String.fromCharCode(charCode).match(/[^0-9]/g))
             return false;
@@ -547,7 +547,7 @@
                     $("#processing").modal("hide");
                 },
                 error: function (err) {
-                    debugger
+                    
                     $("#processing").modal("hide");
                     info_modal("Clients not found");
                 }
@@ -681,7 +681,7 @@
         var ticketid = @ViewBag.TicketId;
 
         if (ticketid != "0") {
-            debugger;
+            ;
             $('#tblListExpress').css("display", "table");
             $('#txtAccountNo').prop('disabled', true);
             var AccountId =JSON.parse('@Html.Raw(Json.Encode(ViewBag.AccountId))');
@@ -727,7 +727,7 @@
                 contentType: "application/json; charset=utf-8",
                 dataType: 'json',
                 success: function (returnValue) {
-                    debugger;
+                    ;
                     //returnValue.unshift({ CategoryId: '0', CategoryName: 'All' })
                     var len = returnValue.length;
 
@@ -887,7 +887,7 @@
             $("#d1").css("display", "block");
             $('#tblListExpress').css("display", "none");
 
-            debugger
+            
 
             var user = JSON.parse('@Html.Raw(Json.Encode(ViewBag.Username))');
             var usermobile = JSON.parse('@Html.Raw(Json.Encode(ViewBag.mobile))');
@@ -985,7 +985,7 @@
 
 
             function CheckingRolls() {
-                debugger
+                
 
                 $.ajax({
                     url: '@Url.Action("GetNatureType", "Complaint")',
@@ -996,7 +996,7 @@
                     success: function (returnValue) {
                         //returnValue.unshift({ CategoryId: '0', CategoryName: 'All' })
                         var len = returnValue.length;
-                        debugger
+                        
                         $("#Issue").empty();
                         for (var i = 0; i < len; i++) {
                             var id = returnValue[i]['Value'];
@@ -1036,7 +1036,7 @@
 
 
         });
-            debugger
+            
 
 
 
@@ -1060,7 +1060,7 @@
 
     $("#Issue").change(function () {
 
-        debugger
+        
         var e = document.getElementById("Issue");
         var Natureid = e.options[e.selectedIndex].value;
 
@@ -1071,7 +1071,7 @@
             swal("Error", "Please Select Value", "error");
             return;
         }
-        debugger
+        
         $.ajax({
             url: '@Url.Action("GetTicketType", "Complaint")' + '?Natureid=' + Natureid,
             type: "GET",
@@ -1208,7 +1208,7 @@
 
 
     function Base64(input) {
-        debugger
+        
         const fileInput = document.querySelector(input);
 
         // Listen for the change event so we can capture the file
@@ -1258,7 +1258,7 @@
                 destination = txtDestination;
             }
 
-            debugger
+            
 
             var TicketType = $('#Request option:selected').val();
             if (TicketType == "0" ) {
@@ -1368,7 +1368,7 @@
                 contentType: false,
                 enctype: '',
                 success: function (returnValue) {
-                    debugger;
+                    ;
 
                     console.log(returnValue);
                     $("#processing").modal("hide");
@@ -1487,7 +1487,7 @@
                     else {
                         formdata.destination = formdata.txtDestination;
                     }
-                     debugger
+                     
 
                     formdata.txtBookingDate = $('#txtBookingDate').val();
                     formdata.txtWeight = $('#txtWeight').val();
@@ -1521,7 +1521,7 @@
                        processData: false,
                        contentType: false,
                        success: function (returnValue) {
-                               debugger
+                               
                             if (returnValue.Status == "200") {
 
 

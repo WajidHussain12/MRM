@@ -53,7 +53,7 @@
 
 
     $("#upload_btn").click(function () {
-        debugger;
+        ;
         $("#processing").modal();
         var fileData = new FormData();
         var fileUpload = $("#excelFile").get(0).files;
@@ -70,7 +70,7 @@
             success: function (result) {
                 $("#processing").modal("hide");
 
-                debugger;
+                ;
                 if (result == "File Uploaded") {
 
                     success_modal("Successfully added");

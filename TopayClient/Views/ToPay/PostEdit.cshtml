@@ -223,7 +223,7 @@
 
 
         function validateCN(cn) {
-            debugger
+            
             var rol = $("#s_roleid").val();
             var bar_code = $("#s_brcode").val();
             var str = cn;
@@ -231,7 +231,7 @@
             if (rol != 9) {
                 var brcode = str.substr(0, 2); //barcode
                 if (bar_code.toString().toLowerCase() != brcode.toString().toLowerCase()) {
-                    debugger
+                    
                     $("#cn").removeClass("validClass");
                     $("#cn").addClass("errorClass");
                     $("span.cn").html("Enter correct CN").addClass("color");
@@ -250,7 +250,7 @@
             var reg = /^\d{9}$/;
             var digits = str.substring(2); //digits
             if (!reg.test(digits)) {
-                debugger
+                
                 $("#cn").removeClass("validClass");
                 $("#cn").addClass("errorClass");
                 $("span.cn").html("Enter correct CN").addClass("color");
@@ -269,7 +269,7 @@
 
 
         //function validateCN(cn) {
-        //    debugger
+        //    
 
         //    $.ajax({
         //        type: 'Get',
@@ -279,7 +279,7 @@
         //        },
         //        dataType: 'json',
         //        success: function (data) {
-        //            debugger;
+        //            ;
         //            if (data == true) {
         //                alert("cn already exist");
         //            }
@@ -296,7 +296,7 @@
 
 
         $("#save_btn").click(function () {
-            debugger
+            
             var cn_num = $("#cn").val();
             var pickupcity = $("#pickup_city").val();
             var reqid = $("#req_id").val();
@@ -317,15 +317,16 @@
             var extra = $("#extra").val();
             var userid = $('#s_userid').val();
 
-            debugger;
+            ;
             if ($("#topay_from").valid() == false) {
                 return;
             }
             else if ($("#topay_from").valid()) {
-                debugger
+                
                 $.ajax({
                     type: 'Put',
-                    url: 'http://leopardscourier.pk:8080/api/ToPayPost', //validating CN Number
+                    //url: 'http://leopardscourier.pk:8080/api/ToPayPost', //validating CN Number
+                    url: 'https://leopardscourier.pk:446/api/ToPayPost', //validating CN Number
                     data: {
                         cn_number: cn_num,
                         Billing_Type: "Credit",
@@ -345,7 +346,7 @@
                     },
                     dataType: 'json',
                     success: function (data) {
-                        debugger;
+                        ;
                         if (data.Success == true) {
                             $("#sch").val("");
                             success_modal("Update successfully..!");
@@ -372,7 +373,7 @@
 
         //function addTopayResponse() {
         //    if ($("#topay_from").valid()) {
-        //        debugger;
+        //        ;
         //        var pickupcity = $("#pickup_city").val();
         //        var reqid = $("#req_id").val();
         //        var billdate = $('#mb_date').val();

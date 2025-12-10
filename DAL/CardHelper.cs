@@ -197,8 +197,6 @@ namespace DAL
                 conn.Open();
                 ////command.CommandTimeout = int.MaxValue;
                 command.CommandText = "SELECT clnt_id,concat(clnt_id,'  ',clnt_name) as clnt_name,address,cell1, city_id FROM lcs_billing.client where city_id = '" + cityid + "' ";
-
-               
                 // command.Parameters.AddWithValue("@city_id", cityid);
 
                 MySqlDataReader dr = command.ExecuteReader();
@@ -556,7 +554,8 @@ namespace DAL
         public bool getByCN(string Cn)
         {
             // MySqlConnection conn = new MySqlConnection("server=113.203.251.178;userid=root;password=lcs123*;database=lcs;Max Pool Size=2000;Connect Timeout=120");
-            MySqlConnection conn = new MySqlConnection(globalVariables.ConStrDotNet);
+            //MySqlConnection conn = new MySqlConnection(globalVariables.ConStrDotNet);
+            MySqlConnection conn = new MySqlConnection(globalVariables.conStringCentral);
             MySqlCommand command = conn.CreateCommand();
 
             try
@@ -1198,8 +1197,12 @@ namespace DAL
                 tran = conn.BeginTransaction();
 
                 command.Transaction = tran;
-                command.CommandText = @"insert into  lcs_billing.bank_booking (customer_name, reference_no, address, contact_no, product_name, user_id, station_id, fileid, cn_number, booking_date, client_id, cour_id, weight, pcs, shipment_type_id, pbag, dest_city_id,bank_date,br_code,br_name,br_address,odate,insurance,costcenter,booking_type,shipper_vendor_no, shipper_vendor_name, shipper_vendor_phone, shipper_vendor_address, shipper_name, shipper_phone, shipper_address, shipper_origin)
-                values(@customer_name, @reference_no, @address, @contact_no, @product_name,  @user_id, @station_id, @fileid, @cn_number, @booking_date, @client_id, @cour_id, @weight, @pcs, @shipment_type_id, @pbag, @dest_city_id,@bank_date,@br_code,@br_name,@br_address,@odate,@insurance,@costcenter,@booking_type,@shipper_vendor_no, @shipper_vendor_name, @shipper_vendor_phone, @shipper_vendor_address, @shipper_name, @shipper_phone, @shipper_address, @shipper_origin)
+                command.CommandText = @"insert into  lcs_billing.bank_booking (customer_name, reference_no, address, contact_no, product_name,
+               
+                user_id, station_id, fileid, cn_number, booking_date, client_id, cour_id, weight, pcs, shipment_type_id, pbag, dest_city_id,bank_date,br_code,br_name,br_address,odate,insurance,costcenter,booking_type,shipper_vendor_no, shipper_vendor_name, shipper_vendor_phone, shipper_vendor_address, shipper_name, shipper_phone, shipper_address, shipper_origin)
+                values(@customer_name, @reference_no, @address, @contact_no, @product_name, 
+               
+                @user_id, @station_id, @fileid, @cn_number, @booking_date, @client_id, @cour_id, @weight, @pcs, @shipment_type_id, @pbag, @dest_city_id,@bank_date,@br_code,@br_name,@br_address,@odate,@insurance,@costcenter,@booking_type,@shipper_vendor_no, @shipper_vendor_name, @shipper_vendor_phone, @shipper_vendor_address, @shipper_name, @shipper_phone, @shipper_address, @shipper_origin)
                 on duplicate key update address=@address,customer_name=@customer_name,reference_no=@reference_no,booking_date=@booking_date,
                 client_id= @client_id, cour_id=@cour_id, weight=@weight, pcs=@pcs, shipment_type_id=@shipment_type_id, pbag=@pbag, user_id=@user_id,dest_city_id=@dest_city_id,bank_date=@bank_date,br_code=@br_code,br_name=@br_name,br_address=@br_address,insurance=@insurance,costcenter=@costcenter,booking_type=@booking_type,shipper_vendor_no=@shipper_vendor_no, shipper_vendor_name=@shipper_vendor_name, shipper_vendor_phone=@shipper_vendor_phone, shipper_vendor_address=@shipper_vendor_address=@shipper_vendor_address, 
                 shipper_name=@shipper_name, shipper_phone=@shipper_phone, shipper_address=@shipper_address, shipper_origin=@shipper_origin";
@@ -1210,6 +1213,7 @@ namespace DAL
                 command.Parameters.AddWithValue("@address", bb.Address);
                 command.Parameters.AddWithValue("@contact_no", bb.Contact_No);
                 command.Parameters.AddWithValue("@product_name", bb.Product_Name);
+                //command.Parameters.AddWithValue("@activity", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
                 command.Parameters.AddWithValue("@booking_date", bb.Booking_Date);
                 command.Parameters.AddWithValue("@client_id", bb.Client_Id);
                 command.Parameters.AddWithValue("@cour_id", bb.Cour_Id);
@@ -3225,8 +3229,10 @@ where fileid=0 and odate=@date and client_id=@client order by activity";
                 MySqlDataReader dr = command.ExecuteReader();
 
                 List<BankReport> lst = new List<BankReport>();
+              
                 while (dr.Read())
                 {
+                   
                     BankReport bk = new BankReport();
                     //cn_number, arvl_date, arvl_origin, arvl_dest, cour_date, delivery_date, delivery_time, receiver_name, relation, cnic_no, remarks, BH_remarks
 
@@ -3235,7 +3241,20 @@ where fileid=0 and odate=@date and client_id=@client order by activity";
                     bk.action = dr["action"].ToString();
                     bk.reason = dr["reason"].ToString();
                     bk.receiver_name = dr["RECEIVER_NAME"].ToString();
-                    bk.activity_date = dr["activity_date"].ToString();
+
+                    // OLd one Commented by Hammad Shah
+                    //bk.activity_date = dr["activity_date"].ToString();
+
+                    if (dr["activity_date"] != DBNull.Value)
+                    {
+                        DateTime bk_dt = Convert.ToDateTime(dr["activity_date"]);
+                        bk.activity_date = bk_dt.ToString("yyyy-MM-dd HH:mm:ss");
+                    }
+                    else
+                    {
+                        bk.activity_date = null; // or string.Empty, depending on your model
+                    }
+
                     bk.cnic_no = dr["cnic_no"].ToString();
 
                     lst.Add(bk);
@@ -4550,9 +4569,11 @@ WHERE CN = '" + CN+"';";
                                 }
                                 else
                                 {
-                                    if (_CONSIGNMENTNO.Length > 11 || _CONSIGNMENTNO.Length < 11)
+                                    //if (_CONSIGNMENTNO.Length > 11 || _CONSIGNMENTNO.Length < 11)
+                                    if (_CONSIGNMENTNO.Length < 12 || _CONSIGNMENTNO.Length > 12)
                                     {
-                                        Msg = "In Valid CN  at row Number:" + row;
+                                        //Msg = "In Valid CN  at row Number:" + row;
+                                        Msg = "Please Enter 12 Digit CN at row Number:" + row;
                                         return Msg;
                                     }
                                     var DBGetCN = GetCN(_CONSIGNMENTNO);

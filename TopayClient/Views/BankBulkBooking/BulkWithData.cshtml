@@ -500,7 +500,7 @@
 
         $("#cour_code").keypress(function (e) {
             if (e.which == 13) {
-                debugger
+                
                 if ($('#dest').is(':disabled')) {
                     $("#ref_no").focus();
                 }
@@ -517,7 +517,7 @@
 
         $("#cn").keypress(function (e) {
 
-            debugger;
+            ;
             if (e.which == 13) {
 
                 var cn = $(this).val();
@@ -556,7 +556,7 @@
             var ref = $(this).val();
             if (ref != "") {
                 getByRef();
-                debugger;
+                ;
                 if ($('#chkref').prop('checked')) {
                     $('#cn').val($('#ref_no').val());
                 }
@@ -591,11 +591,11 @@
         });
 
         $("#upload_btn").click(function () {
-            debugger;
+            ;
 
             var fileid = $('#excelFile').val();
 
-            debugger;
+            ;
             if (fileid == "") {
                 alert("Please select file");
                 $("#excelFile").focus();
@@ -619,7 +619,7 @@
                 processData: false,
                 success: function (result) {
                     $("#processing").modal("hide");
-                    debugger;
+                    ;
                     if (result.Item2 != null && result.Item1 == "File Uploaded Successfully") {
 
                         $("#excelFile").val("");
@@ -667,7 +667,7 @@
 
 
         $('#okexport_btn').click(function () {
-            debugger;
+            ;
             var fileid = $('#file_uploaded option:selected').val();
             //var columns = $('#cmbColumn').val();
             var columns = ""; // not required now
@@ -676,12 +676,12 @@
 
             $("#processing").modal();
 
-            debugger;
+            ;
             $.ajax({
                 type: 'GET',
                 url: '@Url.Action("BulkExportToExcel", "BankBulkBooking")' + "?ODate=" + odate + "&ClientId=" + clntid + "&Columnlist=" + columns + "",
                 success: function (data) {
-                    debugger;
+                    ;
                     if (data != "NoRecord") {
                         window.location.href = '@Url.Action("BulkExportToExcel", "BankBulkBooking")' + "?ODate=" + odate + "&ClientId=" + clntid + "&Columnlist=" + columns;
                         $('#processing').modal("hide");
@@ -692,7 +692,7 @@
                     }
                 },
                 error: function () {
-                    debugger
+                    
                     $(".dropdown_loader").hide();
                     $("#processing").modal("hide");
                     info_modal("No data found..!");
@@ -702,7 +702,7 @@
 
 
         //function searchTableByCn() {
-        //    debugger;
+        //    ;
 
         //    $('#bank_tbl tbody>tr').show();
         //    $('#bank_tbl tbody>tr').each(function () {
@@ -710,7 +710,7 @@
         //        if ($(this).find('td').eq(0).text() == $("#search").val().toUpperCase() || $(this).find('td').eq(1).text() == $("#search").val().toUpperCase()) {
 
 
-        //            debugger;
+        //            ;
 
 
 
@@ -724,7 +724,7 @@
         //            //$('#ship_type option').filter(function () {
         //            //    return ($(this).val() == shipment);
         //            //}).prop('selected', true);
-        //            //debugger;
+        //            //;
 
         //            //var date = new Date($(this).find('td').eq(4).text());
         //            //bdate = date;
@@ -788,13 +788,13 @@
             $("#processing").modal();
 
             //url: '@Url.Action("getBulkFileDataByFileId", "BankBulkBooking")' + "?ClientId=" + client_id + "&ODate=" + odate+"&FileId=" + file_id,
-            debugger
+            
             $.ajax({
                 type: 'GET',
                 url: '@Url.Action("getBulkFileDataByFileId", "BankBulkBooking")' + "?FileId=" + file_id,
                 dataType: 'json',
                 success: function (data) {
-                    debugger;
+                    ;
 
                     var fileid = "";
 
@@ -846,7 +846,7 @@
                                 $("#btn_next").show();
 
                                 
-                               debugger
+                               
                                var rs1 = $.grep(totalRows, function (e) { return e.IsUsed == true; });
                                var rs2 = $.grep(totalRows, function (e) { return e.IsError == true; });
 
@@ -861,11 +861,11 @@
                                }
 
                                 //$.each(data.Item2, function (i, value) {
-                                //    debugger;
+                                //    ;
                                 //    filltable(i, value);
                                 //});
 
-                                debugger
+                                
 
                                 //set file id
                                 $("#file_id").val(data.Item2[0].FileId);
@@ -884,10 +884,10 @@
 
                                 //var _err = 0
                                 //$('#bank_tbl tbody tr').each(function (i, val) {
-                                //    debugger
+                                //    
                                 //    $(this).find('td').each(function (j, vl) {
                                 //        if ($(this).text() == "") {
-                                //            debugger
+                                //            
                                 //            //$(".tr_" + i + "").find('td').eq(i).css("background-color", "#ff6a6a");
                                 //            //$(".tr_" + i + "").find('td').eq(i).attr("contenteditable", true);
 
@@ -938,7 +938,7 @@
 
                 },
                 error: function () {
-                    debugger
+                    
                     $(".dropdown_loader").hide();
                     $("#processing").modal("hide");
                     info_modal("No File found..!");
@@ -951,7 +951,7 @@
 
         /**** Pagination ****/
         function showPage(page) {
-            debugger
+            
             //if (filterby != "" || srchBy != "") {
             //    $("#back_btn").show();
             //}
@@ -991,7 +991,7 @@
                      "<td  style='text-align: center;min-width:50px'><span class='valid_" + count + " td_cn_" + value.Cn_Number + "'>VALID</span><input style ='display:none' type='button' sr=" + count + " fileid = " + value.FileId + " odate = " + value.ODate + " clnt_id = " + value.Client_Id + " cn = " + value.Cn_Number + " class='btn_upd btn_upd_" + count + " btn_upd_cn_" + value.Cn_Number + "'' value='Update'></td>"));
 
                 tbl_data.append(tr);
-                debugger
+                
                 if (value.IsError == true) {
                     $(".valid_" + count + "").html("");
                     $(".valid_" + count + "").hide();
@@ -1015,14 +1015,14 @@
 
 
                 $('#bank_tbl tbody tr').each(function (i, val) {
-                    debugger
+                    
                     var empt_cell = 0;
                     count = i + 1;
                     //$(".valid_" + count + "").text("Success");
                     $(this).find('td').each(function (j, vl) {
 
                         if (($(this).text() == "") && (j == 1 || j == 2 || j == 11 || j == 12 || j == 13 || j == 19)) {
-                            debugger
+                            
 
                             $(this).css("background-color", "#ff6a6a");
                             $(this).attr("contenteditable", true);
@@ -1035,7 +1035,7 @@
                 //$(".tr_" + count + "").find('td').each(function () {
 
                 //    if ($(this).text() == "") {
-                //        debugger
+                //        
                 //        //$(".tr_" + i + "").find('td').eq(i).css("background-color", "#ff6a6a");
                 //        //$(".tr_" + i + "").find('td').eq(i).attr("contenteditable", true);
 
@@ -1087,7 +1087,7 @@
 
 
         $("#btn_next").click(function () {
-            debugger
+            
 
             var fid = $("#file_id").val();
             
@@ -1107,7 +1107,7 @@
                     fileid: fid
                 },
                 success: function (data) {
-                    debugger;
+                    ;
 
                     if (data == true) {
 
@@ -1131,13 +1131,13 @@
                         //var _err = 0
                         //var count = 0;
                         //$('#bank_tbl tbody tr').each(function (i, val) {
-                        //    debugger
+                        //    
                         //    var emp_cell = 0;
                         //    count = i + 1;
                         //    $(".valid_" + count + "").text("Success");
                         //    $(this).find('td').each(function (j, vl) {
                         //        if (($(this).text() == "") && (j == 1 || j == 2 || j == 9 || j == 10 || j == 11 || j == 12 || j == 19 || j == 21)) {
-                        //            debugger
+                        //            
                         //            //$(".tr_" + i + "").find('td').eq(i).css("background-color", "#ff6a6a");
                         //            //$(".tr_" + i + "").find('td').eq(i).attr("contenteditable", true);
 
@@ -1177,7 +1177,7 @@
 
 
         @*function save(isedit) {
-            debugger;
+            ;
 
             if (!validatebag()) {
                 alert('Please enter valid bag');
@@ -1192,7 +1192,7 @@
 
 
             //if ($("#with_data_from").valid()) {
-            debugger;
+            ;
             $("#processing").modal();
 
             //var data = {
@@ -1247,7 +1247,7 @@
                 url: NEW_URL,
                 data: JSON.stringify(obj),
                 success: function (data) {
-                    debugger;
+                    ;
 
                     if (data == "duplicate") {
                         $("#processing").modal("hide");
@@ -1272,7 +1272,7 @@
 
 
                         //auto check cn start
-                        debugger
+                        
                         var check = $('#chkauto').prop('checked');
 
                         if (isedit == false && check == true) {
@@ -1316,7 +1316,7 @@
 
 
         $('#btn_valid_export').click(function () {
-            debugger;
+            ;
 
             var fileid = $("#file_id").val();
 
@@ -1327,7 +1327,7 @@
 
 
         $('#btn_error_export').click(function () {
-            debugger;
+            ;
 
             var fileid = $("#file_id").val();
 
@@ -1337,7 +1337,7 @@
         });
 
         $('#btn_used_export').click(function () {
-            debugger;
+            ;
 
             var fileid = $("#file_id").val();
 
@@ -1348,7 +1348,7 @@
 
 
         $('#btn_print_awb').click(function () {
-            debugger;
+            ;
 
             var fileid = $("#file_id").val();
 
@@ -1490,13 +1490,13 @@
             $("#cmbColumn").empty();
             $("#processing").modal();
 
-            debugger;
+            ;
             $.ajax({
                 type: 'GET',
                 url: "@Url.Action("getColumns", "BankBooking")",
                 dataType: 'json',
                 success: function (data) {
-                    debugger;
+                    ;
 
 
                     $.each(data, function (i, value) {
@@ -1508,7 +1508,7 @@
                     $("#processing").modal("hide");
                 },
                 error: function () {
-                    debugger
+                    
                     $(".dropdown_loader").hide();
                     $("#processing").modal("hide");
                     info_modal("No city found..!");
@@ -1522,7 +1522,7 @@
 
         $('#bank_tbl').on('click', ".btn_upd", function () {
             $("#processing").modal();
-            debugger
+            
             tr_sr = $(this).attr('sr');
             var sr = $(this).attr('sr');
             var cn = $(this).attr('cn');
@@ -1535,7 +1535,7 @@
             var isValid = true;
 
             $("#bank_tbl tbody tr").each(function () {
-                debugger
+                
                 if ($(this).attr('rid') == sr) {
                    
                     /****validation start - editable td***/
@@ -1561,7 +1561,7 @@
                         return isValid;
                     }
                     if ($(this).find('td').eq(13).text() != "") {
-                        debugger
+                        
                         if ($(this).find('td').eq(13).text() != "1" && $(this).find('td').eq(13).text() != "2" && $(this).find('td').eq(13).text() != "3" && $(this).find('td').eq(13).text() != "4" && $(this).find('td').eq(13).text() != "8" && $(this).find('td').eq(13).text() != "10" && $(this).find('td').eq(13).text() != "30" && $(this).find('td').eq(13).text() != "31") {
                             $("#processing").modal("hide");
                             alert("Service id is not valid. Please download shipment file");
@@ -1614,7 +1614,7 @@
                 }
             });
 
-            debugger;
+            ;
 
             if (isValid==true) {
                 $.ajax({
@@ -1624,13 +1624,13 @@
                     data: JSON.stringify(obj),
                     datatype: 'JSON',
                     success: function (result) {
-                        debugger;
+                        ;
                         if (result.Item1 == true) {
-                            debugger
+                            
 
 
                             $.each(totalRows, function (i, val) {
-                                debugger
+                                
                                 if (this.Cn_Number == result.Item2.Cn_Number) {
                                     this.Customer_Name = (result.Item2.Customer_Name != null || result.Item2.Customer_Name != "undefined") ? result.Item2.Customer_Name : "";
                                     this.Reference_No = (result.Item2.Reference_No != null || result.Item2.Reference_No != "undefined") ? result.Item2.Reference_No : "";
@@ -1642,7 +1642,7 @@
                                 }
                             });
 
-                            debugger
+                            
 
                             refreshGridData("update");
 
@@ -1650,12 +1650,12 @@
                             //var _sr = 0
                             //var _err = 0
                             //$('#bank_tbl tbody tr').each(function (i, val) {
-                            //    debugger
+                            //    
                             //    _sr = i + 1;
                             //    var empt_cell = 0;
                             //    $(this).find('td').each(function (j, vl) {
                             //        if (($(this).text() == "") && (j == 1 || j == 2 || j == 9 || j == 10 || j == 11 || j == 12 || j == 19 || j == 21)) {
-                            //            debugger
+                            //            
                             //            //$(".tr_" + i + "").find('td').eq(i).css("background-color", "#ff6a6a");
                             //            //$(".tr_" + i + "").find('td').eq(i).attr("contenteditable", true);
 
@@ -1679,7 +1679,7 @@
                             //        }
                             //    });
 
-                            //    debugger
+                            //    
                             //    if (empt_cell == 0) {
                             //        $(".tr_" + _sr + "").css("background-color", "#f2f2f2");//light greay - normal color
                             //        $(".btn_upd_" + _sr + "").hide();
@@ -1706,19 +1706,19 @@
                             $("#processing").modal("hide");
                         }
                         else if (result.Item1 == false && result.Item2 != null) {
-                            debugger
+                            
                             $("#processing").modal("hide");
                             alert("Error occured..!\n " + result.Item2);
                         }
                         else {
-                            debugger
+                            
                             $("#processing").modal("hide");
                             alert("error occured");
                         }
 
                     },
                     error: function () {
-                        debugger
+                        
 
                         $("#processing").modal("hide");
                         info_modal("No file loaded..!");
@@ -1736,7 +1736,7 @@
 
 
             //$.each(totalRows, function (i, val) {
-            //    debugger
+            //    
             //    if (this.Cn_Number == result.Item2.Cn_Number) {
             //        this.Customer_Name = (result.Item2.Customer_Name != null || result.Item2.Customer_Name != "undefined") ? result.Item2.Customer_Name : "";
             //        this.Reference_No = (result.Item2.Reference_No != null || result.Item2.Reference_No != "undefined") ? result.Item2.Reference_No : "";
@@ -1753,12 +1753,12 @@
             var _sr = 0
             var _err = 0
             $('#bank_tbl tbody tr').each(function (i, val) {
-                debugger
+                
                 _sr = i + 1;
                 var empt_cell = 0;
                 $(this).find('td').each(function (j, vl) {
                     if (($(this).text() == "") && (j == 1 || j == 2 || j == 11 || j == 12 || j == 13 || j == 19)) {
-                        debugger
+                        
 
                         $(this).css("background-color", "#ff6a6a");
                         $(this).attr("contenteditable", true);
@@ -1780,7 +1780,7 @@
                     }
                 });
 
-                debugger
+                
                 if (empt_cell == 0) {
                     $(".tr_" + _sr + "").css("background-color", "#f2f2f2");//light greay - normal color
                     $(".btn_upd_" + _sr + "").hide();
@@ -1824,7 +1824,7 @@
                 datatype: 'JSON',
                 async: false,
                 success: function (result) {
-                    debugger;
+                    ;
 
                     $("#processing").modal("hide");
 
@@ -1854,7 +1854,7 @@
 
                 },
                 error: function () {
-                    debugger
+                    
                     isvalid = false;
                     $("#processing").modal("hide");
                     info_modal("No file loaded..!");
@@ -1871,7 +1871,7 @@
         @*function getByRef() {
 
             $("#processing").modal();
-            debugger
+            
             var ref = $('#ref_no').val().toUpperCase();
             var clntid = ('000000' + $('#acnt_no').val()).slice(-6);
 
@@ -1883,7 +1883,7 @@
                 // contentType: 'application/json; charset=utf-8',
                 datatype: 'JSON',
                 success: function (result) {
-                    debugger;
+                    ;
 
                     $("#processing").modal("hide");
 
@@ -2007,7 +2007,7 @@
 
                 },
                 error: function (xhr, status, error) {
-                    debugger
+                    
 
                     $("#processing").modal("hide");
                     info_modal("No file loaded..!");
@@ -2030,7 +2030,7 @@
                 // contentType: 'application/json; charset=utf-8',
                 datatype: 'JSON',
                 success: function (result) {
-                    debugger;
+                    ;
 
                     $("#processing").modal("hide");
 
@@ -2054,7 +2054,7 @@
 
                 },
                 error: function () {
-                    debugger
+                    
 
                     $("#processing").modal("hide");
                     info_modal("No file loaded..!");
@@ -2121,7 +2121,7 @@
 
         //    $(".update").hide();
 
-        //    debugger
+        //    
         //    var d = new Date();
         //    var currDay = d.getDate();
         //    var currMonth = d.getMonth();
@@ -2161,7 +2161,7 @@
 
 
         $("#bank_tbl").on("keypress keyup blur", " tbody tr td.numeric", function (e) {
-            debugger
+            
             $(this).val($(this).val().replace(/[^\d].+/, ""));
             if (e.which < 48 || e.which > 57) {
                 e.preventDefault();

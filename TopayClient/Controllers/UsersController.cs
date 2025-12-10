@@ -326,7 +326,7 @@ namespace TopayClient.Controllers
             var lst = cd.getClients(StationId.PadLeft(5, '0'));
 
             Session["reg_clnt"] = null;
-            Session["reg_clnt"] = lst.FirstOrDefault();
+            Session["reg_clnt"] = lst;
 
 
             //var jsonResult = Json(lst, JsonRequestBehavior.AllowGet);

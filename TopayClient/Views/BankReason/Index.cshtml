@@ -288,7 +288,7 @@
                         <div class="form-group">
                             <label class="col-sm-4 col-md-4 control-label" for="cn" style="padding-left: 0px; margin-top: 5px; text-align: right">CN #</label>
                             <div class="col-sm-8 col-md-8" style="margin-left:0; padding:0px;">
-                                <input id="cn" name="cn" type="text" maxlength="11" class="form-control input-sm bk_detail" />
+                                <input id="cn" name="cn" type="text" maxlength="12" class="form-control input-sm bk_detail" />
                             </div>
                             <span></span>
                         </div>
@@ -398,7 +398,7 @@
 
 <script>
     $(document).ready(function () {
-        debugger
+        
         //$("#processing").modal();
 
         $("#msgModal").on('show.bs.modal', function (event) {
@@ -418,13 +418,13 @@
 
         $('input:radio').change(function () {
 
-            debugger;
+            ;
             if ($(this).val() === '2') {
                 $('#cn').attr('maxlength', '15');
                 $("input:radio[id=option1]").parent().css("background-color", "white");
 
             } else if ($(this).val() === '1') {
-                $('#cn').attr('maxlength', '11');
+                $('#cn').attr('maxlength', '12');
                 $("input:radio[id=option2]").parent().css("background-color", "white");
             }
             $(this).parent().css("background-color", "orange");
@@ -443,7 +443,7 @@
 
         //$("#search").keypress(function (e) {
 
-        //    debugger;
+        //    ;
         //    if (e.which == 13) {
 
         //        search();
@@ -454,7 +454,7 @@
 
         $("#cn").keypress(function (e) {
 
-            debugger;
+            ;
             if (e.which == 13) {
 
                 if ($("#acnt_no").val() == "") {
@@ -462,7 +462,8 @@
                     $("#acnt_no").focus();
                     return;
                 }
-                else if ($("input[name='options']:checked").val() == 1 && $("#cn").val().length != 11) {    //cn
+                //else if ($("input[name='options']:checked").val() == 1 && ($("#cn").val().length != 11 && $("#cn").val().length != 12)) {    //cn
+                else if ($("input[name='options']:checked").val() == 1 &&  $("#cn").val().length != 12) {    //cn
                     alert("CN is not valid.");
                     $("#cn").focus();
                     return;
@@ -510,7 +511,7 @@
 
 
         function getByCn() {
-            debugger;
+            ;
             var iscn = false;
             if ($("input[name='options']:checked").val() == 1) {
                 iscn = true;
@@ -525,7 +526,7 @@
                 datatype: 'JSON',
                 async: false,
                 success: function (result) {
-                    debugger;
+                    ;
 
                     if (result == "") {
                         info_modal("Consignment doest not exist with in selected range..!");
@@ -552,7 +553,7 @@
 
                 },
                 error: function () {
-                    debugger
+                    
                     $("#processing").modal("hide");
                     info_modal("No file loaded..!");
                     return false;
@@ -565,7 +566,7 @@
 
         function save(result) {
 
-            debugger;
+            ;
             $("#processing").modal();
 
             var cn = "";
@@ -617,7 +618,7 @@
                 url: '@Url.Action("SaveBankReason", "BankReason")',
                 data: JSON.stringify(result),
                 success: function (data) {
-                    debugger;
+                    ;
 
                     if (data == true) {
 
@@ -686,7 +687,7 @@
                 datatype: 'JSON',
                 async: false,
                 success: function (result) {
-                    debugger;
+                    ;
                     if (result != "") {
 
                         $('#file_uploaded option').filter(function () {
@@ -722,13 +723,13 @@
 
                 },
                 error: function () {
-                    debugger
+                    
 
                     $("#processing").modal("hide");
                     info_modal("No file loaded..!");
                 }
             });
-            debugger;
+            ;
             //if (isedit) {
             //    $(this).parent().parent().remove();
             //}
@@ -744,7 +745,7 @@
                 datatype: 'JSON',
                 async: false,
                 success: function (result) {
-                    debugger;
+                    ;
 
                     if (result == "") {
                         info_modal("No data found ..!");
@@ -757,7 +758,7 @@
 
                 },
                 error: function () {
-                    debugger
+                    
 
                     $("#processing").modal("hide");
                     info_modal("No file loaded..!");
@@ -771,7 +772,7 @@
 
 
         $("#upload_btn").click(function () {
-            debugger;
+            ;
             $("#processing").modal();
             var fileData = new FormData();
             var fileUpload = $("#excelFile").get(0).files;
@@ -788,7 +789,7 @@
                 success: function (result) {
                     $("#processing").modal("hide");
 
-                    debugger;
+                    ;
                     if (result == "File Uploaded") {
 
                         success_modal("Successfully added");
@@ -818,7 +819,7 @@
                 // contentType: 'application/json; charset=utf-8',
                 datatype: 'JSON',
                 success: function (resutl) {
-                    debugger;
+                    ;
 
                     $("#processing").modal("hide");
 
@@ -840,7 +841,7 @@
 
                 },
                 error: function () {
-                    debugger
+                    
 
                     $("#processing").modal("hide");
                     info_modal("No file loaded..!");

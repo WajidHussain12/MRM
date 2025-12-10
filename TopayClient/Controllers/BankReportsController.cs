@@ -363,7 +363,7 @@ namespace TopayClient.Controllers
                                Shipper_Address = p.Shipper_Address,
                                Shipper_Contact = p.Shipper_Phone,
                                CN_Number = p.Cn_Number.ToString(),
-                               Short_CN = p.Cn_Number.Substring(2, 9).ToString(),
+                               Short_CN = p.Cn_Number.Substring(2, 10).ToString(),
                                Destination = p.Destination,
                                Pcs = p.Pcs,
                                Weight = p.Weight,
@@ -418,7 +418,7 @@ namespace TopayClient.Controllers
         {
             CardHelper ch = new CardHelper();
             ReportDocument Rd = new ReportDocument();
-            var result = ch.getBookingByClientIdOrCNRange(FilterBy, BookingDate, ClientId, CnFrom, CnTo).OrderBy(z => z.Cn_Number); ;
+            var result = ch.getBookingByClientIdOrCNRange(FilterBy, BookingDate, ClientId, CnFrom, CnTo);
 
             //foreach (var item in result)
             //{
@@ -470,7 +470,7 @@ namespace TopayClient.Controllers
                            Shipper_Address = p.Shipper_Address,
                            Shipper_Contact = p.Shipper_Phone,
                            CN_Number = p.Cn_Number.ToString(),
-                           Short_CN = p.Cn_Number.Substring(2, 9).ToString(),
+                           Short_CN = p.Cn_Number.Substring(2, 10).ToString(),
                            Destination = p.Destination,
                            Pcs = p.Pcs,
                            Weight = p.Weight,
@@ -480,13 +480,11 @@ namespace TopayClient.Controllers
                            ShipmentType = p.Shipment_Type,
                            Remarks = p.Remarks,
                            Username = p.UserName,
-                           Br_Name=p.Br_Name,
-                           Br_Code=p.Br_Code,
-                           Br_Address=p.Br_Address,
-                           Product_Name=p.Product_Name,
+                           Br_Name = p.Br_Name,
+                           Br_Code = p.Br_Code,
+                           Br_Address = p.Br_Address,
                            //Barcode = "*"+p.Cn_Number+"*",
-                           p.QrCode,
-                           
+                           p.QrCode
                        }).ToList();
             try
             {
@@ -516,7 +514,6 @@ namespace TopayClient.Controllers
             }
 
         }
-
 
 
         //Bank Stickers

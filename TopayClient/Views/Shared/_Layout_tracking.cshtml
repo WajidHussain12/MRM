@@ -580,7 +580,7 @@
     function Track_Consifnments() {
         var tck = $("#trck_input").val();
         var pattern = "^[0-9]+(,[0-9]+)*$"; //number and comma
-            debugger
+            
         @*var location = "@Url.Action("Index","Tracking")" + "?cn=" + tck + " ";
 
             var pop_win = window.open("", "popupWindow", "width=600, height=400, scrollbars=yes");
@@ -600,7 +600,7 @@
                 cn: tck,
             },
             success: function (data) {
-                debugger;
+                ;
                 //$("#processing").modal("hide");
                 var left = (screen.width / 2) - (1024 / 2);
                 var top = (screen.height / 2) - (786 / 2);

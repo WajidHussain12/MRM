@@ -1940,6 +1940,9 @@
     <Content Include="Content\jquery.tree-multiselect.css" />
     <Content Include="Content\jquery_v_3.3.1\bootstrap.bundle.js" />
     <Content Include="Content\jquery_v_3.3.1\d3.min.js" />
+    <Content Include="App_Data\SampleMRMWithOutData.xlsx" />
+    <Content Include="App_Data\SampleShipmentType.xlsx" />
+    <Content Include="App_Data\ExcelSampleFile.xlsx" />
     <None Include="Content\jquery_v_3.3.1\jquery-3.3.1.intellisense.js" />
     <Content Include="Content\jquery_v_3.3.1\jquery-3.3.1.min.js" />
     <Content Include="Content\jquery_v_3.3.1\jquery-cookie.js" />
@@ -2114,6 +2117,7 @@
     <Content Include="Content\fontawesome-free-5.2.0-web\webfonts\fa-solid-900.woff" />
     <Content Include="Content\fontawesome-free-5.2.0-web\webfonts\fa-solid-900.woff2" />
     <Content Include="Content\jquery_v_3.3.1\jquery-3.3.1.min.map" />
+    <None Include="Properties\PublishProfiles\PublishMRM.pubxml" />
     <None Include="Properties\PublishProfiles\Topay.pubxml" />
     <Content Include="Report\LoveLineOrder.xsc">
       <DependentUpon>LoveLineOrder.xsd</DependentUpon>

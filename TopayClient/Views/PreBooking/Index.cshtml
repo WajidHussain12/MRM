@@ -744,7 +744,7 @@
 
         $("#search").keypress(function (e) {
             if (e.which == 13) {
-                debugger;
+                ;
                 searchTableByCn();
 
             }
@@ -785,7 +785,7 @@
 
         $("#cour_code").keypress(function (e) {
             if (e.which == 13) {
-                debugger
+                
                 if ($('#dest').is(':disabled')) {
                     $("#ref_no").focus();
                 }
@@ -807,7 +807,7 @@
         });
 
         //$("#cn").keypress(function (e) {
-        //    debugger;
+        //    ;
         //    if (e.which == 13) {
 
         //        var cn = $(this).val();
@@ -830,7 +830,7 @@
 
 
         $("#cn").keypress(function (e) {
-            debugger;
+            ;
             if (e.which == 13) {
 
                 var cn = $(this).val();
@@ -855,7 +855,7 @@
                 datatype: 'JSON',
                 async: false,
                 success: function (result) {
-                    debugger;
+                    ;
 
                     $("#processing").modal("hide");
 
@@ -885,7 +885,7 @@
 
                 },
                 error: function () {
-                    debugger
+                    
                     isvalid = false;
                     $("#processing").modal("hide");
                     info_modal("No file loaded..!");
@@ -899,14 +899,14 @@
 
         $("#ref_no").on("keypress", function (e) {
             if (e.which == 13) {
-                debugger
+                
                 var ref = $(this).val();
                 if (ref != "") {
                     //$('#cn').focus();
 
                     $("#processing").modal();
                     getByRef();
-                    debugger;
+                    ;
                     if ($('#chkref').prop('checked')) {
                         $('#cn').val($('#ref_no').val());
                     }
@@ -925,7 +925,7 @@
         //    if (ref != "") {
         //        $("#processing").modal();
         //        getByRef();
-        //        debugger;
+        //        ;
         //        if ($('#chkref').prop('checked')) {
         //            $('#cn').val($('#ref_no').val());
         //        }
@@ -959,7 +959,7 @@
         });
 
         $("#upload_btn").click(function () {
-            debugger;
+            ;
             $("#processing").modal();
             var fileData = new FormData();
             var fileUpload = $("#excelFile").get(0).files;
@@ -975,7 +975,7 @@
                 processData: false,
                 success: function (result) {
                     $("#processing").modal("hide");
-                    debugger;
+                    ;
                     if (result == "File Uploaded") {
 
                         $(".msg_info, .msg1").hide();
@@ -1008,7 +1008,7 @@
 
 
         $('#okexport_btn').click(function () {
-            debugger;
+            ;
             var fileid = $('#file_uploaded option:selected').val();
             //var columns = $('#cmbColumn').val();
             var columns = ""; // not required now
@@ -1017,12 +1017,12 @@
 
             $("#processing").modal();
 
-            debugger;
+            ;
             $.ajax({
                 type: 'GET',
                 url: '@Url.Action("ExportToExcel", "BankBooking")' + "?ODate=" + odate + "&ClientId=" + clntid + "&Columnlist=" + columns + "",
                 success: function (data) {
-                    debugger;
+                    ;
                     if (data != "NoRecord") {
                         window.location.href = '@Url.Action("ExportToExcel", "BankBooking")' + "?ODate=" + odate + "&ClientId=" + clntid + "&Columnlist=" + columns;
                         $('#processing').modal("hide");
@@ -1033,7 +1033,7 @@
                     }
                 },
                 error: function () {
-                    debugger
+                    
                     $(".dropdown_loader").hide();
                     $("#processing").modal("hide");
                     info_modal("No data found..!");
@@ -1043,7 +1043,7 @@
 
 
         //function searchTableByCn() {
-        //    debugger;
+        //    ;
 
         //    $('#bank_tbl tbody>tr').show();
         //    $('#bank_tbl tbody>tr').each(function () {
@@ -1051,7 +1051,7 @@
         //        if ($(this).find('td').eq(0).text() == $("#search").val().toUpperCase() || $(this).find('td').eq(1).text() == $("#search").val().toUpperCase()) {
 
 
-        //            debugger;
+        //            ;
 
 
 
@@ -1065,7 +1065,7 @@
         //            //$('#ship_type option').filter(function () {
         //            //    return ($(this).val() == shipment);
         //            //}).prop('selected', true);
-        //            //debugger;
+        //            //;
 
         //            //var date = new Date($(this).find('td').eq(4).text());
         //            //bdate = date;
@@ -1098,7 +1098,7 @@
 
 
         function edit(data) {
-            debugger
+            
             $("#email").val(data.Email);
             $("#stationId").val(data.CityNameWithID);
             $("#clientid").val(data.Client_id);
@@ -1145,9 +1145,9 @@
 
                  "render": function (data, type, item, meta)
                  {
-                     debugger
+                     
                      return "<a id='edit_tp' style='text-decoration:none; cursor:pointer;' data-toggle='tooltip' data-placement='top' title='Edit' class='glyphicon glyphicon-pencil' eid='" + item.reference_no + "' cn='" + item.cn_number + "'><a/>";
-                     //debugger
+                     //
                      //var editdata = JSON.stringify(data);
                      //var tdAction = "";
                      //var editString = "";
@@ -1173,7 +1173,7 @@
 
         @*$('#load_btn').click(function () {
 
-            debugger;
+            ;
             //if ($("#acnt_name").val() == "") {
             //    alert("Client not found..!\nPlease enter valid client id");
             //    $("#acnt_no").focus();
@@ -1188,7 +1188,7 @@
                 dataSrc: '',
                 dataType: 'json',
                 success: function (data) {
-                    debugger
+                    
 
                     $("#bank_tbl > tbody:last").children().remove();
 
@@ -1203,9 +1203,9 @@
                             counter = 1;
                             //$("#counter").text('Counter : ' + data.length);
                             if (data > 0) {
-                                debugger;
+                                ;
                                 //$.each(data.Item2, function (i, value) {
-                                //    debugger;
+                                //    ;
                                 //    filltable(value);
                                 //});
                                 $("#processing").modal("hide");
@@ -1276,7 +1276,7 @@
 
                 },
                 error: function () {
-                    debugger
+                    
                     $(".dropdown_loader").hide();
                     $("#processing").modal("hide");
                     info_modal("No File found..!");
@@ -1292,18 +1292,18 @@
 
             $("#processing").modal();
 
-            debugger;
+            ;
             $.ajax({
                 type: 'GET',
                 url: '@Url.Action("getFileDataByFileId", "BankBooking")' + "?ClientId=" + ('000000' + $('#acnt_no').val()).slice(-6) + "&ODate=" + $('#odate').val(),
                 dataType: 'json',
                 success: function (data) {
-                    debugger;
+                    ;
 
                     $("#bank_tbl > tbody:last").children().remove();
 
                     $.each(data, function (i, value) {
-                        debugger;
+                        ;
                         filltable(value);
                     });
 
@@ -1313,7 +1313,7 @@
                     $('#cour_code',this).focus();
                 },
                 error: function () {
-                    debugger
+                    
                     $(".dropdown_loader").hide();
                     $("#processing").modal("hide");
                     info_modal("No File found..!");
@@ -1324,7 +1324,7 @@
 
 
         @*function save(isedit) {
-            debugger;
+            ;
 
             if (!validatebag()) {
                 alert('Please enter valid bag');
@@ -1339,7 +1339,7 @@
 
 
             //if ($("#with_data_from").valid()) {
-            debugger;
+            ;
             $("#processing").modal();
 
             //var data = {
@@ -1394,7 +1394,7 @@
                 url: NEW_URL,
                 data: JSON.stringify(obj),
                 success: function (data) {
-                    debugger;
+                    ;
 
                     if (data == "") {
                         $("#processing").modal("hide");
@@ -1427,7 +1427,7 @@
 
 
                         //auto check cn start
-                        debugger
+                        
                         var check = $('#chkauto').prop('checked');
 
                         if (isedit == false && check == true) {
@@ -1489,7 +1489,7 @@
 
 
             if ($("#with_data_from").valid()) {
-                debugger;
+                ;
                 $("#processing").modal();
 
                 //var data = {
@@ -1521,7 +1521,7 @@
                     url: '@Url.Action("SaveBankData", "BankBooking")',
                     data: JSON.stringify(obj),
                     success: function (data) {
-                        debugger;
+                        ;
                         $("#processing").modal("hide");
                         if (data == true) {
 
@@ -1592,13 +1592,13 @@
             var ctid = $("#s_cityid").val();
             $("#processing").modal();
 
-            debugger;
+            ;
             $.ajax({
                 type: 'GET',
                 url: "@Url.Action("getCities", "BankBooking")",
                 dataType: 'json',
                 success: function (data) {
-                    debugger;
+                    ;
 
                     $('.dest').empty();
                     var Destination = $('.dest');
@@ -1612,12 +1612,12 @@
                                       .attr("value", value.CityId)
                                       .text(value.City_Name));
                     });
-                    debugger
+                    
                     $('.dest').val(ctid);
                     $("#processing").modal("hide");
                 },
                 error: function () {
-                    debugger
+                    
                     $(".dropdown_loader").hide();
                     $("#processing").modal("hide");
                     info_modal("No city found..!");
@@ -1629,13 +1629,13 @@
             $("#cmbColumn").empty();
             $("#processing").modal();
 
-            debugger;
+            ;
             $.ajax({
                 type: 'GET',
                 url: "@Url.Action("getColumns", "BankBooking")",
                 dataType: 'json',
                 success: function (data) {
-                    debugger;
+                    ;
 
 
                     $.each(data, function (i, value) {
@@ -1647,7 +1647,7 @@
                     $("#processing").modal("hide");
                 },
                 error: function () {
-                    debugger
+                    
                     $(".dropdown_loader").hide();
                     $("#processing").modal("hide");
                     info_modal("No city found..!");
@@ -1660,13 +1660,13 @@
 
 
         $('#tblList').on('click', "#edit_tp", function () {
-            debugger
+            
             var reference = $(this).attr('eid');
             var cn = $(this).attr('cn');
             //var row = $(this).closest("tr");
             //rowid = row.attr('rid');
             //  $(this).parent().parent().remove();
-            debugger;
+            ;
             $(".update").show();
             rowid = $(this).parent().parent().index();
             $.ajax({
@@ -1674,7 +1674,7 @@
                 url: '@Url.Action("getEditByReferenceAsync", "PreBooking")' + '?Reference=' + reference + '&Cn=' + cn,
                 datatype: 'JSON',
                 success: function (result) {
-                    debugger;
+                    ;
                     if (result != "") {
 
                         if (result.station_id != 'undefined' && result.station_id != "" && result.station_id != null) {
@@ -1730,7 +1730,7 @@
 
                 },
                 error: function () {
-                    debugger
+                    
 
                     $("#processing").modal("hide");
                     info_modal("No file loaded..!");
@@ -1750,7 +1750,7 @@
                     data: { Reference: reference },
                     datatype: 'JSON',
                     success: function (result) {
-                        debugger;
+                        ;
                         if (result == true) {
 
                             // $(this).parent().parent().remove();
@@ -1765,7 +1765,7 @@
 
                     },
                     error: function () {
-                        debugger
+                        
 
                         $("#processing").modal("hide");
                         info_modal("No file loaded..!");
@@ -1778,7 +1778,7 @@
         });
 
         $("#cancel_btn").click(function () {
-            debugger
+            
             clearForm();
         });
 
@@ -1793,7 +1793,7 @@
                 datatype: 'JSON',
                 async: false,
                 success: function (result) {
-                    debugger;
+                    ;
 
                     $("#processing").modal("hide");
 
@@ -1823,7 +1823,7 @@
 
                 },
                 error: function () {
-                    debugger
+                    
                     isvalid = false;
                     $("#processing").modal("hide");
                     info_modal("No file loaded..!");
@@ -1837,7 +1837,7 @@
         function getByRef() {
 
             $("#processing").modal();
-            debugger
+            
             var ref = $('#ref_no').val().toUpperCase();
             var clntid = ('000000' + $('#acnt_no').val()).slice(-6);
 
@@ -1849,7 +1849,7 @@
                 // contentType: 'application/json; charset=utf-8',
                 datatype: 'JSON',
                 success: function (result) {
-                    debugger;
+                    ;
 
                     $("#processing").modal("hide");
 
@@ -1988,7 +1988,7 @@
 
                 },
                 error: function (xhr, status, error) {
-                    debugger
+                    
 
                     $("#processing").modal("hide");
                     alert("No file loaded..!");
@@ -2011,7 +2011,7 @@
                 // contentType: 'application/json; charset=utf-8',
                 datatype: 'JSON',
                 success: function (result) {
-                    debugger;
+                    ;
 
                     $("#processing").modal("hide");
 
@@ -2035,7 +2035,7 @@
 
                 },
                 error: function () {
-                    debugger
+                    
 
                     $("#processing").modal("hide");
                     info_modal("No file loaded..!");
@@ -2103,7 +2103,7 @@
 
             $(".update").hide();
 
-            debugger
+            
             var d = new Date();
             var currDay = d.getDate();
             var currMonth = d.getMonth();
@@ -2146,7 +2146,7 @@
 
 
     $('#msgModal').on('hide.bs.modal', function () {
-        debugger;
+        ;
 
         if ($('#spnMsg').text() == "Packet already delieverd!") {
             $('#spnMsg').text("");
@@ -2161,7 +2161,7 @@
 
 
     $('#clear_btn').on('click', function () {
-        debugger;
+        ;
         $("#processing").modal();
         location.reload();
     });

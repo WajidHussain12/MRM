@@ -146,7 +146,7 @@
         var page = 1;
         var pageSize = 100;
 
-        debugger;
+        ;
         var count;
         var totalRows;
         var rowlength;
@@ -170,7 +170,7 @@
             url: "@Url.Action("GetMrmUsers", "Users")",
             dataType: 'json',
             success: function (data) {
-                debugger
+                
                 if (data == "error") {
                     window.location.href = "@Url.Action("Error", "Home")";
                 }
@@ -217,7 +217,7 @@
 
                         count = 1;
                         $.each(data, function (i, value) {
-                            debugger
+                            
                             if (value.role_id == "9") {
                                 city_name = "All";
                             }
@@ -265,7 +265,7 @@
 
                     }
                     else {
-                        debugger
+                        
                         if ($('.pag').data("twbs-pagination")) {
                             $('.pag').twbsPagination('destroy');
                         }
@@ -288,7 +288,7 @@
                 }
             },
             error: function (objerr) {
-                debugger;
+                ;
                 var err = objerr.responseText;
                 //alert(err);
                 $('#msgModal .modal-header').css({ "background-color": "#ed1b2e", "border-bottom": "none" });
@@ -306,7 +306,7 @@
 
         /**** Edit User ****/
         $('#exp_tbl').on('click', "#edit_user", function () {
-            debugger;
+            ;
             $("#processing").modal();
             var rolid = $(this).attr('roleid');
             var uid = $(this).attr('userid');
@@ -318,7 +318,7 @@
                     userid: uid
                 },
                 success: function (result) {
-                    debugger;
+                    ;
                     $("#processing").modal("hide");
                     $('.loading').hide();
 

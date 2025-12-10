@@ -137,9 +137,9 @@
             //if (fieldValidation() == false) {
             //    return;
             //}
-            debugger
+            
             if ($("#prod_from").valid()) {
-                debugger;
+                ;
                 $("#processing").modal();
                 var p_id = $("#pid").val();
                 var pCode = $('#p_code').val().trim();
@@ -158,7 +158,7 @@
                         category: categ
                     },
                     success: function (result) {
-                        debugger;
+                        ;
                         $("#processing").modal("hide");
                         if (result == true) {
                             $('#p_code').val("");
@@ -188,7 +188,7 @@
 
 
         $("#cancel_btn").click(function () {
-            debugger;
+            ;
             window.location.href = window.location.href
         });
 

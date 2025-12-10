@@ -118,7 +118,7 @@
                 <div class="col-xs-12" style="margin-bottom: 5px">
                     <label class="col-md-4 col-lg-3">CN Numbers</label>
                     <div class="col-md-8 col-lg-9">
-                        <textarea style="text-transform:uppercase" rows="4" id="cn" name="cn" class="form-control" placeholder="LE000000000,LE000000001,LE000000002 "></textarea>
+                        <textarea style="text-transform:uppercase" rows="4" id="cn" name="cn" class="form-control" placeholder="LE0000000011,LE0000000012,LE0000000013 "></textarea>
                         <span></span>
                     </div>
                 </div>
@@ -268,9 +268,9 @@
 
 
         @*$("#cn").change(function () {
-            debugger;
+            ;
             var isCNAvailable = function validateCN(cn) {
-                debugger
+                
                 $.ajax({
                     type: 'Get',
                     url: '@Url.Action("isCNAvalable","COD")',
@@ -279,7 +279,7 @@
                     },
                     dataType: 'json',
                     success: function (data) {
-                        debugger;
+                        ;
                         if (data == true) {
                             $("#cn").removeClass("errorClass");
                             $("#cn").addClass("validClass");
@@ -309,9 +309,9 @@
             //if (fieldValidation() == false) {
             //    return;
             //}
-            debugger
+            
             if ($("#cod_from").valid()) {
-                debugger;
+                ;
                 $("#processing").modal();
 
                 var dte = $("#date").val();
@@ -355,7 +355,7 @@
                         user_city: ctid
                     },
                     success: function (data) {
-                        debugger;
+                        ;
                         $("#processing").modal("hide");
                         if (data == "true") {
                             $('#cn').val("");

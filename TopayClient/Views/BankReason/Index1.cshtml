@@ -376,7 +376,7 @@
 
         $('input:radio').change(function () {
 
-            debugger;
+            ;
             if ($(this).val() === '2') {
                 $('#cn').attr('maxlength', '15');
             
@@ -393,7 +393,7 @@
 
         $("#search").keypress(function (e) {
 
-            debugger;
+            ;
             if (e.which == 13) {
 
                 search();
@@ -404,7 +404,7 @@
 
         $("#cn").keypress(function (e) {
 
-            debugger;
+            ;
             if (e.which == 13) {
 
                   getByCn();
@@ -439,7 +439,7 @@
 
 
     function getByCn() {
-        debugger;
+        ;
         var iscn=false;
         if ($("input[name='options']:checked").val() == 1) {
             iscn=true;
@@ -454,7 +454,7 @@
             datatype: 'JSON',
             async: false,
             success: function (result) {
-                debugger;
+                ;
 
                 if (result == "") {
                     info_modal("Cn Not Exists..!");
@@ -475,7 +475,7 @@
 
             },
             error: function () {
-                debugger
+                
                 $("#processing").modal("hide");
                 info_modal("No file loaded..!");
                 return false;
@@ -488,7 +488,7 @@
 
     function save() {
 
-        debugger;
+        ;
         $("#processing").modal();
 
         var cn = "";
@@ -522,7 +522,7 @@
                 url: '@Url.Action("SaveBankReason", "BankReason")',
                 data: JSON.stringify(obj),
                 success: function (data) {
-                    debugger;
+                    ;
 
                     if (data == true) {
 
@@ -594,7 +594,7 @@
             datatype: 'JSON',
             async: false,
             success: function (result) {
-                debugger;
+                ;
                 if (result != "") {
 
                     $('#file_uploaded option').filter(function () {
@@ -630,13 +630,13 @@
 
             },
             error: function () {
-                debugger
+                
 
                 $("#processing").modal("hide");
                 info_modal("No file loaded..!");
             }
         });
-        debugger;
+        ;
         //if (isedit) {
         //    $(this).parent().parent().remove();
         //}
@@ -652,7 +652,7 @@
                 datatype: 'JSON',
                 async: false,
                 success: function (result) {
-                    debugger;
+                    ;
 
                     if (result == "") {
                         info_modal("No data found ..!");
@@ -665,7 +665,7 @@
 
                 },
                 error: function () {
-                    debugger
+                    
 
                     $("#processing").modal("hide");
                     info_modal("No file loaded..!");

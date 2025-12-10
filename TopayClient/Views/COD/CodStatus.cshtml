@@ -76,7 +76,7 @@
                 <div class="col-xs-12" style="margin-bottom: 5px">
                     <label class="col-md-4 col-lg-3">CN Number</label>
                     <div class="col-md-8 col-lg-9">
-                        <input style="text-transform:uppercase" type="text" id="cn" name="cn" maxlength="11" class="form-control" placeholder="LE000000000" />
+                        <input style="text-transform:uppercase" type="text" id="cn" name="cn" maxlength="12" class="form-control" placeholder="LE0000000000" />
                         <span></span>
                     </div>
                 </div>
@@ -187,7 +187,7 @@
             rules: {
                 cn: {
                     required: true,
-                    maxlength: 11,
+                    maxlength: 12,
                     remote: "@Url.Action("CNValidation", "COD")"
             },
             status: {
@@ -299,9 +299,9 @@
 
 
         @*$("#cn").change(function () {
-            debugger;
+            ;
             var isCNAvailable = function validateCN(cn) {
-                debugger
+                
                 $.ajax({
                     type: 'Get',
                     url: '@Url.Action("isCNAvalable","COD")',
@@ -310,7 +310,7 @@
                     },
                     dataType: 'json',
                     success: function (data) {
-                        debugger;
+                        ;
                         if (data == true) {
                             $("#cn").removeClass("errorClass");
                             $("#cn").addClass("validClass");
@@ -340,9 +340,9 @@
             //if (fieldValidation() == false) {
             //    return;
             //}
-            debugger
+            
             if ($("#cod_from").valid()) {
-                debugger;
+                ;
                 $("#processing").modal();
 
                 var dte = $("#date").val();
@@ -402,7 +402,7 @@
                         cod_receive_time: codTime
                     },
                     success: function (data) {
-                        debugger;
+                        ;
                         $("#processing").modal("hide");
                         if (data == true) {
                             $('#cn').val("");

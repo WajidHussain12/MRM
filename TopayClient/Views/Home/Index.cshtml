@@ -193,7 +193,7 @@
 
         function LoadData(datef, datet,clientid) {
             //var bookingdate = $('#bankdate').val();
-            debugger;
+            ;
            // $("#dashboard_tbl > tbody").children().remove();
             $('#dashboard_tbl tr:not(:first)').remove();
            
@@ -209,9 +209,9 @@
 
                     
                    
-                    debugger;
+                    ;
                     if (clientid == "000000") {
-                        debugger;
+                        ;
                         var total_shipments = 0;
                         $("#acnt").empty();
                         $.each(data, function (i, value) {
@@ -247,7 +247,7 @@
                     $("#processing").modal("hide");
                 },
                 error: function () {
-                    debugger
+                    
 
                     $("#processing").modal("hide");
 
@@ -258,7 +258,7 @@
 
         function filltable(value) {
             var tbl_data = $('#dashboard_tbl > tbody:first');
-            debugger;
+            ;
             var tr = $("<tr  style='font-size:large'></tr>");
             //$("#counter").text('Counter : ' + counter);
             var bdate = value.BookingDate;

@@ -150,9 +150,9 @@
             //if (fieldValidation() == false) {
             //    return;
             //}
-            debugger
+            
             if ($("#prod_from").valid()) {
-                debugger;
+                ;
                 $("#processing").modal();
                 var pCode = $('#p_code').val().trim();
                 var prod = $('#prod_name').val().trim();
@@ -169,7 +169,7 @@
                         category: categ
                     },
                     success: function (result) {
-                        debugger;
+                        ;
                         $("#processing").modal("hide");
                         if (result == true) {
                             $('#p_code').val("");
@@ -199,13 +199,13 @@
             //var ctid = $("#s_cityid").val();
             ////var ct_Id = $(".ct option:selected").val();
             ////$(".dropdown_loader").show();
-            debugger;
+            ;
             $.ajax({
                 type: 'GET',
                 url: "@Url.Action("getCategories", "LoveLine")",
                 dataType: 'json',
             success: function (data) {
-                debugger;
+                ;
 
                 $('.category').empty();
                 var Category = $('.category');
@@ -219,13 +219,13 @@
                                    .attr("value", value.category_id)
                                    .text(value.category_name));
                 });
-                debugger
+                
                 //$('.station').val(ctid);
                 //$('.station').prop('disabled', true);
                 $("#processing").modal("hide");
             },
             error: function () {
-                debugger
+                
                 $(".dropdown_loader").hide();
                 $("#processing").modal("hide");
                 info_modal("No category found..!");

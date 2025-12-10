@@ -54,7 +54,7 @@
 
 <script>
     $(document).ready(function () {
-        debugger
+        
         var rowlength;
         var totalRows;
         var ap_id = $("#s_appid").val();
@@ -65,7 +65,7 @@
                 appid: ap_id
             },
             success: function (data) {
-                debugger
+                
                 rowlength = data.length;
                 totalRows = data;
 
@@ -81,7 +81,7 @@
                         visiblePages: 5,
                         startPage: 1,
                         onPageClick: function (event, page) {
-                            debugger
+                            
                             var tr;
                             $("#exp_tbl tr:not(:first)").remove();
                             count = (page * 100) - (100 - 1);
@@ -126,12 +126,12 @@
         });
 
         $("#add_new_role").click(function () {
-            debugger
+            
             $.ajax({
                 type: 'Get',
                 url: "@Url.Action("AddRole", "Roles")",
                 success: function (result) {
-                    debugger;
+                    ;
 
                     if (result == "UnAuthorized") {
                         $("#processing").modal("hide");
@@ -160,7 +160,7 @@
 
                 },
                 error: function (objerr) {
-                    debugger;
+                    ;
                     $("#processing").modal("hide");
                     $('.loading').hide();
                     var err = objerr.responseText;
@@ -170,12 +170,12 @@
         });
 
         $("#add_new_perms").click(function () {
-            debugger
+            
             $.ajax({
                 type: 'Get',
                 url: "@Url.Action("AddPermission", "Roles")",
                 success: function (result) {
-                    debugger;
+                    ;
 
                     if (result == "UnAuthorized") {
                         $("#processing").modal("hide");
@@ -203,7 +203,7 @@
 
                 },
                 error: function (objerr) {
-                    debugger;
+                    ;
                     $("#processing").modal("hide");
                     $('.loading').hide();
                     var err = objerr.responseText;
@@ -215,7 +215,7 @@
 
         /**** Edit Permissions ****/
         $('#exp_tbl').on('click', "#edit_prm", function () {
-            debugger;
+            ;
             var roleid = $(this).attr('prm_value');
             //var ap_id = $("#s_appid").val();
             var ap_id = $(this).attr('appid');
@@ -227,7 +227,7 @@
                     appid: ap_id
                 },
                 success: function (result) {
-                    debugger;
+                    ;
                     if (result == "UnAuthorized") {
                         $("#processing").modal("hide");
                         $('.loading').hide();

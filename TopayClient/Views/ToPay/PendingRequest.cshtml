@@ -159,9 +159,9 @@
             //if (fieldValidation() == false) {
             //    return;
             //}
-            debugger
+            
             if ($("#topay_from").valid()) {
-                debugger;
+                ;
                 $("#processing").modal();
 
                 var reqid = $("#req_id").val();
@@ -187,7 +187,7 @@
                     },
                     dataType: 'json',
                     success: function (data) {
-                        debugger;
+                        ;
                         if (data == "success") {
                             //sendEmail();
                             $("#processing").modal("hide");
@@ -203,7 +203,7 @@
 
                     },
                     error: function (objerr) {
-                        debugger;
+                        ;
                         $("#processing").modal("hide");
                         var err = objerr.responseText;
                         error_modal(err + "..!");
@@ -219,9 +219,9 @@
             //if (fieldValidation() == false) {
             //    return;
             //}
-            debugger
+            
             if ($("#topay_from").valid()) {
-                debugger;
+                ;
                 $("#processing").modal();
 
                 var reqid = $("#req_id").val();
@@ -255,7 +255,7 @@
                     },
                     dataType: 'json',
                     success: function (data) {
-                        debugger;
+                        ;
                         if (data.Success == true) {
                             //sendEmail();
                             $("#processing").modal("hide");
@@ -280,7 +280,7 @@
 
 
         function sendEmail() {
-            debugger
+            
             var from_ct = $('#login_city').val();
             var to_ct = $('#pickup_city').val();
             var srvc = $('#service option:selected').text().trim();
@@ -302,7 +302,7 @@
                     type: "update"
                 },
                 success: function (data) {
-                    debugger
+                    
                     $("#processing").modal("hide");
                     success_modal("Request saved successfully..!");
                     setTimeout(function () {
@@ -310,7 +310,7 @@
                     }, 1000);
                 },
                 error: function (err) {
-                    debugger
+                    
                     $("#processing").modal("hide");
                     info_modal("Request update successfully..! \n Email sending failed..!");
                     var err = err.responseText;

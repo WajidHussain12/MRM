@@ -163,7 +163,7 @@
         var roleid = $("#s_roleid").val();
 
         $('.loading').show();
-        debugger;
+        ;
         var count;
         var totalRows;
         var rowlength;
@@ -182,14 +182,14 @@
         var start = 1;
         var end;
 
-        debugger
+        
         FilterSearchResults();
         srch = $("#srch_input").val().trim();
 
         loadData(filtr, filterby, srch);
 
         function loadData(filtr, filterby, srch) {
-            debugger
+            
             $.ajax({
                 type: 'Get',
                 url: '@Url.Action("filterSearchScannedCN", "International")',
@@ -200,7 +200,7 @@
                     type:"airport"
                 },
                 success: function (data) {
-                    debugger
+                    
                     rowlength = data.length;
                     totalRows = data;
                     if (rowlength > 0) {
@@ -215,7 +215,7 @@
                             visiblePages: visible,
                             startPage: 1,
                             onPageClick: function (event, page) {
-                                debugger
+                                
                                 showData(totalRows, page);
                             }
                         });
@@ -255,7 +255,7 @@
         }
 
         function showData(totalRows, page) {
-            debugger;
+            ;
             var start = (pageSize * page) - pageSize;
             end = start + pageSize;
             var tblRows_per_page = totalRows.slice(start, end);
@@ -270,7 +270,7 @@
 
                     tbl_data.append(tr);
                     count++;
-                    debugger
+                    
                     $("a.status_" + value.cn_number).show();
 
                     //var ctid = $("#s_cityid").val();
@@ -326,7 +326,7 @@
         /*********   Filter By   **************/
         $('#filterby').change(function () {
             $("#filter").prop("disabled", false);
-            debugger;
+            ;
             ft = $('#filterby option:selected').val();
             if (ft == "") {
                 $(".filterbyct  option:selected").val("");
@@ -341,7 +341,7 @@
                 getCts();
             }
             else if (ft == "Destination") {                //for non-admin
-                debugger;
+                ;
                 $(".filterbyct  option:selected").val("");
                 $("#srch_input").val("");
                 $(".srch_ct").hide();
@@ -367,7 +367,7 @@
 
         /**** Update Status ****/
         $('#exp_tbl').on('click', "#status", function () {
-            debugger;
+            ;
             var m_awb = $(this).attr("mawb");
             var cn_num = $(this).attr("cn");
             var pcs = $(this).attr("pcs");
@@ -384,7 +384,7 @@
                     modify_by: modifyby
                 },
                 success: function (result) {
-                    debugger;
+                    ;
                     if (result == "UnAuthorized") {
                         $("#processing").modal("hide");
                         $('.loading').hide();
@@ -427,7 +427,7 @@
 
         @*//Delivered to Main Ofice
         $('#exp_tbl').on('click', "#deliver", function () {
-            debugger;
+            ;
 
             var m_awb = $(this).attr("mawb");
             var cn_num = $(this).attr("cn");
@@ -442,7 +442,7 @@
             });
      
         function confirmDialog(m_awb, cn_num, pcs, rmk, url, title, body) {
-            debugger;
+            ;
 
             var usrid = $("#s_userid").val();
 
@@ -450,7 +450,7 @@
             $("p.cnf_body").html(body);
 
             $('#cnfm_modal').modal({ backdrop: 'static', keyboard: false }).one('click', '#ok_btn', function (e) {
-                debugger;
+                ;
                 $("#cnfm_modal").modal('hide');
                 $("#processing").modal("show");
                 // var location = "/Topay/DeleteRequest";
@@ -474,7 +474,7 @@
                         created_by: usrid
                     },
                     success: function (result) {
-                        debugger
+                        
                         if (result == "UnAuthorized") {
                             $("#processing").modal("hide");
                             $('.loading').hide();

@@ -309,7 +309,7 @@
 
 
         $("#cn").change(function () {
-            debugger
+            
             var cn = $("#cn").val();
             //validateCN(cn);  
             if (validateCN(cn) == false) {
@@ -319,7 +319,7 @@
 
 
         function validateCN(cn) {
-            debugger
+            
             var role = $("#s_roleid").val();
            var city_code = $("#s_brcode").val();    //user city code
            var str = cn;
@@ -327,7 +327,7 @@
            var cityid = $("#to_city").val();
 
             if (role == 9) {
-                debugger;
+                ;
                 //validating cn barcode - admin
                 $.ajax({
                     type: 'Get',
@@ -337,7 +337,7 @@
                     },
                     dataType: 'json',
                     success: function (data) {
-                        debugger;
+                        ;
                         if (data != "NoBarcode") {
                             if (brcode.toString().toLocaleLowerCase() == data.toString().toLocaleLowerCase()) {
                                 $("#cn").removeClass("errorClass");
@@ -363,10 +363,10 @@
                 });
             }
             else {
-                debugger;
+                ;
                 //validating cn barcode - client
                 if (city_code.toString().toLowerCase() != brcode) {
-                    debugger
+                    
                     $("#cn").removeClass("validClass");
                     $("#cn").addClass("errorClass");
                     $("span.cn").html("Enter correct CN").addClass("color");
@@ -387,7 +387,7 @@
             var reg = /^\d{9}$/;
             var digits = str.substring(2); //digits        
             if (!reg.test(digits)) {
-                debugger
+                
                 $("#cn").removeClass("validClass");
                 $("#cn").addClass("errorClass");
                 $("span.cn").html("Enter correct CN").addClass("color");
@@ -403,7 +403,7 @@
 
             
 
-            //debugger;
+            //;
             //$.ajax({
             //    type: 'Get',
             //    url: 'http://leopardscourier.pk:8080/api/ToPayPost', 
@@ -412,7 +412,7 @@
             //    },
             //    dataType: 'json',
             //    success: function (data) {
-            //        debugger;
+            //        ;
             //        if (data  == true) {
             //            $("#cn").removeClass("validClass");
             //            $("#cn").addClass("errorClass");
@@ -439,7 +439,7 @@
 
 
         function loadTempPosting() {
-            debugger;
+            ;
 
             consgs = "1";
             var st_id = $("#s_cityid").val();
@@ -456,7 +456,7 @@
                 },
                 dataType: 'json',
                 success: function (data) {
-                    debugger;
+                    ;
                     if (data.length > 0) {
                         
                         $.each(data, function (i, val) {
@@ -484,7 +484,7 @@
         }
 
         $("#add_btn").click(function () {
-            debugger
+            
             var cn = $("#cn").val();
             
             var role = $("#s_roleid").val();
@@ -493,7 +493,7 @@
             var brcode = str.substr(0, 2); //cn barcode
             var cityid = $("#to_city").val();
 
-            debugger;
+            ;
             $.ajax({
                 type: 'Get',
                 url: '@Url.Action("getCityBarcode","ToPay")',
@@ -502,7 +502,7 @@
                 },
                 dataType: 'json',
                 success: function (data) {
-                    debugger;
+                    ;
 
                     if (data != "NoBarcode") {
                         if (brcode.toString().toLocaleLowerCase() == data.toString().toLocaleLowerCase()) {
@@ -515,7 +515,7 @@
                             var reg = /^\d{9}$/;
                             var digits = str.substring(2); //digits        
                             if (!reg.test(digits)) {
-                                debugger
+                                
                                 $("#cn").removeClass("validClass");
                                 $("#cn").addClass("errorClass");
                                 $("span.cn").html("Enter correct CN").addClass("color");
@@ -533,7 +533,7 @@
                                 return;
                             }
                             else if ($("#topay_from").valid()) {
-                                debugger;
+                                ;
                                 //var pickupcity = $("#station").val();
                                 //var pickupid = $("#to_city").val();
                                 //var reqid = $("#req_id").val();
@@ -592,7 +592,7 @@
                             return;
                         }
                         else if ($("#topay_from").valid()) {
-                            debugger;
+                            ;
                             var pickupcity = $("#station").val();
                             var pickupid = $("#to_city").val();
                             var reqid = $("#req_id").val();
@@ -651,7 +651,7 @@
 
 
         function AddTempTopayPost(){
-                debugger
+                
                 var pickupcity = $("#station").val();
                 var pickupid = $("#to_city").val();
                 var reqid = $("#req_id").val();
@@ -698,7 +698,7 @@
                     data: JSON.stringify(obj),
                     dataType: "json",
                     success: function (data) {
-                        debugger;
+                        ;
                         if (data == "success") {
                             //sendEmail();
                             var tr;
@@ -724,7 +724,7 @@
 
                     },
                     error: function (objerr) {
-                        debugger;
+                        ;
                         $("#processing").modal("hide");
                         var err = objerr.responseText;
                         error_modal(err + "..!");
@@ -738,7 +738,7 @@
             //if (fieldValidation() == false) {
             //    return;
             //}
-            debugger
+            
             var tbl_rows = $("#rspns_tbl tbody tr").length;
 
             if (tbl_rows <= 1) {
@@ -752,7 +752,7 @@
 
                 table = table.slice(1);
 
-                debugger
+                
                 $.each(table, function (index, item) {
                    return item.cn_number = item.cn_number.toUpperCase();
                 });
@@ -761,15 +761,16 @@
 
                 //var url = 'http://leopardscourier.pk:8080/api/ToPayPost'
 
-                debugger;
+                ;
                 $.ajax({
                     type: 'POST',
                     contentType: 'application/json; charset=utf-8',
-                    url: 'http://leopardscourier.pk:8080/api/ToPayPost',
+                    //url: 'http://leopardscourier.pk:8080/api/ToPayPost',
+                    url: 'https://leopardscourier.pk:446/api/ToPayPost',
                     data: table1,
                     dataType: 'json',
                     success: function (data) {
-                        debugger;
+                        ;
                         if (data.Success == true) {
                             
                             $('#cn').val("");
@@ -788,7 +789,7 @@
 
                         }
                         else {
-                            debugger
+                            
                             info_modal(data.Response);
                         }
 
@@ -797,7 +798,7 @@
                     error: function (objerr) {
                         var err = objerr.responseText;
                         //alert(err);
-                        debugger
+                        
                         error_modal("An error occured..!");
                     }
                 });
@@ -810,7 +811,7 @@
 
         /**** Edit Topay Response ****/
         $('table#rspns_tbl').on('click', ".edit_tp", function () {
-            debugger;
+            ;
             var cn = $(this).attr('cnnum');
 
             var td = $("table#rspns_tbl tbody tr#" + cn).closest('tr').find('td');
@@ -853,25 +854,25 @@
 
         /**** Delete Topay Response ****/
         $('table#rspns_tbl').on('click', ".del_tp", function () {
-            debugger;
+            ;
             var cn = $(this).attr('cnnum');
             $("table#rspns_tbl tbody tr#" + cn).remove();
             count = count - 1;
         });
 
         function getCities() {
-            debugger
+            
             var stationid = $("#s_cityid").val();
             $.ajax({
                 type: 'GET',
                 url: "@Url.Action("Cities", "ToPay")",
                 dataType: 'json',
                 success: function (data) {
-                    debugger
+                    
                     //$('#expcenter').html('');
                     var destination = $('#dest_city');
                     $.each(data, function (i, value) {
-                        debugger
+                        
                         destination.append($("<option>")
                                        .attr("value", value.CityId)
                                        .text(value.City_Name));
@@ -880,7 +881,7 @@
                     $("#processing").modal("hide");
                 },
                 error: function (err) {
-                    debugger
+                    
                     $("#processing").modal("hide");
                     info_modal("Cites not found");
                 }

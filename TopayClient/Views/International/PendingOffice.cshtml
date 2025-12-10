@@ -88,8 +88,8 @@
 
 
         $("#save_btn").click(function () {
-            debugger
-            debugger;
+            
+            ;
 
             var m_awb = $("#mawb").val();
             var cn_num = $("#cn").val().toUpperCase();
@@ -125,9 +125,9 @@
                 modify_by: modifyby
             },
             success: function (data) {
-                debugger
+                
                 if (data == true) {
-                    debugger
+                    
                     success_modal("Successfully added..!");
                     setTimeout(function () {
                         $('#processing').modal("hide");
@@ -139,7 +139,7 @@
                 }
             },
             error: function (objerr) {
-                debugger;
+                ;
                 var err = objerr.responseText;
                 error_modal(err + " ..!");
             }

@@ -174,7 +174,7 @@
                         date_to:   dt_to
                     },
                     success: function (data) {
-                        debugger
+                        
                         if (data == "success") {
                             $("#reason").val("");
                             success_modal("Successfully added..!");
@@ -184,7 +184,7 @@
                         }
                     },
                     error: function (objerr) {
-                        debugger;
+                        ;
                         var err = objerr.responseText;
                         error_modal(err + " ..!");
                     }
@@ -196,7 +196,7 @@
 
 
         $("#cancel_btn").click(function () {
-            debugger;
+            ;
             $('#reason').val("");
         });
 

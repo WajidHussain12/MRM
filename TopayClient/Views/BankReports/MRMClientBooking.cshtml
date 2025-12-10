@@ -694,7 +694,7 @@ function getBookAndDelData()
                       //  async: true,
                         success: function (data)
                         {
-                            debugger;
+                            ;
                             if (data != "No Data" && data != undefined && data != "No Data / Client Not Assigned") {
                                 // alert(data.Result);
                                 $('#mytable').dataTable({
@@ -750,14 +750,14 @@ function getBookAndDelData()
                             }
                             else
                             {
-                                debugger;
+                                ;
                                 var table = $('#mytable').DataTable();
                                 table.clear().draw();
                                 alert(data);
                             }
                         },
                         complete: function (data) {
-                            debugger;
+                            ;
                             $('html, body').animate({
                                 scrollTop: $("#datagrid").offset().top
                             }, 2000);

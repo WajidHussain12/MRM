@@ -238,7 +238,7 @@
     var Weight = "";
 
     $('#action').change(function () {
-        debugger;
+        ;
         var check = $('#action').val();
         if (check == '15') {
             $('#address').prop('disabled', false);
@@ -253,7 +253,7 @@
         var AccountNo = $('#AccountNo').val();
         var clients = GetClients(usercity);
         var AccountName = $('#AccountName').val();
-        debugger;
+        ;
         if (clients == true) {
             $('#processing').modal('toggle');
             var count = 0;
@@ -303,7 +303,7 @@
                                 {
 
                                     "render": function (data, type, item, meta) {
-                                        debugger;
+                                        ;
                                         switch (item.Status) {
                                             case 'PN': return 'Pending'; break;
                                             case 'NR': return 'Refused'; break;
@@ -355,7 +355,7 @@
         var username = JSON.parse('@Html.Raw(Json.Encode(ViewBag.Username))');
         var accountid = $('#AccountNo').val();
         var accountname = $('#AccountName').val();
-        debugger;
+        ;
         if (action == null) {
 
             swal({
@@ -416,7 +416,7 @@
                     //var parmtest = "CN=" + CN + "&Origin=" + Origin + "&Destination=" + Destination + "&BookingDate=" + BookingDate + "&Weight=" + Weight + "&Pieces=" + Pcs + "&Shipper=" + accountname + " &ShipperContact=" + clientcell + "&ShipperAddress=" + clientaddress.replace(/[^a-zA-Z0-9]/g, ' ') + "&Consignee=" + ConsigneeName + "&ConsigneeContact=" + Mobile + "&ConsigneeAddress=" + address + "&Content=" + "" + "&Priority=" + "3" + "&ComplaintName=" + username[0].userName + "&ComplaintContact=" + "" + "&IssueType=" + IsuueTypeId + "&Service=" + ShipmentTypeId + "&RequestType=" + action + "&Comments=" + "" + "&CreatedBy=" + userid + "&Username=" + username[0].userName + "&cityid=" + usercityid + "&Via=1&sessionKey=" + key + "&OriginId=" + OriginId + "&DestinationId=" + DestinationId + "&AccountId=" + accountid + "&AccountName=" + accountname + "&AccountCity=" + username[0].default_city + "&AccountCityId=" + usercity;
                     //var parm = "CN=" + CN + "&Via=1" + "&CreatedBy=" + userid + "&cityid=" + usercityid + "&ComplaintName=" + username[0].userName + "&Origin=" + Origin + "&Destination=" + Destination + "&BookingDate=" + BookingDate + "&Consignee=" + ConsigneeName + "&ConsigneeContact=" + Mobile + "&ConsigneeAddress=" + address + "&RequestType=" + action + "&sessionKey=" + key;
                     var url = uriLCSAPI + "Ticket/InsertTicket?" + params + "&sessionKey=" + key;
-                    debugger;
+                    ;
                     $.ajax({
                         url: url,
                         type: "GET",
@@ -425,7 +425,7 @@
                         contentType: "application/json; charset=utf-8",
                         dataType: 'json',
                         success: function (returnValue) {
-                            debugger;
+                            ;
                             $('#myModal').modal('toggle');
                             if (returnValue.Status == "200") {
 
@@ -443,7 +443,7 @@
                                             data:JSON.stringify(ShipperAdviseModel),
                                             contentType: "application/json; charset=utf-8",
                                             success: function (data) {
-                                                debugger;
+                                                ;
 
                                                 if (data == 1) {
                                                     swal({
@@ -489,7 +489,7 @@
             });
     }
     $('#mytable').on('click', '.btnView', function (e) {
-        debugger;
+        ;
         clear();
         selectedId = $(this).attr("id");
         ShipmentTypeId = $(this).attr("nameShipmentType");
@@ -541,7 +541,7 @@
             contentType: "application/json; charset=utf-8",
             dataType: 'json',
             success: function (returnValue) {
-                debugger;
+                ;
                 var len = returnValue.length;
 
                 //$("#action").empty();
@@ -572,7 +572,7 @@
             contentType: "application/json; charset=utf-8",
             dataType: 'json',
             success: function (returnValue) {
-                debugger;
+                ;
                 var len = returnValue.length;
                 var accountid = $('#AccountNo').val();
                 var str = "" + accountid
@@ -587,7 +587,7 @@
                         find = true;
                     }
                 }
-                debugger;
+                ;
              },
              error: function () {
                  find = false;

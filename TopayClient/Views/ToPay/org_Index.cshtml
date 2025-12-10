@@ -191,7 +191,7 @@
         var roleid = $("#s_roleid").val();
 
         $('.loading').show();
-        debugger;
+        ;
         var count;
         var totalRows;
         var rowlength;
@@ -205,7 +205,7 @@
         var filterby;
 
         FilterSearchResults();
-        debugger
+        
         var roleid = $("#s_roleid").val();
 
         @*// Clients
@@ -220,7 +220,7 @@
                 success: function (data) {
                     var roleid = $("#s_roleid").val();
                     var stationid = $("#s_cityid").val();
-                    debugger
+                    
 
                     //if (roleid != 9) {
                     //    var filterData = $.grep(data, function (element, index) {
@@ -243,7 +243,7 @@
                             visiblePages: 5,
                             startPage: 1,
                             onPageClick: function (event, page) {
-                                debugger
+                                
                                 showPage(page, totalRows);
                             }
                         });
@@ -285,7 +285,7 @@
                 success: function (data) {
                     var roleid = $("#s_roleid").val();
                     var stationid = $("#s_cityid").val();
-                    debugger
+                    
 
                     //if (roleid != 9) {
                     //    var filterData = $.grep(data, function (element, index) {
@@ -308,7 +308,7 @@
                             visiblePages: 5,
                             startPage: 1,
                             onPageClick: function (event, page) {
-                                debugger
+                                
                                 showPage(page, totalRows);
                             }
                         });
@@ -348,13 +348,13 @@
                 type: 'Get',
                 url: 'http://leopardscourier.pk:8080/api/ToPayrequest',
                 success: function (data) {
-                    debugger
+                    
 
                     var roleid = $("#s_roleid").val();
                     ////var cityids = $("#s_cityid").val();
-                    ////debugger
+                    ////
                     ////var filterData = $.grep(data, function (element, index) {
-                    ////    debugger
+                    ////    
                     ////        return cityids.contains(element.Req_FromCity) || cityids.contains(element.Req_ToCity);
                     ////    });
                     ////    data = filterData;
@@ -365,7 +365,7 @@
                         contentType: 'application/json; charset=utf-8',
                         data: topay,
                         success: function (data) {
-                            debugger
+                            
                             $("#exp_tbl tr:not(:first)").remove();
                             rowlength = data.length;
                             totalRows = data;
@@ -380,7 +380,7 @@
                                     visiblePages: 5,
                                     startPage: 1,
                                     onPageClick: function (event, page) {
-                                        debugger
+                                        
                                         showPage(page, totalRows);
                                     }
                                 });
@@ -422,15 +422,16 @@
             var arr = [];
             $.ajax({
                 type: 'Get',
-                url: 'http://leopardscourier.pk:8080/api/ToPayrequest',
+                //url: 'http://leopardscourier.pk:8080/api/ToPayrequest',
+                url: 'https://leopardscourier.pk:446/api/ToPayrequest',
                 success: function (data) {
                     var roleid = $("#s_roleid").val();
                     var stationid = $("#s_cityid").val();
-                    debugger
+                    
 
                     ////var filterData = $.grep(data, function (element, index) {
                     ////    //return element.Date == stationid;
-                    ////    debugger;
+                    ////    ;
                     ////    arr = element.Date.split('/');
                     ////    var dt = new Date(arr[2], arr[1] - 1, arr[0]);
                     ////    element.Date = dt;
@@ -452,7 +453,7 @@
                             visiblePages: 5,
                             startPage: 1,
                             onPageClick: function (event, page) {
-                                debugger
+                                
                                 showPage(page, totalRows);
                             }
                         });
@@ -486,15 +487,16 @@
         else {
             $.ajax({
                 type: 'Get',
-                url: 'http://leopardscourier.pk:8080/api/ToPayrequest',
+                //url: 'http://leopardscourier.pk:8080/api/ToPayrequest',
+                url: 'https://leopardscourier.pk:446/api/ToPayrequest',
                 success: function (result) {
-                    debugger
+                    
 
                     var roleid = $("#s_roleid").val();
                     ////var cityids = $("#s_cityid").val();
-                    ////debugger
+                    ////
                     ////var filterData = $.grep(data, function (element, index) {
-                    ////    debugger
+                    ////    
                     ////        return cityids.contains(element.Req_FromCity) || cityids.contains(element.Req_ToCity);
                     ////    });
                     ////    data = filterData;
@@ -507,7 +509,7 @@
                         contentType: "application/json; charset=utf-8",
                         data: topay,
                         success: function (data) {
-                            debugger
+                            
                             $("#exp_tbl tr:not(:first)").remove();
 
                             if (data != "NotFound" && data.length != 0) {               //rows greater than 15 (pagination)
@@ -523,7 +525,7 @@
                                     visiblePages: 5,
                                     startPage: 1,
                                     onPageClick: function (event, page) {
-                                        debugger
+                                        
                                         showPage(page, totalRows);
                                     }
                                 });
@@ -561,7 +563,7 @@
         }
 
         function showPage(page, data) {
-            debugger
+            
 
             var start = (pageSize * page) - pageSize;
             end = start + pageSize;
@@ -584,7 +586,7 @@
                 else {
                     status = "Pending";
                 }
-                debugger
+                
                 var tr = $("<tr id='" + value.Req_Id + "'  class='detail_bk_tr' reqid='" + value.Req_Id + "'></tr>");
                 tr.append($("<td>" + count + ". </td><td  style  ='text-align:left'>" + value.From_City + "</td><td style  ='text-align:left'>" + value.To_City + "</td><td  style='text-align:left'>" + value.Client + "</td><td style='text-align:left'>" + value.shipment_type + "</td><td>" + value.Date + "</td><td>" + status + "</td> " +
                                        "<td  style='text-decoration:none;cursor:pointer; text-align: left'> <a  style='text-decoration:none;display:none;margin-left:2px; cursor:pointer;' id='post_tp' data-toggle='tooltip' data-placement='top' title='Post' class='glyphicon glyphicon-ok post_tp_" + value.Req_Id + "' reqid='" + value.Req_Id + "' to_ctid='" + value.Req_ToCity + "' from_ctid='" + value.Req_FromCity + "' ><a/> " +
@@ -596,7 +598,7 @@
                 tbl_data.append(tr);
                 count++;
 
-                debugger
+                
                 var ctid = $("#s_cityid").val();
 
                 //Admin
@@ -631,7 +633,7 @@
                         $("a.email_tp_" + value.Req_Id).show();
                     }
                     else if (ctid != value.Req_FromCity) {
-                        debugger;
+                        ;
                         $("a.edit_tp_" + value.Req_Id).hide();
                         $("a.post_tp_" + value.Req_Id).hide();
                         $("a.delete_tp_" + value.Req_Id).hide();
@@ -660,7 +662,7 @@
 
 
 
-        //debugger
+        //
         //$.ajax({
         //    type: 'Get',
         //    url: '/Paging/TotalSearchRows',
@@ -672,7 +674,7 @@
         //        type: "request"
         //    },
         //    success: function (data) {
-        //        debugger
+        //        
         //        rowlength = data;
         //        ////totalRows = data;
         //        if (rowlength > 0) {               //rows greater than 15 (pagination)
@@ -687,7 +689,7 @@
         //                visiblePages: visible,
         //                startPage: 1,
         //                onPageClick: function (event, page) {
-        //                    debugger
+        //                    
         //                    var f_typ = "Booking";
         //                    loadData(filtr, filterby, srch, srchBy, page, f_typ);
         //                }
@@ -725,7 +727,7 @@
 
 
         //function loadData(filtr, filterby, srch, searchby, page, f_type) {
-        //    debugger;
+        //    ;
         //    var count;
         //    var totalRows;
         //    var rowlength;
@@ -742,7 +744,7 @@
         //            type: "request"
         //        },
         //        success: function (data) {
-        //            debugger
+        //            
         //            if (filterby != "" || searchby != "") {
         //                $("#back_btn").show();
         //            }
@@ -767,7 +769,7 @@
         //                    //$("#exp_tbl tr.detail_bk_tr:hover").css("background-color", "#f5daa4");   //table hover
 
 
-        //                    //debugger;
+        //                    //;
         //                    //if (roleid != 4 || roleid != 5 || roleid != 6) {
         //                    //    $(".cancel_bk").show();
         //                    //    $(".edit_bk").show();
@@ -853,7 +855,7 @@
         /*********   Filter By   **************/
         $('#filterby').change(function () {
             $("#filter").prop("disabled", false);
-            debugger;
+            ;
             ft = $('#filterby option:selected').val();
             if (ft == "") {
                 $(".filterbyct  option:selected").val("");
@@ -868,7 +870,7 @@
                 getCts();
             }
             else if (ft == "Destination") {                //for non-admin
-                debugger;
+                ;
                 $(".filterbyct  option:selected").val("");
                 $("#srch_input").val("");
                 $(".srch_ct").hide();
@@ -886,7 +888,7 @@
             FilterSearchResults();
 
             if (ft == "Station") {
-                debugger
+                
                 totalRows
                 var filterData = $.grep(totalRows, function (element, index) {
                     return element.Req_FromCity == ctid;
@@ -914,7 +916,7 @@
                         visiblePages: visible,
                         startPage: 1,
                         onPageClick: function (event, page) {
-                            debugger
+                            
                             showPage(page, filterData);
                         }
                     });
@@ -941,7 +943,7 @@
 
             }
             else if (ft == "Destination") {
-                debugger
+                
                 var filterData = $.grep(totalRows, function (element, index) {
                     return element.Req_ToCity == ctid;
                 });
@@ -967,7 +969,7 @@
                         visiblePages: visible,
                         startPage: 1,
                         onPageClick: function (event, page) {
-                            debugger
+                            
                             showPage(page, filterData);
                         }
                     });
@@ -1014,18 +1016,18 @@
             FilterSearchResults();
 
             if (ft == "Station") {
-                debugger
+                
 
                 //Filter Data
                 var filterData = $.grep(totalRows, function (element, index) {
                     return element.Req_FromCity == ctid;
                 });
 
-                debugger
+                
                 //Search data
                 var search = new RegExp(srch_input, "i"); //search input
                 var SearchData = jQuery.grep(filterData, function (value) {
-                    debugger
+                    
                     return search.test(value.From_City) || search.test(value.To_City) || search.test(value.Client) || search.test(value.shipment_type) || search.test(value.Reason) || search.test(value.Date);
                 });
 
@@ -1051,7 +1053,7 @@
                         visiblePages: visible,
                         startPage: 1,
                         onPageClick: function (event, page) {
-                            debugger
+                            
                             showPage(page, SearchData);
                         }
                     });
@@ -1077,14 +1079,14 @@
 
             }
             else if (ft == "Destination") {
-                debugger
+                
 
                 //Filter Data
                 var filterData = $.grep(totalRows, function (element, index) {
                     return element.Req_ToCity == ctid;
                 });
 
-                debugger
+                
                 //Search data
                 var search = new RegExp(srch_input, "i"); //search input
                 var SearchData = jQuery.grep(filterData, function (value) {
@@ -1113,7 +1115,7 @@
                         visiblePages: visible,
                         startPage: 1,
                         onPageClick: function (event, page) {
-                            debugger
+                            
                             showPage(page, SearchData);
                         }
                     });
@@ -1142,14 +1144,14 @@
                 if ($(".ct option:selected").val() != "") {
                     $(".srch_ct").hide();
                 }
-                debugger
+                
                 //Search data
                 var search = new RegExp(srch_input, "i"); //search input
                 var SearchData = jQuery.grep(totalRows, function (value) {
-                    debugger
+                    
                     return search.test(value.From_City) || search.test(value.To_City) || search.test(value.Client) || search.test(value.shipment_type) || search.test(value.Reason) || search.test(value.Date);
                 });
-                debugger
+                
                 //totalRows = SearchData
                 rowlength = SearchData.length;
 
@@ -1172,7 +1174,7 @@
                         visiblePages: visible,
                         startPage: 1,
                         onPageClick: function (event, page) {
-                            debugger
+                            
                             showPage(page, SearchData);
                         }
                     });
@@ -1210,7 +1212,7 @@
 
         /**** Edit Topay ****/
         $('#exp_tbl').on('click', "#edit_tp", function () {
-            debugger;
+            ;
             var tp = $(this).attr('reqid');
             var from_ct = $(this).attr('from_ctid');
             var to_ct = $(this).attr('to_ctid');
@@ -1220,12 +1222,13 @@
 
             $.ajax({
                 type: 'Get',
-                url: 'http://leopardscourier.pk:8080/api/ToPayrequest',
+                //url: 'http://leopardscourier.pk:8080/api/ToPayrequest',
+                url: 'https://leopardscourier.pk:446/api/ToPayrequest',
                 data: {
                     ReqId: tp
                 },
                 success: function (result) {
-                    debugger;
+                    ;
                     callEditView(result);
                 },
                 error: function (objerr) {
@@ -1240,7 +1243,7 @@
 
         function callEditView(result) {
 
-            debugger;
+            ;
             $.ajax({
                 type: 'Post',
                 contentType: 'application/json; charset=utf-8',
@@ -1249,7 +1252,7 @@
                     topay: result
                 }),
                 success: function (msg) {
-                    debugger;
+                    ;
 
                     if (msg == "UnAuthorized") {
                         $("#processing").modal("hide");
@@ -1291,7 +1294,7 @@
 
         /**** Post Topay ****/
         $('#exp_tbl').on('click', "#post_tp", function () {
-            debugger;
+            ;
             var tp = $(this).attr('reqid');
             var from_ct = $(this).attr('from_ctid');
             var to_ct = $(this).attr('to_ctid');
@@ -1300,12 +1303,13 @@
             $('.loading').show();
             $.ajax({
                 type: 'Get',
-                url: 'http://leopardscourier.pk:8080/api/ToPayrequest',
+                //url: 'http://leopardscourier.pk:8080/api/ToPayrequest',
+                url: 'https://leopardscourier.pk:446/api/ToPayrequest',
                 data: {
                     ReqId: tp
                 },
                 success: function (result) {
-                    debugger;
+                    ;
                     callPostView(result)
                 },
                 error: function (objerr) {
@@ -1320,7 +1324,7 @@
         });
 
         function callPostView(result) {
-            debugger;
+            ;
             $.ajax({
                 type: 'Post',
                 contentType: 'application/json; charset=utf-8',
@@ -1329,7 +1333,7 @@
                     topay: result
                 }),
                 success: function (msg) {
-                    debugger;
+                    ;
 
                     if (msg == "UnAuthorized") {
                         $("#processing").modal("hide");
@@ -1371,11 +1375,11 @@
 
         /**** Resend Email ****/
         $('#exp_tbl').on('click', "#email_tp", function () {
-            debugger;
+            ;
             var reqid = $(this).attr('reqid');
             var from_ct = $(this).attr('from_ctid');
             var to_ct = $(this).attr('to_ctid');
-            debugger
+            
             $("#processing").modal("show");
             $.ajax({
                 type: 'Get',
@@ -1384,7 +1388,7 @@
                     ReqId: reqid
                 },
                 success: function (result) {
-                    debugger;
+                    ;
                     ResendEmail(result);
                 },
                 error: function (objerr) {
@@ -1401,7 +1405,7 @@
 
         /**** Delete Topay ****/
         $('#exp_tbl').on('click', "#delete_tp", function () {
-            debugger;
+            ;
             var tp = $(this).attr('reqid');
             var from_ct = $(this).attr('from_ctid');
             var to_ct = $(this).attr('to_ctid');
@@ -1410,9 +1414,9 @@
         });
 
         function deleteTopayRequest(tp) {
-            debugger;
+            ;
             $('#cnfm_modal').modal({ backdrop: 'static', keyboard: false }).one('click', '#ok_btn', function (e) {
-                debugger;
+                ;
                 $("#cnfm_modal").modal('hide');
                 $("#processing").modal("show");
                 var location = "/Topay/DeleteRequest";
@@ -1425,7 +1429,7 @@
                         reqid: tp
                     },
                     success: function (result) {
-                        debugger
+                        
                         if (result == "UnAuthorized") {
                             $("#processing").modal("hide");
                             $('.loading').hide();
@@ -1451,7 +1455,7 @@
                         $('#exp_tbl tr#' + tp).hide();
                     },
                     error: function (objerr) {
-                        debugger
+                        
                         $("#cnfm_modal").modal('hide');
                         $("#processing").modal("hide");
                         var err = objerr.responseText;
@@ -1464,7 +1468,7 @@
 
         /**** Post Topay ****/
         $('#exp_tbl').on('click', "#pending_tp", function () {
-            debugger;
+            ;
             var tp = $(this).attr('reqid');
             var from_ct = $(this).attr('from_ctid');
             var to_ct = $(this).attr('to_ctid');
@@ -1473,12 +1477,13 @@
             $('.loading').show();
             $.ajax({
                 type: 'Get',
-                url: 'http://leopardscourier.pk:8080/api/ToPayrequest',
+                //url: 'http://leopardscourier.pk:8080/api/ToPayrequest',
+                url: 'https://leopardscourier.pk:446/api/ToPayrequest',
                 data: {
                     ReqId: tp
                 },
                 success: function (result) {
-                    debugger;
+                    ;
                     callPendingView(result)
                 },
                 error: function (objerr) {
@@ -1495,7 +1500,7 @@
 
         function callPendingView(result) {
 
-            debugger;
+            ;
             $.ajax({
                 type: 'Post',
                 contentType: 'application/json; charset=utf-8',
@@ -1504,7 +1509,7 @@
                     topay: result
                 }),
                 success: function (msg) {
-                    debugger;
+                    ;
 
                     if (msg == "UnAuthorized") {
                         $("#processing").modal("hide");
@@ -1544,7 +1549,7 @@
 
 
         $("#Export").click(function () {
-            debugger;
+            ;
             $("#exportModal").modal('show');
         });
 
@@ -1559,7 +1564,7 @@
             var dt_from = $("#date_from").val();
             var dt_to = $("#date_to").val();
 
-            debugger;
+            ;
             @*var url = "@Url.Action("TopayRequest", "Export")" + "?filter=" + filtr + "&filterby=" + filterby + "&search=" + search + "&date_from=" + dt_from + "&date_to=" + dt_to + "";
             window.location.href = url;*@
 
@@ -1576,7 +1581,7 @@
                     date_to: dt_to
                 },
                 success: function (data) {
-                    debugger;
+                    ;
                     if (data != "NoData") {
                         var url = "@Url.Action("TopayRequest", "Export")" + "?filter=" + filtr + "&filterby=" + filterby + "&search=" + search + "&date_from=" + dt_from + "&date_to=" + dt_to + "";
                         window.location.href = url;
@@ -1606,7 +1611,7 @@
             var usr_email = data.User_Email;
 
             var result = JSON.stringify({ 'topay': data });
-            debugger
+            
             $.ajax({
                 type: 'POST',
                 url: "@Url.Action("ResendEmail", "ToPay")",
@@ -1614,7 +1619,7 @@
                 dataType: 'json',
                 data: result,
                 success: function (data) {
-                    debugger
+                    
                     $("#processing").modal("hide");
                     if (data == "success") {
                         success_modal("Email sent successfully..! ");
@@ -1624,7 +1629,7 @@
                     }
                 },
                 error: function (err) {
-                    debugger
+                    
                     $("#processing").modal("hide");
                     var err = err.responseText;
                     info_modal("Email sending failed..! \n <br />" + err);
@@ -1635,16 +1640,16 @@
 
         //for searchby CT
         function getCts() {
-            debugger;
+            ;
             var ct_Id = $(".ct option:selected").val();
             $(".dropdown_loader").show();
-            debugger;
+            ;
             $.ajax({
                 type: 'GET',
                 url: "@Url.Action("Cities","Topay")",
                 dataType: 'json',
                 success: function (data) {
-                    debugger;
+                    ;
                     $('.ct').empty();
                     var mySelect = $('.ct');
 
@@ -1662,7 +1667,7 @@
                     $(".srch_ct").show();
                 },
                 error: function () {
-                    debugger
+                    
                     $(".dropdown_loader").hide();
                     info_modal("No city found..!");
                 }
@@ -1672,7 +1677,7 @@
 
 
         $("#back_btn").click(function () {
-            debugger;
+            ;
             window.location.href = window.location.href
 
         });

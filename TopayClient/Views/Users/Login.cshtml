@@ -163,7 +163,7 @@
 
         $(document).on('keypress', function (e) {
             if (e.which && e.which == 13) {
-                debugger
+                
                 $("#login_btn").css({ "background-color": "#3d3d3d", "color": "#fff" })
                 $('#processing').modal();
                 login();
@@ -184,7 +184,7 @@
                 var app = $('#rdoMRM').is(":checked") ? "MRM" : $('#rdoTopay').is(":checked") ? "TOPAY" : "" ;
                 var username = $('#login_user').val();
                 var pass = $('#login_pass').val();
-                debugger
+                
                 $('#processing').modal();
 
                 $.ajax({
@@ -196,7 +196,7 @@
                         type:app
                     },
                     success: function (result) {
-                        debugger
+                        
                         if (result == "wrong") {
                             $('#processing').modal("hide");
                             error_modal("Username or Password is wrong.");
@@ -230,7 +230,7 @@
                         $('#processing').modal("hide");
                     },
                     error: function (objerr) {
-                        debugger
+                        
                         $('#processing').modal("hide");
                         var err = objerr.responseText;
                         var status = objerr.status;
@@ -257,7 +257,7 @@
             else {
                 var username = $('#login_user').val().trim();
                 var pass = $('#login_pass').val();
-                debugger
+                
 
                 $('#processing').modal();
 
@@ -269,7 +269,7 @@
                         User_Password: pass
                     },
                     success: function (data1) {
-                        debugger
+                        
                         if (data1 != null && data1.User_Type == "3" || data1.User_Type == "4" || data1.User_Type == "7") {
                             var usr = {
                                 useremail: data1.User_Email,
@@ -285,7 +285,7 @@
 
                             var user = JSON.stringify({ 'user': usr });
 
-                            debugger
+                            
 
                             $.ajax({
                                 type: 'POST',
@@ -293,7 +293,7 @@
                                 url: '@Url.Action("isLogin", "Base")',
                                 data: user,
                                 success: function (result) {
-                                    debugger;
+                                    ;
                                     //$('#processing').modal("hide");
                                     if (result.roleId == 15) {
                                         window.location.href = "@Url.Action("OrderList", "LoveLine")"
@@ -315,13 +315,13 @@
                             });
                         }
                         else {
-                            debugger
+                            
                             $('#processing').modal("hide");
                             error_modal("Username Password is wrong..!");
                         }
                     },
                     error: function (objerr) {
-                        debugger
+                        
                         $('#processing').modal("hide");
                         var err = objerr.responseText;
                         var status = objerr.status;

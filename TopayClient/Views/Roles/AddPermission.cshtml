@@ -128,7 +128,7 @@
         $("#save_btn").click(function () {
 
             if ($("#role_form").valid()) {
-                debugger;
+                ;
                 var perm = $("#url").val();
                 var menu = $("#menu option:selected").text().trim();
 
@@ -140,7 +140,7 @@
                         mainmenu: menu
                     },
                     success: function (data) {
-                        debugger
+                        
                         //$('#maindiv').hide();
                         //$('#editDiv').html('');
                         //$('#editDiv').html(data);
@@ -158,7 +158,7 @@
                         }
                     },
                     error: function (objerr) {
-                        debugger;
+                        ;
                         var err = objerr.responseText;
                         //alert(err);
                         //$('#msgModal .modal-body').html("<img src='/Content/Images/error.png' class = 'icon_img' /><span class = 'error_img'>" + err + "</span>");
@@ -177,7 +177,7 @@
 
 
         $("#cancel_btn").click(function () {
-            debugger;
+            ;
             $('#editDiv').hide();
             $('#maindiv').show();
             $('.ceate_btn').show();

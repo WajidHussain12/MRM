@@ -219,7 +219,7 @@
                 },
                 dataType: 'json',
                 success: function (data) {
-                    debugger
+                    
                     AccountInformationList = data;
                     if (data.length > 0) {
 
@@ -279,7 +279,7 @@
 
 
       //$("#ddlAccounts").change(function () {
-      //    debugger
+      //    
       //    var ddlAccounts = $("#ddlAccounts").val();
       //    if (ddlAccounts != null || ddlAccounts == "") {
       //        const foundObject = AccountInformationList.filter((obj) => obj.Clnt_Id === ddlAccounts);
@@ -301,7 +301,7 @@
 
 
       $("#ddlbankbranch").change(function () {
-          debugger
+          
           var ddlbankbranch = $("#ddlbankbranch").val();
           if (ddlbankbranch != null || ddlAccounts == "") {
               const foundObject = AccountInformationList.filter((obj) => obj.BankBranch === ddlbankbranch);
@@ -328,14 +328,14 @@
 
       $("#ddlcities").change(function ()
       {
-          debugger
+          
           var parentid = $("#ddlcities").val();
         /*  $("#processing").modal();*/
           if (AccountInformationList != null)
           {
               const foundObject = AccountInformationList.filter((obj) => obj.City_Id === parseInt(parentid));
 
-              debugger
+              
 
               var acountsData = $.map(foundObject, function (obj) {
                   obj.id = obj.Clnt_Id;
@@ -423,7 +423,7 @@
            var ddlcities = $("#ddlcities").val();
           if (ddlcities != "" && ddlcities != null)
           {
-              debugger
+              
               var ddlAccounts = $("#ddlAccounts").val();
               if (ddlAccounts == "" || ddlAccounts == null) {
 
@@ -445,11 +445,11 @@
                   return false;
               }
 
-              debugger
+              
               var ddlAccountAll = $("#ddlAccounts").val();
               if (ddlAccountAll == "All")
               {
-                  debugger
+                  
                   var mappedAndFilteredArray = cln_lst
                   .map(function (item) {
                       return item.Clnt_Id;
@@ -512,7 +512,7 @@
               //'Url.Action("GetReportDashboardTable", "BankBooking")' + '?CentralId=' + CentralId + "&fromDate=" + fromDate + "&ToDate=" + ToDate
               url: url,
               success: function (data) {
-                  debugger
+                  
                   if (data == "")
                   {
                       error_modal("No Data found");
@@ -694,7 +694,7 @@
                           ],
 
                           footerCallback: function (row, data, start, end, display) {
-                              //debugger
+                              //
                               //var api = this.api();
                               //$(api.column(1).footer()).html('Total: ' + "1000");
                           }
@@ -822,10 +822,10 @@
                       return false;
                   }
 
-                   debugger
+                   
               var ddlAccountAll = $("#ddlAccounts").val();
                   if (ddlAccountAll == "All") {
-                      debugger
+                      
                       var mappedAndFilteredArray = cln_lst
                           .map(function (item) {
                               return item.Clnt_Id;
@@ -895,7 +895,7 @@
 
     function barchart(CentralId) {
 
-        debugger
+        
         $("#processing").modal();
         $.ajax({
             url: '@Url.Action("GetChartData", "BankBooking")',
@@ -905,7 +905,7 @@
             },
             dataType: 'json',
             success: function (data) {
-                debugger
+                
                 $("#processing").modal("hide");
                 $("#b_month").text(data.monthCount);
                 $("#c_week").text(data.weekCount);

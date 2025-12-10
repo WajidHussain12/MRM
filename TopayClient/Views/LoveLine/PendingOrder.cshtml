@@ -352,7 +352,7 @@
 
         ////Select Product by code
         //$("#p_code").change(function () {
-        //    debugger
+        //    
         //    var pcode = $(this).val();
         //    if (pcode != "") {
         //        $('.product').val(pcode);
@@ -365,11 +365,11 @@
             //if (fieldValidation() == false) {
             //    return;
             //}
-            debugger
+            
             var prodList = [];
 
             $('#product :checked').each(function () {
-                debugger
+                
                 var pcode = $(this).val();
                 prodList.push({
                     cn_number: $("#cn").val(),
@@ -382,7 +382,7 @@
             });
 
             if ($("#order_from").valid()) {
-                debugger;
+                ;
                 $("#processing").modal();
                 var cnum = $('#cn').val().toUpperCase();
                 var pCode = $('#product option:selected').val();
@@ -433,7 +433,7 @@
                     url: '@Url.Action("UpdateLovelineOrder", "LoveLine")',
                     data: order,
                     success: function (data) {
-                        debugger;
+                        ;
                         $("#processing").modal("hide");
                         if (data == true) {
                             $('#shp_name').val("");
@@ -479,10 +479,10 @@
                 url: '@Url.Action("LovelineOrderReport", "LoveLine")',
                 data: { cn_num: cn },
                 success: function (data) {
-                    debugger;
+                    ;
                 },
                 error: function (err) {
-                    debugger;
+                    ;
 
                 }
             });
@@ -494,13 +494,13 @@
             var ctid = $("#s_cityid").val();
             //var ct_Id = $(".ct option:selected").val();
             //$(".dropdown_loader").show();
-            debugger;
+            ;
             $.ajax({
                 type: 'GET',
                 url: "@Url.Action("getProducts","LoveLine")",
                 dataType: 'json',
                 success: function (data) {
-                    debugger;
+                    ;
 
                     $('.product').empty();
                     var prod = $('.product');
@@ -514,11 +514,11 @@
                                        .attr("value", value.product_code)
                                        .text(value.product_name));
                     });
-                    debugger
+                    
                    // getCities();
                 },
                 error: function () {
-                    debugger
+                    
                     $(".dropdown_loader").hide();
                     $("#processing").modal("hide");
                     info_modal("No city found..!");
@@ -533,13 +533,13 @@
             var ctid = $("#s_cityid").val();
             //var ct_Id = $(".ct option:selected").val();
             //$(".dropdown_loader").show();
-            debugger;
+            ;
             $.ajax({
                 type: 'GET',
                 url: "@Url.Action("getCities","LoveLine")",
                 dataType: 'json',
                 success: function (data) {
-                    debugger;
+                    ;
 
                     $('.station').empty();
                     var Station = $('.station');
@@ -564,13 +564,13 @@
                                       .attr("value", value.CityId)
                                       .text(value.City_Name));
                     });
-                    debugger
+                    
                     $('.station').val(ctid);
                     $('.station').prop('disabled', true);
                     $("#processing").modal("hide");
                 },
                 error: function () {
-                    debugger
+                    
                     $(".dropdown_loader").hide();
                     $("#processing").modal("hide");
                     info_modal("No city found..!");

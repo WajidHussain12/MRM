@@ -19,7 +19,7 @@
 
                     <script>
                         $('#Booking').select(function () {
-                            debugger;
+                            ;
                             $('#lblbooking').css("background-color", "#F5BC4A");
                             $('#lblbookingdelivery').css("background-color", "#178acc");
                         });
@@ -65,7 +65,7 @@
     </div>
     <script type="text/javascript">
     $('#btnView').click(function () {
-        debugger;
+        ;
         var date_from = $('#date_from').val();
         var date_to = $('#date_to').val();
         var branch = $("#BRANCH:checked").val();
@@ -85,7 +85,7 @@
         var df = new Date(date_from);
         var diff = dt.getTime() - df.getTime();
         var Difference_In_Days = diff / (1000 * 3600 * 24);
-        debugger;
+        ;
         if (Difference_In_Days <= 1) {
             $('#error').text('');
             var params = "?date_from=" + date_from + "&date_to=" + date_to + "&type=" + type;

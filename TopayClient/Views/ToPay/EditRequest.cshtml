@@ -186,14 +186,14 @@
 
 
         $("#login_city").change(function () {
-            debugger
+            
             var loginct = $("#login_city").val();
             getClients(loginct);
 
         });
 
         $("#pickup_city").change(function () {
-            debugger
+            
             var cityId = $("#pickup_city").val();
             getCityEmail(cityId);
 
@@ -204,9 +204,9 @@
             //if (fieldValidation() == false) {
             //    return;
             //}
-            debugger
+            
             if ($("#topay_from").valid()) {
-                debugger;
+                ;
                 $("#processing").modal();
 
                 var reqid = $("#req_id").val();
@@ -222,7 +222,8 @@
 
                 $.ajax({
                     type: 'PUT',
-                    url: 'http://leopardscourier.pk:8080/api/ToPayRequest',
+                    //url: 'http://leopardscourier.pk:8080/api/ToPayRequest',
+                    url: 'https://leopardscourier.pk:446/api/ToPayRequest',
                     data: {
                         req_fromcity: cityid,
                         req_tocity: pickupCity,
@@ -238,7 +239,7 @@
                     },
                     dataType: 'json',
                     success: function (data) {
-                        debugger;
+                        ;
                         if (data.Success == true) {                            
                             sendEmail();
                             @*success_modal("Update successfully..!");
@@ -248,14 +249,14 @@
                         }
                         else {
                             $("#processing").modal("hide");
-                            debugger
+                            
                             info_modal(data.responseText);
                         }
 
                     },
                     error: function (objerr) {
                         $("#processing").modal("hide");
-                        debugger
+                        
                         var err = objerr.responseText;
                         //alert(err);
                         //$('#msgModal .modal-body').html("<img src='/Content/Images/error.png' class = 'icon_img' /><span class = 'error_img'>Error Occured...!</span>");
@@ -269,7 +270,7 @@
 
 
         function sendEmail() {
-            debugger
+            
             var from_ct = $('#login_city').val();
             var to_ct = $('#pickup_city').val();         
             var srvc = $('#service option:selected').text().trim();
@@ -291,7 +292,7 @@
                 type:"update"
             },
             success: function (data) {
-                debugger
+                
                 $("#processing").modal("hide");
                 if (data == "success") {
                     success_modal("Topay request successfully saved..! \n <br />Email Sent successfully");
@@ -305,7 +306,7 @@
                
             },
             error: function (err) {
-                debugger
+                
                 $("#processing").modal("hide");
                 info_modal("Request update successfully..! \n <br /> Email sending failed..!");
                 var err = err.responseText;           
@@ -318,7 +319,7 @@
 
 
         function getCityEmail(cityId) {
-            debugger
+            
             //var id = $("#s_cityid").val();
             $.ajax({
                 type: 'GET',
@@ -328,11 +329,11 @@
                 },
                 dataType: 'json',
                 success: function (data) {
-                    debugger
+                    
                     //var cityEmail = $('#email');
                     $('#email').val("");
                     if (data.City_Email != "") {
-                        debugger
+                        
                         $('#email').val("");
                         $('#email').val(data.City_Email);
                     }
@@ -345,7 +346,7 @@
 
 
         function getClients(loginct) {
-            debugger
+            
             var roleid = $("#s_roleid").val();
             //var clnt_id = $("#userEmpNo").val();
             $.ajax({
@@ -356,18 +357,18 @@
                 },
             dataType: 'json',
             success: function (data) {
-                debugger
+                
                 //$('#expcenter').html('');
                 var mySelect = $('#client').empty();
                 $.each(data, function (i, value) {
-                    debugger
+                    
                     mySelect.append($("<option>")
                                    .attr("value", value.Clnt_Id)
                                    .text(value.Clnt_Name));
                 });
 
                 //if (roleid == 14) {
-                //    debugger;
+                //    ;
                 //    var clnid = ("000000" + clnt_id).slice(-6);
                 //    $("#client").val(clnid);
                 //    $('#client').prop('disabled', true);
@@ -380,7 +381,7 @@
 
             },
             error: function (err) {
-                debugger
+                
                 $("#processing").modal("hide");
                 info_modal("Clients not found");
             }

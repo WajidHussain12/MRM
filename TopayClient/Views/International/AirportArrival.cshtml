@@ -267,7 +267,7 @@
 
         //var cd = "";
         //$(document).keypress(function (e) {
-        //    debugger;
+        //    ;
         //    var code = (e.keyCode ? e.keyCode : e.which);
         //    if (code == 13)// Enter
         //    {
@@ -289,7 +289,7 @@
         //url: "@Url.Action("GetCNListByMawb", "International")",
 
         function loadMAWB(m_awb) {
-            debugger
+            
             if (m_awb != "") {
                 $('.loading').show();
                 var count = 1;
@@ -301,7 +301,7 @@
                         mawb: m_awb
                     },
                     success: function (data) {
-                        debugger
+                        
                         if (data.hawbs != null) {
 
                             //check is some cns already scanned..
@@ -313,7 +313,7 @@
                                     type: "airport"
                                 },
                                 success: function (result) {
-                                    debugger;
+                                    ;
 
                                     if (result.length > 0) {
                                         //removing already scanned elements from api array
@@ -326,7 +326,7 @@
                                         }
 
                                         //seperate already scanned elements  - Scanned CN
-                                        debugger
+                                        
                                         $("#scn_tbl tr:not(:first)").remove();
                                         var notPending = $.grep(result, function (element, index) {
                                             return (element.reason == "" || element.reason == null || element.status == 2);
@@ -335,7 +335,7 @@
                                         //display already scanned elements - Scanned CN
                                         scanList = notPending;
                                         $.each(notPending, function (i, value) {
-                                            debugger
+                                            
                                             var tr = $("<tr id='" + value.cn_number + "'  class='detail_bk_tr' cnvalue='" + value.cn_number + "'></tr>");
                                             tr.append($("<td  style  ='text-align:center;'>" + value.cn_number + "</td><td  style  ='text-align:center'>" + value.pieces + "</td><td  style  ='text-align:center'><a  style='text-decoration:none;display:none;margin-left:2px; cursor:pointer;' id='edit' data-toggle='tooltip' data-placement='top' title='Edit' class='glyphicon glyphicon-pencil edit_" + value.cn_number + "' mawb='" + value.mawb + "'  cn='" + value.cn_number + "' pcs='" + value.pieces + "'><a/> <a  style='text-decoration:none;display:none;margin-left:2px; cursor:pointer;' id='del' data-toggle='tooltip' data-placement='top' title='Delete' class='glyphicon glyphicon-trash del_" + value.cn_number + "' mawb='" + value.mawb + "'  cn='" + value.cn_number + "' pcs='" + value.pieces + "'  ><a/></td>"));
                                             scan_tbl.append(tr);
@@ -350,14 +350,14 @@
                                     var tr;
                                     $("#pend_tbl tr:not(:first)").remove();
                                     //count = (page * pageSize) - (pageSize - 1);
-                                    debugger
+                                    
                                     var pendingCNData = $.grep(result, function (element, index) {
                                         return (element.reason != "" && element.reason != null) && (element.status == 1);
                                     });
                                     //display pending cn - Pending CN
                                     pendList = pendingCNData;
                                     $.each(pendingCNData, function (i, value) {
-                                        debugger
+                                        
                                         var tr = $("<tr id='" + value.cn_number + "'  class='detail_bk_tr' cnvalue='" + value.cn_number + "'></tr>");
                                         tr.append($("<td  style  ='text-align:center;'>" + value.cn_number + "</td><td  style  ='text-align:center'>" + value.pieces + "</td><td></td>"));
                                         pending_tbl.append(tr);
@@ -371,7 +371,7 @@
                                     var tr;
                                     $("#exp_tbl tr:not(:first)").remove();
                                     $.each(data.hawbs, function (i, value) {
-                                        debugger
+                                        
                                         var tr = $("<tr id='" + value.HAWBNo + "'  class='detail_bk_tr' cnvalue='" + value.HAWBNo + "'></tr>");
                                         tr.append($("<td  style  ='text-align:center;'>" + value.HAWBNo + "</td><td  style  ='text-align:center'>" + value.Pieces + "</td>"));
                                         mawb_tbl.append(tr);
@@ -385,7 +385,7 @@
 
                                 },
                                 error: function (err) {
-                                    debugger;
+                                    ;
                                     $("#processing").modal("hide");
                                     $('.loading').hide();
                                     error_modal(err.responseText);
@@ -447,23 +447,23 @@
 
 
         $('#remark').change(function () {
-            debugger;
+            ;
             $("#cn").val("");
             $("#pcs").val("");
         });
 
         $('#pcs').change(function () {
-            debugger;
+            ;
             $("#cn").val("");
         });
 
 
         //save airport record
         $("#cn").change(function (e) {
-            debugger;
+            ;
             var code = (e.keyCode ? e.keyCode : e.which);
             if ($("#mawb_form").valid()) {
-                debugger;
+                ;
 
                 var m_awb = $("#mawb").val();
                 var cn_num = $("#cn").val().toUpperCase();
@@ -502,7 +502,7 @@
                 //    found = true
                 //}
 
-                debugger
+                
                 if (msg == "scanned") {
                     info_modal("CN: " + cn_num + " already scanned..!");
                     $("#cn").val("");
@@ -524,12 +524,12 @@
                             created_by: usrid
                         },
                         success: function (data) {
-                            debugger
+                            
                             if (data == "true") {
-                                debugger
+                                
                                 $("tr#" + cn_num).hide();
 
-                                debugger
+                                
                                 var tr = $("<tr id='" + cn_num + "'  class='detail_bk_tr' cnvalue='" + cn_num + "'></tr>");
                                 tr.append($("<td  style  ='text-align:center;'>" + cn_num + "</td><td  style  ='text-align:center'>" + pcs + "</td><td  style  ='text-align:center'><a  style='text-decoration:none;display:none;margin-left:2px; cursor:pointer;' id='edit' data-toggle='tooltip' data-placement='top' title='Edit' class='glyphicon glyphicon-pencil edit_" + cn_num + "' mawb='" + m_awb + "'  cn='" + cn_num + "' pcs='" + pcs + "' ><a/> <a  style='text-decoration:none;display:none;margin-left:2px; cursor:pointer;' id='del' data-toggle='tooltip' data-placement='top' title='Delete' class='glyphicon glyphicon-trash del_" + cn_num + "' mawb='" + m_awb + "'  cn='" + cn_num + "' pcs='" + pcs + "'  ><a/></td>"));
                                 scan_tbl.append(tr);
@@ -551,7 +551,7 @@
                             }
                         },
                         error: function (objerr) {
-                            debugger;
+                            ;
                             $("#processing").modal("hide");
                             var err = objerr.responseText;
                             error_modal("CN: " + cn_num + "\n Error: " + err + " ..!");
@@ -572,9 +572,9 @@
 
 
         @*$("#save_btn").click(function () {
-            debugger
+            
             if ($("#mawb_form").valid()) {
-                debugger;
+                ;
 
                 var m_awb = $("#mawb").val();
                 var cn_num = $("#cn").val().toUpperCase();
@@ -591,7 +591,7 @@
                     }
                 }
 
-                debugger
+                
                 if (found == true) { //if cn exist in curren MAWB
                     $.ajax({
                         type: 'POST',
@@ -605,12 +605,12 @@
                             created_by: usrid
                         },
                         success: function (data) {
-                            debugger
+                            
                             if (data == "true") {
-                                debugger
+                                
                                 $("tr#" + cn_num).hide();
 
-                                debugger
+                                
                                 var tr = $("<tr id='" + cn_num + "'  class='detail_bk_tr' cnvalue='" + cn_num + "'></tr>");
                                 tr.append($("<td  style  ='text-align:center;'>" + cn_num + "</td><td  style  ='text-align:center'>" + pcs + "</td><td  style  ='text-align:center'><a  style='text-decoration:none;display:none;margin-left:2px; cursor:pointer;' id='edit' data-toggle='tooltip' data-placement='top' title='Edit' class='glyphicon glyphicon-pencil edit_" + cn_num + "' mawb='" + m_awb + "'  cn='" + cn_num + "' pcs='" + pcs + "' ><a/> <a  style='text-decoration:none;display:none;margin-left:2px; cursor:pointer;' id='del' data-toggle='tooltip' data-placement='top' title='Delete' class='glyphicon glyphicon-trash del_" + cn_num + "' mawb='" + m_awb + "'  cn='" + cn_num + "' pcs='" + pcs + "'  ><a/></td>"));
                                 scan_tbl.append(tr);
@@ -629,7 +629,7 @@
                             }
                         },
                         error: function (objerr) {
-                            debugger;
+                            ;
                             var err = objerr.responseText;
                             error_modal(err + " ..!");
                         }
@@ -650,7 +650,7 @@
 
         /**** Edit scanned cn ****/
         $('#scn_tbl').on('click', "#edit", function () {
-            debugger;
+            ;
             var mawb = $(this).attr('mawb');
             var cnum = $(this).attr('cn');
             var pcs = $(this).attr('pcs');
@@ -668,7 +668,7 @@
 
         /**** Delete scanned ****/
         $('#scn_tbl').on('click', "#del", function () {
-            debugger;
+            ;
             var mawb = $(this).attr('mawb');
             var cnum = $(this).attr('cn');
             var pcs = $(this).attr('pcs');
@@ -678,9 +678,9 @@
 
 
         function deleteScannedCN(cnum) {
-            debugger;
+            ;
             $('#cnfm_modal').modal({ backdrop: 'static', keyboard: false }).one('click', '#ok_btn', function (e) {
-                debugger;
+                ;
                 $("#cnfm_modal").modal('hide');
                 $("#processing").modal("show");
                 var location = "/International/DeleteScannedCN";
@@ -693,7 +693,7 @@
                         cn: cnum
                     },
                     success: function (result) {
-                        debugger
+                        
                         if (result == "UnAuthorized") {
                             $("#processing").modal("hide");
                             //$('.loading').hide();
@@ -719,7 +719,7 @@
                         $('#scn_tbl tr#' + cnum).hide();
                     },
                     error: function (objerr) {
-                        debugger
+                        
                         $("#cnfm_modal").modal('hide');
                         $("#processing").modal("hide");
                         var err = objerr.responseText;
@@ -733,7 +733,7 @@
 
 
         $("#cancel_btn").click(function () {
-            debugger
+            
             $('#cn').val('');
             $('#pcs').val('');
             $('#remark').val('');

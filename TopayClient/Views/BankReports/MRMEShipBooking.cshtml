@@ -755,7 +755,7 @@
 
     }
     $('#cmbStation').change(function () {
-        debugger;
+        ;
         getUserAssignClient();
     });
 
@@ -859,7 +859,7 @@
             url: "@Url.Action("GetUserAssignClients", "BankBooking")?CityId=" + d_ct,
             dataType: 'json',
             success: function (data) {
-                debugger;
+                ;
                 LoadPayeeDataAndApplyVirtulization(data);
                 getColumns();
                 var id = data[0].id;

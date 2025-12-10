@@ -310,7 +310,7 @@
     var grid = null;
     var userid = JSON.parse('@Html.Raw(Json.Encode(ViewBag.UserId))');
         $(document).ready(function () {
-            debugger;
+            ;
 
             var now = Date.now();
             var date = moment(now).format("YYYY-MM-DD");
@@ -324,9 +324,9 @@
                 'contentType': 'application/json'
 
             }).done(function (data) {
-                debugger;
+                ;
 
-                debugger;
+                ;
                     $('#mytable').dataTable({
                         "aaData": data,
                         ordering: false,
@@ -373,7 +373,7 @@
 
                             {
                                 "render": function (data, type, item, meta) {
-                                    debugger;
+                                    ;
                                     switch (item.LastStatus) {
                                         case 1: return 'Pending'; break;
                                         case 2: return 'Completed'; break;
@@ -417,7 +417,7 @@
                     });
 
                 });
-            debugger;
+            ;
 
             $('#processing').modal("hide");
 
@@ -432,7 +432,7 @@
                 if (status == '') {
                     status = 1;
                 }
-                debugger;
+                ;
                 @*var userid = JSON.parse('@Html.Raw(Json.Encode(ViewBag.UserId))');*@
                 $.ajax({
                     url: uriLCSAPI + "Ticket/GetTicket?UserID=" + userid + "&TicketId=0&TicketStatus="+status+"&from=" + from + "&to=" +to,
@@ -442,7 +442,7 @@
                     contentType: "application/json; charset=utf-8",
                     'contentType': 'application/json'
                 }).done(function (data) {
-                    debugger;
+                    ;
                     $('#mytable').dataTable({
                         "aaData": data,
                         ordering: false,
@@ -489,7 +489,7 @@
 
                             {
                                 "render": function (data, type, item, meta) {
-                                    debugger;
+                                    ;
                                     switch (item.LastStatus) {
                                         case 1: return 'Pending'; break;
                                         case 2: return 'Completed'; break;
@@ -543,7 +543,7 @@
             var remarks = "";
             var ticketId = "";
             function SaveRole(ticket) {
-                debugger;
+                ;
                 ticketId = ticket;
 
             }
@@ -560,7 +560,7 @@
             window.location = window.location.href;
         }
             function SaveRemarks() {
-                debugger;
+                ;
                 var Remarks = $('#comments').val();
 
 
@@ -573,10 +573,10 @@
                     contentType: "application/json; charset=utf-8",
                     dataType: 'json',
                     success: function (sessionKey) {
-                        debugger;
+                        ;
                         var key = sessionKey.SessionAPIID;
                         var params = "Comments=" + Remarks + "&TicketId=" + ticketId + "&sessionKey=" + key + "";
-                        debugger;
+                        ;
 
                         $.ajax({
                             url: "http://103.121.121.36/LCS_API/api/Ticket/UpdateTicket?" + params,
@@ -586,7 +586,7 @@
                             contentType: "application/json; charset=utf-8",
                             dataType: 'json',
                             success: function (rs) {
-                                debugger;
+                                ;
 
                                 $('#myModal').modal('hide');
 

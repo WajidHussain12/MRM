@@ -141,7 +141,7 @@
         var page = 1;
         var pageSize = 100;
 
-        debugger;
+        ;
         var count;
         var totalRows;
         var rowlength;
@@ -155,7 +155,7 @@
         var filterby;
         var cityids = [];
 
-        debugger
+        
         FilterSearchResults();
         var srch_input = $(".sch_input").val();
         var user_type = $("#s_usertype").val();
@@ -170,7 +170,7 @@
                 user_type: user_type
             },
             success: function (data) {
-                debugger
+                
                 if (data == "error") {
                     window.location.href = "@Url.Action("Error", "Home")";
                 }
@@ -217,7 +217,7 @@
 
                         count = 1;
                         $.each(data, function (i, value) {
-                            debugger
+                            
                             if (value.role_id == "9") {
                                 city_name = "All";
                             }
@@ -263,7 +263,7 @@
 
                     }
                     else {
-                        debugger
+                        
                         if ($('.pag').data("twbs-pagination")) {
                             $('.pag').twbsPagination('destroy');
                         }
@@ -286,7 +286,7 @@
                 }
             },
             error: function (objerr) {
-                debugger;
+                ;
                 var err = objerr.responseText;
                 //alert(err);
                 $('#msgModal .modal-header').css({ "background-color": "#ed1b2e", "border-bottom": "none" });
@@ -301,7 +301,7 @@
 
         /**** Pagination - Not Using ****/
         //function showPage(page) {
-        //    debugger
+        //    
         //    var srch_input = $(".sch_input").val();
         //    if (filterby != "" || srch_input != "") {
         //        $("#back_btn").show();
@@ -325,7 +325,7 @@
 
         //    count = start + 1;
         //    $.each(tblRows_per_page, function (i, value) {
-        //        debugger
+        //        
         //        if (value.role_id == "9") {
         //            city_name = "All";
         //        }
@@ -358,7 +358,7 @@
 
         /**** Edit User ****/
         $('#exp_tbl').on('click', "#edit_user", function () {
-            debugger;
+            ;
             $("#processing").modal();
             var rolid = $(this).attr('roleid');
             var uid = $(this).attr('userid');
@@ -373,7 +373,7 @@
                     ctid:d_ctid
                 },
                 success: function (result) {
-                    debugger;
+                    ;
                     $("#processing").modal("hide");
                     $('.loading').hide();
 
@@ -421,9 +421,9 @@
 
 
         function confirmDialog(id) {
-            debugger
+            
             $('#cnfm_modal').modal({ backdrop: 'static', keyboard: false }).one('click', '#ok_btn', function (e) {
-                debugger
+                
                 //$('.loading').show();
                 $("#cnfm_modal").modal('hide');
                 //show loading
@@ -434,7 +434,7 @@
                         user_id: id
                     },
                     success: function (result) {
-                        debugger
+                        
                         $("#processing").modal("hide");
                         $('.loading').hide();
 
@@ -466,7 +466,7 @@
 
                     },
                     error: function (objerr) {
-                        debugger
+                        
                         $("#processing").modal("hide");
                         $('.loading').hide();
                         $("#cnfm_modal").modal('hide');
@@ -482,7 +482,7 @@
 
         ///**** Edit Permissions ****/
         //$('#exp_tbl').on('click', "#edit_prm", function () {
-        //    debugger;
+        //    ;
         //    var roleid = $(this).attr('prm_value');
         //    $.ajax({
         //        type: 'GET',
@@ -491,7 +491,7 @@
         //            id: roleid
         //        },
         //        success: function (result) {
-        //            debugger;
+        //            ;
         //            $('.ceate_btn').hide();
         //            $('#maindiv').hide();
         //            $('#editDiv').html('');
@@ -603,7 +603,7 @@
         /*********   Filter By   **************/
         $('#filterby').change(function () {
             $("#filter").prop("disabled", false);
-            debugger;
+            ;
             ft = $('#filterby option:selected').val();
             if (ft == "") {
                 $(".filterbyct  option:selected").val("");
@@ -618,7 +618,7 @@
                 getCts();
             }
             else if (ft == "Destination") {                //for non-admin
-                debugger;
+                ;
                 $(".filterbyct  option:selected").val("");
                 $("#srch_input").val("");
                 $(".srch_ct").hide();
@@ -636,7 +636,7 @@
             FilterSearchResults();
 
             if (srch_input != "") {
-                debugger
+                
 
                 $.ajax({
                     type: 'Get',
@@ -648,7 +648,7 @@
                         user_type: "3"
                     },
                     success: function (data) {
-                        debugger
+                        
                         if (data == "error") {
                             window.location.href = "@Url.Action("Error", "Home")";
                         }
@@ -707,7 +707,7 @@
                         }
                     },
                     error: function (objerr) {
-                        debugger;
+                        ;
                         var err = objerr.responseText;
                         //alert(err);
                        error_modal("An error occured..! \n "+err)
@@ -725,7 +725,7 @@
 
 
         $("#back_btn").click(function () {
-            debugger;
+            ;
             window.location.href = window.location.href
         });
 

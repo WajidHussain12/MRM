@@ -130,20 +130,20 @@
 
         $("#consignee").keypress(function (e) {
             if (e.which == 13) {
-                debugger;
+                ;
                 $('#depart').focus();
             }
         });
         $("#depart").keypress(function (e) {
             if (e.which == 13) {
-                debugger;
+                ;
                 $('#ref').focus();
             }
         });
 
         $("#ref").keypress(function (e) {
             if (e.which == 13) {
-                debugger;
+                ;
                 save();
             }
         });
@@ -165,7 +165,7 @@
                     url: '@Url.Action("SavePouch", "BankBookingWithout")',
                     data: JSON.stringify(obj),
                     success: function (data) {
-                        debugger;
+                        ;
 
                         if (data == true) {
                             
@@ -202,7 +202,7 @@
 
         $('#pouch_tbl').on('click', "#edit_tp", function () {
 
-            debugger;
+            ;
             var ref = $(this).attr('eid');
             rowid = $(this).parent().parent().index();
             $.ajax({
@@ -211,7 +211,7 @@
                 datatype: 'JSON',
                 async: false,
                 success: function (result) {
-                    debugger;
+                    ;
                     if (result != "") {
 
                         
@@ -233,12 +233,12 @@
 
                 },
                 error: function () {
-                    debugger
+                    
 
                     alert('Not found');
                 }
             });
-            debugger;
+            ;
 
             $(this).closest("tr").remove();
            

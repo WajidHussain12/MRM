@@ -49,7 +49,7 @@
                     </div>
                     <script>
                         $('#Booking').select(function () {
-                            debugger;
+                            ;
                             $('#lblbooking').css("background-color", "#F5BC4A");
                             $('#lblbookingdelivery').css("background-color", "#178acc");
                         });
@@ -233,7 +233,7 @@
 
         $('input:radio[id="Booking"]').change(
             function () {
-                debugger;
+                ;
                 if (this.checked && this.value == 'on') {
                     //  $("#cmbColumn").attr('display', 'none');
                     $("#columnSelector").hide();
@@ -245,7 +245,7 @@
 
         $('input:radio[id="Booking_Delivery"]').change(
             function () {
-                debugger;
+                ;
                 if (this.checked && this.value == 'on') {
                     //  $("#cmbColumn").attr('display', 'none');
                     $("#columnSelector").show();
@@ -261,7 +261,7 @@
 
 
         $("#rdoCentralId").on("change", function () {
-            debugger
+            
             if ($("#rdoCentralId").is(":checked")) {
                 $("#byAccountNo").hide();
                 $("#byClientAndDate").show();
@@ -281,7 +281,7 @@
         });
 
         $("#rdoAccntNo").on("change", function () {
-            debugger
+            
             if ($("#rdoCentralId").is(":checked")) {
                 $("#byAccountNo").hide();
                 $("#byClientAndDate").show();
@@ -320,7 +320,7 @@
         });
 
         $('#accnt_no').keypress(function (e) {
-            debugger
+            
             if (e.which == 13) {
 
                 if ($(this).val() != "") {
@@ -341,7 +341,7 @@
 
             $("#processing").modal();
 
-            debugger;
+            ;
             $.ajax({
                 type: 'GET',
                 url: "@Url.Action("getClientById", "BankBooking")",
@@ -351,7 +351,7 @@
                 },
                 dataType: 'json',
                 success: function (data) {
-                    debugger;
+                    ;
                     $("#processing").modal("hide");
                     $("#accnt_name").val("");
 
@@ -370,7 +370,7 @@
 
                 },
                 error: function () {
-                    debugger
+                    
                     $("#accnt_name").val("");
                     $("#processing").modal("hide");
                     info_modal("No client found..!");
@@ -381,7 +381,7 @@
 
 
         $('#central_id').keypress(function (e) {
-            debugger
+            
             if (e.which == 13) {
 
                 if ($(this).val() != "") {
@@ -398,7 +398,7 @@
 
             $("#processing").modal();
 
-            debugger;
+            ;
             $.ajax({
                 type: 'GET',
                 url: "@Url.Action("getClientsByCentralId", "BankBooking")",
@@ -407,7 +407,7 @@
                 },
                 dataType: 'json',
                 success: function (data) {
-                    debugger;
+                    ;
                     $("#central_name").val("");
                     if (data.length > 0) {
                         $("#central_name").val(data[0].Central_Name);
@@ -416,7 +416,7 @@
                         //    return i == a.indexOf(data);
                         //});
 
-                        debugger
+                        
                         for (var i = 0; i < data.length; i++) {
 
                             var clnt = "'" + data[i].Clnt_Id + "'";
@@ -424,7 +424,7 @@
                             cln_lst.push(clnt);
                             //city_lst.push(data[i].City_Id);
                         }
-                        debugger
+                        
 
                     }
                     else {
@@ -439,7 +439,7 @@
                     $("#processing").modal("hide");
                 },
                 error: function () {
-                    debugger
+                    
                     $("#central_name").val("");
                     $("#processing").modal("hide");
                     info_modal("No central client found..!");
@@ -449,7 +449,7 @@
 
 
         $('#date_from').keypress(function (e) {
-            debugger
+            
             if (e.which == 13) {
 
                 $('#date_to').focus();
@@ -459,7 +459,7 @@
         });
 
         $('#date_to').keypress(function (e) {
-            debugger
+            
             if (e.which == 13) {
 
                 $('#cmbColumn').focus();
@@ -481,7 +481,7 @@
             var columns = $('#cmbColumn').val();
             var dt_from = $("#date_from").val();
             var dt_to = $("#date_to").val();
-            debugger;
+            ;
             var dt = new Date(dt_to);
             var df = new Date(dt_from);
             var diff = dt.getTime() - df.getTime();
@@ -520,7 +520,7 @@
                 }
 
                 if (isAccount) {
-                    debugger;
+                    ;
                     var url = "@Url.Action("MRMBookingReport", "BankBooking")" + "?ReportType=2&C_Id=" + cln_id + "&StationList=" + station + "&ColumnList=" + columns + "&DateFrom=" + dt_from + "&DateTo=" + dt_to + "&report_type_Booking=" + report_type_Booking + "&report_type_Booking_Delivery=" + report_type_Booking_Delivery + " ";
                     window.open(url, '_blank');
                 }
@@ -543,13 +543,13 @@
             $("#cmbStation").empty();
             $("#processing").modal();
 
-            debugger;
+            ;
             $.ajax({
                 type: 'GET',
                 url: "@Url.Action("GetUserAssignStations", "BankBooking")",
                 dataType: 'json',
                 success: function (data) {
-                    debugger;
+                    ;
 
                     $.each(data, function (i, value) {
                         $("#cmbStation").append('<option value="' + value.CityId + '">' +
@@ -568,7 +568,7 @@
                     $("#processing").modal("hide");
                 },
                 error: function () {
-                    debugger
+                    
                     $(".dropdown_loader").hide();
                     $("#processing").modal("hide");
                     info_modal("No city found..!");
@@ -581,17 +581,17 @@
             $("#cmbColumn").empty();
             $("#processing").modal();
 
-            debugger;
+            ;
             $.ajax({
                 type: 'GET',
                 url: "@Url.Action("getMRMReportColumns", "BankReports")",
                 dataType: 'json',
                 success: function (data) {
-                    debugger;
+                    ;
 
 
                     $.each(data, function (i, value) {
-                        debugger
+                        
 
                         var text = (value == 'COUR_ID') ? 'LEOPARDS_ID' : (value == 'COUR_NAME') ? 'LEOPARDS_NAME' : (value == 'CUSTOMER_NAME') ? 'CONSIGNEE_NAME' : (value == 'COSTCENTER') ? 'COST_CENTER' : value;
 
@@ -602,7 +602,7 @@
                     $("#processing").modal("hide");
                 },
                 error: function () {
-                    debugger
+                    
                     $(".dropdown_loader").hide();
                     $("#processing").modal("hide");
                     info_modal("No city found..!");
@@ -612,7 +612,7 @@
 
 
         $("#cancel_btn").click(function () {
-            debugger;
+            ;
             //$('#reason').val("");
         });
 
@@ -642,7 +642,7 @@ function getBookAndDelData()
             var columns = $('#cmbColumn').val();
             var dt_from = $("#date_from").val();
             var dt_to = $("#date_to").val();
-            debugger;
+            ;
             var dt = new Date(dt_to);
             var df = new Date(dt_from);
             var diff = dt.getTime() - df.getTime();
@@ -679,7 +679,7 @@ function getBookAndDelData()
                 }
 
                 if (isAccount) {
-                    debugger;
+                    ;
                     urlString = "@Url.Action("getBookingAndDeliveryData", "BankBooking")" + "?ReportType=2&C_Id=" + cln_id + "&StationList=" + station + "&ColumnList=" + columns + "&DateFrom=" + dt_from + "&DateTo=" + dt_to + "&report_type_Booking=" + report_type_Booking + "&report_type_Booking_Delivery=" + report_type_Booking_Delivery + " ";
 
                 }

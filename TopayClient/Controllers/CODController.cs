@@ -15,7 +15,7 @@ namespace TopayClient.Controllers
         {
             CODHelper c = new CODHelper();
 
-            if (cn.Length > 11 || cn.Length < 11)
+            if (cn.Length > 12 || cn.Length < 12)
             {
                 return Json("CN is not correct", JsonRequestBehavior.AllowGet);
             }
@@ -65,7 +65,7 @@ namespace TopayClient.Controllers
                 {
                     return Json("Duplicate CN '" + dup.FirstOrDefault().ToString() + "' found", JsonRequestBehavior.AllowGet);
                 }
-                if (lstCN[i].Length > 11 || lstCN[i].Length < 11)
+                if (lstCN[i].Length > 12 || lstCN[i].Length < 12)
                 {
                     return Json("CN: '" + lstCN[i] + "' is not correct", JsonRequestBehavior.AllowGet);
                 }

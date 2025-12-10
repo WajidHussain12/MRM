@@ -395,7 +395,7 @@
 
         $('input:radio').change(function () {
 
-            debugger;
+            ;
             if ($(this).val() === '2') {
                 $('#cn').attr('maxlength', '15');
                 $("input:radio[id=option1]").parent().css("background-color", "white");
@@ -420,7 +420,7 @@
 
         $("#search").keypress(function (e) {
 
-            debugger;
+            ;
             if (e.which == 13) {
 
                 search();
@@ -431,7 +431,7 @@
 
         $("#cn").keypress(function (e) {
 
-            debugger;
+            ;
             if (e.which == 13) {
 
                 getByCn();
@@ -476,7 +476,7 @@
 
 
         function getByCn() {
-            debugger;
+            ;
             var iscn = false;
             if ($("input[name='options']:checked").val() == 1) {
                 iscn = true;
@@ -491,7 +491,7 @@
                 datatype: 'JSON',
                 async: false,
                 success: function (result) {
-                    debugger;
+                    ;
 
                     if (result == "") {
                         info_modal("Cn Not Exists..!");
@@ -512,7 +512,7 @@
 
                 },
                 error: function () {
-                    debugger
+                    
                     $("#processing").modal("hide");
                     info_modal("No file loaded..!");
                     return false;
@@ -525,7 +525,7 @@
 
         function save() {
 
-            debugger;
+            ;
             $("#processing").modal();
 
             var cn = "";
@@ -561,7 +561,7 @@
                 url: '@Url.Action("SaveBankReason", "BankReason2")',
                 data: JSON.stringify(obj),
                 success: function (data) {
-                    debugger;
+                    ;
 
                     if (data == true) {
 
@@ -633,7 +633,7 @@
                 datatype: 'JSON',
                 async: false,
                 success: function (result) {
-                    debugger;
+                    ;
                     if (result != "") {
 
                         $('#file_uploaded option').filter(function () {
@@ -669,13 +669,13 @@
 
                 },
                 error: function () {
-                    debugger
+                    
 
                     $("#processing").modal("hide");
                     info_modal("No file loaded..!");
                 }
             });
-            debugger;
+            ;
             //if (isedit) {
             //    $(this).parent().parent().remove();
             //}
@@ -691,7 +691,7 @@
                 datatype: 'JSON',
                 async: false,
                 success: function (result) {
-                    debugger;
+                    ;
 
                     if (result == "") {
                         info_modal("No data found ..!");
@@ -704,7 +704,7 @@
 
                 },
                 error: function () {
-                    debugger
+                    
 
                     $("#processing").modal("hide");
                     info_modal("No file loaded..!");
@@ -718,7 +718,7 @@
 
 
         $("#upload_btn").click(function () {
-            debugger;
+            ;
             $("#processing").modal();
             var fileData = new FormData();
             var fileUpload = $("#excelFile").get(0).files;
@@ -735,7 +735,7 @@
                 success: function (result) {
                     $("#processing").modal("hide");
 
-                    debugger;
+                    ;
                     if (result == "File Uploaded") {
 
                         success_modal("Successfully added");
@@ -762,7 +762,7 @@
                 // contentType: 'application/json; charset=utf-8',
                 datatype: 'JSON',
                 success: function (resutl) {
-                    debugger;
+                    ;
                     $('#consignee').val('');
                     $('#addrs').val('');
 
@@ -781,7 +781,7 @@
 
                 },
                 error: function () {
-                    debugger
+                    
 
                     $("#processing").modal("hide");
                     info_modal("No file loaded..!");

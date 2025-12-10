@@ -127,7 +127,7 @@
                     <div class="col-xs-12 no_margin_padding" style="margin-bottom:5px">
                         <label class="col-xs-3 no_margin_padding">CN Number</label>
                         <div class="col-xs-4">
-                            <input type="text" id="cn" name="cn" maxlength="11" class="form-control" style="text-transform:uppercase" placeholder="LE000000000" required />
+                            <input type="text" id="cn" name="cn" maxlength="12" class="form-control" style="text-transform:uppercase" placeholder="LE000000000" required />
                             <input id="chkAutoCn" style="-ms-transform: scale(1.4);-moz-transform: scale(1.4);-webkit-transform: scale(1.4);-o-transform: scale(1.4);padding: 1px;" type="checkbox" /><label for="chkAutoCn" style="color: #000; font-weight:bold;padding-left:3px;padding-top:0px">Auto CN</label>
                             <span class="cn"></span>
                         </div>
@@ -311,7 +311,7 @@
 
 
         $("#cn").change(function () {
-            debugger
+            
             var cn = $("#cn").val();
             //validateCN(cn);
             if (validateCN(cn) == false) {
@@ -321,7 +321,7 @@
 
 
         function validateCN(cn) {
-            debugger
+            
             var role = $("#s_roleid").val();
             var city_code = $("#s_brcode").val();    //user city code
             var str = cn;
@@ -329,7 +329,7 @@
             var cityid = $("#pup_city").val();
 
             if (role == 9) {
-                debugger;
+                ;
                 //validating cn barcode - admin
                 $.ajax({
                     type: 'Get',
@@ -339,7 +339,7 @@
                     },
                     dataType: 'json',
                     success: function (data) {
-                        debugger;
+                        ;
                         if (data != "NoBarcode") {
                             if (brcode.toString().toLocaleLowerCase() == data.toString().toLocaleLowerCase()) {
                                 $("#cn").removeClass("errorClass");
@@ -365,10 +365,10 @@
                 });
             }
             else {
-                debugger;
+                ;
                 //validating cn barcode - client
                 if (city_code.toString().toLowerCase() != brcode) {
-                    debugger
+                    
                     $("#cn").removeClass("validClass");
                     $("#cn").addClass("errorClass");
                     $("span.cn").html("Enter correct CN").addClass("color");
@@ -389,7 +389,7 @@
             var reg = /^\d{9}$/;
             var digits = str.substring(2); //digits
             if (!reg.test(digits)) {
-                debugger
+                
                 $("#cn").removeClass("validClass");
                 $("#cn").addClass("errorClass");
                 $("span.cn").html("Enter correct CN").addClass("color");
@@ -405,7 +405,7 @@
 
 
 
-            //debugger;
+            //;
             //$.ajax({
             //    type: 'Get',
             //    url: 'http://leopardscourier.pk:8080/api/ToPayPost',
@@ -414,7 +414,7 @@
             //    },
             //    dataType: 'json',
             //    success: function (data) {
-            //        debugger;
+            //        ;
             //        if (data  == true) {
             //            $("#cn").removeClass("validClass");
             //            $("#cn").addClass("errorClass");
@@ -441,7 +441,7 @@
 
 
         function loadTempPosting() {
-            debugger;
+            ;
 
             //consgs = "1";
             var reqid = $("#req_id").val();
@@ -460,7 +460,7 @@
                 },
                 dataType: 'json',
                 success: function (data) {
-                    debugger;
+                    ;
                     if (data.length > 0) {
 
                         $.each(data, function (i, val) {
@@ -515,15 +515,39 @@
 
         });
 
+        //$("#cn").keypress(function (e) {
+
+        //    if (e.which == 13) {
+        //        e.preventDefault();
+        //        if ($(this).val() != "") {
+        //            $("#weight").focus();
+        //        }
+        //    }
+
+        //});
+
         $("#cn").keypress(function (e) {
-
+            ;
             if (e.which == 13) {
-                e.preventDefault();
-                if ($(this).val() != "") {
-                    $("#weight").focus();
-                }
-            }
 
+                var cn = $(this).val();
+
+                if (cn !== "") {
+                    if (cn.length === 11) {
+                        info_modal("Please enter 12 digit Cn number!");
+                    } else if (cn.length === 12) {
+                        if (getByCn(isedit) === true) {
+                            save(isedit);
+                        }
+                    } else {
+                        info_modal("Please enter 12 digit Cn number!");
+                    }
+                } else {
+                    info_modal("Please enter 12 digit Cn number!");
+                }
+
+
+            }
         });
 
         $("#weight").keypress(function (e) {
@@ -570,7 +594,7 @@
 
 
         $("#add_btn").click(function () {
-            debugger
+            
 
             var cn = $("#cn").val();
 
@@ -594,7 +618,7 @@
 
             $("#processing").modal();
 
-            debugger;
+            ;
             $.ajax({
                 type: 'Get',
                 url: '@Url.Action("getCityBarcode","ToPay")',
@@ -603,7 +627,7 @@
                 },
                 dataType: 'json',
                 success: function (data) {
-                    debugger;
+                    ;
 
                     if (data != "NoBarcode") {
                         if (brcode.toString().toLocaleLowerCase() == data.toString().toLocaleLowerCase()) {
@@ -613,10 +637,11 @@
                             $("span.cn").hide();
 
                             //validating 9 digits
-                            var reg = /^\d{9}$/;
+                            //var reg = /^\d{9}$/;
+                            var reg = /^\d{10}$/;
                             var digits = str.substring(2); //digits
                             if (!reg.test(digits)) {
-                                debugger
+                                
 
                                 $("#processing").modal("hide");
 
@@ -638,7 +663,7 @@
                                 return;
                             }
                             else if ($("#topay_from").valid()) {
-                                debugger;
+                                ;
                                 //var pickupcity = $("#station").val();
                                 //var pickupid = $("#to_city").val();
                                 //var reqid = $("#req_id").val();
@@ -699,7 +724,7 @@
                             return;
                         }
                         else if ($("#topay_from").valid()) {
-                            debugger;
+                            ;
                             //var pickupcity = $("#station").val();
                             //var pickupid = $("#pup_city").val();
                             //var reqid = $("#req_id").val();
@@ -761,7 +786,7 @@
 
 
         function AddTempTopayPost() {
-            debugger
+            
             var pickupcity = $("#station").val();
             var pickupid = $("#pup_city").val();
             var reqid = $("#req_id").val();
@@ -809,7 +834,7 @@
                 data: JSON.stringify(obj),
                 dataType: "json",
                 success: function (data) {
-                    debugger;
+                    ;
                     if (data == "success") {
                         //sendEmail();
                         var tr;
@@ -833,7 +858,7 @@
                             var next_cn = parseInt(cnno.substr(2, 11)) + 1;
                             //Pad Left cn number
                             var str = "" + next_cn
-                            var pad = "000000000"
+                            var pad = "0000000000"
                             var new_next_cn = pad.substring(0, pad.length - str.length) + str
 
                             $('#cn').val(bar.toUpperCase() + new_next_cn);
@@ -854,7 +879,7 @@
 
                 },
                 error: function (objerr) {
-                    debugger;
+                    ;
                     $("#processing").modal("hide");
                     var err = objerr.responseText;
                     error_modal(err + "..!");
@@ -868,7 +893,7 @@
             //if (fieldValidation() == false) {
             //    return;
             //}
-            debugger
+            
 
             $("#processing").modal();
 
@@ -887,7 +912,7 @@
 
                 table = table.slice(1);
 
-                debugger
+                
                 $.each(table, function (index, item) {
                     return item.cn_number = item.cn_number.toUpperCase();
                 });
@@ -896,18 +921,20 @@
 
                 //var url = 'http://leopardscourier.pk:8080/api/ToPayPost'
 
-                debugger;
+                ;
                 $.ajax({
                     type: 'POST',
                     contentType: 'application/json; charset=utf-8',
-                    url: 'http://leopardscourier.pk:8080/api/ToPayPost',
+                    //url: 'http://leopardscourier.pk:8080/api/ToPayPost',
+                    url: 'https://leopardscourier.pk:446/api/ToPayPost',
+                    //url: 'https://172.16.0.6:446/api/ToPayPost',
                     data: table1,
                     dataType: 'json',
                     success: function (data) {
-                        debugger;
+                        ;
                         if (data.Success == true) {
 
-                            debugger
+                            
                             //delete all temp postings
                             var req_id = $("#rspns_tbl a").attr("req_id");
 
@@ -915,7 +942,7 @@
                        
                         }
                         else {
-                            debugger
+                            
                             $("#processing").modal("hide");
                             info_modal(data.Response);
                         }
@@ -926,7 +953,7 @@
                         $("#processing").modal("hide");
                         var err = objerr.responseText;
                         //alert(err);
-                        debugger
+                        
                         error_modal("An error occured..!");
                     }
                 });
@@ -947,7 +974,7 @@
                 Req_Id: req_id
             },
             success: function (data) {
-                debugger
+                
                 if (data == true) {
 
                     $("#processing").modal("hide");
@@ -977,7 +1004,7 @@
                 }
             },
             error: function (err) {
-                debugger
+                
                 $("#processing").modal("hide");
                 info_modal("Successfully Saved..!\n\nError occured while deleting temporary record.");
             }
@@ -989,7 +1016,7 @@
 
         /**** Edit Topay Response ****/
         $('table#rspns_tbl').on('click', ".edit_tp", function () {
-            debugger;
+            ;
             var cn = $(this).attr('cnnum');
 
             var td = $("table#rspns_tbl tbody tr#" + cn).closest('tr').find('td');
@@ -1035,7 +1062,7 @@
 
         /**** Delete Topay Response ****/
         $('table#rspns_tbl').on('click', ".del_tp", function () {
-            debugger;
+            ;
             var cn = $(this).attr('cnnum');
             var req_id = $(this).attr('req_id');
             //var dest_id = $(this).attr('dest_id');
@@ -1049,7 +1076,7 @@
                     Req_Id: req_id
                 },
                 success: function (data) {
-                    debugger
+                    
                     if (data == true) {
 
                         $("#processing").modal("hide");
@@ -1063,7 +1090,7 @@
                     }
                 },
                 error: function (err) {
-                    debugger
+                    
                     $("#processing").modal("hide");
                     info_modal("Error occured while deleting record.");
                 }
@@ -1072,18 +1099,18 @@
         });
 
         function getCities() {
-            debugger
+            
             var stationid = $("#s_cityid").val();
             $.ajax({
                 type: 'GET',
                 url: "@Url.Action("Cities", "ToPay")",
                 dataType: 'json',
                 success: function (data) {
-                    debugger
+                    
                     //$('#expcenter').html('');
                     var destination = $('#dest_city');
                     $.each(data, function (i, value) {
-                        debugger
+                        
                         destination.append($("<option>")
                                        .attr("value", value.CityId)
                                        .text(value.City_Name));
@@ -1092,7 +1119,7 @@
                     loadTempPosting();
                 },
                 error: function (err) {
-                    debugger
+                    
                     $("#processing").modal("hide");
                     info_modal("Cites not found");
                 }

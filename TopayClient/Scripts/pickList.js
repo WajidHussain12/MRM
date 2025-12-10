@@ -15,26 +15,26 @@
       this.controll = function () {
          var pickThis = this;
 
-         debugger;
+         ;
          pickThis.find(".pAdd").on('click', function () {
             var p = pickThis.find(".pickData option:selected");
             p.clone().appendTo(pickThis.find(".pickListResult"));
             p.remove();
          });
 
-         debugger; 
+         ; 
          pickThis.find(".pAddAll").on('click', function () {
             var p = pickThis.find(".pickData option");
             p.clone().appendTo(pickThis.find(".pickListResult"));
             p.remove();
          });
-         debugger;
+         ;
          pickThis.find(".pRemove").on('click', function () {
             var p = pickThis.find(".pickListResult option:selected");
             p.clone().appendTo(pickThis.find(".pickData"));
             p.remove();
          });
-         debugger;
+         ;
          pickThis.find(".pRemoveAll").on('click', function () {
             var p = pickThis.find(".pickListResult option");
             p.clone().appendTo(pickThis.find(".pickData"));

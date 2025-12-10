@@ -193,19 +193,19 @@
         //});
 
         $('#okexport_btn').click(function () {
-            debugger;
+            ;
             var bdate = $('#date').val();
             //  var columns = $('#cmbColumn option:selected').val();
             var columns = $('#cmbColumn').val();
 
             $("#processing").modal();
 
-            debugger;
+            ;
             $.ajax({
                 type: 'GET',
                 url: '@Url.Action("ExportToExcel", "BankBookingWithout")' + "?BookingDate=" + bdate + "&Columnlist=" + columns,
                 success: function (data) {
-                    debugger;
+                    ;
                     if (data != "NoRecord") {
                         window.location.href = '@Url.Action("ExportToExcel", "BankBookingWithout")' + "?BookingDate=" + bdate + "&Columnlist=" + columns;
                         $('#processing').modal("hide");
@@ -216,7 +216,7 @@
                     }
                 },
                 error: function () {
-                    debugger
+                    
                     $(".dropdown_loader").hide();
                     $("#processing").modal("hide");
                     info_modal("No data found..!");

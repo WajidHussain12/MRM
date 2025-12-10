@@ -535,7 +535,7 @@
 
 
         function fillClients() {
-            debugger
+            
             $("#processing").modal();
             var d_ct = $("#cmbDefaultCity option:selected").val();
             $("#processing").modal();
@@ -547,7 +547,7 @@
                 },
                 dataType: 'json',
                 success: function (data) {
-                    debugger
+                    
 
                     //if (data.length > 0) {
                     //    // var defaultCity = $('#default_city').empty();
@@ -563,12 +563,12 @@
 
                     //}
 
-                    debugger;
+                    ;
                     $("#processing").modal("hide");
 
                 },
                 error: function (err) {
-                    debugger
+                    
                     $("#processing").modal("hide");
                     info_modal("Clients not found");
                 }
@@ -591,7 +591,7 @@
                     };
                 },
                 processResults: function (data) {
-                    debugger
+                    
                     return {
                         results: data.items
                     };
@@ -627,7 +627,7 @@
 
 
         $("#chkAllClients").change(function () {
-            debugger
+            
             if ($(this).is(":checked")) {
                 //$('#cmbClient').val([]);
                 /////$('#cmbClient').trigger("change");
@@ -644,7 +644,7 @@
 
 
         $("#upd_btn").click(function () {
-            debugger
+            
 
             if (!validate()) {
                 return false;
@@ -700,7 +700,7 @@
                 dataType: 'json',
                 data: JSON.stringify(obj),
                 success: function (data) {
-                    debugger
+                    
 
                     $("#processing").modal("hide");
                     if (data.length > 0) {
@@ -721,7 +721,7 @@
 
                 },
                 error: function (err) {
-                    debugger
+                    
                     $("#processing").modal("hide");
                     alert("Error Occured");
                 }

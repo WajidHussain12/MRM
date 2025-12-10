@@ -65,8 +65,8 @@
                     <div id="byCnRange" class="col-xs-12" style="margin-bottom: 10px; display: none">
                         <label class="col-xs-3" style="padding-top: 5px;">CN Range: </label>
                         <div class="col-xs-9">
-                            <input type="text" class="form-control" maxlength="11" value="" id="cn_from" style="width: 50%;float: left;text-transform:uppercase" oninput="this.value =this.value.replace(/[^A-Za-z][^0-9]/i, '')"/>
-                            <input type="text" class="form-control" maxlength="11" value="" id="cn_to" style="width: 50%; text-transform: uppercase" oninput="this.value =this.value.replace(/[^A-Za-z][^0-9]/i, '')"/>
+                            <input type="text" class="form-control" maxlength="12" value="" id="cn_from" style="width: 50%;float: left;text-transform:uppercase" oninput="this.value =this.value.replace(/[^A-Za-z][^0-9]/i, '')"/>
+                            <input type="text" class="form-control" maxlength="12" value="" id="cn_to" style="width: 50%; text-transform: uppercase" oninput="this.value =this.value.replace(/[^A-Za-z][^0-9]/i, '')"/>
                         </div>
                     </div>
 
@@ -139,7 +139,7 @@
 
 
         $('#btnPrint').click(function () {
-            debugger;
+            ;
 
             var rptType = $("#report_type option:selected").val();
             var filterby = $("#filter_by  option:selected").val();
@@ -153,7 +153,9 @@
             if (rptType == "1") {
 
                 if (filterby == "1") {//filter by date range
-                    if (cn_to != "" && cn_from != "" && cn_to.length <= 11 && cn_from.length <= 11) {
+                    //if (cn_to != "" && cn_from != "" && cn_to.length <= 11 && cn_from.length <= 11) {
+                    //if (cn_to != "" && cn_from != "" && cn_to.length <= 12 && cn_from.length <= 12) {
+                    if (cn_to != "" && cn_from != "" && cn_to.length == 12 && cn_from.length == 12) {
                         var url = "@Url.Action("EShipBookingSlips", "BankReports")" + "?FilterBy=" + filterby + "&CnFrom=" + cn_from + "&CnTo=" + cn_to + " ";
                         var win = window.open("", "_blank")
                         win.location = url;
@@ -193,7 +195,7 @@
 
 
         $("#cancel_btn").click(function () {
-            debugger;
+            ;
             $("#clnt_id").val("");
             $("#cn_from").val("");
             $("#cn_to").val("");
@@ -303,7 +305,7 @@
                 url: "@Url.Action("GetUserAssignClients", "BankBooking")?CityId=" + d_ct,
                 dataType: 'json',
                 success: function (data) {
-                    debugger;
+                    ;
                     LoadPayeeDataAndApplyVirtulization(data);
                     var id = data[0].id;
                     var text = data[0].text;

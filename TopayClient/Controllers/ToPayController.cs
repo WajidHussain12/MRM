@@ -155,11 +155,12 @@ namespace TopayClient.Controllers
             var lst = t.getBarcode();
             var result = lst.Where(x => x.City_Id == ctid).FirstOrDefault();
 
-            if (ctid == "01171") //raiwind
-            {
-                return Json("LE", JsonRequestBehavior.AllowGet);
-            }
-            else if (result != null)
+            //if (ctid == "01171") //raiwind
+            //{
+            //    return Json("LE", JsonRequestBehavior.AllowGet);
+            //}
+            //else 
+            if (result != null)
             {
                 return Json(result.Barcode.ToString(), JsonRequestBehavior.AllowGet);
             }

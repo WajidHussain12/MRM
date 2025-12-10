@@ -174,7 +174,7 @@
         $("#processing").modal();
         getCities();
 
-        debugger;
+        ;
         $("#city_select").treeMultiselect({ searchable: true, collapsible: true, startCollapsed: true, freeze: false });
         //var roleid = $("#role option:selected").val();
         //if (roleid == 14) {
@@ -281,7 +281,7 @@
 
 
         $("#role").change(function () {
-            debugger;
+            ;
             var roleid = $("#role option:selected").val();
 
             if (roleid == 14) {    //topay client only
@@ -311,16 +311,16 @@
 
         /**** old register with Api ****/
         //$("#reg_btn").click(function () {
-        //    debugger;
+        //    ;
         //    var roleid = $("#role option:selected").val();
         //    var UserType;
         //    var citylst = [];
 
         //    if ($("#reg_form").valid()) {
         //        $("#processing").modal("show");
-        //        debugger
+        //        
         //        if (roleid == 14) {
-        //            debugger
+        //            
         //            //for client user & loveline users
         //            var ctid = $('#city option:selected').val();
         //            citylst.push({
@@ -329,7 +329,7 @@
         //            });
         //        }
         //        else {
-        //            debugger
+        //            
         //            //for Topay portal users
         //            $('#city_select :checked').each(function () {
         //                citylst.push({
@@ -339,7 +339,7 @@
         //            });
         //        }
 
-        //        debugger;
+        //        ;
         //        var username = $('#user').val();
         //        var pass = $('#pass').val();
         //        var empno = $('#empNum').val();
@@ -373,14 +373,14 @@
         //            Userrolecity: citylst
         //        }
 
-        //        debugger
+        //        
         //        $.ajax({
         //            type: 'POST',
         //            //contentType: 'application/json; charset=utf-8',
         //            url: 'http://leopardscourier.pk:8080/api/Users',
         //            data: user,
         //            success: function (data) {
-        //                debugger;
+        //                ;
         //                $("#processing").modal("hide");
         //                success_modal("Successfully register..!");
         //                //alert_msg("alert alert-success", "glyphicon glyphicon-ok-sign", "Successfully saved..!");
@@ -391,7 +391,7 @@
 
         //            },
         //            error: function (objerr) {
-        //                debugger;
+        //                ;
         //                $("#processing").modal("hide");
         //                var err = objerr.responseText;
         //                //alert(err);
@@ -419,16 +419,16 @@
 
 
         $("#reg_btn").click(function () {
-            debugger;
+            ;
             var roleid = $("#role option:selected").val();
             var UserType;
             var citylst = [];
 
             if ($("#reg_form").valid()) {
                 $("#processing").modal("show");
-                debugger
+                
                 if (roleid == 14) {
-                    debugger
+                    
                     //for client user & loveline users
                     var ctid = $('#city option:selected').val();
                     citylst.push({
@@ -437,7 +437,7 @@
                     });
                 }
                 else {
-                    debugger
+                    
                     //for Topay portal users
                     $('#city_select :checked').each(function () {
                         citylst.push({
@@ -447,7 +447,7 @@
                     });
                 }
 
-                debugger;
+                ;
                 var username = $('#user').val();
                 var pass = $('#pass').val();
                 var user_type = $('#user_type option:selected').val();
@@ -478,7 +478,7 @@
                     Userrolecity: citylst
                 }
 
-                debugger
+                
                 $.ajax({
                     type: 'POST',
                     contentType: 'application/json; charset=utf-8',
@@ -486,7 +486,7 @@
                     data: JSON.stringify(user),
                     dataType: "json",
                     success: function (data) {
-                        debugger;
+                        ;
                         $("#processing").modal("hide");
                         if (data == "ok") {
                             alert("Successfully register..!");
@@ -505,7 +505,7 @@
 
                     },
                     error: function (objerr) {
-                        debugger;
+                        ;
                         $("#processing").modal("hide");
                         var err = objerr.responseText;
                         //alert(err);
@@ -533,16 +533,16 @@
 
 
         //function getUser() {
-        //    debugger;
+        //    ;
         //    $.ajax({
         //        type: 'GET',
         //        url: '/Roles/GetLastUser',
         //        success: function (result) {
-        //            debugger
+        //            
         //            addRolesCity(result.user_id);
         //        },
         //        error: function (objerr) {
-        //            debugger
+        //            
         //            var err = objerr.responseText;
 
         //        }
@@ -552,7 +552,7 @@
 
 
         //function addRolesCity(userid) {
-        //    debugger;
+        //    ;
         //    var citylst = [];
         //    $('#city_select :checked').each(function () {
         //        citylst.push({
@@ -569,12 +569,12 @@
         //        contentType: 'application/json',
         //        data: lst,
         //        success: function (result) {
-        //            debugger
+        //            
         //            alert("suucess");
         //            window.location.href = window.location.href
         //        },
         //        error: function (objerr) {
-        //            debugger
+        //            
         //            var err = objerr.responseText;
 
         //        }
@@ -592,7 +592,7 @@
 
 
         function getRoles() {
-            debugger
+            
             $("#processing").modal();
             var usertype = $("#user_type option:selected").val();
             $.ajax({
@@ -603,7 +603,7 @@
                 url: "@Url.Action("GetUserRoles", "Users")",
                 dataType: 'json',
                 success: function (data) {
-                    debugger
+                    
 
                     // var defaultCity = $('#default_city').empty();
                     var roleLst = $('#role').empty();
@@ -627,13 +627,13 @@
                                        .text(value.Role_Desc));
                     });
 
-                    debugger;
+                    ;
                     $("#processing").modal("hide");
                     ////$("#login_city select").val(stationid);
                     //$('#login_city  option[value="' + stationid + '"]').prop("selected", true);
                 },
                 error: function (err) {
-                    debugger
+                    
                     $("#processing").modal("hide");
                     info_modal("Roles not found");
                 }
@@ -643,14 +643,14 @@
 
 
         function getCities() {
-            debugger
+            
             //var id = $("#s_cityid").val();
             $.ajax({
                 type: 'GET',
                 url: "@Url.Action("Cities", "ToPay")",
                 dataType: 'json',
                 success: function (data) {
-                    debugger
+                    
 
                     // var defaultCity = $('#default_city').empty();
                     var cityLst = $('#city').empty();
@@ -674,13 +674,13 @@
                                        .text(value.City_Name));
                     });
 
-                    debugger;
+                    ;
                     $("#processing").modal("hide");
                     ////$("#login_city select").val(stationid);
                     //$('#login_city  option[value="' + stationid + '"]').prop("selected", true);
                 },
                 error: function (err) {
-                    debugger
+                    
                     $("#processing").modal("hide");
                     info_modal("Cities not found");
                 }

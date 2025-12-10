@@ -113,9 +113,9 @@
             //if (fieldValidation() == false) {
             //    return;
             //}
-            debugger
+            
             if ($("#catg_from").valid()) {
-                debugger;
+                ;
                 $("#processing").modal();
                 var cid = $('#cid').val();
                 var catg = $('#catg_name').val().trim();
@@ -128,7 +128,7 @@
                         category_name: catg
                     },
                     success: function (result) {
-                        debugger;
+                        ;
                         $("#processing").modal("hide");
                         if (result == true) {
                             $('#catg_name').val("");
@@ -156,7 +156,7 @@
 
 
         $("#cancel_btn").click(function () {
-            debugger;
+            ;
             $('#catg_name').val("");
             window.location.href = window.location.href
         });
